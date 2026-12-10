@@ -17,6 +17,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+set -e # Exit immediately if a command exits with a non-zero status
+set -x
+
 # ==============================================================================
 # 1. 终端颜色定义(ANSI 转义序列)
 # ==============================================================================
@@ -34,11 +37,14 @@ NC="\033[0m"        # No Color(重置颜色): 恢复终端默认颜色, 避免�
 # 语法说明: `$(cmd)` 是命令替换(Command Substitution), 执行括号内的命令并将标准输出赋值给变量.
 # 业务含义: 记录执行脚本时的当前工作目录作为仓库根目录(后续切换目录后还能切回来).
 REPO_ROOT=$(pwd)
+# ++ pwd
+# + REPO_ROOT=/workspace
 
 # 语法说明: `${VAR:-"default"}` 是 Bash 参数扩展(Parameter Expansion):
 #   如果环境变量 `GITHUB_PROXY` 未设置或为空字符串, 则使用默认值 `"https://github.com"`; 否则保留原值.
 # 业务含义: 允许国内用户通过 `GITHUB_PROXY=https://ghproxy.com/https://github.com ./dependencies.sh` 加速 GitHub 克隆.
 GITHUB_PROXY=${GITHUB_PROXY:-"https://github.com"}
+# GITHUB_PROXY=https://github.com
 
 # 业务含义: 指定脚本要安装的 Go 语言目标版本号.
 GOVER=1.26.9
@@ -46,6 +52,7 @@ GOVER=1.26.9
 # 语法说明: `${OS_RELEASE_FILE:-/etc/os-release}`, 未指定时默认读取标准的 `/etc/os-release`.
 # 业务含义: 允许测试或容器环境通过环境变量覆写系统发行版描述文件路径.
 OS_RELEASE_FILE=${OS_RELEASE_FILE:-/etc/os-release}
+# OS_RELEASE_FILE=/etc/os-release
 
 # ==============================================================================
 # 3. 辅助工具函数定义
@@ -146,6 +153,13 @@ detect_os() {
     else
         print_error "Cannot detect OS. Supported OS: Ubuntu, Debian, CentOS, RHEL, Rocky, AlmaLinux, EulerOS, openEuler, and Kylin."
     fi
+    # + '[' -f /etc/os-release ']'
+    # ++ read_os_release_value ID
+    # + ID=ubuntu
+    # ++ read_os_release_value VERSION_ID
+    # + VERSION_ID=22.04
+    # + OS=ubuntu
+    # + OS_VERSION=22.04
 
     # `${OS_VERSION:-unknown}`: 如果未获取到版本号, 则回退显示为 `unknown`.
     echo -e "${GREEN}Detected OS: $OS ${OS_VERSION:-unknown}${NC}"
@@ -161,6 +175,8 @@ detect_os() {
 if [ $(id -u) -ne 0 ]; then
     print_error "Require root permission, try sudo ./dependencies.sh"
 fi
+# ++ id -u
+# + '[' 0 -ne 0 ']'
 
 # 初始化命令行开关默认值(Bash 中没有原生布尔类型, 通常用字符串 `"true"` / `"false"` 表示)
 SKIP_CONFIRM=false
@@ -190,6 +206,7 @@ for arg in "$@"; do
         ;;
     esac
 done
+# + SKIP_CONFIRM=true
 
 # ==============================================================================
 # 5. 欢迎信息与交互式确认
@@ -200,9 +217,12 @@ echo -e "The following components will be installed:"
 echo -e "  - System packages (build tools, libraries)"
 echo -e "  - Git submodules (pybind11)"
 echo -e "  - Go $GOVER"
+
 if [ "$INSTALL_SPDK" = true ]; then
     echo -e "  - SPDK (for NVMe-oF support)"
 fi
+# + '[' false = true ']'
+
 echo # 输出一个空行
 
 # 如果未传入 `-y`/`--yes`, 则向用户询问确认
@@ -224,9 +244,12 @@ if [ "$SKIP_CONFIRM" = false ]; then
         exit 0
     fi
 fi
+# + '[' true = false ']'
 
 # 调用前面定义的 OS 检测函数, 填充 `$OS` 和 `$OS_VERSION` 全局变量
 detect_os
+# OS=ubuntu
+# OS_VERSION=22.04
 
 # ==============================================================================
 # 6. 更新软件源索引(Package Cache Update)
@@ -310,6 +333,11 @@ if [ "$OS" = "ubuntu" ] || [ "$OS" = "debian" ]; then
         SYSTEM_PACKAGES=$(echo $SYSTEM_PACKAGES | sed "s/libboost-all-dev/libboost-dev/g")
         echo -e "${GREEN}shca-tools package detected. Adjusting system packages accordingly; build with -DUSE_SHCA=ON to enable SHCA support.${NC}"
     fi
+    # + has_shca_tools
+    # + command -v dpkg-query
+    # + dpkg-query -W '-f=${Status}' shca-tools
+    # + grep -q 'install ok installed'
+    # + return 1
 
     # 兼容 Ubuntu 26.04+ 与旧版本 Ubuntu(如 22.04)的 msgpack 打包差异:
     # 从 Ubuntu 26.04 起, `libmsgpack-dev` 变为仅含 C 接口的 `libmsgpack-c-dev` 过渡包,
@@ -318,10 +346,13 @@ if [ "$OS" = "ubuntu" ] || [ "$OS" = "debian" ]; then
     if apt-cache show libmsgpack-cxx-dev >/dev/null 2>&1; then
         SYSTEM_PACKAGES="$SYSTEM_PACKAGES libmsgpack-cxx-dev"
     fi
+    # + apt-cache show libmsgpack-cxx-dev
 
     # 语法说明: 这里特意不给 `$SYSTEM_PACKAGES` 加双引号!
     # 利用 Bash 的自动分词特性, 将长字符串拆分为一个个独立的包名参数传给 `apt-get install -y`.
     apt-get install -y $SYSTEM_PACKAGES
+    # + apt-get install -y build-essential cmake ninja-build git wget unzip libibverbs-dev libgoogle-glog-dev libjsoncpp-dev libunwind-dev libnuma-dev libpython3-dev libboost-all-dev libssl-dev libgrpc-dev libgrpc++-dev libprotobuf-dev libyaml-cpp-dev protobuf-compiler-grpc libcurl4-openssl-dev libhiredis-dev liburing-dev libjemalloc-dev libmsgpack-dev libzmq3-dev libzstd-dev libasio-dev libxxhash-dev libcli11-dev pkg-config patchelf libc6-dev libc-bin
+
     check_success "Failed to install system packages"
 
 elif [ "$OS" = "centos" ] || [ "$OS" = "rhel" ] || [ "$OS" = "rocky" ] || [ "$OS" = "almalinux" ] || [ "$OS" = "euleros" ] || [ "$OS" = "openeuler" ]; then
@@ -472,6 +503,10 @@ else
     echo -e "${YELLOW}No .gitmodules file found. Skipping...${NC}"
     exit 1
 fi
+# + '[' -f /workspace/.gitmodules ']'
+# + cd /workspace
+# + git submodule sync --recursive
+# + git submodule update --init --recursive
 
 # ==============================================================================
 # 9. 验证关键构建工具(getconf 与 ldd)
@@ -491,6 +526,9 @@ if [ "$OS" = "ubuntu" ] || [ "$OS" = "debian" ]; then
     print_success "getconf found: $(getconf --version 2>&1 | head -1)"
     print_success "ldd found: $(ldd --version 2>&1 | head -1)"
 fi
+# + '[' ubuntu = ubuntu ']'
+# + print_success 'getconf found: getconf (Ubuntu GLIBC 2.35-0ubuntu3.19) 2.35'
+# + print_success 'ldd found: ldd (Ubuntu GLIBC 2.35-0ubuntu3.19) 2.35'
 
 # ==============================================================================
 # 10. 安装指定版本的 Go 语言环境
@@ -512,8 +550,12 @@ install_go() {
         echo "Unsupported architecture: $ARCH"
         exit 1
     fi
+    # ++ uname -m
+    # + ARCH=x86_64
+    # + ARCH=amd64
 
     GO_TARBALL="go$GOVER.linux-$ARCH.tar.gz"
+    # + GO_TARBALL=go1.26.9.linux-amd64.tar.gz
 
     # 语法说明: `ARR=(item1 item2 ...)` 是 Bash 索引数组(Indexed Array)定义语法.
     # 业务含义: 按优先级列出多个下载源(官方源 -> Go 中国镜像 -> 阿里云镜像), 实现网络受限环境自动降级.
@@ -546,6 +588,8 @@ install_go() {
             # 清理可能残留的半截/损坏压缩包, 避免污染下一次下载
             rm -f "${GO_TARBALL}"
         fi
+        # + wget -q --show-progress --timeout=30 --tries=2 -O go1.26.9.linux-amd64.tar.gz https://go.dev/dl/go1.26.9.linux-amd64.tar.gz
+
     done
 
     if [ "$DOWNLOAD_SUCCESS" = false ]; then
@@ -555,10 +599,14 @@ install_go() {
     echo "Installing Go $GOVER..."
     # `tar -C /usr/local -xzf`: `-C` 指定解压目标目录(会在 `/usr/local/go` 下展开), `-x` 解包, `-z` gzip 解压, `-f` 指定文件.
     tar -C /usr/local -xzf "${GO_TARBALL}"
+    # + tar -C /usr/local -xzf go1.26.9.linux-amd64.tar.gz
+
     check_success "Failed to install Go $GOVER"
 
     # 删除下载的压缩包, 释放磁盘空间
     rm -f "${GO_TARBALL}"
+    # + rm -f go1.26.9.linux-amd64.tar.gz
+
     check_success "Failed to clean up Go installation file"
 
     print_success "Go $GOVER installed successfully"
@@ -578,6 +626,8 @@ if command -v go &>/dev/null; then
 else
     install_go
 fi
+# + command -v go
+# + install_go
 
 # 将 Go 可执行目录写入 `~/.bashrc` 的 PATH 中(幂等检查: 避免重复追加)
 # 语法说明:
@@ -589,6 +639,8 @@ if ! grep -q "export PATH=\$PATH:/usr/local/go/bin" ~/.bashrc; then
     echo 'export PATH=$PATH:/usr/local/go/bin' >>~/.bashrc
     echo -e "${YELLOW}Please run 'source ~/.bashrc' or start a new terminal to use Go${NC}"
 fi
+# + grep -q 'export PATH=$PATH:/usr/local/go/bin' /root/.bashrc ~/.bashrc
+# + echo 'export PATH=$PATH:/usr/local/go/bin' >>~/.bashrc
 
 # 仅当"下载 Go 时回退到了国内镜像"且"用户尚未自定义 GOPROXY"时, 自动配置国内 Go 模块代理
 # 语法说明: `-z "$GOPROXY"` 为真表示 `GOPROXY` 为空或未设置; `-n "$GOPROXY"` 为真表示非空.

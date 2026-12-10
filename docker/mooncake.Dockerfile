@@ -58,7 +58,7 @@ RUN bash dependencies.sh -y
 # Configure and build the wheel in one layer, then remove build/ only after
 # auditwheel has resolved libraries from it. The large intermediate tree is
 # therefore not retained in the builder image or BuildKit cache.
-RUN mkdir -p build && \
+RUN set -eux && mkdir -p build && \
     cd build && \
     cmake -G Ninja .. \
         -DBUILD_UNIT_TESTS=OFF \
@@ -68,9 +68,10 @@ RUN mkdir -p build && \
         -DWITH_EP=ON \
         -DSTORE_USE_ETCD=ON \
         -DPython3_EXECUTABLE=/usr/bin/python${PYTHON_VERSION} \
-        -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} && \
+        -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} \
+        -DCMAKE_VERBOSE_MAKEFILE=ON && \
     export LIBRARY_PATH=/usr/local/cuda/lib64/stubs:$LIBRARY_PATH && \
-    cmake --build . --parallel "${BUILD_JOBS}" && \
+    cmake --build . --parallel "${BUILD_JOBS}" --verbose && \
     cd /workspace && \
     export PATH=/usr/local/nvidia/bin:/usr/local/nvidia/lib64:$PATH && \
     export LD_LIBRARY_PATH=/usr/local/cuda/lib64/stubs:$LD_LIBRARY_PATH && \
@@ -86,6 +87,28 @@ RUN mkdir -p build && \
     if [ "${CLEAN_BUILD_ARTIFACTS}" = "1" ]; then \
         rm -rf build; \
     fi
+# [builder 6/6] RUN
+# set -eux &&
+# mkdir -p build &&
+# cd build &&
+# cmake -G Ninja .. -DBUILD_UNIT_TESTS=OFF -DUSE_HTTP=ON -DUSE_ETCD=ON -DUSE_CUDA=ON -DWITH_EP=ON -DSTORE_USE_ETCD=ON -DPython3_EXECUTABLE=/usr/bin/python3.10 -DCMAKE_BUILD_TYPE=Release -DCMAKE_VERBOSE_MAKEFILE=ON &&
+# export LIBRARY_PATH=/usr/local/cuda/lib64/stubs:/usr/local/cuda/lib64/stubs &&
+# cmake --build . --parallel "1" --verbose &&
+# cd /workspace &&
+# export PATH=/usr/local/nvidia/bin:/usr/local/nvidia/lib64:/usr/local/go/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin &&
+# export LD_LIBRARY_PATH=/usr/local/cuda/lib64/stubs:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64 &&
+# export LIBRARY_PATH=/usr/local/cuda/lib64/stubs:/usr/local/cuda/lib64/stubs &&
+# mkdir -p build/mooncake-transfer-engine/nvlink-allocator &&
+# cd mooncake-transfer-engine/nvlink-allocator &&
+# bash build.sh ../../build/mooncake-transfer-engine/nvlink-allocator/ &&
+# cd /workspace &&
+# OUTPUT_DIR=dist ./scripts/build_wheel.sh &&
+# python3.10 -m pip install --no-cache-dir mooncake-wheel/dist/*.whl &&
+# ln -sf /usr/local/cuda/lib64/stubs/libcuda.so /usr/local/cuda/lib64/stubs/libcuda.so.1 &&
+# python3.10 -m mooncake.pg --prebuild &&
+# if [ "0" = "1" ]; then
+#     rm -rf build;
+# fi
 
 ###############################################################################
 # Stage 2: install the freshly built wheel into a runtime image
@@ -101,6 +124,11 @@ ARG PYTHON_VERSION=3.10
 ARG TORCH_VERSION=2.14.1
 ARG PYPA_INDEX_URL=https://bootstrap.pypa.io
 ENV PYTHON_VERSION=${PYTHON_VERSION}
+
+# Wait for the builder stage before starting runtime setup. These cross-stage
+# copies create an explicit dependency on the completed wheel and PG JIT cache.
+COPY --from=builder /workspace/mooncake-wheel/dist /tmp/mooncake-wheel
+COPY --from=builder /root/.cache/mooncake/pg_jit /root/.cache/mooncake/pg_jit
 
 # Install runtime dependencies and the requested Python version
 RUN apt-get update && \
@@ -127,9 +155,7 @@ RUN apt-get update && \
     apt-get purge -y --auto-remove software-properties-common curl && \
     rm -rf /var/lib/apt/lists/*
 
-# Copy wheels produced in builder stage and install them via pip
-COPY --from=builder /workspace/mooncake-wheel/dist /tmp/mooncake-wheel
-COPY --from=builder /root/.cache/mooncake/pg_jit /root/.cache/mooncake/pg_jit
+# The wheel and PG JIT cache were copied before runtime dependency setup.
 COPY --chmod=755 scripts/check_hicache_hugepage_requirements.py /usr/local/bin/mooncake-hicache-sizing
 RUN python${PYTHON_VERSION} -m pip install --no-cache-dir /tmp/mooncake-wheel/*.whl && rm -rf /tmp/mooncake-wheel /root/.cache/pip
 

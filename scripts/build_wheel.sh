@@ -3,7 +3,7 @@
 # Usage: ./scripts/build_wheel.sh [python_version] [output_dir]
 # Example: ./scripts/build_wheel.sh 3.10 dist-3.10
 
-set -e  # Exit immediately if a command exits with a non-zero status
+set -e # Exit immediately if a command exits with a non-zero status
 set -x
 
 # Get Python version from environment variable or argument
@@ -119,12 +119,12 @@ if [ -f ${BUILD_DIR}/mooncake-transfer-engine/src/transport/ascend_transport/asc
 fi
 
 # Copy nvlink-allocator.so to mooncake directory (only if it exists - CUDA builds only)
-if [ -f ${BUILD_DIR}/mooncake-transfer-engine/nvlink-allocator/nvlink_allocator.so ] \
-   || [ -f /usr/lib/libaccl_barex.so ] \
-   || [ -f /usr/lib64/libaccl_barex.so ]; then
+if [ -f ${BUILD_DIR}/mooncake-transfer-engine/nvlink-allocator/nvlink_allocator.so ] ||
+    [ -f /usr/lib/libaccl_barex.so ] ||
+    [ -f /usr/lib64/libaccl_barex.so ]; then
     if [ -f ${BUILD_DIR}/mooncake-transfer-engine/nvlink-allocator/nvlink_allocator.so ]; then
-     echo "Copying CUDA nvlink_allocator.so..."
-     cp ${BUILD_DIR}/mooncake-transfer-engine/nvlink-allocator/nvlink_allocator.so mooncake-wheel/mooncake/nvlink_allocator.so
+        echo "Copying CUDA nvlink_allocator.so..."
+        cp ${BUILD_DIR}/mooncake-transfer-engine/nvlink-allocator/nvlink_allocator.so mooncake-wheel/mooncake/nvlink_allocator.so
     fi
     echo "Copying allocator libraries..."
     # Copy allocator.py
@@ -284,7 +284,7 @@ MIGRATED_PYTHON_INIT_BACKUP=$(mktemp)
 cp "${MIGRATED_PYTHON_STAGING_DIR}/__init__.py" "${MIGRATED_PYTHON_INIT_BACKUP}"
 for module in "${MIGRATED_PYTHON_MODULES[@]}"; do
     cp "${MIGRATED_PYTHON_SOURCE_DIR}/${module}" \
-       "${MIGRATED_PYTHON_STAGING_DIR}/${module}"
+        "${MIGRATED_PYTHON_STAGING_DIR}/${module}"
 done
 cp -R "${STORE_FACADE_SOURCE_DIR}" "${STORE_FACADE_STAGING_DIR}"
 cp -R "${RESHARD_SOURCE_DIR}" "${RESHARD_STAGING_DIR}"
@@ -519,22 +519,22 @@ detect_glibc_version() {
 
 GLIBC_VERSION=$(detect_glibc_version)
 if [ -z "$GLIBC_VERSION" ]; then
-    GLIBC_VERSION="2_17"  # Conservative fallback
+    GLIBC_VERSION="2_17" # Conservative fallback
     echo "Warning: Could not detect glibc version, using fallback: $GLIBC_VERSION"
 fi
 
 # Determine architecture (simplified)
 case "$ARCH" in
-    aarch64|arm64)
-        ARCH_SUFFIX="aarch64"
-        ;;
-    x86_64)
-        ARCH_SUFFIX="x86_64"
-        ;;
-    *)
-        echo "Error: Unknown or unsupported architecture $ARCH. Failing the build."
-        exit 1
-        ;;
+aarch64 | arm64)
+    ARCH_SUFFIX="aarch64"
+    ;;
+x86_64)
+    ARCH_SUFFIX="x86_64"
+    ;;
+*)
+    echo "Error: Unknown or unsupported architecture $ARCH. Failing the build."
+    exit 1
+    ;;
 esac
 
 # Set platform tag if not already set

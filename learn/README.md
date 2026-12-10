@@ -1,6 +1,9 @@
 # Mooncake
 
+-------------------------------------------------------------------------------------------
+
 ```bash
+# 构建文档
 docker pull python:3.12.16
 
 docker run -ti --rm --name mooncake-docs \
@@ -11,6 +14,7 @@ python:3.12.16 bash
 $ cd docs/
 $ pip install -r requirements-docs.txt
 
+# mooncake-transfer-engine wheel 包
 $ pip show -f mooncake-transfer-engine
 Name: mooncake-transfer-engine
 Version: 0.3.14
@@ -360,6 +364,7 @@ Files:
   mooncake_transfer_engine.libs/libzstd-abac8a45.so.1.5.5
 $
 
+# mooncake bin
 docker run -ti --rm \
 --entrypoint /usr/bin/env \
 --security-opt seccomp=unconfined \
@@ -369,7 +374,6 @@ kvcacheai/mooncake:0.3.14-cuda13 bash
 
 ```
 
-
 -------------------------------------------------------------------------------------------
 
 Q: 假设你是一位精通 LLM 以及 vLLM, Mooncake 等的高级研究人员, 我对 vLLM 本身支持的 PD 分离有如下认识:
@@ -378,14 +382,14 @@ Node1: 作用是 Proxy, 客户端发送推理请求到 Proxy;
 Node2: 作用是 Prefill, 接收 Proxy 转发过来的请求, 做一次推理, 产生一个 Token, 同时生成 Prompt 的 KV Cache 并传输到 Node3;
 Node3: 作用是 Decode, 接收 Prefill 生成的 KV Cache, 同时接收 Proxy 转发过来的请求, 根据 KV Cache 逐个生成 Token
 
-现在我想引入 Mooncake, 我初步理解 Mooncake 和 Node2, nod3 进行交互, 整个过程如下:
+现在我想引入 Mooncake, 我初步理解 Mooncake 和 Node2, Node3 进行交互, 整个过程如下:
 Node1: 作用是 Proxy, 客户端发送推理请求到 Proxy;
 Node2: 作用是 Prefill, 接收 Proxy 转发过来的请求, 做一次推理, 产生一个 Token, 同时生成 Prompt 的 KV Cache, 将 KV 传输到 Mooncake;
 Node3: 作用是 Decode, 接收 Proxy 转发过来的请求, 从 Mooncake 获取 KV Cache, 然后逐个生成 Token
 
 我有如下问题:
 1、上述引入 Mooncake 之后的 PD 分离过程是否正确?
-2、详细说明 Node2 和 Node3 如何和 Mooncake 进行交互?
+2、详细说明 Node2 和 Node3 如何与 Mooncake 进行交互?
 
 作为从事大模型基础设施与推理系统的研究人员, 你的整体直觉非常敏锐. Mooncake(月之暗面联合清华等团队开源的 KVCache-centric 分离式推理架构)的核心理念, 正是将原本紧密耦合且易成为瓶颈的 KV Cache 传输与生命周期管理, 抽象并下沉为一个专门的分布式缓存与传输层.
 
@@ -403,7 +407,7 @@ Node3: 作用是 Decode, 接收 Proxy 转发过来的请求, 从 Mooncake 获取
 
    Mooncake 是由部署在各个节点(Node2、Node3 等)上的 Transfer Engine(传输引擎) 与分布式 Metadata Server(元数据服务) 构成的分布式 Fabric.
 
-   - 当 Node2 "将 KV 传输到 Mooncake"时, 数据通常并不是先发送到一台额外的"Mooncake 实体服务器", 而是通过 GPUDirect RDMA 直接从 Node2 的显存/内存端到端零拷贝(Zero-copy)写入 Node3 的显存, 或者先卸载(Offload)到由全集群 CPU 内存/SSD 组成的 Mooncake 分布式存储池中.
+   - 当 Node2 "将 KV 传输到 Mooncake"时, 数据通常并不是先发送到一台额外的"Mooncake 实体服务器", 而是通过 GPUDirect RDMA `直接` 从 Node2 的显存/内存端到端 `零拷贝(Zero-copy)` 写入 Node3 的显存, 或者先 `卸载(Offload)` 到由全集群 CPU 内存/SSD 组成的 Mooncake 分布式存储池中.
 
 2. 结合 Prefix Caching(前缀缓存)的复用:
 
@@ -435,7 +439,7 @@ Node3: 作用是 Decode, 接收 Proxy 转发过来的请求, 从 Mooncake 获取
      ┌─────────┴─────────┐
      │ (1) Dispatch Prefill  │ (4) Dispatch Decode
      ▼                   ▼
- [ Node 2: Prefill ] ──────(3) RDMA Write / Read──────> [ Node 3: Decode ]
+ [ Node 2: Prefill ] ────── (3) RDMA Write / Read ──────> [ Node 3: Decode ]
         │                                                     │
    Registers/Pushes                                      Fetches/Imports
         │                                                     │
@@ -448,7 +452,7 @@ Node3: 作用是 Decode, 接收 Proxy 转发过来的请求, 从 Mooncake 获取
 
 * Node2 与 Node3:
 
-  * vLLM 在 Node2(Prefill)和 Node3(Decode)启动时, 会通过 PagedAttention 预先在 GPU 显存(VRAM)和 CPU 内存中分配大块连续的 Buffer 池.
+  * vLLM 在 Node2(Prefill) 和 Node3(Decode) 启动时, 会通过 PagedAttention 预先在 GPU 显存(VRAM)和 CPU 内存中分配大块连续的 Buffer 池.
 
   * Mooncake 的 `TransferEngine` 守护进程/动态库在节点启动时, 通过 `ibv_reg_mr` 将这些 GPU Buffer 进行 GPUDirect RDMA 内存注册, 换取网卡可以直接寻址的 Virtual Address 和 Memory Key(rkey/lkey).
 
