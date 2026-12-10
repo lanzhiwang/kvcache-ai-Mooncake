@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>llm-d Integration &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deployment/kubernetes-deployment-guide/llm-d-integration';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Mooncake x SGLang Integration" href="../integrations/sglang/index.html" />
+    <link rel="prev" title="RBG Integration" href="rbg-integration.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store-rs/index.html">Store-RS Deployment and Operations</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Kubernetes Deployment Guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="mooncake-on-kubernetes.html">Mooncake on Kubernetes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rbg-integration.html">RBG Integration</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">llm-d Integration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/sglang/index.html">Mooncake x SGLang Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/vllm/index.html">Mooncake x vLLM Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep-jit.html">JIT Kernel Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmcache/index.html">Mooncake x LMCache Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmdeploy.html">Mooncake x LMDeploy Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/deployment/kubernetes-deployment-guide/llm-d-integration.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/deployment/kubernetes-deployment-guide/llm-d-integration.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>llm-d Integration</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vllm-connector-contract">vLLM connector contract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kv-cache-offloading-on-k8s-llm-d">KV cache offloading on K8s (llm-d)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p-d-kv-transfer-mooncakeconnector">P/D KV transfer (MooncakeConnector)</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="llm-d-integration">
+<h1>llm-d Integration<a class="headerlink" href="#llm-d-integration" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://github.com/llm-d/llm-d">llm-d</a> packages vLLM inference on Kubernetes; Mooncake is the KV layer beneath it. The integration is a <strong>three-layer stack</strong>:</p>
+<ul class="simple">
+<li><p><strong>Engine — vLLM.</strong> The Mooncake connectors live here: <code class="docutils literal notranslate"><span class="pre">MooncakeStoreConnector</span></code> (offload) and <code class="docutils literal notranslate"><span class="pre">MooncakeConnector</span></code> (P/D transfer), driven by <code class="docutils literal notranslate"><span class="pre">--kv-transfer-config</span></code>, <code class="docutils literal notranslate"><span class="pre">mooncake_config.json</span></code>, and <code class="docutils literal notranslate"><span class="pre">PYTHONHASHSEED</span></code>.</p></li>
+<li><p><strong>Storage — Mooncake.</strong> The Master/Client binaries, the Transfer Engine (RDMA), and the SSD tier.</p></li>
+<li><p><strong>Packaging — llm-d.</strong> Kustomize overlays that wire the engine and storage into a Deployment + DaemonSet, plus a routing sidecar.</p></li>
+</ul>
+<p>Mooncake plugs in at <strong>two independent points</strong>, both configured on the vLLM side:</p>
+<ul class="simple">
+<li><p><strong>KV cache offloading (storage)</strong> — <code class="docutils literal notranslate"><span class="pre">MooncakeStoreConnector</span></code> uses a Mooncake Store pool as a shared offload tier. This is llm-d’s primary Mooncake path.</p></li>
+<li><p><strong>P/D KV transfer</strong> — the routing sidecar’s <code class="docutils literal notranslate"><span class="pre">--kv-connector=mooncake</span></code> drives vLLM’s <code class="docutils literal notranslate"><span class="pre">MooncakeConnector</span></code> (see <a class="reference internal" href="#pd-transfer">below</a>).</p></li>
+</ul>
+<p>The two share the Transfer Engine but serve different purposes; vLLM’s <code class="docutils literal notranslate"><span class="pre">MultiConnector</span></code> can compose them when a deployment needs both. For each layer, this page points at the authoritative source and keeps only what that source leaves for the integrator to reconcile.</p>
+<section id="vllm-connector-contract">
+<h2>vLLM connector contract<a class="headerlink" href="#vllm-connector-contract" title="Link to this heading">#</a></h2>
+<p>The vLLM side of the integration is a single command. With the Mooncake Master already running and a <code class="docutils literal notranslate"><span class="pre">mooncake_config.json</span></code> on disk, <code class="docutils literal notranslate"><span class="pre">MooncakeStoreConnector</span></code> is wired on a single node with that config file and a connector spec:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_CONFIG_PATH</span><span class="o">=</span>mooncake_config.json<span class="w"> </span><span class="se">\</span>
+vllm<span class="w"> </span>serve<span class="w"> </span>meta-llama/Llama-3.1-8B-Instruct<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--kv-transfer-config<span class="w"> </span><span class="s1">'{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_both"}'</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">mooncake_config.json</span></code> this command names has a <code class="docutils literal notranslate"><span class="pre">mode</span></code> field that selects the storage topology:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Who owns the DRAM pool</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">global_segment_size</span></code></p></th>
+<th class="head"><p>Components</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">embedded</span></code></p></td>
+<td><p>each vLLM rank contributes DRAM in-process</p></td>
+<td><p><strong>&gt; 0</strong> (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;80GB&quot;</span></code>)</p></td>
+<td><p>Master + vLLM</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">standalone-store</span></code></p></td>
+<td><p>an external <code class="docutils literal notranslate"><span class="pre">mooncake_client</span></code> owns the CPU DRAM + SSD pool; vLLM ranks are pure requesters</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">0</span></code></strong></p></td>
+<td><p>Master + Client + vLLM</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The connector enforces the pairing at startup: <code class="docutils literal notranslate"><span class="pre">embedded</span></code> requires <code class="docutils literal notranslate"><span class="pre">global_segment_size</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">standalone-store</span></code> requires <code class="docutils literal notranslate"><span class="pre">global_segment_size</span> <span class="pre">==</span> <span class="pre">0</span></code>, and <code class="docutils literal notranslate"><span class="pre">local_buffer_size</span></code> must be <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0</span></code> in both. <code class="docutils literal notranslate"><span class="pre">standalone-store</span></code> decouples the pool from vLLM — it survives vLLM restarts and can live on GPU-less nodes with large DRAM and NVMe. The SSD tier is a separate switch, not implied by the mode: <code class="docutils literal notranslate"><span class="pre">enable_offload</span></code> must be set together on the vLLM config, the Master, and the Client (vLLM even accepts <code class="docutils literal notranslate"><span class="pre">embedded</span></code> with <code class="docutils literal notranslate"><span class="pre">enable_offload</span></code>).</p>
+<p>llm-d instantiates this same contract at scale: the <code class="docutils literal notranslate"><span class="pre">--kv-transfer-config</span></code>, the <code class="docutils literal notranslate"><span class="pre">MOONCAKE_CONFIG_PATH</span></code> JSON, and <code class="docutils literal notranslate"><span class="pre">PYTHONHASHSEED</span></code> set here are what the guide’s <code class="docutils literal notranslate"><span class="pre">patch-vllm.yaml</span></code> sets on each model-server Pod. vLLM’s docs are the authoritative field reference:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/vllm-project/vllm/blob/main/docs/features/mooncake_store_connector_usage.md">MooncakeStore connector usage</a> — the <code class="docutils literal notranslate"><span class="pre">mooncake_config.json</span></code> schema (including the <code class="docutils literal notranslate"><span class="pre">mode</span></code> field), the single-node form above, and the <code class="docutils literal notranslate"><span class="pre">MultiConnector[MooncakeConnector</span> <span class="pre">+</span> <span class="pre">MooncakeStoreConnector]</span></code> composition for XpYd.</p></li>
+<li><p><a class="reference external" href="https://github.com/vllm-project/vllm/blob/main/docs/features/mooncake_connector_usage.md">Mooncake connector usage</a> — the P/D transfer connector and its bootstrap port (<code class="docutils literal notranslate"><span class="pre">8998</span></code>).</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">PYTHONHASHSEED</span></code> to the <strong>same fixed value on every instance sharing a Store</strong>. Mooncake keys blocks by a content hash derived from vLLM’s block hashes, and Python randomises its hash seed per process by default — leave it unset and two instances compute different keys for identical tokens, so the pool stays healthy while the cross-instance hit rate sits at zero.</p>
+</div>
+</section>
+<section id="kv-cache-offloading-on-k8s-llm-d">
+<h2>KV cache offloading on K8s (llm-d)<a class="headerlink" href="#kv-cache-offloading-on-k8s-llm-d" title="Link to this heading">#</a></h2>
+<p>llm-d’s <a class="reference external" href="https://github.com/llm-d/llm-d/tree/v0.8.0/guides/tiered-prefix-cache">Tiered Prefix Cache guide</a> packages MooncakeStore as an offload backend: evicted KV blocks move out of GPU HBM into a Mooncake Store pool that serves them back on a later hit, saving the recompute. Because the pool is shared, multiple vLLM instances reuse each other’s cached prefixes. The guide carries the deployment sequence, node sizing, and manifests; deploy it with <code class="docutils literal notranslate"><span class="pre">helm</span> <span class="pre">install</span></code> for the router chart and <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">apply</span> <span class="pre">-k</span></code> over the Mooncake overlays.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Upstream sources</strong> (llm-d <code class="docutils literal notranslate"><span class="pre">v0.8.0</span></code>):</p>
+<ul class="simple">
+<li><p>Guide: <a class="reference external" href="https://github.com/llm-d/llm-d/tree/v0.8.0/guides/tiered-prefix-cache">Tiered Prefix Cache</a> — the deployment walkthrough; the MooncakeStore path has <code class="docutils literal notranslate"><span class="pre">cpu</span></code> and <code class="docutils literal notranslate"><span class="pre">fs</span></code> variants.</p></li>
+<li><p>Architecture: <a class="reference external" href="https://github.com/llm-d/llm-d/blob/v0.8.0/docs/architecture/advanced/kv-management/kv-offloader.md">KV Offloader</a> — Master/Client roles and a <code class="docutils literal notranslate"><span class="pre">mooncake_config.json</span></code> field table.</p></li>
+<li><p>Overlays: <a class="reference external" href="https://github.com/llm-d/llm-d/tree/v0.8.0/helpers/mooncake-master-store"><code class="docutils literal notranslate"><span class="pre">helpers/mooncake-master-store/</span></code></a> (Master; both variants), <a class="reference external" href="https://github.com/llm-d/llm-d/tree/v0.8.0/guides/tiered-prefix-cache/modelserver/gpu/vllm/mooncake-store"><code class="docutils literal notranslate"><span class="pre">modelserver/gpu/vllm/mooncake-store/</span></code></a> (<code class="docutils literal notranslate"><span class="pre">cpu</span></code>/<code class="docutils literal notranslate"><span class="pre">fs</span></code> vLLM overlays), <a class="reference external" href="https://github.com/llm-d/llm-d/tree/v0.8.0/helpers/mooncake-client"><code class="docutils literal notranslate"><span class="pre">helpers/mooncake-client/</span></code></a> (Client DaemonSet base; <code class="docutils literal notranslate"><span class="pre">fs</span></code> patches it up).</p></li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Confirming Mooncake specifically.</strong> The guide’s offload verification inspects the decode Pod’s <code class="docutils literal notranslate"><span class="pre">/mnt/files-storage/kv-cache</span></code>, which is the vLLM-native/LMCache filesystem tier — a Mooncake <code class="docutils literal notranslate"><span class="pre">fs</span></code> deployment writes nowhere near it, so an all-<code class="docutils literal notranslate"><span class="pre">Ready</span></code> cluster does not prove the Store is working. Confirm Mooncake on the <code class="docutils literal notranslate"><span class="pre">mooncake_client</span></code> Pod instead: its <code class="docutils literal notranslate"><span class="pre">/data/mooncake-offload</span></code> should grow after a long request, and the Master should show the pool registered (metrics on <code class="docutils literal notranslate"><span class="pre">:9003</span></code>).</p>
+</div>
+</section>
+<section id="p-d-kv-transfer-mooncakeconnector">
+<span id="pd-transfer"></span><h2>P/D KV transfer (MooncakeConnector)<a class="headerlink" href="#p-d-kv-transfer-mooncakeconnector" title="Link to this heading">#</a></h2>
+<p>The P/D transfer path is independent of the Store. vLLM ships a runnable single-node example for it — <a class="reference external" href="https://github.com/vllm-project/vllm/tree/main/examples/disaggregated/mooncake_connector"><code class="docutils literal notranslate"><span class="pre">examples/disaggregated/mooncake_connector/</span></code></a> (proxy + launch scripts, configurable model and bootstrap port). In a prefill/decode disaggregated deployment, llm-d’s routing sidecar drives the same connector:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># on the decode pod's routing sidecar</span>
+--kv-connector<span class="o">=</span>mooncake
+</pre></div>
+</div>
+<p>The sidecar queries a bootstrap endpoint on the prefill pods to resolve the target engine, then dispatches prefill and decode so the decoder pulls KV directly from the prefiller.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--kv-connector=mooncake</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Selects vLLM’s <code class="docutils literal notranslate"><span class="pre">MooncakeConnector</span></code> on the sidecar. The router accepts only fixed connector names (<code class="docutils literal notranslate"><span class="pre">mooncake</span></code>, not <code class="docutils literal notranslate"><span class="pre">MultiConnector</span></code>), so the serving pods must run <code class="docutils literal notranslate"><span class="pre">MooncakeConnector</span></code> to match it — either as the top-level <code class="docutils literal notranslate"><span class="pre">kv_connector</span></code>, or nested inside a <code class="docutils literal notranslate"><span class="pre">MultiConnector</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--mooncake-bootstrap-port</span></code> / <code class="docutils literal notranslate"><span class="pre">MOONCAKE_BOOTSTRAP_PORT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8998</span></code></p></td>
+<td><p>Port of the Mooncake bootstrap endpoint on prefill pods. Corresponds to vLLM’s <code class="docutils literal notranslate"><span class="pre">VLLM_MOONCAKE_BOOTSTRAP_PORT</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Capability vs. packaged path.</strong> The <code class="docutils literal notranslate"><span class="pre">mooncake</span></code> connector reached a released sidecar in <strong>llm-d-router v0.9.0</strong> (<a class="reference external" href="https://github.com/llm-d/llm-d-router/blob/v0.9.0/pkg/sidecar/proxy/options.go"><code class="docutils literal notranslate"><span class="pre">supportedKVConnectors</span></code> at that tag</a>), and the umbrella <a class="reference external" href="https://github.com/llm-d/llm-d/tree/v0.8.0">llm-d v0.8.0</a> release pins that sidecar — so the sidecar <strong>capability</strong> is present. The <strong>deployment path</strong> is reference-only: neither v0.8.0 nor <code class="docutils literal notranslate"><span class="pre">main</span></code> ships a Mooncake P/D overlay, and llm-d’s packaged <a class="reference external" href="https://github.com/llm-d/llm-d/tree/main/guides/pd-disaggregation">P/D disaggregation guide</a> still wires <code class="docutils literal notranslate"><span class="pre">--kv-connector=nixlv2</span></code>, so standing up Mooncake P/D means adapting the serving-pod and sidecar manifests by hand. For the current connector table and flags, see the sidecar’s <a class="reference external" href="https://github.com/llm-d/llm-d-router/blob/main/docs/disaggregation.md">disaggregation reference</a>.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="rbg-integration.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">RBG Integration</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../integrations/sglang/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Mooncake x SGLang Integration</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vllm-connector-contract">vLLM connector contract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kv-cache-offloading-on-k8s-llm-d">KV cache offloading on K8s (llm-d)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p-d-kv-transfer-mooncakeconnector">P/D KV transfer (MooncakeConnector)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1250 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SSD 存在即预取 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/ssd-prefetch';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Mooncake PG Design｜Mooncake PG 设计" href="../mooncake-backend-pg.html" />
+    <link rel="prev" title="Features｜特性" href="store-rs/features.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/ssd-prefetch.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/store/ssd-prefetch.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>SSD 存在即预取</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goal">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#path">路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-side-registerprefetchtask">主节点 side: RegisterPrefetchTask</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#throttle-threads-failure-handling">Throttle, 线程, 故障 handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-demand-side-kick">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detailed-design">Detailed 设计</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-architecture">组件 架构</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#end-to-end-trigger-flow-exist-probe">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prefetchthrottle">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#master-registerprefetchtask">主节点: RegisterPrefetchTask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filestorage-execution-chain">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exist-get-wiring">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rolling-upgrade-compatibility">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-map">相关内容</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="ssd-prefetch-on-exist">
+<h1>SSD 存在即预取<a class="headerlink" href="#ssd-prefetch-on-exist" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>相关内容</p>
+<section id="goal">
+<h2>相关内容<a class="headerlink" href="#goal" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">is_exist</span></code> / <code class="docutils literal notranslate"><span class="pre">batch_is_exist</span></code> package 与 Conductor 支持 或 一个 rebuild 与 WITH_CONDUCTOR=ON. <code class="docutils literal notranslate"><span class="pre">ExistOptions.prefetch_to_memory</span> <span class="pre">=</span> <span class="pre">true</span></code> may start a best-effort SSD→DRAM promotion for keys 该 仅 have a <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code>
+副本, so a follow-up <code class="docutils literal notranslate"><span class="pre">get()</span></code> can be served 从 DRAM. Prefetch must 不 change exist/get semantics, must 不 block the caller, 和 may be dropped on any 故障. If the disk 副本 is 远程, the holder 节点 读取 its own SSD 到 its own DRAM.</p>
+<p>该 功能 is off by 默认 (<code class="docutils literal notranslate"><span class="pre">enable_ssd_prefetch</span> <span class="pre">=</span> <span class="pre">false</span></code>); 使用 the switch off the exist/get 路径 behave exactly as 在……之前.</p>
+</section>
+<section id="path">
+<h2>路径<a class="headerlink" href="#path" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>is_exist(..., prefetch_to_memory=true)          # synchronous, no RPC added
+  → SsdPrefetcher::triggerSsdPrefetch           # throttle.reserve() dedup
+    → prefetch thread pool (fixed size 4)
+      → 128-key chunks: BatchQueryReadOnly      # no lease, no promotion-on-hit
+        → classify: SSD-only (LOCAL_DISK complete, no MEMORY), size &gt; 0
+          → local holder:  RegisterPrefetchTask + FileStorage::PrefetchKeys
+          → remote holder: prefetch_offload_object RPC (carries the keys'
+            tenant; a shared holder promotes under the object's own tenant)
+            → holder promotes locally
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PrefetchKeys</span></code> shares the promotion execution chain 使用 promotion-on-hit (<code class="docutils literal notranslate"><span class="pre">PromoteOneKeyFromLocalDisk</span></code>: <code class="docutils literal notranslate"><span class="pre">PromotionAllocStart</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">AllocateBatch</span></code>
+→ <code class="docutils literal notranslate"><span class="pre">BatchLoad</span></code> → <code class="docutils literal notranslate"><span class="pre">PromotionWrite</span></code> → <code class="docutils literal notranslate"><span class="pre">NotifyPromotionSuccess</span></code>相关内容 <strong>不</strong>
+相关内容</p>
+<p>元数据 queries use the 读取-仅 admin 副本 RPCs (<code class="docutils literal notranslate"><span class="pre">GetReplicaListForAdmin</span></code> / <code class="docutils literal notranslate"><span class="pre">BatchGetReplicaListForAdmin</span></code>, 还 registered on 该 主节点 RPC 服务器), so prefetch never grants a lease, never triggers promotion-on-hit, 和 never counts <code class="docutils literal notranslate"><span class="pre">valid_get</span></code> 指标 as a side effect.</p>
+</section>
+<section id="master-side-registerprefetchtask">
+<h2>主节点 side: RegisterPrefetchTask<a class="headerlink" href="#master-side-registerprefetchtask" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>新 additive RPC (older masters reject it 和 prefetch degrades to a no-op). Semantics differ 从 promotion-on-hit admission:</p>
+<ul class="simple">
+<li><p>租户-aware: the key is looked up under the caller’s 租户;</p></li>
+<li><p>holder-仅: <code class="docutils literal notranslate"><span class="pre">holder_id</span> <span class="pre">==</span> <span class="pre">client_id</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">INVALID_PARAMS</span></code>;</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">promotion_in_flight_</span></code> / <code class="docutils literal notranslate"><span class="pre">promotion_queue_limit_</span></code> cap 使用 promotion-on-hit (both compete for the 相同 DRAM);</p></li>
+<li><p>idempotency is explicit: if a 内存 副本 or an in-flight promotion task already exists, the call fails 使用 <code class="docutils literal notranslate"><span class="pre">PROMOTION_ALREADY_EXISTS</span></code>, 这 the caller treats as “skip quietly”, 不 as 一个 错误. Prefetch 和 promotion-on-hit therefore cannot double-promote the 相同 key: both 路径 allocate 从 the 相同 per-key <code class="docutils literal notranslate"><span class="pre">promotion_tasks</span></code> 条目.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">NotifyPromotionSuccess</span></code> package 与 Conductor 支持 或 一个 rebuild 与 WITH_CONDUCTOR=ON. <code class="docutils literal notranslate"><span class="pre">from_prefetch</span> <span class="pre">=</span> <span class="pre">true</span></code> grants the 相同 读取 lease (<code class="docutils literal notranslate"><span class="pre">default_kv_lease_ttl</span></code>) as exist/get, so the promoted DRAM 副本 survives until the follow-up <code class="docutils literal notranslate"><span class="pre">get()</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">--default_kv_lease_ttl</span></code>; note 该 larger leases can raise Put
+<code class="docutils literal notranslate"><span class="pre">NO_AVAILABLE_HANDLE</span></code> under a 高 DRAM watermark (a 容量 trade-off, 不 a prefetch bug).</p>
+</section>
+<section id="throttle-threads-failure-handling">
+<h2>Throttle, 线程, 故障 handling<a class="headerlink" href="#throttle-threads-failure-handling" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Per-客户端 <code class="docutils literal notranslate"><span class="pre">PrefetchThrottle</span></code> (sharded, 锁-free fast 路径 per shard):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ssd_prefetch_dedup_ttl_sec</span></code> (默认 30): a key prefetches at 大多数 once per window. Applies at trigger 时间 (在……之前 any RPC) so 热 probes on DRAM-resident keys do 不 cause 元数据-query storms; the async job still re-classifies precisely 在……之后 <code class="docutils literal notranslate"><span class="pre">BatchQueryReadOnly</span></code>.</p></li>
+<li><p>Failed keys 重试 在……之后 该 (shorter) cooldown window, 不 the full TTL.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssd_prefetch_cooldown_sec</span></code> (默认 5): 当 promotion fails 使用
+<code class="docutils literal notranslate"><span class="pre">NO_AVAILABLE_HANDLE</span></code> (DRAM saturated), prefetch backs off so it stops competing 使用 驱逐/offload, 这 are what actually frees DRAM. 0 disables the backoff.</p></li>
+<li><p>所有 prefetch work runs on a fixed-大小 线程 pool (4 工作线程). If the pool is down (shutdown), the job is dropped — prefetch never spawns a 线程 per probe 和 never falls back to unbounded detached 线程. 客户端 teardown drains the pool 在……之前 releasing resources: <code class="docutils literal notranslate"><span class="pre">Shutdown()</span></code> refuses 新 work, 然后 runs queued 和 in-flight jobs to completion 和 joins 该 工作线程, because jobs capture <code class="docutils literal notranslate"><span class="pre">shared_ptr</span></code>s locked at submission 和 must 不 outlive 该 客户端/segment teardown beneath them.</p></li>
+<li><p>每个 故障 past <code class="docutils literal notranslate"><span class="pre">PromotionAllocStart</span></code> releases 该 主节点-side staged state eagerly (<code class="docutils literal notranslate"><span class="pre">NotifyPromotionFailure</span></code>, RAII guard) 而不是 waiting for the reaper TTL.</p></li>
+</ul>
+</section>
+<section id="get-demand-side-kick">
+<h2>相关内容<a class="headerlink" href="#get-demand-side-kick" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Any get whose best 副本 is <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> — 单个-key or batched — fires one <code class="docutils literal notranslate"><span class="pre">TriggerPrefetch(disk_keys,</span> <span class="pre">ignore_cooldown=true)</span></code> 在……之前 the transfer. The bypass covers 仅 该 客户端-side throttle backoff — never a 主节点-side gate (该 共享 in-flight cap, holder check, 和 dedup TTL 所有 still apply). Rationale: an in-flight get is the strongest hotness signal there is, 和 a 请求 whose exist-triggered promotion was dropped by a saturated backoff window should 不 pay SSD 读取 使用 no 重试. The kick is cheap (one dedup lookup + one pool enqueue, no RPC on the caller’s 线程) 和 never blocks the get: the batch proceeds to the SSD 读取 immediately, 和 a promoted 副本 benefits the <em>下一页</em> 相关内容</p>
+<p>An earlier revision of 此 设计 还 waited on in-flight promotions 从 the get 路径 (<code class="docutils literal notranslate"><span class="pre">ssd_get_wait_ms</span></code>). Decomposition measurements (store-级别 get 延迟 和 引擎 TTFT, pure 和 mixed batches, DRAM-constrained) showed the wait never turned the pending get 到 a DRAM 读取 in the tested regimes 和 added 延迟 instead, so the wait was removed 和 the kick kept, decoupled 从 any wait knob. The data is in the PR description.</p>
+<p>Measured TTFT 结果 和 the A/B methodology (fill → overflow → settle → measure) are in PR #4272’s description.</p>
+</section>
+<section id="detailed-design">
+<h2>Detailed 设计<a class="headerlink" href="#detailed-design" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The four pieces below are the load-bearing 组件. Everything here maps one-to-one onto the code named in <a class="reference internal" href="#code-map">相关内容</a>.</p>
+<section id="component-architecture">
+<h3>组件 架构<a class="headerlink" href="#component-architecture" title="Link to this heading｜链接到此标题">#</a></h3>
+<pre  class="mermaid">
+        classDiagram
+    class SsdPrefetcher {
+        +TriggerPrefetch(keys)
+        +RunLocalPrefetch(keys, sizes)
+        -ThreadPool prefetch_pool_
+    }
+    class PrefetchThrottle {
+        +reserve(keys) keys
+        +enterCooldown()
+        +inCooldown() bool
+        -Shard shards_
+    }
+    class FileStorage {
+        +PrefetchKeys(keys, sizes, dram_pressure, on_key_done)
+        +LookupLocalObjectSize(key) size
+        -PromoteOneKeyFromLocalDisk(key, tenant_id, size, dram_pressure)
+    }
+    class MasterService {
+        +RegisterPrefetchTask(client_id, key, tenant_id)
+        +NotifyPromotionSuccess(client_id, key, tenant_id)
+        -promotion_tasks
+    }
+    class Client {
+        +RegisterPrefetchTask(key)
+        +BatchQueryReadOnly(keys)
+    }
+    SsdPrefetcher --&gt; PrefetchThrottle
+    SsdPrefetcher --&gt; Client : metadata and register
+    SsdPrefetcher --&gt; FileStorage : execute promotion
+    SsdPrefetcher ..&gt; SsdPrefetcher : prefetch_offload_object RPC to remote holder
+    Client --&gt; MasterService : additive RPCs
+    FileStorage --&gt; Client : promotion chain calls
+    </pre></section>
+<section id="end-to-end-trigger-flow-exist-probe">
+<h3>相关内容<a class="headerlink" href="#end-to-end-trigger-flow-exist-probe" title="Link to this heading｜链接到此标题">#</a></h3>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant E as Engine
+    participant P as SsdPrefetcher
+    participant T as PrefetchThrottle
+    participant M as Master
+    participant H as Holder
+
+    E-&gt;&gt;P: TriggerPrefetch(keys), sync, no RPC
+    P-&gt;&gt;T: reserve(keys), TTL dedup for local and remote alike
+    T--&gt;&gt;P: unseen subset
+    P-&gt;&gt;P: enqueue pool job, caller returns here
+    loop per 128-key chunk
+        P-&gt;&gt;M: BatchQueryReadOnly, no lease, no promotion, no metrics
+        M--&gt;&gt;P: replica descriptors
+        P-&gt;&gt;P: ClassifySsdPrefetchRoute, SSD-only, COMPLETE, size above 0
+    end
+    alt local holder
+        P-&gt;&gt;H: LookupLocalObjectSize, authoritative
+        H-&gt;&gt;M: RegisterPrefetchTask with holder client_id and tenant
+        M--&gt;&gt;H: OK, or PROMOTION_ALREADY_EXISTS meaning skip quietly
+        H-&gt;&gt;H: PrefetchKeys then PromoteOneKeyFromLocalDisk
+        H-&gt;&gt;M: NotifyPromotionSuccess, grant read lease from_prefetch
+    else remote holder
+        P-&gt;&gt;H: prefetch_offload_object RPC, additive, old peers drop
+        Note over H: holder runs the same local branch&lt;br/&gt;with its own client_id
+    end
+    </pre></section>
+<section id="prefetchthrottle">
+<h3>相关内容<a class="headerlink" href="#prefetchthrottle" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Sharded (16) per-key state machine; lazy expiry (per-条目 deadline plus an amortized per-shard sweep), so a probe is O(batch) 不 O(table).</p>
+<pre  class="mermaid">
+        stateDiagram-v2
+    [*] --&gt; kTriggered : reserve()
+    kTriggered --&gt; kInFlight : RegisterPrefetchTask OK
+    kTriggered --&gt; kAlreadyResident : query shows MEMORY
+    kTriggered --&gt; kDelegated : remote holder RPC sent
+    kInFlight --&gt; kCompleted : NotifyPromotionSuccess
+    kInFlight --&gt; kFailed : any step failed
+    kFailed --&gt; [*] : cooldown-length backoff, then retryable
+    kCompleted --&gt; [*] : dedup TTL, then re-prefetchable
+    kAlreadyResident --&gt; [*] : dedup TTL
+    kDelegated --&gt; [*] : dedup TTL, holder owns execution state
+    </pre><p>相关内容 <code class="docutils literal notranslate"><span class="pre">EntryExpired</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">ssd_prefetch_dedup_ttl_sec</span></code> (默认 30 s); <code class="docutils literal notranslate"><span class="pre">kFailed</span></code>
+仅 for <code class="docutils literal notranslate"><span class="pre">ssd_prefetch_cooldown_sec</span></code> (默认 5 s) so transient 故障 重试 quickly. 该 内存-pressure cooldown is opened 当
+<code class="docutils literal notranslate"><span class="pre">PromotionAllocStart</span></code> positive 和 divide 该 数量 的 键 exactly. 空 input returns []. <code class="docutils literal notranslate"><span class="pre">NO_AVAILABLE_HANDLE</span></code>: while active, TriggerPrefetch is a no-op — prefetch (这 adds DRAM) yields to 驱逐/offload (这 frees DRAM).</p>
+</section>
+<section id="master-registerprefetchtask">
+<h3>主节点: RegisterPrefetchTask<a class="headerlink" href="#master-registerprefetchtask" title="Link to this heading｜链接到此标题">#</a></h3>
+<pre  class="mermaid">
+        flowchart TD
+    A[client_id, key, tenant] --&gt; B{serving guard?}
+    B -- no --&gt; X1[UNAVAILABLE_IN_CURRENT_STATUS]
+    B -- yes --&gt; C{object exists?}
+    C -- no --&gt; X2[OBJECT_NOT_FOUND]
+    C -- yes --&gt; D{Put in flight?&lt;br/&gt;InProcessing}
+    D -- yes --&gt; X3[REPLICA_IS_NOT_READY]
+    D -- no --&gt; E{MEMORY replica or&lt;br/&gt;promotion task exists?}
+    E -- yes --&gt; X4[PROMOTION_ALREADY_EXISTS&lt;br/&gt;caller skips quietly]
+    E -- no --&gt; F{COMPLETE LOCAL_DISK source?}
+    F -- no --&gt; X3
+    F -- yes --&gt; G{&quot;holder_id == client_id?&quot;}
+    G -- no --&gt; X5[INVALID_PARAMS]
+    G -- yes --&gt; H{promotion_in_flight&lt;br/&gt;queue limit?}
+    H -- full --&gt; X6[KEYS_ULTRA_LIMIT]
+    H -- pass --&gt; I[pin source refcnt&lt;br/&gt;emplace PromotionTask from_prefetch=true]
+    </pre><p>The task deliberately skips promotion-on-hit admission (frequency sketch, watermark) 和 the holder’s heartbeat mailbox — an explicit probe is the hotness signal — 但 <strong>相关内容</strong> 安装 Mooncake 从 PyPI 在……之前 运行 此 示例. 该 package 已选择 在 <code class="docutils literal notranslate"><span class="pre">promotion_in_flight_</span></code> cap 和 the per-key <code class="docutils literal notranslate"><span class="pre">promotion_tasks</span></code> 条目 使用 promotion-on-hit, so the two 路径 cannot double-promote a key. <code class="docutils literal notranslate"><span class="pre">NotifyPromotionSuccess</span></code> 相关内容
+<code class="docutils literal notranslate"><span class="pre">from_prefetch</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">default_kv_lease_ttl</span></code> 读取 lease: the DRAM 副本 survives until the follow-up get.</p>
+</section>
+<section id="filestorage-execution-chain">
+<h3>相关内容<a class="headerlink" href="#filestorage-execution-chain" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">PromoteOneKeyFromLocalDisk</span></code> is 共享 verbatim by promotion-on-hit (<code class="docutils literal notranslate"><span class="pre">ProcessPromotionTasks</span></code>) 和 prefetch (<code class="docutils literal notranslate"><span class="pre">PrefetchKeys</span></code>):</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant F as FileStorage
+    participant C as Client
+    participant M as Master
+    F-&gt;&gt;C: PromotionAllocStart(key, tenant, size)
+    alt NO_AVAILABLE_HANDLE
+        C--&gt;&gt;F: error, set dram_pressure, throttle enters cooldown
+    end
+    Note over F: PromotionStateGuard armed (RAII) —&lt;br/&gt;any later failure triggers NotifyPromotionFailure
+    F-&gt;&gt;F: AllocateBatch staging, then BatchLoad SSD read
+    F-&gt;&gt;C: PromotionWrite, TE write into staged replica
+    F-&gt;&gt;C: NotifyPromotionSuccess
+    C-&gt;&gt;M: replica COMPLETE, lease granted from_prefetch
+    Note over F: guard.Dismiss()
+    </pre><p>Per-key 故障 never propagate (best-effort): they are logged, counted on
+<code class="docutils literal notranslate"><span class="pre">SsdMetric.prefetch_complete/fail_total</span></code>, 和 reported 通过 the completion callback 该 drives the throttle states above.</p>
+</section>
+<section id="exist-get-wiring">
+<h3>相关内容<a class="headerlink" href="#exist-get-wiring" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong>相关内容</strong>: <code class="docutils literal notranslate"><span class="pre">ExistOptions.prefetch_to_memory</span></code> + <code class="docutils literal notranslate"><span class="pre">enable_ssd_prefetch</span></code> → TriggerPrefetch. 同步 cost: one dedup lookup + one pool enqueue.</p></li>
+<li><p><strong>相关内容</strong>: a batch headed for SSD gets one demand-side kick (see “get() demand-side kick” above) 该 bypasses 仅 该 客户端-side throttle backoff, 然后 proceeds to the transfer immediately — the get 路径 never waits on promotions.</p></li>
+</ul>
+</section>
+</section>
+<section id="rolling-upgrade-compatibility">
+<h2>相关内容<a class="headerlink" href="#rolling-upgrade-compatibility" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>No 现有 RPC signature changes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RegisterPrefetchTask</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">prefetch_offload_object</span></code> are additive: old masters/holders reject them, 和 prefetch degrades to a no-op.</p></li>
+<li><p>The 读取-仅 副本 queries reuse the pre-现有 admin RPC handlers.</p></li>
+</ul>
+</section>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>默认</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_ssd_prefetch</span></code></p></td>
+<td><p>假</p></td>
+<td><p>主节点 switch (客户端 config)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ssd_prefetch_cooldown_sec</span></code></p></td>
+<td><p>5</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ssd_prefetch_dedup_ttl_sec</span></code></p></td>
+<td><p>30</p></td>
+<td><p>相关内容</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">enable_ssd_offload</span></code> + <code class="docutils literal notranslate"><span class="pre">ssd_offload_path</span></code> (prefetch promotes 从 该 本地 SSD tier; 无需 offload there are no 本地_DISK 副本).</p>
+</section>
+<section id="code-map">
+<h2>相关内容<a class="headerlink" href="#code-map" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">prefetch_throttle.h</span></code> 相关内容</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">master_service.*</span></code> — <code class="docutils literal notranslate"><span class="pre">RegisterPrefetchTask</span></code>, <code class="docutils literal notranslate"><span class="pre">PromotionTask::from_prefetch</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">NotifyPromotionSuccess</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rpc_service.*</span></code> / <code class="docutils literal notranslate"><span class="pre">master_client.*</span></code> / <code class="docutils literal notranslate"><span class="pre">client_service.*</span></code> 相关内容</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">file_storage.*</span></code> — <code class="docutils literal notranslate"><span class="pre">PrefetchKeys</span></code>, <code class="docutils literal notranslate"><span class="pre">PromoteOneKeyFromLocalDisk</span></code> (共享 使用 promotion-on-hit), <code class="docutils literal notranslate"><span class="pre">LookupLocalObjectSize</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">storage_backend.*</span></code> — <code class="docutils literal notranslate"><span class="pre">GetObjectDataSize</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ssd_prefetcher.*</span></code> — trigger/dedup/classify/delegate 和 the prefetch pool.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">real_client.*</span></code> — exist-路径 trigger, get-side kick.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replica.h</span></code> (<code class="docutils literal notranslate"><span class="pre">ExistOptions</span></code>), <code class="docutils literal notranslate"><span class="pre">store_c</span></code>, <code class="docutils literal notranslate"><span class="pre">store_py</span></code>, <code class="docutils literal notranslate"><span class="pre">dummy_client</span></code> 相关内容</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="store-rs/features.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">特性</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../mooncake-backend-pg.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">Mooncake PG 设计</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goal">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#path">路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-side-registerprefetchtask">主节点 side: RegisterPrefetchTask</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#throttle-threads-failure-handling">Throttle, 线程, 故障 handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-demand-side-kick">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detailed-design">Detailed 设计</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-architecture">组件 架构</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#end-to-end-trigger-flow-exist-probe">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prefetchthrottle">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#master-registerprefetchtask">主节点: RegisterPrefetchTask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filestorage-execution-chain">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exist-get-wiring">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rolling-upgrade-compatibility">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-map">相关内容</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

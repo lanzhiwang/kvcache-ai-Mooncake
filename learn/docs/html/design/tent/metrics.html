@@ -1,0 +1,1361 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TENT 指标 系统 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/tent/metrics';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="TENT Transport Selector｜TENT 传输选择器" href="transport-selector.html" />
+    <link rel="prev" title="TENT: Transfer Engine NEXT｜TENT：下一代传输引擎" href="overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="overview.html">TENT：下一代传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">TENT 指标系统</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport-selector.html">TENT 传输选择器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hp-tcp.html">TENT 高性能 TCP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qos.html">TENT 服务质量（QoS）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slice-spraying.html">TENT 切片分发</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deadline-scheduling.html">TENT 截止时间调度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="failover.html">TENT 故障转移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">TENT 测试</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/tent/metrics.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/tent/metrics.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>TENT 指标系统</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-optimization">性能 Optimization</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compile-time-disable-zero-overhead">Compile-时间 Disable (Zero Overhead)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-disable-minimal-overhead">运行时 Disable (Minimal Overhead)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-sources-priority-order">配置 Sources (Priority Order)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#config-file-format">Config 文件 Format</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">环境变量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">快速开始</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-with-metrics-enabled">Build 使用 指标 Enabled</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-usage">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-transfer-metrics">Recording Transfer 指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raii-latency-measurement">RAII 延迟 Measurement</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-server-endpoints">HTTP 服务器 Endpoints</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-responses">示例 响应</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#available-metrics">可用 指标</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics-pipeline-self-observability">指标 pipeline self-observability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#labels">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#per-rail-load-getnicloadstats">相关内容<code class="docutils literal notranslate"><span class="pre">getNicLoadStats</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-with-transferengine">Integration 使用 TransferEngine</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-new-metrics">Adding 新 指标</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-declare-the-metric">Step 1: Declare 该 指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-register-the-metric">Step 2: Register 该 指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-add-recording-methods-optional">Step 3: Add Recording 方法 (可选)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#automatic-serialization">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-configuration">Advanced 配置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histogram-buckets">Histogram 桶</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#validation">验证</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prometheus-integration">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prometheus-configuration">Prometheus 配置</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafana-queries">相关内容</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="tent-metrics-system">
+<h1>TENT 指标系统<a class="headerlink" href="#tent-metrics-system" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>TENT 提供 a built-in 指标 系统 基于 yalantinglibs, compatible 使用 Prometheus for monitoring 数据传输 性能 和 系统 health.</p>
+<section id="overview">
+<h2>概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 指标 系统 支持 three 指标 类型:</p>
+<ul class="simple">
+<li><p><strong>Counter（术语）</strong>: Monotonically increasing 值 (e.g., total bytes transferred, total 请求)</p></li>
+<li><p><strong>相关内容</strong>: Current state 该 can increase or decrease (e.g., in-flight attempts, HTTP 服务器 state)</p></li>
+<li><p><strong>Histogram（术语）</strong>: Distribution of 值 使用 configurable 桶 (e.g., 延迟)</p></li>
+</ul>
+<p>所有 指标 are 线程-安全 和 designed for 高-性能 data 路径.</p>
+</section>
+<section id="performance-optimization">
+<h2>性能 Optimization<a class="headerlink" href="#performance-optimization" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 指标 系统 提供 two 级别 of control for 性能 optimization:</p>
+<section id="compile-time-disable-zero-overhead">
+<h3>Compile-时间 Disable (Zero Overhead)<a class="headerlink" href="#compile-time-disable-zero-overhead" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>By 默认, 指标 are <strong>相关内容</strong> at compile 时间 for 最大 性能. To enable 指标, build 使用:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-DTENT_METRICS_ENABLED<span class="o">=</span>ON<span class="w"> </span>..
+</pre></div>
+</div>
+<p>当 disabled at compile 时间 (<code class="docutils literal notranslate"><span class="pre">TENT_METRICS_ENABLED=OFF</span></code>, 该 默认), 所有 指标 macros expand to <code class="docutils literal notranslate"><span class="pre">((void)0)</span></code> 和 the <code class="docutils literal notranslate"><span class="pre">recordTaskCompletionMetrics</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">#if</span></code>相关内容 <strong>zero 运行时 overhead</strong> on the transfer 热 路径.</p>
+<p>Code 该 needs to report 此 build capability 无需 relying on an HTTP endpoint can query <code class="docutils literal notranslate"><span class="pre">TentMetrics::isCompiledIn()</span></code> in both enabled 和 disabled builds.</p>
+</section>
+<section id="runtime-disable-minimal-overhead">
+<h3>运行时 Disable (Minimal Overhead)<a class="headerlink" href="#runtime-disable-minimal-overhead" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>当 指标 are enabled at compile 时间, you can still disable them at 运行时:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Disable metrics collection at runtime</span>
+<span class="n">TentMetrics</span><span class="o">::</span><span class="n">setEnabled</span><span class="p">(</span><span class="nb">false</span><span class="p">);</span>
+
+<span class="c1">// Re-enable metrics collection</span>
+<span class="n">TentMetrics</span><span class="o">::</span><span class="n">setEnabled</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+
+<span class="c1">// Check current state</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TentMetrics</span><span class="o">::</span><span class="n">isEnabled</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>当 disabled at 运行时, 新 请求 返回 immediately 在……之后 an atomic load. A 请求 or attempt 该 started while recording was enabled still emits its terminal outcome 在……之后 a later disable, so the accounting pair remains balanced.</p>
+</section>
+</section>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="configuration-sources-priority-order">
+<h3>配置 Sources (Priority Order)<a class="headerlink" href="#configuration-sources-priority-order" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Config 文件</strong> 相关内容</p></li>
+<li><p><strong>环境变量</strong> 相关内容</p></li>
+<li><p><strong>默认 值</strong> 相关内容</p></li>
+</ol>
+</section>
+<section id="config-file-format">
+<h3>Config 文件 Format<a class="headerlink" href="#config-file-format" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>TENT 指标 配置 is integrated 到 the 主导航 <code class="docutils literal notranslate"><span class="pre">transfer-engine.json</span></code> 配置 文件:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"local_segment_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"metadata_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p2p"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"metadata_servers"</span><span class="p">:</span><span class="w"> </span><span class="s2">"127.0.0.1:2379"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"log_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"metrics"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"http_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">9100</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"http_host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0.0.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"http_server_threads"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"report_interval_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ... transport configuration</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>相关内容</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">report_interval_seconds</span></code>相关内容</p></li>
+<li><p>Histogram 桶 are fixed at compile 时间 (see <code class="docutils literal notranslate"><span class="pre">kLatencyBuckets</span></code> / <code class="docutils literal notranslate"><span class="pre">kSizeBuckets</span></code> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">tent_metrics.h</span></code>相关内容</p></li>
+</ul>
+</section>
+<section id="environment-variables">
+<h3>环境变量<a class="headerlink" href="#environment-variables" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Basic settings</span>
+<span class="nv">TENT_METRICS_ENABLED</span><span class="o">=</span><span class="nb">true</span>
+<span class="nv">TENT_METRICS_HTTP_PORT</span><span class="o">=</span><span class="m">9100</span>
+<span class="nv">TENT_METRICS_HTTP_HOST</span><span class="o">=</span><span class="m">0</span>.0.0.0
+<span class="nv">TENT_METRICS_HTTP_SERVER_THREADS</span><span class="o">=</span><span class="m">2</span>
+<span class="nv">TENT_METRICS_REPORT_INTERVAL</span><span class="o">=</span><span class="m">30</span><span class="w">  </span><span class="c1"># Set to 0 to disable periodic logging</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="quick-start">
+<h2>快速开始<a class="headerlink" href="#quick-start" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="build-with-metrics-enabled">
+<h3>Build 使用 指标 Enabled<a class="headerlink" href="#build-with-metrics-enabled" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable metrics at compile time (disabled by default)</span>
+cmake<span class="w"> </span>-DTENT_METRICS_ENABLED<span class="o">=</span>ON<span class="w"> </span>..
+make
+</pre></div>
+</div>
+</section>
+<section id="basic-usage">
+<h3>相关内容<a class="headerlink" href="#basic-usage" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"tent/metrics/tent_metrics.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"tent/metrics/config_loader.h"</span>
+
+<span class="c1">// Load configuration from transfer-engine.json</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MetricsConfigLoader</span><span class="o">::</span><span class="n">loadWithDefaults</span><span class="p">();</span>
+
+<span class="c1">// Initialize TENT metrics system</span>
+<span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">tent_metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TentMetrics</span><span class="o">::</span><span class="n">instance</span><span class="p">();</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">config</span><span class="p">);</span>
+
+<span class="c1">// HTTP server starts automatically</span>
+</pre></div>
+</div>
+</section>
+<section id="recording-transfer-metrics">
+<h3>Recording Transfer 指标<a class="headerlink" href="#recording-transfer-metrics" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Using convenience macros (recommended)</span>
+<span class="n">TENT_RECORD_READ_COMPLETED</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mi">1024</span><span class="o">*</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mf">0.025</span><span class="p">);</span><span class="w">   </span><span class="c1">// 1MB read in 25ms</span>
+<span class="n">TENT_RECORD_WRITE_COMPLETED</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="o">*</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mf">0.015</span><span class="p">);</span><span class="w">    </span><span class="c1">// 512KB write in 15ms</span>
+<span class="n">TENT_RECORD_READ_FAILED</span><span class="p">(</span><span class="n">TCP</span><span class="p">);</span><span class="w">                           </span><span class="c1">// read failed (no bytes recorded)</span>
+<span class="n">TENT_RECORD_WRITE_FAILED</span><span class="p">(</span><span class="n">TCP</span><span class="p">);</span><span class="w">                          </span><span class="c1">// write failed (no bytes recorded)</span>
+<span class="n">TENT_RECORD_TRANSPORT_FAILOVER</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="n">TCP</span><span class="p">);</span><span class="w">              </span><span class="c1">// cross-transport failover event</span>
+
+<span class="c1">// Direct API usage</span>
+<span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">tent_metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TentMetrics</span><span class="o">::</span><span class="n">instance</span><span class="p">();</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordReadCompleted</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mi">1024</span><span class="o">*</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mf">0.025</span><span class="p">);</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordWriteCompleted</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="o">*</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mf">0.015</span><span class="p">);</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordReadFailed</span><span class="p">(</span><span class="n">TCP</span><span class="p">);</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordWriteFailed</span><span class="p">(</span><span class="n">TCP</span><span class="p">);</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordTransportFailover</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="n">TCP</span><span class="p">);</span>
+
+<span class="c1">// Deadline feasibility (RFC #2519, observability only):</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordDeadlineMLU</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">);</span><span class="w">        </span><span class="c1">// MLU &lt; 1 met the deadline</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordDeadlineInfeasible</span><span class="p">(</span><span class="n">TCP</span><span class="p">);</span><span class="w">        </span><span class="c1">// deadline was in the past at submit</span>
+
+<span class="c1">// Causal-chain per-stage latency breakdown (microseconds):</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordStageLatency</span><span class="p">(</span><span class="n">TentMetrics</span><span class="o">::</span><span class="n">Stage</span><span class="o">::</span><span class="n">QueueWait</span><span class="p">,</span><span class="w"> </span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mf">12.0</span><span class="p">);</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordStageLatency</span><span class="p">(</span><span class="n">TentMetrics</span><span class="o">::</span><span class="n">Stage</span><span class="o">::</span><span class="n">Dispatch</span><span class="p">,</span><span class="w"> </span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mf">45.0</span><span class="p">);</span>
+<span class="n">tent_metrics</span><span class="p">.</span><span class="n">recordStageLatency</span><span class="p">(</span><span class="n">TentMetrics</span><span class="o">::</span><span class="n">Stage</span><span class="o">::</span><span class="n">Transport</span><span class="p">,</span><span class="w"> </span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mf">130.0</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="raii-latency-measurement">
+<h3>RAII 延迟 Measurement<a class="headerlink" href="#raii-latency-measurement" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Automatic latency measurement using RAII</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">TENT_SCOPED_READ_LATENCY</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">);</span><span class="w"> </span><span class="c1">// e.g. 1MB</span>
+<span class="w">    </span><span class="c1">// ... perform read operation ...</span>
+<span class="p">}</span><span class="w">  </span><span class="c1">// latency automatically recorded when scope exits</span>
+
+<span class="p">{</span>
+<span class="w">    </span><span class="n">TENT_SCOPED_WRITE_LATENCY</span><span class="p">(</span><span class="n">RDMA</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">);</span><span class="w"> </span><span class="c1">// e.g. 512KB</span>
+<span class="w">    </span><span class="c1">// ... perform write operation ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="http-server-endpoints">
+<h2>HTTP 服务器 Endpoints<a class="headerlink" href="#http-server-endpoints" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The HTTP 服务器 提供 多个 endpoints:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">/metrics</span></code></strong>相关内容</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">/metrics/summary</span></code></strong>: Human-readable 总结</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">/metrics/json</span></code></strong>相关内容</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">/health</span></code></strong>: 指标 HTTP 进程 liveness (<code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code> while the endpoint is serving). It does 不 report TransferEngine readiness or 传输 health.</p></li>
+</ul>
+<p>The two serialization endpoints 返回 HTTP <code class="docutils literal notranslate"><span class="pre">500</span></code> 当 their 响应 cannot be serialized. The failed attempt is counted in
+<code class="docutils literal notranslate"><span class="pre">tent_metrics_serialization_failures_total</span></code> 和 becomes visible on the 下一页 successful Prometheus scrape. <code class="docutils literal notranslate"><span class="pre">/health</span></code> remains a liveness-仅 endpoint.</p>
+<section id="example-responses">
+<h3>示例 响应<a class="headerlink" href="#example-responses" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><strong>相关内容<code class="docutils literal notranslate"><span class="pre">/metrics</span></code>)</strong>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># HELP tent_read_bytes_total Total bytes read via TENT</span>
+<span class="c1"># TYPE tent_read_bytes_total counter</span>
+<span class="n">tent_read_bytes_total</span><span class="p">{</span><span class="n">transport</span><span class="o">=</span><span class="s2">"rdma"</span><span class="p">}</span> <span class="mi">1048576</span>
+<span class="n">tent_read_bytes_total</span><span class="p">{</span><span class="n">transport</span><span class="o">=</span><span class="s2">"tcp"</span><span class="p">}</span> <span class="mi">524288</span>
+
+<span class="c1"># HELP tent_write_bytes_total Total bytes written via TENT</span>
+<span class="c1"># TYPE tent_write_bytes_total counter</span>
+<span class="n">tent_write_bytes_total</span><span class="p">{</span><span class="n">transport</span><span class="o">=</span><span class="s2">"rdma"</span><span class="p">}</span> <span class="mi">524288</span>
+
+<span class="c1"># HELP tent_read_requests_total Total read requests via TENT</span>
+<span class="c1"># TYPE tent_read_requests_total counter</span>
+<span class="n">tent_read_requests_total</span><span class="p">{</span><span class="n">transport</span><span class="o">=</span><span class="s2">"rdma"</span><span class="p">}</span> <span class="mi">100</span>
+<span class="n">tent_read_requests_total</span><span class="p">{</span><span class="n">transport</span><span class="o">=</span><span class="s2">"tcp"</span><span class="p">}</span> <span class="mi">50</span>
+
+<span class="c1"># HELP tent_read_failures_total Total read failures via TENT</span>
+<span class="c1"># TYPE tent_read_failures_total counter</span>
+<span class="n">tent_read_failures_total</span><span class="p">{</span><span class="n">transport</span><span class="o">=</span><span class="s2">"tcp"</span><span class="p">}</span> <span class="mi">2</span>
+
+<span class="c1"># HELP tent_transport_failover_total Total cross-transport failover events</span>
+<span class="c1"># TYPE tent_transport_failover_total counter</span>
+<span class="n">tent_transport_failover_total</span><span class="p">{</span><span class="n">from</span><span class="o">=</span><span class="s2">"rdma"</span><span class="p">,</span><span class="n">to</span><span class="o">=</span><span class="s2">"tcp"</span><span class="p">}</span> <span class="mi">1</span>
+
+<span class="c1"># HELP tent_read_latency_us Read latency distribution in microseconds</span>
+<span class="c1"># TYPE tent_read_latency_us histogram</span>
+<span class="n">tent_read_latency_us_bucket</span><span class="p">{</span><span class="n">transport</span><span class="o">=</span><span class="s2">"rdma"</span><span class="p">,</span><span class="n">le</span><span class="o">=</span><span class="s2">"100"</span><span class="p">}</span> <span class="mi">10</span>
+<span class="n">tent_read_latency_us_bucket</span><span class="p">{</span><span class="n">transport</span><span class="o">=</span><span class="s2">"rdma"</span><span class="p">,</span><span class="n">le</span><span class="o">=</span><span class="s2">"500"</span><span class="p">}</span> <span class="mi">50</span>
+<span class="o">...</span>
+</pre></div>
+</div>
+<p><strong>相关内容<code class="docutils literal notranslate"><span class="pre">/metrics/json</span></code>)</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"tent_read_bytes_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">1048576</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_write_bytes_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">524288</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_read_requests_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_write_requests_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_read_failures_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_write_failures_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_metrics_runtime_enabled"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_metrics_http_server_up"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_metrics_http_start_failures_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tent_metrics_build_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"commit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"f751cff"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"tent_metrics_serialization_attempts_total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"prometheus"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"json"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"tent_metrics_serialization_failures_total"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"prometheus"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"json"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"tent_metrics_last_success_timestamp_seconds"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"prometheus"</span><span class="p">:</span><span class="w"> </span><span class="mi">1793016000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"json"</span><span class="p">:</span><span class="w"> </span><span class="mi">1793016001</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>总结 Format (<code class="docutils literal notranslate"><span class="pre">/metrics/summary</span></code>)</strong>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Metrics</span> <span class="n">HTTP</span><span class="p">:</span> <span class="n">up</span> <span class="p">(</span><span class="n">start</span> <span class="n">failures</span><span class="p">:</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="n">Read</span><span class="p">:</span> <span class="mf">1.00</span> <span class="n">MB</span> <span class="p">(</span><span class="mi">100</span> <span class="n">reqs</span><span class="p">,</span> <span class="mi">2</span> <span class="n">fails</span><span class="p">)</span> <span class="o">|</span> <span class="n">Write</span><span class="p">:</span> <span class="mf">512.00</span> <span class="n">KB</span> <span class="p">(</span><span class="mi">50</span> <span class="n">reqs</span><span class="p">,</span> <span class="mi">1</span> <span class="n">fails</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="available-metrics">
+<h2>可用 指标<a class="headerlink" href="#available-metrics" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric 名称</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_read_bytes_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Total bytes 读取 via TENT (success 仅; 故障 记录 no bytes)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_write_bytes_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Total bytes written via TENT (success 仅)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_read_requests_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Total 读取 请求 via TENT (success + 故障)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_write_requests_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Total 写入 请求 via TENT (success + 故障)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_read_failures_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Total 读取 故障 via TENT</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_write_failures_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Total 写入 故障 via TENT</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_transport_failover_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span></code>, <code class="docutils literal notranslate"><span class="pre">to</span></code></p></td>
+<td><p>Total cross-传输 故障转移 events</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_transport_attempts_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code>, <code class="docutils literal notranslate"><span class="pre">operation</span></code></p></td>
+<td><p>Physical 传输 attempts submitted for execution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_transport_attempt_failures_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code>, <code class="docutils literal notranslate"><span class="pre">operation</span></code></p></td>
+<td><p>Physical 传输 attempts 该 terminated 使用 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_logical_requests_started_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">operation</span></code></p></td>
+<td><p>User-visible logical 请求 accepted for execution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_logical_request_outcomes_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">operation</span></code>, <code class="docutils literal notranslate"><span class="pre">outcome</span></code></p></td>
+<td><p>Terminal outcome of 每个 counted logical 请求</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_transport_attempt_outcomes_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code>, <code class="docutils literal notranslate"><span class="pre">operation</span></code>, <code class="docutils literal notranslate"><span class="pre">outcome</span></code></p></td>
+<td><p>Terminal outcome of 每个 counted physical 传输 attempt</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_task_failures_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code>, <code class="docutils literal notranslate"><span class="pre">reason</span></code></p></td>
+<td><p>Task 故障 grouped by terminal 传输 和 故障 reason</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_deadline_infeasible_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Transfers whose deadline was already in the past at submit 时间</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_quarantined_batches_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p>-</p></td>
+<td><p>Batches abandoned 在……之后 repeated reclaim 故障 和 retained until 引擎 teardown</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_inflight_attempts</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Physical 传输 attempts submitted 但 不 yet finished</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_logical_requests_inflight</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">operation</span></code></p></td>
+<td><p>Counted logical 请求 无需 a terminal outcome</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_registered_buffer_bytes</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>目前 registered 本地 buffer bytes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_read_latency_us</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>读取 延迟 distribution in microseconds</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_write_latency_us</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>写入 延迟 distribution in microseconds</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_read_size_bytes</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>读取 请求 大小 distribution in bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_write_size_bytes</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>写入 请求 大小 distribution in bytes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_deadline_mlu_permille</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_stage_queue_wait_us</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Causal chain: 队列 wait 延迟 in microseconds</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_stage_dispatch_us</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Causal chain: dispatch 延迟 in microseconds</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_stage_transport_us</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p>Causal chain: 传输 execution 延迟 in microseconds</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_transport_attempt_latency_us</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code>, <code class="docutils literal notranslate"><span class="pre">operation</span></code></p></td>
+<td><p>Observed 延迟 of 每个 physical 传输 attempt</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="metrics-pipeline-self-observability">
+<h3>指标 pipeline self-observability<a class="headerlink" href="#metrics-pipeline-self-observability" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>这些 families describe whether 该 指标 pipeline itself is usable. They are emitted 使用 zero 值 在……之前 any transfer traffic is recorded 和 stay visible 当 运行时 transfer recording is disabled.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric 名称</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_metrics_build_info</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">commit</span></code></p></td>
+<td><p>Build identity; the series 值 is always <code class="docutils literal notranslate"><span class="pre">1</span></code>. Its presence means 指标 were compiled 到 the serving 进程.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_metrics_runtime_enabled</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p>-</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> 当 transfer 指标 recording is enabled at 运行时, otherwise <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_metrics_http_server_up</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p>-</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> 当 该 指标 HTTP 服务器 成功地 bound its configured port</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_metrics_http_start_failures_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p>-</p></td>
+<td><p>Failed 指标 HTTP 服务器 start attempts since 进程 start</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_metrics_serialization_attempts_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p>指标 serialization attempts, including the current 请求</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_metrics_serialization_failures_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p>指标 serialization attempts 该 raised an exception</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_metrics_last_success_timestamp_seconds</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p>Unix timestamp of the 大多数 recent successful serialization; <code class="docutils literal notranslate"><span class="pre">0</span></code> means 该 format has never succeeded</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>说明</strong>:</p>
+<ul class="simple">
+<li><p>相关内容
+<code class="docutils literal notranslate"><span class="pre">logical</span> <span class="pre">started</span> <span class="pre">=</span> <span class="pre">logical</span> <span class="pre">outcomes</span> <span class="pre">+</span> <span class="pre">logical</span> <span class="pre">in-flight</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting
+<code class="docutils literal notranslate"><span class="pre">physical</span> <span class="pre">attempts</span> <span class="pre">=</span> <span class="pre">attempt</span> <span class="pre">outcomes</span> <span class="pre">+</span> <span class="pre">in-flight</span> <span class="pre">attempts</span></code>. A 故障转移 therefore produces one logical outcome 和 多个 physical attempt outcomes.</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">transport</span></code> label. 传输 can change 在……期间 故障转移; attaching one to the logical 请求 would either hide the failed attempt or double-count 该 请求. 传输 attribution belongs to <code class="docutils literal notranslate"><span class="pre">tent_transport_attempt_outcomes_total</span></code>.</p></li>
+<li><p>Accounting 记录 仅 <code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">failed</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">canceled</span></code>. Detailed 错误 text 和 rare 生命周期 diagnoses remain in logs 而不是 becoming 高-cardinality 指标 labels.</p></li>
+<li><p>Accounting is a post-transition side channel. Its bounded label cells are resolved 在……期间 指标 initialization; 请求-路径 updates 仅 load an atomic cell pointer 和 perform relaxed atomic additions. A missing cell drops the observation 无需 分配, locking, exceptions, or transfer control-flow changes.</p></li>
+<li><p>运行时 enable/disable is paired at start: a start accepted while enabled is closed exactly once even if recording is disabled 在……之前 completion. A 请求 该 starts while disabled emits neither side of the pair.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*_requests_total</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">transport</span></code> 相关内容 <strong>final 传输</strong>: a 请求 recovered by RDMA→TCP 故障转移 is counted once under <code class="docutils literal notranslate"><span class="pre">tcp</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tent_transport_attempts_total</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">tent_transport_attempt_failures_total</span></code> measure physical 传输 reliability. A recovered RDMA→TCP 请求 contributes one failed RDMA attempt 和 one successful TCP attempt.</p></li>
+<li><p>Attempt 延迟 目前 ends 当 polling or the progress 工作线程 observes the terminal status, so it may include completion-observation delay.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*_failures_total</span></code> does 不 记录 bytes; failed transfers transfer no bytes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tent_deadline_infeasible_total</span></code> is a dedicated counter (不 a histogram sentinel) so infeasible-at-submit cases are distinguishable 从 genuine 高-MLU samples.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tent_metrics_last_success_timestamp_seconds{format=&quot;...&quot;}</span> <span class="pre">==</span> <span class="pre">0</span></code> means 该 format has never completed a successful serialization. Prometheus freshness alerts must 选择 <code class="docutils literal notranslate"><span class="pre">format=&quot;prometheus&quot;</span></code> 和 guard on a 值 greater than zero; a Prometheus-仅 部署 is 不 expected to serialize JSON.</p></li>
+<li><p>The bounded lossless-accounting label domains are pre-resolved, so their series are present 使用 zero 值 在……之前 traffic. Other 动态 transfer counters 和 histograms may be omitted by yalantinglibs until their label series is 首先 observed. 该 指标-pipeline self-observability families above are emitted unconditionally.</p></li>
+</ul>
+</section>
+<section id="labels">
+<h3>相关内容<a class="headerlink" href="#labels" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Transfer 和 attempt 指标 carry a <code class="docutils literal notranslate"><span class="pre">transport</span></code> 相关内容
+<code class="docutils literal notranslate"><span class="pre">tent_transport_failover_total</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">from</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">to</span></code> instead) so they can be sliced by 传输 无需 grepping logs. Attempt 和 logical accounting carry an <code class="docutils literal notranslate"><span class="pre">operation</span></code> label; terminal accounting 还 carries the four-valued <code class="docutils literal notranslate"><span class="pre">outcome</span></code> label. Task 故障 add a closed-set <code class="docutils literal notranslate"><span class="pre">reason</span></code> label 和 指标 serialization adds a two-valued <code class="docutils literal notranslate"><span class="pre">format</span></code> label. Label 值 come 从 bounded sets; no 请求 IDs, addresses, segment 名称, or other unbounded 值 are accepted.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">unspec</span></code>, <code class="docutils literal notranslate"><span class="pre">rdma</span></code>, <code class="docutils literal notranslate"><span class="pre">mnnvl</span></code>, <code class="docutils literal notranslate"><span class="pre">shm</span></code>, <code class="docutils literal notranslate"><span class="pre">nvlink</span></code>, <code class="docutils literal notranslate"><span class="pre">gds</span></code>, <code class="docutils literal notranslate"><span class="pre">io_uring</span></code>, <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">ascend</span></code>, <code class="docutils literal notranslate"><span class="pre">sunrise_link</span></code>, <code class="docutils literal notranslate"><span class="pre">tpu</span></code>, <code class="docutils literal notranslate"><span class="pre">ub</span></code>, <code class="docutils literal notranslate"><span class="pre">mpcomm</span></code>, <code class="docutils literal notranslate"><span class="pre">hp_tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">xpu</span></code>, <code class="docutils literal notranslate"><span class="pre">hylink</span></code>, <code class="docutils literal notranslate"><span class="pre">fabric</span></code>, <code class="docutils literal notranslate"><span class="pre">mlu</span></code>, <code class="docutils literal notranslate"><span class="pre">memfabric</span></code></p></td>
+<td><p>该 传输 该 handled the transfer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">operation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read</span></code>, <code class="docutils literal notranslate"><span class="pre">write</span></code></p></td>
+<td><p>Attempt 操作</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outcome</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">failed</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>, <code class="docutils literal notranslate"><span class="pre">canceled</span></code></p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reason</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">submit</span></code>, <code class="docutils literal notranslate"><span class="pre">poll</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>, <code class="docutils literal notranslate"><span class="pre">canceled</span></code></p></td>
+<td><p>Task 故障 classification</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">prometheus</span></code>, <code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from</span></code></p></td>
+<td><p>(相同 set)</p></td>
+<td><p>传输 该 failed 在……之前 故障转移</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">to</span></code></p></td>
+<td><p>(相同 set)</p></td>
+<td><p>传输 该 the 故障转移 switched to</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
+<td><p>Build-时间 constant</p></td>
+<td><p>TENT build 版本</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">commit</span></code></p></td>
+<td><p>Build-时间 constant</p></td>
+<td><p>相关内容</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>传输 label 值 come 从 该 共享 <code class="docutils literal notranslate"><span class="pre">transportTypeName()</span></code> 相关内容
+<code class="docutils literal notranslate"><span class="pre">unspec</span></code> covers transfers 该 failed 在……之前 a 传输 was 已选择.</p>
+<p><strong>相关内容</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">transport</span></code> label has 19 值; the 故障转移
+<code class="docutils literal notranslate"><span class="pre">from</span></code>/<code class="docutils literal notranslate"><span class="pre">to</span></code> pair has at 大多数 19x19 = 361 combinations (在实际使用中 仅 a few pairs ever occur), 每个 attempt 指标 has at 大多数 19x2 = 38 传输/操作 combinations, logical outcomes have at 大多数 2x4 = 8, attempt outcomes have at 大多数 19x2x4 = 152, task 故障 have at 大多数 19x4 = 76, 和 每个 serialization family has exactly two series. Build identity labels are constant for the life of 该 进程; a served
+<code class="docutils literal notranslate"><span class="pre">tent_metrics_build_info</span></code> series itself confirms 该 指标 were compiled in. Total series across 所有 指标 is bounded by 这些 closed sets.</p>
+</section>
+<section id="per-rail-load-getnicloadstats">
+<h3>相关内容<code class="docutils literal notranslate"><span class="pre">getNicLoadStats</span></code>)<a class="headerlink" href="#per-rail-load-getnicloadstats" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">TransferEngine::getNicLoadStats()</span></code> positive 和 divide 该 数量 的 键 exactly. 空 input returns []. <code class="docutils literal notranslate"><span class="pre">NicLoadStats</span></code> 条目 使用
+<code class="docutils literal notranslate"><span class="pre">device_name</span></code>, <code class="docutils literal notranslate"><span class="pre">inflight_bytes</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">ewma_bandwidth_bps</span></code>. RDMA 和 UB both implement it: RDMA reports one 条目 per 本地 NIC, UB reports one 条目 per 设备 tracked by its 配额 manager under the 相同 <code class="docutils literal notranslate"><span class="pre">ub:&lt;name&gt;:&lt;eid&gt;</span></code>
+topology 名称 used in logs 和 指标. UB reports the highest 带宽 sample 从 该 设备’s unpaused rails, or zero 当 none has a sample. 此 快照 does 不 filter 设备 by their current context health.</p>
+<p>这些 are pull-based snapshots, 不 Prometheus series: UB rail health (pauses, 错误 in window, 超时, endpoint rebuilds) lives in <code class="docutils literal notranslate"><span class="pre">RailMonitor</span></code>
+和 is 读取 通过 该 传输 rather than scraped. See <a class="reference internal" href="failover.html#tent-failover"><span class="std std-ref">TENT 故障转移</span></a> 相关内容</p>
+</section>
+</section>
+<section id="integration-with-transferengine">
+<h2>Integration 使用 TransferEngine<a class="headerlink" href="#integration-with-transferengine" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 指标 系统 is 自动 integrated 使用 TransferEngine. 当 TransferEngine starts, it initializes 该 指标 系统:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"tent/metrics/tent_metrics.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"tent/metrics/config_loader.h"</span>
+
+<span class="c1">// Load configuration</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">metrics_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MetricsConfigLoader</span><span class="o">::</span><span class="n">loadWithDefaults</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">metrics_config</span><span class="p">.</span><span class="n">enabled</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TentMetrics</span><span class="o">::</span><span class="n">instance</span><span class="p">().</span><span class="n">initialize</span><span class="p">(</span><span class="n">metrics_config</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>指标 are 自动 recorded at the TENT layer:</p>
+<ul class="simple">
+<li><p><strong>延迟跟踪</strong>: Start 时间 is recorded 当 <code class="docutils literal notranslate"><span class="pre">submitTransfer</span></code> 相关内容</p></li>
+<li><p><strong>指标 recording</strong>: 当 <code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code> detects task completion, 延迟 is calculated 和 指标 are recorded</p></li>
+<li><p><strong>相关内容</strong>: 每个 concrete <code class="docutils literal notranslate"><span class="pre">Transport::submitTransferTasks()</span></code> call is counted as one attempt. A failed attempt is closed 在……之前 故障转移 changes the task’s current 传输, 和 the replacement attempt gets a fresh attempt timestamp. 同步 submit 故障 are 还 closed as failed attempts. 该 传输 is captured 当 the attempt starts, so it is attributed correctly even if 故障转移 overwrites the task’s current 传输 afterwards. Staging is an orchestration step, 不 a 传输 attempt: <code class="docutils literal notranslate"><span class="pre">ProxyManager</span></code> chunks the transfer 和 issues the real 传输 submissions, 这 are the ones counted, so a staged transfer is 不 double-counted.</p></li>
+</ul>
+<p>此 提供 two complementary accounting views:</p>
+<ul class="simple">
+<li><p>One 传输-independent logical 请求 start, terminal outcome, 和 in-flight state.</p></li>
+<li><p>One 传输-attributed start, terminal outcome, 和 in-flight state for 每个 physical attempt.</p></li>
+</ul>
+<p>For a recovered RDMA→TCP 请求, lossless accounting 记录 one logical
+<code class="docutils literal notranslate"><span class="pre">success</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">failed</span></code>, 和 one TCP attempt <code class="docutils literal notranslate"><span class="pre">success</span></code>. The legacy 请求 指标 still 记录 one successful TCP outcome for compatibility. The causal-chain stage 指标 (<code class="docutils literal notranslate"><span class="pre">tent_stage_queue_wait_us</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tent_stage_dispatch_us</span></code>, <code class="docutils literal notranslate"><span class="pre">tent_stage_transport_us</span></code>) are unchanged by 此 addition: they remain attributed to the final 传输 和
+<code class="docutils literal notranslate"><span class="pre">tent_stage_transport_us</span></code> still spans the whole 请求, so 现有 dashboards keep their meaning. Use <code class="docutils literal notranslate"><span class="pre">tent_transport_attempt_latency_us</span></code> (labeled by 该 传输 该 actually ran 每个 attempt) to inspect per-attempt 延迟 in a multi-attempt 请求.</p>
+<p><strong>相关内容</strong>: Remember to build 使用 <code class="docutils literal notranslate"><span class="pre">-DTENT_METRICS_ENABLED=ON</span></code> to enable 指标 collection.</p>
+</section>
+<section id="adding-new-metrics">
+<h2>Adding 新 指标<a class="headerlink" href="#adding-new-metrics" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>To add 新 指标 to the TENT 指标 系统, follow 这些 steps:</p>
+<section id="step-1-declare-the-metric">
+<h3>Step 1: Declare 该 指标<a class="headerlink" href="#step-1-declare-the-metric" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Add 该 指标 member variable in <code class="docutils literal notranslate"><span class="pre">tent_metrics.h</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// In TentMetrics class private section:</span>
+
+<span class="c1">// For a new counter:</span>
+<span class="n">ylt</span><span class="o">::</span><span class="n">metric</span><span class="o">::</span><span class="n">counter_t</span><span class="w"> </span><span class="n">new_counter_</span><span class="p">{</span><span class="s">"tent_new_counter"</span><span class="p">,</span><span class="w"> </span><span class="s">"Description of the counter"</span><span class="p">};</span>
+
+<span class="c1">// For a new histogram:</span>
+<span class="n">ylt</span><span class="o">::</span><span class="n">metric</span><span class="o">::</span><span class="n">histogram_t</span><span class="w"> </span><span class="n">new_histogram_</span><span class="p">{</span><span class="s">"tent_new_histogram"</span><span class="p">,</span><span class="w"> </span><span class="s">"Description"</span><span class="p">,</span>
+<span class="w">                                        </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">{</span><span class="cm">/* bucket boundaries */</span><span class="p">}};</span>
+</pre></div>
+</div>
+</section>
+<section id="step-2-register-the-metric">
+<h3>Step 2: Register 该 指标<a class="headerlink" href="#step-2-register-the-metric" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Add 该 指标 pointer to <code class="docutils literal notranslate"><span class="pre">registerMetrics()</span></code> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">tent_metrics.cpp</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">TentMetrics::registerMetrics</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">counters_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">read_bytes_total_</span><span class="p">,</span>
+<span class="w">        </span><span class="c1">// ... existing counters ...</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">new_counter_</span><span class="p">,</span><span class="w">  </span><span class="c1">// Add new counter here</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">histograms_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">{</span><span class="o">&amp;</span><span class="n">read_latency_</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">kLatencyBuckets</span><span class="p">},</span>
+<span class="w">        </span><span class="c1">// ... existing histograms ...</span>
+<span class="w">        </span><span class="p">{</span><span class="o">&amp;</span><span class="n">new_histogram_</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">kNewBuckets</span><span class="p">},</span><span class="w">  </span><span class="c1">// Add new histogram + its buckets here</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="step-3-add-recording-methods-optional">
+<h3>Step 3: Add Recording 方法 (可选)<a class="headerlink" href="#step-3-add-recording-methods-optional" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>If needed, add public 方法 to 记录 该 指标:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// In tent_metrics.h:</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">recordNewMetric</span><span class="p">(</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+
+<span class="c1">// In tent_metrics.cpp:</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">TentMetrics::recordNewMetric</span><span class="p">(</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">initialized_</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">runtime_enabled_</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">memory_order_relaxed</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">new_counter_</span><span class="p">.</span><span class="n">inc</span><span class="p">(</span><span class="n">value</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// or for histogram:</span>
+<span class="w">    </span><span class="c1">// new_histogram_.observe(value);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="automatic-serialization">
+<h3>相关内容<a class="headerlink" href="#automatic-serialization" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">registerMetrics()</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">/metrics</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">getJsonMetrics()</span></code> 当 it must 还 be present in the flat JSON view.</p>
+</section>
+</section>
+<section id="advanced-configuration">
+<h2>Advanced 配置<a class="headerlink" href="#advanced-configuration" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="histogram-buckets">
+<h3>Histogram 桶<a class="headerlink" href="#histogram-buckets" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Histogram 桶 boundaries are fixed at compile 时间 (defined as <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">inline</span> <span class="pre">const</span> <span class="pre">std::vector&lt;double&gt;</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">tent_metrics.h</span></code>: <code class="docutils literal notranslate"><span class="pre">kLatencyBuckets</span></code>, <code class="docutils literal notranslate"><span class="pre">kSizeBuckets</span></code>, <code class="docutils literal notranslate"><span class="pre">kMluPerMilleBuckets</span></code>, <code class="docutils literal notranslate"><span class="pre">kStageBuckets</span></code>). They are intentionally 不 运行时-configurable so 该 observability is reproducible across deployments. To change 桶, edit the constant in <code class="docutils literal notranslate"><span class="pre">tent_metrics.h</span></code> 和 rebuild.</p>
+</section>
+<section id="compatibility">
+<h3>相关内容<a class="headerlink" href="#compatibility" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 Master Service <code class="docutils literal notranslate"><span class="pre">metrics/latency_buckets</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">metrics/size_buckets</span></code> config keys, 和 the <code class="docutils literal notranslate"><span class="pre">TENT_METRICS_LATENCY_BUCKETS</span></code> / <code class="docutils literal notranslate"><span class="pre">TENT_METRICS_SIZE_BUCKETS</span></code> 环境变量, were removed 和 are now silently ignored. Histogram 桶 are fixed at compile 时间 (see Histogram 桶 above).</p>
+<p><strong>相关内容</strong> 移除 这些 keys 从 your <code class="docutils literal notranslate"><span class="pre">transfer-engine.json</span></code> 和 unset 该 环境变量. If custom 桶 boundaries are 所需, edit <code class="docutils literal notranslate"><span class="pre">kLatencyBuckets</span></code> / <code class="docutils literal notranslate"><span class="pre">kSizeBuckets</span></code> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">tent/metrics/tent_metrics.h</span></code> 和 rebuild.</p>
+<blockquote>
+<div><p><strong>Note:（术语） The</strong> the 上一页 运行时-configurable 实现 had a latent bug — the JSON output labeled custom 桶 使用 the compile-时间 默认 boundaries, so <code class="docutils literal notranslate"><span class="pre">/metrics/json</span></code> was already mislabeled for custom-桶 deployments. Removing the knob fixes 此 rather than preserving a buggy code 路径.</p>
+</div></blockquote>
+<p>该 Master Service <code class="docutils literal notranslate"><span class="pre">metrics/enable_prometheus</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">metrics/enable_json</span></code> config keys, 和 the <code class="docutils literal notranslate"><span class="pre">TENT_METRICS_ENABLE_PROMETHEUS</span></code> / <code class="docutils literal notranslate"><span class="pre">TENT_METRICS_ENABLE_JSON</span></code> 环境变量, were removed 和 are now silently ignored. The <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">/metrics/json</span></code> HTTP endpoints are now registered unconditionally 和 cannot be toggled independently — both are 读取-仅 和 served on the 相同 port, so there was no real scenario 其中 a 部署 wanted one disabled.</p>
+<p><strong>相关内容</strong> 移除 这些 keys 从 your <code class="docutils literal notranslate"><span class="pre">transfer-engine.json</span></code> 和 unset 该 环境变量. To fully disable 该 指标 subsystem (no HTTP 服务器, no periodic 总结 logging, no recording), set <code class="docutils literal notranslate"><span class="pre">metrics/enabled</span></code> committed PG membership. 其 initial contents 是 ignored. 大小 it 到 <code class="docutils literal notranslate"><span class="pre">false</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">TENT_METRICS_ENABLED=false</span></code>). Note 该 “log-仅 模式” — 其中 periodic summaries are still logged 但 <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> is unavailable — 仅 occurs 当 指标 are enabled 但 the HTTP port cannot be bound (e.g. port conflict); it is 不 triggered by <code class="docutils literal notranslate"><span class="pre">metrics/enabled=false</span></code>.</p>
+</section>
+<section id="validation">
+<h3>验证<a class="headerlink" href="#validation" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">MetricsConfig</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MetricsConfigLoader</span><span class="o">::</span><span class="n">loadWithDefaults</span><span class="p">();</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">error_msg</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">MetricsConfigLoader</span><span class="o">::</span><span class="n">validateConfig</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">error_msg</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">LOG</span><span class="p">(</span><span class="n">ERROR</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Invalid metrics config: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">error_msg</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="prometheus-integration">
+<h2>相关内容<a class="headerlink" href="#prometheus-integration" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="prometheus-configuration">
+<h3>Prometheus 配置<a class="headerlink" href="#prometheus-configuration" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># prometheus.yml</span>
+<span class="nt">scrape_configs</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">job_name</span><span class="p">:</span><span class="w"> </span><span class="s">'tent-metrics'</span>
+<span class="w">    </span><span class="nt">static_configs</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'localhost:9100'</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">scrape_interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15s</span>
+<span class="w">    </span><span class="nt">metrics_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/metrics</span>
+</pre></div>
+</div>
+</section>
+<section id="grafana-queries">
+<h3>相关内容<a class="headerlink" href="#grafana-queries" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-promql notranslate"><div class="highlight"><pre><span></span><span class="c1"># Transfer throughput (MB/s) — all transports</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_bytes_total</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_write_bytes_total</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span>
+
+<span class="c1"># Transfer throughput (MB/s) — per transport</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_bytes_total</span><span class="p">{</span><span class="nl">transport</span><span class="o">=</span><span class="p">"</span><span class="s">rdma</span><span class="p">"}[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_bytes_total</span><span class="p">{</span><span class="nl">transport</span><span class="o">=</span><span class="p">"</span><span class="s">tcp</span><span class="p">"}[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span>
+
+<span class="c1"># Request rate</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_requests_total</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_write_requests_total</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span>
+
+<span class="c1"># Failure rate (all transports)</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_failures_total</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_requests_total</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span>
+
+<span class="c1"># Failure rate (per transport)</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_failures_total</span><span class="p">{</span><span class="nl">transport</span><span class="o">=</span><span class="p">"</span><span class="s">tcp</span><span class="p">"}[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_requests_total</span><span class="p">{</span><span class="nl">transport</span><span class="o">=</span><span class="p">"</span><span class="s">tcp</span><span class="p">"}[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span>
+
+<span class="c1"># P99 latency (note: latency is in microseconds, convert to seconds for display)</span>
+<span class="kr">histogram_quantile</span><span class="o">(</span><span class="mf">0.99</span><span class="p">,</span><span class="w"> </span><span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_latency_us_bucket</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000000</span>
+<span class="kr">histogram_quantile</span><span class="o">(</span><span class="mf">0.99</span><span class="p">,</span><span class="w"> </span><span class="kr">rate</span><span class="o">(</span><span class="nv">tent_write_latency_us_bucket</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000000</span>
+
+<span class="c1"># P99 latency per transport</span>
+<span class="kr">histogram_quantile</span><span class="o">(</span><span class="mf">0.99</span><span class="p">,</span><span class="w"> </span><span class="kr">rate</span><span class="o">(</span><span class="nv">tent_read_latency_us_bucket</span><span class="p">{</span><span class="nl">transport</span><span class="o">=</span><span class="p">"</span><span class="s">rdma</span><span class="p">"}[</span><span class="s">5m</span><span class="p">]</span><span class="o">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000000</span>
+
+<span class="c1"># Failover rate by transport pair</span>
+<span class="kr">rate</span><span class="o">(</span><span class="nv">tent_transport_failover_total</span><span class="p">{</span><span class="nl">from</span><span class="o">=</span><span class="p">"</span><span class="s">rdma</span><span class="p">",</span><span class="nl">to</span><span class="o">=</span><span class="p">"</span><span class="s">tcp</span><span class="p">"}[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span>
+
+<span class="c1"># RDMA physical-attempt failure rate</span>
+<span class="k">sum</span><span class="o">(</span><span class="kr">rate</span><span class="o">(</span><span class="nv">tent_transport_attempt_failures_total</span><span class="p">{</span><span class="nl">transport</span><span class="o">=</span><span class="p">"</span><span class="s">rdma</span><span class="p">"}[</span><span class="s">5m</span><span class="p">]</span><span class="o">))</span>
+<span class="o">/</span>
+<span class="k">sum</span><span class="o">(</span><span class="kr">rate</span><span class="o">(</span><span class="nv">tent_transport_attempts_total</span><span class="p">{</span><span class="nl">transport</span><span class="o">=</span><span class="p">"</span><span class="s">rdma</span><span class="p">"}[</span><span class="s">5m</span><span class="p">]</span><span class="o">))</span>
+
+<span class="c1"># Conservation checks: both should remain zero in steady state.</span>
+<span class="k">sum</span><span class="o">(</span><span class="nv">tent_logical_requests_started_total</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="k">sum</span><span class="o">(</span><span class="nv">tent_logical_request_outcomes_total</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="k">sum</span><span class="o">(</span><span class="nv">tent_logical_requests_inflight</span><span class="o">)</span>
+
+<span class="k">sum</span><span class="o">(</span><span class="nv">tent_transport_attempts_total</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="k">sum</span><span class="o">(</span><span class="nv">tent_transport_attempt_outcomes_total</span><span class="o">)</span>
+<span class="o">-</span><span class="w"> </span><span class="k">sum</span><span class="o">(</span><span class="nv">tent_inflight_attempts</span><span class="o">)</span>
+
+<span class="c1"># P99 latency of RDMA write attempts</span>
+<span class="kr">histogram_quantile</span><span class="o">(</span>
+<span class="w">  </span><span class="mf">0.99</span><span class="p">,</span>
+<span class="w">  </span><span class="k">sum</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="nv">le</span><span class="o">)</span><span class="w"> </span><span class="o">(</span>
+<span class="w">    </span><span class="kr">rate</span><span class="o">(</span><span class="nv">tent_transport_attempt_latency_us_bucket</span><span class="p">{</span>
+<span class="w">      </span><span class="nl">transport</span><span class="o">=</span><span class="p">"</span><span class="s">rdma</span><span class="p">",</span><span class="nl">operation</span><span class="o">=</span><span class="p">"</span><span class="s">write</span><span class="p">"</span>
+<span class="w">    </span><span class="p">}[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span>
+<span class="w">  </span><span class="o">)</span>
+<span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000000</span>
+
+<span class="c1"># Transfer metrics recording disabled at runtime</span>
+<span class="nv">tent_metrics_runtime_enabled</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="c1"># Any serialization failure in the last five minutes</span>
+<span class="kr">increase</span><span class="o">(</span><span class="nv">tent_metrics_serialization_failures_total</span><span class="p">[</span><span class="s">5m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="c1"># Prometheus serialization has succeeded before, but is now stale. With the</span>
+<span class="c1"># 15-second scrape interval above, 45 seconds allows two missed intervals.</span>
+<span class="o">(</span><span class="nv">tent_metrics_last_success_timestamp_seconds</span><span class="p">{</span><span class="nl">format</span><span class="o">=</span><span class="p">"</span><span class="s">prometheus</span><span class="p">"}</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+<span class="ow">and</span>
+<span class="o">(</span><span class="kr">time</span><span class="o">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">tent_metrics_last_success_timestamp_seconds</span><span class="p">{</span><span class="nl">format</span><span class="o">=</span><span class="p">"</span><span class="s">prometheus</span><span class="p">"}</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">45</span><span class="o">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="overview.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">TENT：下一代传输引擎</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="transport-selector.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">TENT 传输选择器</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-optimization">性能 Optimization</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compile-time-disable-zero-overhead">Compile-时间 Disable (Zero Overhead)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-disable-minimal-overhead">运行时 Disable (Minimal Overhead)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-sources-priority-order">配置 Sources (Priority Order)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#config-file-format">Config 文件 Format</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">环境变量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">快速开始</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-with-metrics-enabled">Build 使用 指标 Enabled</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-usage">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-transfer-metrics">Recording Transfer 指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raii-latency-measurement">RAII 延迟 Measurement</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-server-endpoints">HTTP 服务器 Endpoints</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-responses">示例 响应</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#available-metrics">可用 指标</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics-pipeline-self-observability">指标 pipeline self-observability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#labels">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#per-rail-load-getnicloadstats">相关内容<code class="docutils literal notranslate"><span class="pre">getNicLoadStats</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-with-transferengine">Integration 使用 TransferEngine</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-new-metrics">Adding 新 指标</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-declare-the-metric">Step 1: Declare 该 指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-register-the-metric">Step 2: Register 该 指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-add-recording-methods-optional">Step 3: Add Recording 方法 (可选)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#automatic-serialization">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-configuration">Advanced 配置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histogram-buckets">Histogram 桶</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#validation">验证</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prometheus-integration">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prometheus-configuration">Prometheus 配置</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafana-queries">相关内容</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

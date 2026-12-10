@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Resource Reshard Manifest Contract &#8212; Mooncake
+中文说明：Resource Reshard Manifest Contract — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/mooncake-reshard/reshard-manifest';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Model Weight Reshard Planner And Runtime Binding｜Model Weight Reshard Planner 和 运行时 Binding" href="model-weight-reshard-planner.html" />
+    <link rel="prev" title="Mooncake Reshard｜Mooncake 重分片" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜中文说明：Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜中文说明：Mooncake - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">Transfer Engine
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT: Transfer Engine NEXT
+TENT：Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor
+Mooncake Conductor</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Mooncake Reshard
+Mooncake 重分片</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Resource Reshard Manifest Contract
+中文说明：Resource Reshard Manifest Contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-weight-reshard-planner.html">Model Weight Reshard Planner And Runtime Binding
+Model Weight Reshard Planner 和 运行时 Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-weight-store-upload-planning.html">Model Weight Store Upload Planning
+中文说明：Model Weight Store Upload Planning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="weight-management.html">Weight Management Architecture
+中文说明：Weight Management Architecture</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python
+Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP
+HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust
+Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting
+故障排除</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation
+错误代码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting
+故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排除</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态系统 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/mooncake-reshard/reshard-manifest.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/mooncake-reshard/reshard-manifest.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md
+.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf
+.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜中文说明：Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Resource Reshard Manifest Contract
+中文说明：Resource Reshard Manifest Contract</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+ 目录 </h2>
+            </div>
+            <nav aria-label="Page｜中文说明：Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contract-split">Contract Split
+中文说明：Contract Split</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#global-placement-assembly">Global Placement Assembly
+全局 Placement Assembly</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logical-semantics">Logical Semantics
+中文说明：Logical Semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identity-and-fencing">Identity And Fencing
+Identity 和 Fencing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-flow">Integration Flow
+中文说明：Integration Flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boundaries">Boundaries
+中文说明：Boundaries</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="resource-reshard-manifest-contract">
+<h1>Resource Reshard Manifest Contract
+中文说明：Resource Reshard Manifest Contract<a class="headerlink" href="#resource-reshard-manifest-contract" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>This document defines the framework-neutral resource contract used by
+Mooncake resharding and its model-weight specialization. The contract separates
+complete logical placement from live physical addresses so planning can finish
+before a runtime binding is available.
+此 document defines the framework-neutral resource contract used 通过 Mooncake resharding 和 its model-weight specialization. 该 contract separates complete logical placement 从 live physical addresses so planning 可以 finish 之前 a 运行时 binding is 可用.</p>
+<p>The implementation is owned by the top-level
+该 implementation is owned 通过 the top-level <code class="docutils literal notranslate"><span class="pre">mooncake-reshard</span></code> module. Common
+contracts are exposed through
+ module. 常见 contracts are exposed through <code class="docutils literal notranslate"><span class="pre">mooncake.reshard.contracts</span></code>; the public weight API
+is
+中文说明：; the public weight API is <code class="docutils literal notranslate"><span class="pre">mooncake.reshard.weight</span></code>.</p>
+<p>Framework-owned adapters outside Mooncake inspect framework runtime objects,
+normalize framework-specific values, and construct the typed canonical
+manifests. Mooncake core accepts only those typed values; it does not import or
+inspect framework objects or accept alternate field names or duck-typed
+records.
+Framework-owned adapters outside Mooncake inspect framework 运行时 对象, normalize framework-特定 值, 和 construct the typed canonical manifests. Mooncake core accepts 仅 those typed 值; it does not import 或 inspect framework 对象 或 accept alternate field names 或 duck-typed records.</p>
+<section id="contract-split">
+<h2>Contract Split
+中文说明：Contract Split<a class="headerlink" href="#contract-split" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Contract
+中文说明：Contract</p></th>
+<th class="head"><p>Contents
+目录</p></th>
+<th class="head"><p>Lifetime
+中文说明：Lifetime</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ResourceManifest</span></code></p></td>
+<td><p>structural protocol for resource identity and kind
+structural protocol 用于 resource identity 和 kind</p></td>
+<td><p>shared public contract
+中文说明：shared public contract</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PlacementManifest</span></code></p></td>
+<td><p>structural protocol for address-free placement identity and digest
+structural protocol 用于 address-free placement identity 和 digest</p></td>
+<td><p>serializable and reusable
+serializable 和 reusable</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RuntimeBindingManifest</span></code></p></td>
+<td><p>structural protocol for placement attestation, runtime instance, generation, and lease
+structural protocol 用于 placement attestation, 运行时 instance, generation, 和 lease</p></td>
+<td><p>one live runtime snapshot
+one live 运行时 snapshot</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ParallelTopology</span></code></p></td>
+<td><p>TP/PP/EP/DP sizes and the explicit participant-to-rank mapping
+TP/PP/EP/DP 大小 和 the explicit participant-到-rank mapping</p></td>
+<td><p>one logical placement
+中文说明：one logical placement</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SplitAxis</span></code></p></td>
+<td><p>a parallel kind that shards one explicit logical dimension
+中文说明：a parallel kind that shards one explicit logical dimension</p></td>
+<td><p>one tensor descriptor
+中文说明：one tensor descriptor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ReplicatedAxis</span></code></p></td>
+<td><p>a parallel kind whose ranks each hold a complete replica
+a parallel kind whose ranks 每个 hold a complete 副本</p></td>
+<td><p>one tensor descriptor
+中文说明：one tensor descriptor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OwnershipAxis</span></code></p></td>
+<td><p>a parallel kind that assigns tensor or object ownership without splitting a dimension
+a parallel kind that assigns tensor 或 对象 ownership 不使用 splitting a dimension</p></td>
+<td><p>one tensor descriptor
+中文说明：one tensor descriptor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WeightPlacementPart</span></code></p></td>
+<td><p>one participant’s address-free tensors and logical fragments
+one participant’s address-free tensors 和 logical fragments</p></td>
+<td><p>framework-local contribution
+framework-本地 contribution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WeightPlacementManifest</span></code></p></td>
+<td><p>one complete global logical placement of a weight generation
+one complete 全局 logical placement 的 a weight generation</p></td>
+<td><p>serializable and reusable
+serializable 和 reusable</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WeightRuntimeBindingManifest</span></code></p></td>
+<td><p>one participant’s physical fragments for that global placement
+one participant’s physical fragments 用于 that 全局 placement</p></td>
+<td><p>one live runtime snapshot
+one live 运行时 snapshot</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The three common manifest contracts are public structural
+该 three 常见 manifest contracts are public structural <code class="docutils literal notranslate"><span class="pre">Protocol</span></code> types.
+Consumers depend on their fields and behavior, not inheritance from a Mooncake
+base class.
+ types. Consumers depend 在 their fields 和 行为, not inheritance 从 a Mooncake base class.</p>
+<p>Weight revision, tensor geometry, model semantics, parallel ownership, and
+weight generation belong to the weight specialization. GPU addresses,
+endpoints, owners, generations, and leases never appear in
+Weight revision, tensor geometry, model semantics, parallel ownership, 和 weight generation belong 到 the weight specialization. GPU addresses, endpoints, owners, generations, 和 leases never appear 在
+<code class="docutils literal notranslate"><span class="pre">WeightPlacementManifest</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">model_weight</span></code> is the serialized resource discriminator. Typed manifests carry
+their
+ 是 serialized resource discriminator. Typed manifests carry their <code class="docutils literal notranslate"><span class="pre">ResourceKind</span></code> explicitly; Mooncake does not infer a resource or model
+type from parameter names.
+ explicitly; Mooncake does not infer a resource 或 model type 从 parameter names.</p>
+</section>
+<section id="global-placement-assembly">
+<h2>Global Placement Assembly
+全局 Placement Assembly<a class="headerlink" href="#global-placement-assembly" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ParallelTopology</span></code> declares the runtime’s TP, PP, EP, and DP sizes and the exact
+participants selected for this placement. Its
+ declares the 运行时’s TP, PP, EP, 和 DP 大小 和 the exact participants selected 用于 this placement. Its <code class="docutils literal notranslate"><span class="pre">world_size</span></code> is the number of
+declared participants, not
+ 是 数量 的 declared participants, not <code class="docutils literal notranslate"><span class="pre">tp_size</span> <span class="pre">*</span> <span class="pre">pp_size</span> <span class="pre">*</span> <span class="pre">ep_size</span> <span class="pre">*</span> <span class="pre">dp_size</span></code>. Frameworks
+may map axes such as TP and EP onto the same workers, and a placement may select
+one DP replica while retaining the runtime’s declared
+. Frameworks 可能 map axes such 作为 TP 和 EP onto the same 工作线程, 和 a placement 可能 select one DP 副本 while retaining the 运行时’s declared <code class="docutils literal notranslate"><span class="pre">dp_size</span></code>.</p>
+<p>For each participant, the framework adapter constructs one typed
+对于 每个 participant, the framework adapter constructs one typed
+<code class="docutils literal notranslate"><span class="pre">WeightPlacementPart</span></code>. A part carries the common resource ID, revision, weight
+generation, placement-set ID, topology ID, participant ID, parallel rank,
+tensor descriptors, and logical fragments. It contains no physical address. A
+part declares exactly the tensor descriptors referenced by its fragments; an
+empty part declares neither.
+. A part carries the 常见 resource ID, revision, weight generation, placement-set ID, topology ID, participant ID, parallel rank, tensor descriptors, 和 logical fragments. It 包含 no physical address. A part declares exactly the tensor descriptors referenced 通过 its fragments; an empty part declares neither.</p>
+<p>A collection barrier assembles all declared parts into one
+A collection barrier assembles all declared parts 到 one
+<code class="docutils literal notranslate"><span class="pre">WeightPlacementManifest</span></code>. Assembly fails when a participant is missing or
+duplicated, when a part belongs to a different resource, generation, placement
+set, or topology, or when its rank disagrees with the topology. Only after the
+complete placement validates are its canonical
+. Assembly fails 当 a participant is missing 或 duplicated, 当 a part belongs 到 a different resource, generation, placement set, 或 topology, 或 当 its rank disagrees 使用 the topology. 仅 之后 the complete placement validates are its canonical <code class="docutils literal notranslate"><span class="pre">placement_id</span></code> and digest
+available.
+ 和 digest 可用.</p>
+<p>For each live participant, the framework adapter then constructs a typed
+对于 每个 live participant, the framework adapter 然后 constructs a typed
+<code class="docutils literal notranslate"><span class="pre">WeightRuntimeBindingManifest</span></code> that names its
+ 中文说明：that names its <code class="docutils literal notranslate"><span class="pre">participant_id</span></code> and attests the
+same global
+ 和 attests the same 全局 <code class="docutils literal notranslate"><span class="pre">placement_id</span></code> and digest. Binding-set validation requires every
+participant that owns fragments exactly once, and exact logical-fragment
+membership for each such participant. Empty participants require no runtime
+binding.
+ 和 digest. Binding-set validation requires 每个 participant that owns fragments exactly once, 和 exact logical-fragment membership 用于 每个 such participant. Empty participants require no 运行时 binding.</p>
+</section>
+<section id="logical-semantics">
+<h2>Logical Semantics
+中文说明：Logical Semantics<a class="headerlink" href="#logical-semantics" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Each tensor has a stable
+每个 tensor has a stable <code class="docutils literal notranslate"><span class="pre">tensor_id</span></code>, full
+中文说明：, full <code class="docutils literal notranslate"><span class="pre">global_shape</span></code>, dtype, item size,
+layout fingerprint, and optional layer or expert identity. Each fragment is an
+N-D logical box described by
+, dtype, item 大小, layout fingerprint, 和 可选 layer 或 expert identity. 每个 fragment is an N-D logical box described 通过 <code class="docutils literal notranslate"><span class="pre">global_offset</span></code> and
+ 和 <code class="docutils literal notranslate"><span class="pre">local_shape</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TensorDescriptor.shard_dims</span></code> is the only canonical shard representation.
+ 是 仅 canonical shard representation.
+<code class="docutils literal notranslate"><span class="pre">SplitAxis(kind,</span> <span class="pre">dim)</span></code> explicitly shards one logical dimension;
+ 中文说明：explicitly shards one logical dimension;
+<code class="docutils literal notranslate"><span class="pre">ReplicatedAxis(kind)</span></code> requires each selected rank to provide a complete copy;
+and
+ requires 每个 selected rank 到 提供 a complete copy; 和 <code class="docutils literal notranslate"><span class="pre">OwnershipAxis(kind)</span></code> assigns tensor or object ownership without splitting
+a logical dimension. Axis size comes from
+ assigns tensor 或 对象 ownership 不使用 splitting a logical dimension. Axis 大小 comes 从 <code class="docutils literal notranslate"><span class="pre">ParallelTopology</span></code>, and a fragment’s
+axis rank comes from
+, 和 a fragment’s axis rank comes 从 <code class="docutils literal notranslate"><span class="pre">ParallelRank</span></code>. The dimensions named by all
+. 该 dimensions named 通过 all <code class="docutils literal notranslate"><span class="pre">SplitAxis</span></code>
+values must match
+
+值 必须 match <code class="docutils literal notranslate"><span class="pre">shard_dims</span></code> exactly.
+ 中文说明：exactly.</p>
+<p>The global manifest validates complete logical coverage. Every selected DP
+replica must provide a gap-free cover of every tensor.
+该 全局 manifest validates complete logical coverage. 每个 selected DP 副本 必须 提供 a gap-free cover 的 每个 tensor. <code class="docutils literal notranslate"><span class="pre">OwnershipAxis</span></code> and
+ 和
+<code class="docutils literal notranslate"><span class="pre">ReplicatedAxis</span></code> values form independent covers. Fragments across a
+ 值 form independent covers. Fragments across a <code class="docutils literal notranslate"><span class="pre">SplitAxis</span></code>
+instead form one non-overlapping cover, and every split-axis rank declared by
+the topology must participate. The explicit participant mapping defines the
+selected workers and may be non-Cartesian overall. Within one tensor’s owner and
+replica cover, however, coordinates for multiple declared
+
+instead form one non-overlapping cover, 和 每个 split-axis rank declared 通过 the topology 必须 participate. 该 explicit participant mapping defines the selected 工作线程 和 可能 be non-Cartesian overall. Within one tensor’s owner 和 副本 cover, however, coordinates 用于 多个 declared <code class="docutils literal notranslate"><span class="pre">SplitAxis</span></code> values
+must form their Cartesian product so that each rank-to-dimension assignment is
+provable. A physical coordinate coupled to another split rank but not
+independently sharding the tensor is left out of that tensor’s
+ 值 必须 form their Cartesian product so that 每个 rank-到-dimension assignment is provable. A physical coordinate coupled 到 another split rank but not independently sharding the tensor is left out 的 that tensor’s <code class="docutils literal notranslate"><span class="pre">parallel_axes</span></code>.
+DP may therefore select one complete replica for transfer while the topology
+retains the original
+. DP 可能 therefore select one complete 副本 用于 传输 while the topology retains the original <code class="docutils literal notranslate"><span class="pre">dp_size</span></code>.</p>
+<p>PP is layer or tensor ownership. A logical tensor may have complete replicas on
+multiple PP owners, but every owner must independently provide a gap-free
+cover; fragments from different PP owners cannot be combined to satisfy
+coverage. For grouped expert tensors, EP uses
+PP is layer 或 tensor ownership. A logical tensor 可能 have complete 副本 在 多个 PP owners, but 每个 owner 必须 independently 提供 a gap-free cover; fragments 从 different PP owners cannot be combined 到 satisfy coverage. 对于 grouped expert tensors, EP 使用 <code class="docutils literal notranslate"><span class="pre">SplitAxis</span></code> on the leading logical
+expert dimension rather than only an EP rank label. Independently allocated
+experts use
+ 在 the leading logical expert dimension rather than 仅 an EP rank label. Independently allocated experts 使用 <code class="docutils literal notranslate"><span class="pre">OwnershipAxis</span></code> and remain independent tensors with an explicit
+expert identity.
+ 和 remain independent tensors 使用 an explicit expert identity.</p>
+<p>Mooncake does not infer layer, expert, layout, or partition semantics from
+model parameter names. Framework adapters must provide those facts.
+Mooncake does not infer layer, expert, layout, 或 partition semantics 从 model parameter names. Framework adapters 必须 提供 those facts.</p>
+<p><code class="docutils literal notranslate"><span class="pre">placement_fragment_id</span></code> defaults to a canonical hash of tensor identity,
+logical box, parallel rank, byte size, and alias group. Frameworks may supply
+an explicit stable ID when they intentionally need a different identity. An
+alias group is valid only when it contains the fragment’s own
+ defaults 到 a canonical hash 的 tensor identity, logical box, parallel rank, byte 大小, 和 alias group. Frameworks 可能 supply an explicit stable ID 当 they intentionally need a different identity. An alias group is valid 仅 当 it 包含 the fragment’s own <code class="docutils literal notranslate"><span class="pre">tensor_id</span></code>; two
+fragments may share one runtime range only when both tensor IDs belong to the
+same compatible alias group.
+; two fragments 可能 share one 运行时 range 仅 当 两者 tensor IDs belong 到 the same compatible alias group.</p>
+<p>Because an alias group can cross placement participants, a local
+Because an alias group 可以 cross placement participants, a 本地
+<code class="docutils literal notranslate"><span class="pre">WeightPlacementPart</span></code> validates only its own fragments. Complete
+ validates 仅 its own fragments. Complete
+<code class="docutils literal notranslate"><span class="pre">WeightPlacementManifest</span></code> assembly is the authorization boundary: every alias
+member must be in the global tensor catalog and every fragment of every member
+must declare the same alias group before any runtime binding is accepted.
+ assembly 是 authorization boundary: 每个 alias member 必须 be 在 the 全局 tensor catalog 和 每个 fragment 的 每个 member 必须 declare the same alias group 之前 any 运行时 binding is accepted.</p>
+</section>
+<section id="identity-and-fencing">
+<h2>Identity And Fencing
+Identity 和 Fencing<a class="headerlink" href="#identity-and-fencing" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Canonical placement identity covers the resource, revision, weight generation,
+placement-set ID, topology, global tensor descriptors, participant ownership,
+and logical fragments. Runtime addresses, workers, endpoints, owners, and
+leases do not affect placement identity.
+Canonical placement identity covers the resource, revision, weight generation, placement-set ID, topology, 全局 tensor descriptors, participant ownership, 和 logical fragments. 运行时 addresses, 工作线程, endpoints, owners, 和 leases do not affect placement identity.</p>
+<p>Every runtime binding carries the global placement ID and digest. Validation
+rejects a binding when the logical placement changes, a participant is unknown,
+a fragment is missing or unexpected, or its byte range differs. Generation and
+lease fences remain live-runtime state and must be checked before transfer.
+每个 运行时 binding carries the 全局 placement ID 和 digest. Validation rejects a binding 当 the logical placement changes, a participant is unknown, a fragment is missing 或 unexpected, 或 its byte range differs. Generation 和 lease fences remain live-运行时 state 和 必须 be checked 之前 传输.</p>
+<p>Every runtime
+每个 运行时 <code class="docutils literal notranslate"><span class="pre">address</span></code> points to the first transferable byte of a contiguous
+tensor view. A runtime fragment preserves
+ points 到 the 第一 transferable byte 的 a contiguous tensor view. A 运行时 fragment preserves <code class="docutils literal notranslate"><span class="pre">itemsize</span></code>, <code class="docutils literal notranslate"><span class="pre">local_shape</span></code>, byte
+strides normalized on singleton dimensions, storage base address, normalized
+storage byte offset, and storage allocation size. Binding validation compares
+item size, shape, and contiguous
+row-major byte strides with the logical placement; singleton dimensions do not
+constrain their corresponding stride. It also verifies
+, byte strides normalized 在 singleton dimensions, 存储 base address, normalized 存储 byte offset, 和 存储 分配 大小. Binding validation 比较 item 大小, shape, 和 contiguous row-major byte strides 使用 the logical placement; singleton dimensions do not constrain their corresponding stride. It 还 verifies
+<code class="docutils literal notranslate"><span class="pre">address</span> <span class="pre">=</span> <span class="pre">storage_address</span> <span class="pre">+</span> <span class="pre">storage_offset_bytes</span></code>, and requires the complete
+view range to remain inside the allocation. An optional
+framework
+, 和 requires the complete view range 到 remain inside the 分配. An 可选 framework <code class="docutils literal notranslate"><span class="pre">is_contiguous</span></code> flag may reject a view early but is never accepted as
+the sole proof of contiguity. Address zero is reserved as a null sentinel, and
+all address ranges must have representable unsigned 64-bit exclusive ends.
+Owner objects may keep framework allocations alive but are never serialized.
+ flag 可能 reject a view early but is never accepted 作为 the sole proof 的 contiguity. Address zero is reserved 作为 a null sentinel, 和 all address ranges 必须 have representable unsigned 64-bit exclusive ends. Owner 对象 可能 keep framework 分配操作 alive but are never serialized.</p>
+</section>
+<section id="integration-flow">
+<h2>Integration Flow
+中文说明：Integration Flow<a class="headerlink" href="#integration-flow" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p>A framework-owned adapter reads framework state and constructs one typed
+A framework-owned adapter 读取操作 framework state 和 constructs one typed
+<code class="docutils literal notranslate"><span class="pre">ParallelTopology</span></code> plus the shared resource, revision, weight generation,
+and placement-set ID.
+ plus the shared resource, revision, weight generation, 和 placement-set ID.</p></li>
+<li><p>The adapter constructs one typed
+该 adapter constructs one typed <code class="docutils literal notranslate"><span class="pre">WeightPlacementPart</span></code> for every selected
+participant.
+ 用于 每个 selected participant.</p></li>
+<li><p>A barrier collects the exact part set and constructs one complete
+A barrier collects the exact part set 和 constructs one complete
+<code class="docutils literal notranslate"><span class="pre">WeightPlacementManifest</span></code>.</p></li>
+<li><p>The adapter constructs a typed
+该 adapter constructs a typed <code class="docutils literal notranslate"><span class="pre">WeightRuntimeBindingManifest</span></code> for each live
+participant against the resulting placement ID and digest.
+ 用于 每个 live participant against the resulting placement ID 和 digest.</p></li>
+<li><p>Planning consumes one source and one target
+Planning consumes one source 和 one 目标端 <code class="docutils literal notranslate"><span class="pre">WeightPlacementManifest</span></code>.</p></li>
+<li><p>Binding and execution use only the participant bindings referenced by the
+logical plan, while preserving their generation and lease fences.
+Binding 和 执行 使用 仅 the participant bindings referenced 通过 the logical plan, while preserving their generation 和 lease fences.</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">weight_placement_to_json</span></code> and
+ 和 <code class="docutils literal notranslate"><span class="pre">weight_placement_from_json</span></code> are the explicit
+public JSON APIs for the canonical wire schema. Deserialization accepts exactly
+the canonical fields and values; it does not accept aliases, attribute-based
+records, or other framework-shaped inputs. Integer-valued contract fields
+require Python
+ 是 explicit public JSON APIs 用于 the canonical wire schema. Deserialization accepts exactly the canonical fields 和 值; it does not accept aliases, attribute-based records, 或 other framework-shaped inputs. Integer-valued contract fields require Python <code class="docutils literal notranslate"><span class="pre">int</span></code> values and reject
+ 值 和 reject <code class="docutils literal notranslate"><span class="pre">bool</span></code>; framework adapters must normalize
+framework-specific scalar types before constructing a manifest.
+; framework adapters 必须 normalize framework-特定 scalar types 之前 constructing a manifest.</p>
+</section>
+<section id="boundaries">
+<h2>Boundaries
+中文说明：Boundaries<a class="headerlink" href="#boundaries" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The manifest contract does not inspect framework objects, infer model semantics,
+synthesize framework placements, execute transfers, or define discovery,
+activation, rollback, and other control-plane policies. Framework adapters own
+object inspection and normalization. Planner, Store, and Transfer Engine
+adapters consume the resulting canonical manifests without changing their
+logical identity rules.
+该 manifest contract does not inspect framework 对象, infer model semantics, synthesize framework placements, execute 传输操作, 或 define discovery, activation, rollback, 和 other control-plane policies. Framework adapters own 对象 inspection 和 normalization. Planner, Store, 和 传输 Engine adapters consume the resulting canonical manifests 不使用 changing their logical identity rules.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page｜中文说明：previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">Mooncake Reshard
+Mooncake 重分片</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model-weight-reshard-planner.html"
+       title="next page｜中文说明：next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">Model Weight Reshard Planner And Runtime Binding
+Model Weight Reshard Planner 和 运行时 Binding</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+ 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contract-split">Contract Split
+中文说明：Contract Split</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#global-placement-assembly">Global Placement Assembly
+全局 Placement Assembly</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logical-semantics">Logical Semantics
+中文说明：Logical Semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identity-and-fencing">Identity And Fencing
+Identity 和 Fencing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-flow">Integration Flow
+中文说明：Integration Flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boundaries">Boundaries
+中文说明：Boundaries</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

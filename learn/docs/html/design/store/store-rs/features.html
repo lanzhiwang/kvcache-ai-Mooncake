@@ -1,0 +1,1140 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>功能 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/store-rs/features';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="SSD Prefetch-on-Exist｜SSD 存在即预取" href="../ssd-prefetch.html" />
+    <link rel="prev" title="Tenant Quota Consistency Design｜租户 配额 一致性 设计" href="tenant-quota-consistency.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS 设计</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier-design.html">Store-RS 冷-Tier 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant-admin-control-plane.html">Multi-租户 Admin Control-Plane 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tenant-quota-consistency.html">租户 配额 一致性 设计</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">特性</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/store-rs/features.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/store/store-rs/features.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>特性</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#store-api">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-object-operations">Basic 对象 操作</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-operations">Batch 操作</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buffer-oriented-i-o">面向缓冲区的 I/O</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#registered-buffer-path">Registered-buffer 路径</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-buffer-path">Multi-buffer 路径</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-read-acceleration">Python 读取 Acceleration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#daemon-local-hot-cache">Daemon-本地 热 cache</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-parallel-reconstruction">Tensor 并行 reconstruction</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routing">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#embedded-weighted-rendezvous-routing">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-only-routing">元数据-仅 routing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-route-migration-tasks">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#placement-and-replication">Placement 和 Replication</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-first-placement">本地-首先 placement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routed-remote-placement">Routed 远程 placement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-level-replication-policy">请求-级别 replication policy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#admin-maintenance">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stateless-stale-segment-cleanup">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">可观测性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#allocation-and-segment-management">分配 和 Segment Management</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-allocation">本地 分配</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remote-allocation">远程 分配</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remote-allocator-semantics">远程 分配器 semantics</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-owner-eviction">存储-Owner 驱逐</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-clock-state">本地 CLOCK state</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#background-watermarks">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-hit-reporting">读取-hit reporting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-tracking-after-publish">Route tracking 在……之后 publish</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-owner-cas-reclaim">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-local-eviction-runs">其中 本地 驱逐 runs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#delete-and-reclaim">删除 和 Reclaim</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overwrite-reclaim">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delete-reclaim">删除 reclaim</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graceful-reclaim">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-tenancy">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-membership-and-lifecycle">动态 Membership 和 生命周期</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#client-lifecycle">客户端 生命周期</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handoff-and-upgrade">Handoff 和 upgrade</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#elastic-capacity">Elastic 容量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-plane">控制平面</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">可观测性</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracing">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-export">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dummy-and-real-compatibility-paths">Dummy 和 real compatibility 路径</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="features">
+<h1>特性<a class="headerlink" href="#features" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>此 文档 explains the 已实现的功能 by 函数 rather than by crate.</p>
+<section id="store-api">
+<h2>相关内容<a class="headerlink" href="#store-api" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="basic-object-operations">
+<h3>Basic 对象 操作<a class="headerlink" href="#basic-object-operations" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">put</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remove</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_exist</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_size</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">query_route</span></code></p></li>
+</ul>
+<p>这些 APIs are the simplest 条目 points for applications 该 treat the store as 一个 对象 服务. Successful route queries 和 读取 count as 热-对象 access. 该 客户端 reports active route hits to 该 存储 owners best-effort, so 存储-owner CLOCK 驱逐 sees prefix probes 和 completed 读取 在……之前 later pressure arrives. Existence checks stay boolean probes 和 do 不 report hits.</p>
+<p>使用 租户 配额 policy configured, 单个-对象 <code class="docutils literal notranslate"><span class="pre">put</span></code> uses 元数据-backed reserve/finalize/abort semantics 和 <code class="docutils literal notranslate"><span class="pre">remove</span></code> applies the matching refund 当 该 删除 becomes authoritative. 此 gives 创建, overwrite, 和 删除 a 租户-root 配额 state 该 survives concurrent writers better than the older best-effort namespace scan.</p>
+<p>当 an operator shrinks a 租户’s strict 配额 below its current usage, 配额 admission 仅 rejects further positive growth on the constrained dimensions. Non-growing updates 和 相同-租户 deletes stay admissible while 该 租户 is already over 限制, so follow-up 写入 can still recover by deleting older 对象 在……内 该 相同 租户 和 converge the namespace back under the 新 <code class="docutils literal notranslate"><span class="pre">max_bytes</span></code> / <code class="docutils literal notranslate"><span class="pre">max_objects</span></code> boundary 而不是 deadlocking on the already-over-限制 state.</p>
+<p><code class="docutils literal notranslate"><span class="pre">remove</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">batch_remove</span></code> 还 重试 当 route 删除 CAS observes a fresher still-active current route 该 元数据 can prove is the 相同 热-upgrade or standby-promotion successor lineage. Cleanup traffic 该 races 使用 rollout-era route migration therefore converges onto the newer handoff route, while ordinary 删除-versus-rewrite races, including 相同-payload rewrites, still fail 使用 conflict 而不是 deleting the fresher rewrite.</p>
+<p>该 性能 boundary stays the 相同: 后端-owned 元数据 is 不 allowed to become a normal steady-state 请求-路径 dependency. 当 配额 or policy needs 后端 truth, 该 运行时 is expected to hide 该 behind exact 本地 caches, authority indirection, or maintained indexes 而不是 paying a 后端 round trip per 请求.</p>
+</section>
+<section id="batch-operations">
+<h3>Batch 操作<a class="headerlink" href="#batch-operations" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_get</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_remove</span></code></p></li>
+<li><p>相关内容</p></li>
+</ul>
+<p>Batch APIs are 首先-class 路径 rather than thin wrappers around repeated 单个-item calls.</p>
+<p>使用 租户 配额 policy configured, routed <code class="docutils literal notranslate"><span class="pre">batch_put</span></code> now acquires 元数据-backed 配额 reservations in deterministic scoped-key order, admits the batch 所有-or-nothing, publishes route CAS updates, 和 仅 finalizes 配额 for 条目 whose authoritative route publish succeeds. Reservation or publish 故障 abort unfinished 配额 state so batch 重试 do 不 inherit stale pending usage.</p>
+</section>
+</section>
+<section id="buffer-oriented-i-o">
+<h2>面向缓冲区的 I/O<a class="headerlink" href="#buffer-oriented-i-o" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="registered-buffer-path">
+<h3>Registered-buffer 路径<a class="headerlink" href="#registered-buffer-path" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 运行时 支持 registering caller-owned buffers 和 然后 using them for put/get 操作 使用 更少 copy overhead.</p>
+<p>主导航 capabilities:</p>
+<ul class="simple">
+<li><p>register 和 unregister buffers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">put_from</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code></p></li>
+<li><p>相关内容</p></li>
+</ul>
+<p>远程 读取 behavior:</p>
+<ul class="simple">
+<li><p>当 a <code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code> destination range is already registered, 该 运行时 issues direct 远程 batch 读取 到 该 buffer 而不是 staging 通过 本地 scratch 首先</p></li>
+<li><p>unregistered destination buffers still use 该 现有 scratch-window planner 和 direct 单个-对象 fallback 路径 当 needed</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">put_from</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> now preserve the 相同 registered-buffer zero-copy contract for 远程 写入: 该 传输 请求 sources point at the caller-registered buffer ranges 而不是 a scratch copy</p></li>
+<li><p>non-host-readable registered sources such as CUDA buffers are never exposed as CPU slices; routed 写入 use the registered transfer source 直接, reject 本地/staged fallback placement, 和 publish 副本 无需 a CPU payload checksum</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> uses the 相同 registered-buffer batch writer in both 默认 本地-写入 模式 和 explicit routed-写入 模式 当 the batch has a 共享 replication policy</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> refreshes membership 和 re-ranks placement candidates on 重试, so rollout-era 写入 故障 can fall forward onto newly visible live 存储 runtimes 而不是 reusing 仅 the stale pre-重试 ranking</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> applies the 相同 重试 envelope to reserve-stage placement gaps, so brief 热-upgrade windows 使用 no active <code class="docutils literal notranslate"><span class="pre">storage=true</span></code> owner wait for successor promotion 而不是 failing the batch immediately</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> handles concurrent cache writers per key by treating route-CAS conflicts as successful cache insert races 当 an active route is already published; 当 the CAS 响应 omits 该 active route, 该 客户端 uses one exact bounded recheck for the conflicted key 在……之前 surfacing a 写入 故障</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> reports best-effort per-key statuses; route-CAS conflicts are success, while true per-key 写入 故障 stay isolated to the affected item</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> skips the pre-publish route preload on the accept-现有 cache-写入 路径 当 no 租户 配额 policy needs 上一页-route accounting; route CAS still resolves active conflicts 和 版本-floor 重试 通过 the route authorities</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> reports best-effort per-key statuses produced by the Rust batch writer; route-CAS conflicts 使用 an active published route are success, while true per-key 写入 故障 stay isolated to the affected item 无需 replaying the batch serially in Python</p></li>
+<li><p>Python compatibility registered-buffer batch restores 还 report best-effort per-key statuses; a route miss or dead 存储 owner for one 条目 does 不 poison other 条目 in the 相同 恢复 batch</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">get_into_ranges</span></code> accepts a 请求-scoped route-query cache 从 higher-级别 planners, so tensor reconstruction can reuse one batch route lookup across prefix 读取 和 final range 读取 而不是 resolving the 相同 shard keys repeatedly</p></li>
+<li><p>远程 存储 segment announcements publish explicit 存储 target chunks, 和 writers translate 分配器 segment offsets 通过 those chunks 而不是 inferring 存储 从 后端 buffer ordering</p></li>
+<li><p>本地 读取 和 drain migration translate the published 副本 传输 target 偏移量 通过 该 存储 target map 在……之前 copying 从 本地 存储; 分配器 segment offsets remain reclaim bookkeeping 仅</p></li>
+<li><p>scratch buffers are registered for 本地 transfer staging 仅 和 are 不 published as 远程 存储 extents</p></li>
+<li><p>本地 副本 still copy 到 owned 本地 segment 内存; the zero-copy contract applies to 该 远程 传输 source buffer, 不 to 本地 placement</p></li>
+<li><p>payload integrity uses a fast stable 64-bit checksum, 和 大型 batch validation fans out across 多个 CPU 工作线程 so registered-buffer 恢复 traffic does 不 serialize the verification tail on one core</p></li>
+</ul>
+</section>
+<section id="multi-buffer-path">
+<h3>Multi-buffer 路径<a class="headerlink" href="#multi-buffer-path" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>For fragmented payloads or caller-managed buffer layouts, 该 运行时 支持 multi-buffer 请求 forms.</p>
+<p>主导航 capabilities:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_from_multi_buffers</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_get_into_multi_buffers</span></code></p></li>
+<li><p>HiCache-compatible dummy 和 real 路径 for the Python layer</p></li>
+</ul>
+</section>
+</section>
+<section id="python-read-acceleration">
+<h2>Python 读取 Acceleration<a class="headerlink" href="#python-read-acceleration" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="daemon-local-hot-cache">
+<h3>Daemon-本地 热 cache<a class="headerlink" href="#daemon-local-hot-cache" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The Python compatibility 运行时 can keep recently fetched 远程 值 in a daemon-本地 热 cache.</p>
+<p>What it 提供:</p>
+<ul class="simple">
+<li><p>populate on successful 读取 路径 such as <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">get_into</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_get</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code>, 和 multi-buffer 读取</p></li>
+<li><p>serve repeated 读取 从 本地 内存 无需 repeating 该 远程 transfer</p></li>
+<li><p>invalidate 本地 条目 在……之后 successful 写入 or deletes for the 相同 key on 该 daemon</p></li>
+<li><p>partition 本地 条目 by Python compatibility scope so 不同 元数据 keyspaces do 不 reuse the 相同 cached 值</p></li>
+<li><p>可选 shm-backed payload 存储 so 多个 dummy 客户端 attached to the 相同 standalone daemon can reuse the cached bytes</p></li>
+<li><p>bounded LRU 驱逐 使用 pin protection while dummy readers hold an acquired handle</p></li>
+</ul>
+<p>设计 boundary:</p>
+<ul class="simple">
+<li><p>该 cache 是 一个 本地 读取 accelerator only</p></li>
+<li><p>it does 不 publish route state, 副本 state, or 元数据</p></li>
+<li><p>a miss falls back to the normal 远程 读取 路径</p></li>
+<li><p>值 larger than the configured cache block 大小 bypass the cache</p></li>
+<li><p>元数据 keyspace remains the authoritative 读取/写入 isolation boundary, 和 运行时 coverage now 包括 a regression 测试 该 verifies the 相同 对象 key can be written 和 读取 independently in separate keyspaces</p></li>
+</ul>
+</section>
+<section id="tensor-parallel-reconstruction">
+<h3>Tensor 并行 reconstruction<a class="headerlink" href="#tensor-parallel-reconstruction" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The Python tensor-并行 读取 路径 reconstructs missing full or shard targets 从 stored shard 对象 当 no direct 对象 already matches the requested 布局.</p>
+<p>What it 提供:</p>
+<ul class="simple">
+<li><p>manifest-guided shard discovery for writer partitions 和 tensor parallelism layouts</p></li>
+<li><p>元数据-prefix 读取 for shard planning, so reconstruction can inspect dtype, shape, split dimension, 和 payload 长度 无需 reading 每个 full shard payload 首先</p></li>
+<li><p>请求-scoped route-query reuse 在……之间 shard discovery 和 <code class="docutils literal notranslate"><span class="pre">get_into_ranges</span></code> 数据传输</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">_into</span></code> reconstruction 该 combines 多个 caller buffers 到 one ranged-读取 请求 其中 possible</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">0</span></code> 和 strided range planning for non-leading split dimensions</p></li>
+</ul>
+</section>
+</section>
+<section id="routing">
+<h2>相关内容<a class="headerlink" href="#routing" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="embedded-weighted-rendezvous-routing">
+<h3>相关内容<a class="headerlink" href="#embedded-weighted-rendezvous-routing" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>默认 route control uses embedded weighted rendezvous hashing.</p>
+<p>What it 提供:</p>
+<ul class="simple">
+<li><p>route owner selection 无需 a dedicated 主节点</p></li>
+<li><p>primary 和 secondary route authorities</p></li>
+<li><p>authority 读取 和 compare-和-swap 通过 该 控制平面</p></li>
+<li><p>副本 removal 通过 route-owner compare-和-swap</p></li>
+<li><p>mirrored-authority publication plus ranked authority 读取 for repair 和 convergence</p></li>
+<li><p>drain, migration, 和 shrink route updates 通过 该 对象 route CRUD/CAS facade once the affected key is known</p></li>
+</ul>
+</section>
+<section id="metadata-only-routing">
+<h3>元数据-仅 routing<a class="headerlink" href="#metadata-only-routing" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>For simpler bring-up or debugging, 该 运行时 can store 和 resolve routes 直接 通过 该 元数据 后端.</p>
+</section>
+<section id="explicit-route-migration-tasks">
+<h3>相关内容<a class="headerlink" href="#explicit-route-migration-tasks" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The current 实现 还 exposes admin-driven explicit route migration tasks for key-级别 <code class="docutils literal notranslate"><span class="pre">copy</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">move</span></code>.</p>
+<p>参见 Indexer API <a class="reference internal" href="../../../deployment/store-rs/route-migration.html"><span class="std std-doc">Route Migration 指南</span></a> for the current operator workflow, task semantics, 和 请求 示例.</p>
+<p>What it 提供:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">source_segment</span> <span class="pre">-&gt;</span> <span class="pre">target_segment(s)</span></code> 相关内容</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">tenant/domain/object_set/key</span></code> 相关内容</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">copy</span></code>, including 多个 explicit target segments on the 相同 存储 运行时</p></li>
+<li><p>单个-target <code class="docutils literal notranslate"><span class="pre">move</span></code></p></li>
+<li><p>admin HTTP 队列 plus <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">migrate</span> <span class="pre">...</span></code> 相关内容</p></li>
+<li><p>a task-executor model 其中 admin submits control-plane RPC 和 the executor 运行时 performs the transfer</p></li>
+<li><p>in-内存 admin task 队列 使用 <code class="docutils literal notranslate"><span class="pre">pending</span></code>, <code class="docutils literal notranslate"><span class="pre">dispatching</span></code>, <code class="docutils literal notranslate"><span class="pre">running</span></code>, <code class="docutils literal notranslate"><span class="pre">retry_wait</span></code>, <code class="docutils literal notranslate"><span class="pre">succeeded</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">failed</span></code> 相关内容</p></li>
+<li><p>admin-side 重试 使用 configurable backoff 和 a 默认 重试 budget of <code class="docutils literal notranslate"><span class="pre">5</span></code></p></li>
+<li><p>route-based completion checks so admin can mark a task successful 在……之后 executor loss 当 the final route is already authoritative</p></li>
+</ul>
+<p>设计 boundary:</p>
+<ul class="simple">
+<li><p>the admin 队列 is 运行时 内存 仅 和 does 不 recover across admin restart</p></li>
+<li><p>the CLI is 仅 an HTTP 客户端 for 此 队列; <code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">...</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">server</span></code></p></li>
+<li><p>the authoritative durable state remains 该 对象 route, 不 the admin task 记录</p></li>
+<li><p>重试 is for executor loss or transient RPC 故障, 不 for preserving a 持久化 migration backlog</p></li>
+</ul>
+</section>
+</section>
+<section id="placement-and-replication">
+<h2>Placement 和 Replication<a class="headerlink" href="#placement-and-replication" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="local-first-placement">
+<h3>本地-首先 placement<a class="headerlink" href="#local-first-placement" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 默认 请求 behavior prefers 本地 存储 当 possible.</p>
+<p>当 本地 存储 cannot satisfy 该 请求, 该 客户端 can spill over to 远程 存储 节点.</p>
+</section>
+<section id="routed-remote-placement">
+<h3>Routed 远程 placement<a class="headerlink" href="#routed-remote-placement" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Router 节点 can place data onto 存储 节点 已选择 by the placement planner.</p>
+<p>The planner filters candidate 节点 by labels 和 compatibility.</p>
+</section>
+<section id="request-level-replication-policy">
+<h3>请求-级别 replication policy<a class="headerlink" href="#request-level-replication-policy" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>A 请求 can control placement behavior 使用:</p>
+<ul class="simple">
+<li><p>副本 count</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+<li><p>preferred 存储 owner</p></li>
+<li><p>preferred 存储 owner list</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prefer_local</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prefer_alloc_in_same_node</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="admin-maintenance">
+<h2>相关内容<a class="headerlink" href="#admin-maintenance" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="stateless-stale-segment-cleanup">
+<h3>相关内容<a class="headerlink" href="#stateless-stale-segment-cleanup" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The admin plane now 支持 Redis-backed 和 etcd-backed stale-segment cleanup 无需 reintroducing a 主节点 on 该 请求 路径.</p>
+<p>What it 提供:</p>
+<ul class="simple">
+<li><p>explicit one-shot stale cleanup 通过 <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">cleanup-stale-segments</span></code></p></li>
+<li><p>continuous stateless cleanup 通过 <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">server</span></code></p></li>
+<li><p>可选 租户-配额 reservation reconcile in 该 相同 admin 服务器 for an explicit 租户 list</p></li>
+<li><p>后端-native lease-expiry indexing for recoverable maintenance scheduling (<code class="docutils literal notranslate"><span class="pre">ZSET</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">by-runtime</span></code> + <code class="docutils literal notranslate"><span class="pre">by-time</span></code> 相关内容</p></li>
+<li><p>owner-scoped cleanup 通过 后端-native owner 元数据 而不是 a hidden 全局 segment scan in the steady-state 工作线程</p></li>
+<li><p>相同-epoch lease reclaim 在……之后 a lease TTL gap 当 no higher live epoch exists, so heartbeat repair 和 predecessor drain pinning do 不 fail 使用 stale-epoch rejection</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with_soft_pin</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="observability">
+<h2>可观测性<a class="headerlink" href="#observability" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 客户端 Prometheus exporter reports both 请求-级别 和 internal 操作-级别 store health. 远程 data-plane transfers now expose explicit 传输 操作 outcomes 通过
+<code class="docutils literal notranslate"><span class="pre">mooncake_store_transport_operation_total{direction,peer_kind,result}</span></code> 此外 to successful byte volume 通过 <code class="docutils literal notranslate"><span class="pre">mooncake_store_transport_bytes_total{direction,peer_kind}</span></code>.</p>
+<p>Route publication 还 exposes <code class="docutils literal notranslate"><span class="pre">mooncake_store_replication_publish_total{result}</span></code> alongside 该 现有 publish 延迟 histogram. Operators can therefore distinguish publish 故障 从 slow successful publishes 无需 inferring 结果 counts 从 histogram internals.</p>
+<p>Jaeger tracing can be controlled dynamically 通过 the store 指标 HTTP endpoint 和 通过 the admin 服务器 fanout layer. The per-节点 指标 endpoint still owns the actual tracing switch, while <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">tracing</span> <span class="pre">...</span></code> 提供 该 集群-级别 operator 条目 point. Admin discovers live store 节点 从 元数据 leases, derives the host 从 现有 endpoint data, 和 uses the store-published <code class="docutils literal notranslate"><span class="pre">metrics_port</span></code> label for 该 指标 HTTP port.</p>
+<p>The lease extension is intentionally label-based. Older 元数据 readers ignore the extra label, 和 newer admin 服务器 fall back to 该 默认 指标 port for leases written 在……之前 the label existed. 当 tracing is disabled, 请求-路径 tracing work remains guarded by 该 运行时 tracing filter 和 动态 exporter state rather than adding 元数据 calls to put/get 热 路径.</p>
+</section>
+<section id="allocation-and-segment-management">
+<h2>分配 和 Segment Management<a class="headerlink" href="#allocation-and-segment-management" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="local-allocation">
+<h3>本地 分配<a class="headerlink" href="#local-allocation" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>本地 segment reservation 和 release are handled inside 该 客户端 进程.</p>
+<p>The current 实现 支持:</p>
+<ul class="simple">
+<li><p>传输-managed 本地 内存</p></li>
+<li><p>hugepage-backed native 内存 for Rust store segments</p></li>
+<li><p>hugepage-backed 共享 内存 for Python host buffers</p></li>
+<li><p>background async 驱逐 on 存储 节点</p></li>
+</ul>
+<p>Startup behavior for 大型 本地 存储 is explicit:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">classic_te</span></code> + RDMA keeps initial 存储-region planning NUMA-aware for host 内存, so RDMA-capable hosts can start 使用 多个 本地 存储 segments 而不是 collapsing everything 到 one CPU location</p></li>
+<li><p>startup registration of extra initial 存储 segments is 传输-gated; non-RDMA 和 non-opted-in transports keep the historical 单个-segment startup 布局</p></li>
+<li><p>当 a 传输 使能够 startup fanout, 该 运行时 registers extra initial 存储 segments in 并行 和 publishes them 仅 在……之后 该 本地 registration phase completes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">classic_te</span></code> + RDMA pre-touches startup 存储 pages once total startup 存储 registration reaches <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">GiB</span></code>, reducing 冷-页面 MR registration stalls on very 大型 hosts</p></li>
+</ul>
+</section>
+<section id="remote-allocation">
+<h3>远程 分配<a class="headerlink" href="#remote-allocation" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>远程 存储 reservation uses 分配器 RPC to the owning 客户端.</p>
+<p>远程 存储 owners apply the 相同 reserve loop as 本地 存储 owners:</p>
+<ul class="simple">
+<li><p>try 分配器 reservation</p></li>
+<li><p>if 该 故障 is 容量-related, trigger 存储-owner 驱逐 和 重试</p></li>
+<li><p>返回 一个 分配器 错误 当 容量 still cannot be recovered</p></li>
+</ul>
+</section>
+<section id="remote-allocator-semantics">
+<h3>远程 分配器 semantics<a class="headerlink" href="#remote-allocator-semantics" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>分配器 ownership stays 使用 该 存储 owner.</p>
+<ul class="simple">
+<li><p>reserve 和 release go 通过 分配器 RPC on the owning 客户端</p></li>
+<li><p>容量 故障 returned by a live 存储 owner remain 容量 故障</p></li>
+<li><p>传输 or protocol 故障 quarantine 该 远程 存储 owner 和 let routed placement skip to the 下一页 soft candidate</p></li>
+</ul>
+</section>
+</section>
+<section id="storage-owner-eviction">
+<h2>存储-Owner 驱逐<a class="headerlink" href="#storage-owner-eviction" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="local-clock-state">
+<h3>本地 CLOCK state<a class="headerlink" href="#local-clock-state" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>每个 存储 owner maintains a 本地 CLOCK over 该 副本 it 目前 stores.</p>
+<p>The tracked identity is route-oriented rather than segment-仅:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>segment 名称</p></li>
+<li><p>segment 偏移量</p></li>
+</ul>
+<p>此 lets 该 存储 owner evict a precise 副本 而不是 reclaiming blind segment regions.</p>
+</section>
+<section id="background-watermarks">
+<h3>相关内容<a class="headerlink" href="#background-watermarks" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>存储 节点 reclaim proactively in the background.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>a background 工作线程 polls 本地 usage</p></li>
+<li><p>当 used bytes reach the 高 watermark, 驱逐 starts</p></li>
+<li><p>驱逐 continues until used bytes fall to the 低 watermark or no 更多 victims can be reclaimed</p></li>
+<li><p>同步 reserve-fail 驱逐 still remains as the last-resort fallback</p></li>
+</ul>
+<p>默认 本地-内存 settings are:</p>
+<ul class="simple">
+<li><p>高 watermark: <code class="docutils literal notranslate"><span class="pre">90%</span></code></p></li>
+<li><p>低 watermark: <code class="docutils literal notranslate"><span class="pre">80%</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">100ms</span></code></p></li>
+</ul>
+</section>
+<section id="read-hit-reporting">
+<h3>读取-hit reporting<a class="headerlink" href="#read-hit-reporting" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Successful 读取 更新 驱逐 heat 无需 putting 元数据 back on the 热 路径.</p>
+<p>The current 实现 does 此 in batch:</p>
+<ul class="simple">
+<li><p>本地 hits 更新 该 本地 存储-owner state 直接</p></li>
+<li><p>远程 hits are grouped by 存储 owner</p></li>
+<li><p>grouped hits are sent 通过 <code class="docutils literal notranslate"><span class="pre">BatchReportRouteHits</span></code></p></li>
+</ul>
+<p>Hit reporting is best-effort. A lost hit can reduce 驱逐 quality, 但 it does 不 affect correctness.</p>
+</section>
+<section id="route-tracking-after-publish">
+<h3>Route tracking 在……之后 publish<a class="headerlink" href="#route-tracking-after-publish" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>在……之后 a writer 成功地 publishes a route, it groups 该 远程 副本 owners 和 sends the published routes 通过 <code class="docutils literal notranslate"><span class="pre">BatchTrackReplicaRoutes</span></code>.</p>
+<p>此 gives 每个 存储 owner a current route view for 该 副本 it stores 无需 requiring a 元数据 scan on 该 写入 热 路径. Freshly published 副本 get one CLOCK grace pass on 该 存储 owner. Completed 读取 和 route-query access signals still set the stronger 读取-热 bit; boolean existence probes remain pure probes 和 do 不 report hits.</p>
+</section>
+<section id="route-owner-cas-reclaim">
+<h3>相关内容<a class="headerlink" href="#route-owner-cas-reclaim" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>当 容量 pressure forces 驱逐:</p>
+<ul class="simple">
+<li><p>该 存储 owner 首先 checks a bounded cursor slice of 目前 tracked 本地 副本 for stale/orphan allocations whose authoritative route no longer references 该 本地 bytes</p></li>
+<li><p>stale/orphan 本地 allocations found in 该 bounded slice are reclaimed 在……之前 该 存储 owner considers a live CLOCK victim</p></li>
+<li><p>repeated reserve 重试 are rate-limited so pressure spikes do 不 repeatedly rescan the full tracked key set 在……之前 每个 live 驱逐 attempt</p></li>
+<li><p>pending 本地 reservations remain protected until their publish/超时 window expires, so fresh 写入 are 不 reclaimed early</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reclaim_grace_ms</span></code> applies to scheduled cleanup; 驱逐 pressure may reclaim stale/orphan 本地 bytes earlier 在……之后 an authoritative active route has already moved away</p></li>
+<li><p>route-missing/current-absent lookups are treated as inconclusive 和 do 不 release 分配器 bytes in 此 路径; confirmed-deleted ghost reclaim is handled by a separate proof 路径</p></li>
+<li><p>该 存储 owner picks a CLOCK victim</p></li>
+<li><p>the matching route owner removes 该 副本 使用 CAS</p></li>
+<li><p>仅 在……之后 CAS succeeds does 该 存储 owner release 该 本地 分配</p></li>
+</ul>
+<p>此 preserves route correctness 在……期间 驱逐 和 keeps reclaim coupled to the authoritative route 版本.</p>
+</section>
+<section id="where-local-eviction-runs">
+<h3>其中 本地 驱逐 runs<a class="headerlink" href="#where-local-eviction-runs" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>本地 CLOCK 驱逐 is enabled for 客户端 labeled <code class="docutils literal notranslate"><span class="pre">storage=true</span></code>.</p>
+<p>此 keeps the roles clean:</p>
+<ul class="simple">
+<li><p>存储 节点 reclaim their own 本地 容量</p></li>
+<li><p>routed rw 节点 keep 该 现有 spill-远程 behavior</p></li>
+<li><p>scratch-仅 rw 节点 can run 使用 <code class="docutils literal notranslate"><span class="pre">storage_bytes=0</span></code></p></li>
+</ul>
+<p>Startup 还 enforces the role boundary:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">storage=true</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">storage_bytes</span> <span class="pre">&gt;</span> <span class="pre">0</span></code></p></li>
+<li><p>和 advertises 该 GPU capabilities 仅 <code class="docutils literal notranslate"><span class="pre">storage_bytes=0</span></code> 和 no explicit 存储 label is supplied, 该 运行时 defaults the label to <code class="docutils literal notranslate"><span class="pre">storage=false</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="delete-and-reclaim">
+<h2>删除 和 Reclaim<a class="headerlink" href="#delete-and-reclaim" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="overwrite-reclaim">
+<h3>相关内容<a class="headerlink" href="#overwrite-reclaim" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>当 a key is overwritten, old 副本 are scheduled for release.</p>
+</section>
+<section id="delete-reclaim">
+<h3>删除 reclaim<a class="headerlink" href="#delete-reclaim" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>当 a key is removed, route state is removed 和 segment space is reclaimed.</p>
+<p>For 租户-scoped 配额 policy, 删除 now 还 finalizes a negative 配额 delta 当 the route 删除 CAS succeeds. 该 means 配额 refund is tied to authoritative 对象 deletion, 不 to later background reclaim of the freed segment space.</p>
+</section>
+<section id="graceful-reclaim">
+<h3>相关内容<a class="headerlink" href="#graceful-reclaim" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>A reclaim grace window can delay scheduled release to smooth transitions or handoff behavior. Under 存储-owner 驱逐 pressure, stale/orphan 本地 allocations can be reclaimed earlier once an authoritative active route no longer references those bytes. Route-missing ghosts are retained until a confirmed cleanup or confirmed-absent reclaim 路径 owns the release decision. Queued reclaim cleanup now treats duplicate 本地 or 远程 release as idempotent cleanup noise, while direct non-cleanup release 路径 still 返回 分配器 错误.</p>
+</section>
+</section>
+<section id="multi-tenancy">
+<h2>相关内容<a class="headerlink" href="#multi-tenancy" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 客户端 支持 租户-scoped keys 和 租户-aware 请求 builders.</p>
+<p>此 keeps API usage explicit while still allowing a 默认 租户 for simpler applications. 租户, domain, 对象-set, 和 logical-key 组件 are percent-encoded 在……之前 route separators are added. Reserved separator characters therefore remain distinct across 租户 和 keys, including 该 默认 namespace 路径.</p>
+<p>Route-authority policy has a 默认 集群 policy per 元数据 keyspace. <code class="docutils literal notranslate"><span class="pre">route_control</span></code> is a 集群-级别 部署 decision fixed at startup (determines whether WRH authority mesh or Redis-仅 route 存储 is used). <code class="docutils literal notranslate"><span class="pre">route_topk</span></code> can be overridden per-租户 via admin policy. 运行时 bootstrap resolves the effective <code class="docutils literal notranslate"><span class="pre">route_topk</span></code> 从 该 租户 policy if present, otherwise uses the CLI 默认.</p>
+</section>
+<section id="dynamic-membership-and-lifecycle">
+<h2>动态 Membership 和 生命周期<a class="headerlink" href="#dynamic-membership-and-lifecycle" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="client-lifecycle">
+<h3>客户端 生命周期<a class="headerlink" href="#client-lifecycle" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 运行时 models explicit 客户端 states:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ul>
+</section>
+<section id="handoff-and-upgrade">
+<h3>Handoff 和 upgrade<a class="headerlink" href="#handoff-and-upgrade" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 客户端 can publish handoff plans 和 participate in successor upgrade flows.</p>
+</section>
+<section id="elastic-capacity">
+<h3>Elastic 容量<a class="headerlink" href="#elastic-capacity" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 客户端 can expand 本地 存储, drain segments, retire empty segments, 和 evacuate 所有 副本 owned by a draining 客户端.</p>
+<p>此 允许 segment-级别 shrink, full 客户端 shrink, 和 动态 存储 growth 无需 changing the public API.</p>
+<p>在……期间 full-客户端 drain, replacement routes are published 通过 the 相同 对象 route CRUD/CAS facade used by normal 写入. 该 客户端 does 不 perform a separate route-authority fanout for the draining authority. Explicit drain migration 读取 该 已选择 source 副本 通过 an exact readable lease lookup 而不是 the suspect-运行时 placement cache, so 分配器 quarantine for 新 写入 does 不 block copying the source bytes 该 are being evacuated. Migration placement excludes the draining source owner even 当 a separate writer performs the copy, 和 the source owner releases its old allocations 在……之后 publication. 读取 selection 还 prefers a 本地 readable 副本 在……之前 远程 副本 使用 lower route priority, so 副本-protected 读取 avoid a dead 远程 primary 当 the survivor already has the data locally.</p>
+</section>
+</section>
+<section id="control-plane">
+<h2>控制平面<a class="headerlink" href="#control-plane" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 运行时 包括 a dedicated 控制平面 for route 和 non-route control traffic:</p>
+<ul class="simple">
+<li><p>route 操作</p></li>
+<li><p>分配器 操作</p></li>
+<li><p>驱逐-specific hit reporting 和 route tracking</p></li>
+<li><p>migration task submission 和 status queries</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>tonic RPC 实现</p></li>
+<li><p>batched 操作</p></li>
+<li><p>相关内容</p></li>
+</ul>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">mooncake-store-route</span></code>; 该 客户端 控制平面 remains responsible for 传输 concerns such as protobuf encoding, tonic channels, stream reuse, unary fallback, 和 请求 超时.</p>
+</section>
+<section id="id1">
+<h2>可观测性<a class="headerlink" href="#id1" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="tracing">
+<h3>相关内容<a class="headerlink" href="#tracing" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Tracing can be enabled 从 code or 环境变量. Jaeger profiling exports OTLP spans for the 相同 操作 和 stage boundaries used by 指标, including 请求 APIs, route lookup, 分配, transfer, route publication, 元数据 后端 calls, heartbeat, membership refresh, 和 存储-owner 驱逐. The spans are named by profiling phase rather than raw 实现 hook: API roots use <code class="docutils literal notranslate"><span class="pre">store.*</span></code>相关内容
+<code class="docutils literal notranslate"><span class="pre">control.*</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">data.*</span></code>, 和 后端 calls use
+<code class="docutils literal notranslate"><span class="pre">metadata.*</span></code>. A put/get 请求 therefore appears in Jaeger as one in-进程 waterfall 使用 <code class="docutils literal notranslate"><span class="pre">mooncake.phase</span></code>, <code class="docutils literal notranslate"><span class="pre">mooncake.flow</span></code>, 请求 id, item count, byte count, 副本 count, 和 本地/远程 target-count attributes.</p>
+<p>The in-进程 指标 HTTP 服务器 exposes <code class="docutils literal notranslate"><span class="pre">/tracing</span></code> to turn profiling on or off dynamically 当 a sink is configured. Use <code class="docutils literal notranslate"><span class="pre">endpoint=...</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">file=/tmp/store-rs.trace.jsonl</span></code> for a 本地 JSONL artifact. Set
+<code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_OTLP_SAMPLE_RATIO</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">/tracing?sample_ratio=...</span></code> query 在……之前 enabling export 当 profiling a 高-吞吐量 workload against a 内存-backed Jaeger collector.</p>
+<p>当 本地 JSONL profiling is enabled, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_ITEM_METADATA=1</span></code>
+相关内容 <code class="docutils literal notranslate"><span class="pre">store.api_items.v1</span></code> 记录 for <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code>. 这些 记录 keep per-item namespace, 运行时 id, key hash/prefix, parsed SGLang TP rank 和 <code class="docutils literal notranslate"><span class="pre">k</span></code>/<code class="docutils literal notranslate"><span class="pre">v</span></code> suffix, 对象 大小 or 读取 长度, 和 item status out of Prometheus labels while still making offline per-key put/get counts possible. <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_KEY_MODE</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">hash</span></code>; <code class="docutils literal notranslate"><span class="pre">full</span></code> is 仅 for 本地 debug captures.</p>
+</section>
+<section id="metrics">
+<h3>指标<a class="headerlink" href="#metrics" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 运行时 记录:</p>
+<ul class="simple">
+<li><p>操作 counts</p></li>
+<li><p>input 和 output bytes</p></li>
+<li><p>total 延迟</p></li>
+<li><p>max 延迟</p></li>
+<li><p>histogram percentiles for 请求 APIs 和 internal stages</p></li>
+<li><p>元数据 后端 操作 counts 和 延迟</p></li>
+<li><p>传输 操作 counts 和 bytes</p></li>
+</ul>
+<p>该 指标 HTTP 服务器 还 exposes <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/breakdown</span></code>, a structured diagnostic 快照 for SGLang/HiCache runs. It groups API calls, internal phases, 元数据 后端 work, 传输 volume, 运行时 state, 和 segment usage, 然后 ranks bottleneck candidates by observed total 延迟 和 p99 延迟. The ranking is evidence for 其中 时间 was spent, 不 proof of root cause.</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">ok</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">error</span></code></p></li>
+<li><p>strict 租户 配额 counters for reservation, finalize, abort, 和 reconcile outcomes</p></li>
+</ul>
+</section>
+<section id="http-export">
+<h3>相关内容<a class="headerlink" href="#http-export" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>指标 can be served 通过 an in-进程 HTTP endpoint.</p>
+</section>
+</section>
+<section id="python-compatibility">
+<h2>相关内容<a class="headerlink" href="#python-compatibility" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The Python layer mirrors the 相同 运行时 而不是 wrapping a separate 实现.</p>
+<p>What 此 means 在实际使用中:</p>
+<ul class="simple">
+<li><p>the 相同 route, 分配器, 和 reclaim logic is reused</p></li>
+<li><p>the 相同 传输 路径 is reused</p></li>
+<li><p>the 相同 指标 和 tracing capabilities are 可用</p></li>
+<li><p>the 相同 replication controls are exposed 通过 <code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code></p></li>
+<li><p>the 相同 standalone compatibility 服务器 can serve dummy 客户端</p></li>
+<li><p>the root wheel exposes a Python Store facade 使用 explicit C++ 和 Store-RS 后端</p></li>
+</ul>
+<section id="dummy-and-real-compatibility-paths">
+<h3>Dummy 和 real compatibility 路径<a class="headerlink" href="#dummy-and-real-compatibility-paths" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>real 模式 uses the native <code class="docutils literal notranslate"><span class="pre">StoreClient</span></code> 直接 从 Python</p></li>
+<li><p>dummy 模式 talks to a standalone <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span></code> 进程 和 exchanges shm buffer registrations over a side channel</p></li>
+</ul>
+<p>Both 路径 are covered by 代码仓库 validation scripts.</p>
+<p>The root validation 条目 point is <code class="docutils literal notranslate"><span class="pre">scripts/ci/run_store_rs_smoke.sh</span></code>. It covers the installed Python facade 和 the dummy 和 routed TCP/classic-TE 读取/写入 路径. See the <a class="reference internal" href="../../../deployment/store-rs/testing.html"><span class="std std-doc">validation 指南</span></a>
+for 所需 build inputs 和 direct commands for additional scenarios.</p>
+<p>Manual 路径-specific validators stay 可用 as:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">python/tests/store/rs/clients/real_client_rw.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">python/tests/store/rs/clients/dummy_client_rw.py</span></code></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tenant-quota-consistency.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">租户 配额 一致性 设计</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ssd-prefetch.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">SSD 存在即预取</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#store-api">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-object-operations">Basic 对象 操作</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-operations">Batch 操作</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buffer-oriented-i-o">面向缓冲区的 I/O</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#registered-buffer-path">Registered-buffer 路径</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-buffer-path">Multi-buffer 路径</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-read-acceleration">Python 读取 Acceleration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#daemon-local-hot-cache">Daemon-本地 热 cache</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-parallel-reconstruction">Tensor 并行 reconstruction</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routing">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#embedded-weighted-rendezvous-routing">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-only-routing">元数据-仅 routing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-route-migration-tasks">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#placement-and-replication">Placement 和 Replication</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-first-placement">本地-首先 placement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#routed-remote-placement">Routed 远程 placement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-level-replication-policy">请求-级别 replication policy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#admin-maintenance">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stateless-stale-segment-cleanup">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">可观测性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#allocation-and-segment-management">分配 和 Segment Management</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-allocation">本地 分配</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remote-allocation">远程 分配</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remote-allocator-semantics">远程 分配器 semantics</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-owner-eviction">存储-Owner 驱逐</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-clock-state">本地 CLOCK state</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#background-watermarks">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-hit-reporting">读取-hit reporting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-tracking-after-publish">Route tracking 在……之后 publish</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-owner-cas-reclaim">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-local-eviction-runs">其中 本地 驱逐 runs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#delete-and-reclaim">删除 和 Reclaim</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overwrite-reclaim">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delete-reclaim">删除 reclaim</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graceful-reclaim">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-tenancy">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-membership-and-lifecycle">动态 Membership 和 生命周期</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#client-lifecycle">客户端 生命周期</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handoff-and-upgrade">Handoff 和 upgrade</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#elastic-capacity">Elastic 容量</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-plane">控制平面</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">可观测性</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracing">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-export">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dummy-and-real-compatibility-paths">Dummy 和 real compatibility 路径</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

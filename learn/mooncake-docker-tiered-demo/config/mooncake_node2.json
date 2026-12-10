@@ -1,0 +1,37 @@
+{
+    "mode": "store",
+    "local_hostname": "172.20.0.12",
+    "metadata_server": "http://172.20.0.11:8005/metadata",
+    "metadata_uri": "http://172.20.0.11:8005/metadata",
+    "master_server_address": "172.20.0.11:50051",
+    "protocol": "tcp",
+    "device_name": "",
+    "storage_tiers": {
+        "tier0_gpu": {
+            "enabled": true,
+            "device_ids": [
+                0
+            ],
+            "vram_limit_per_gpu": "10GB"
+        },
+        "tier1_dram": {
+            "enabled": true,
+            "segment_size": "8GB",
+            "shm_path": "/dev/shm/mooncake_pool"
+        },
+        "tier2_disk": {
+            "enabled": true,
+            "mount_path": "/data/mooncake_disk",
+            "capacity_limit": "50GB",
+            "engine": "posix"
+        },
+        "tier3_remote_s3": {
+            "enabled": true,
+            "endpoint_url": "http://172.16.21.3:9000",
+            "access_key": "minio",
+            "secret_key": "minio2022",
+            "bucket_name": "mooncake-kv-archive",
+            "secure": false
+        }
+    }
+}

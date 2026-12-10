@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TENT: Transfer 引擎 下一页 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/tent/overview';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="TENT Metrics System｜TENT 指标系统" href="metrics.html" />
+    <link rel="prev" title="Transfer Engine Benchmarking &amp; Tuning Guide｜传输引擎 基准测试 & 调优 指南" href="../transfer-engine/transfer-engine-bench-tuning.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">TENT：下一代传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">TENT 指标系统</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport-selector.html">TENT 传输选择器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hp-tcp.html">TENT 高性能 TCP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qos.html">TENT 服务质量（QoS）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slice-spraying.html">TENT 切片分发</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deadline-scheduling.html">TENT 截止时间调度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="failover.html">TENT 故障转移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">TENT 测试</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/tent/overview.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/tent/overview.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>TENT：下一代传输引擎</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-design">Core 设计</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-transport-selection">动态 传输 Selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fine-grained-scheduling-with-telemetry">Fine-Grained Scheduling 使用 Telemetry</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-runtime-failure-handling">In-运行时 故障 Handling</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture-overview">架构 概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typical-use-cases">Typical 使用场景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-c-api-reference">TENT C++ API 参考</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-metrics-system">TENT 指标系统</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-transport-selection">TENT 传输 Selection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-high-performance-tcp">TENT 高性能 TCP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-quality-of-service">TENT Quality of 服务</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-slice-spraying">TENT 切片分发</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-deadline-scheduling">TENT 截止时间调度</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-failover">TENT 故障转移</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-testing">TENT 测试</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="tent-transfer-engine-next">
+<h1>TENT：下一代传输引擎<a class="headerlink" href="#tent-transfer-engine-next" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>TENT (Transfer 引擎 下一页) is a 运行时 for point-to-point 数据移动 in heterogeneous AI clusters. It is the successor to the classic Mooncake Transfer 引擎 (TE) 和 旨在 better handle heterogeneous interconnects, 动态 topology, 和 partial 故障.</p>
+<p>相关内容 <strong>move data efficiently 和 reliably 无需 requiring applications to manage 传输-specific details</strong>.</p>
+<section id="background">
+<h2>背景<a class="headerlink" href="#background" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>In early deployments, Mooncake TE assumed 该 a 进程 would bind to a 单个 传输 后端 (例如, RDMA or NVLink) 和 use it for 所有 transfers. 此 model works well in homogeneous environments, 但 it becomes limiting in modern clusters.</p>
+<p>在实际使用中, clusters often combine 多个 interconnects. Even 在……内 a 单个 job, some peers may be connected by NVLink, others by RDMA, 和 some 仅 通过 host 内存. Link quality can 还 change over 时间 due to congestion, hardware resets, or transient 故障.</p>
+<p>Under 这些 conditions, 静态 后端 selection 和 静态 multi-rail striping lead to two problems:</p>
+<ol class="arabic simple">
+<li><p>相关内容</p></li>
+<li><p>Slow or degraded links dominate tail 延迟 和 reduce effective 带宽.</p></li>
+</ol>
+<p>TENT was introduced to 地址 这些 issues by moving 更多 decisions 到 该 运行时.</p>
+</section>
+<section id="core-design">
+<h2>Core 设计<a class="headerlink" href="#core-design" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>TENT is 基于 three 设计 choices.</p>
+<section id="dynamic-transport-selection">
+<h3>动态 传输 Selection<a class="headerlink" href="#dynamic-transport-selection" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Applications using TENT do 不 选择 a 传输 后端 直接. Instead, they submit transfer 请求 该 describe <strong>相关内容</strong>, 不 <strong>相关内容</strong>.</p>
+<p>For 每个 请求, the TENT 运行时 determines 这 传输 后端 和 路径 are 可用 在……之间 the source 和 destination. It selects an execution plan at 运行时 和 can change 此 decision for later 请求 if conditions change.</p>
+<p>If a direct 路径 is 不 可用, TENT 自动 constructs a staged transfer, such as moving data 通过 host 内存. 此 logic is handled entirely inside 该 运行时 和 does 不 require application changes.</p>
+</section>
+<section id="fine-grained-scheduling-with-telemetry">
+<h3>Fine-Grained Scheduling 使用 Telemetry<a class="headerlink" href="#fine-grained-scheduling-with-telemetry" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>当 多个 路径 or rails are 可用, TENT does 不 rely on 静态 striping. 大型 transfers are divided 到 smaller slices, 和 每个 slice is scheduled independently.</p>
+<p>该 运行时 uses 简单 telemetry, such as observed completion 时间 和 队列 depth, to decide 其中 to send 每个 slice. Slower or congested 路径 naturally receive fewer slices, while faster 路径 receive 更多.</p>
+<p>此 approach 允许 TENT to use 多个 rails efficiently while avoiding head-of-line blocking caused by a 单个 slow 路径.</p>
+</section>
+<section id="in-runtime-failure-handling">
+<h3>In-运行时 故障 Handling<a class="headerlink" href="#in-runtime-failure-handling" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Partial 故障 are common in 大型 clusters. 而不是 surfacing 这些 故障 to applications, TENT handles them inside the data 路径.</p>
+<p>If a 路径 becomes slow or unavailable, 该 运行时 temporarily stops scheduling slices on 该 路径 和 continues using other 可用路径. If an entire 后端 becomes unavailable, another 后端 is 已选择 自动.</p>
+<p>Slices are retried 当 necessary, 和 recovered 路径 are added back once they become stable. 从 the application’s perspective, transfers continue to work, possibly 使用 reduced 性能 for a short period.</p>
+</section>
+</section>
+<section id="architecture-overview">
+<h2>架构 概述<a class="headerlink" href="#architecture-overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>At a 高 级别, TENT 由……组成:</p>
+<ul class="simple">
+<li><p>A declarative API for submitting transfer 请求</p></li>
+<li><p>A segment abstraction 该 represents data locations</p></li>
+<li><p>A set of pluggable 传输 后端 (RDMA, NVLink, 共享 内存, etc.)</p></li>
+<li><p>A 运行时 该 performs 路径 selection, scheduling, 和 故障 handling</p></li>
+<li><p>A 低-overhead datapath implemented 使用 工作线程 线程 和 锁-free 队列</p></li>
+</ul>
+<p>传输 后端 are intentionally 小型 和 focused on 数据移动. Scheduling 和 policy decisions are centralized in 该 运行时.</p>
+</section>
+<section id="typical-use-cases">
+<h2>Typical 使用场景<a class="headerlink" href="#typical-use-cases" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>TENT is intended for cases 其中 数据传输 is on the critical 路径, such as:</p>
+<ul class="simple">
+<li><p>KVCache movement in 大型 language model inference</p></li>
+<li><p>Data exchange 在……之间 pipeline stages</p></li>
+<li><p>相关内容</p></li>
+<li><p>Transfers across mixed accelerator 和 内存 配置</p></li>
+</ul>
+</section>
+<section id="summary">
+<h2>总结<a class="headerlink" href="#summary" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>TENT extends the classic Mooncake Transfer 引擎 by moving 传输 selection, scheduling, 和 故障 handling 到 该 运行时. 此 允许 applications to run efficiently on heterogeneous 和 changing hardware 无需 embedding 传输-specific logic.</p>
+<p>该设计 favors predictable behavior 和 operational simplicity over manual tuning 和 静态 配置.</p>
+</section>
+<section id="tent-c-api-reference">
+<h2>TENT C++ API 参考<a class="headerlink" href="#tent-c-api-reference" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><a class="reference internal" href="../../api-reference/cpp/tent.html"><span class="std std-doc">TENT C++ API 参考</span></a></p>
+</section>
+<section id="tent-metrics-system">
+<h2>TENT 指标系统<a class="headerlink" href="#tent-metrics-system" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="metrics.html">TENT 指标系统</a></li>
+</ul>
+</div>
+</section>
+<section id="tent-transport-selection">
+<h2>TENT 传输 Selection<a class="headerlink" href="#tent-transport-selection" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transport-selector.html">TENT 传输选择器</a></li>
+</ul>
+</div>
+</section>
+<section id="tent-high-performance-tcp">
+<h2>TENT 高性能 TCP<a class="headerlink" href="#tent-high-performance-tcp" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="hp-tcp.html">TENT 高性能 TCP</a></li>
+</ul>
+</div>
+</section>
+<section id="tent-quality-of-service">
+<h2>TENT Quality of 服务<a class="headerlink" href="#tent-quality-of-service" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="qos.html">TENT 服务质量（QoS）</a></li>
+</ul>
+</div>
+</section>
+<section id="tent-slice-spraying">
+<h2>TENT 切片分发<a class="headerlink" href="#tent-slice-spraying" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="slice-spraying.html">TENT 切片分发</a></li>
+</ul>
+</div>
+</section>
+<section id="tent-deadline-scheduling">
+<h2>TENT 截止时间调度<a class="headerlink" href="#tent-deadline-scheduling" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="deadline-scheduling.html">TENT 截止时间调度</a></li>
+</ul>
+</div>
+</section>
+<section id="tent-failover">
+<h2>TENT 故障转移<a class="headerlink" href="#tent-failover" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="failover.html">TENT 故障转移</a></li>
+</ul>
+</div>
+</section>
+<section id="tent-testing">
+<h2>TENT 测试<a class="headerlink" href="#tent-testing" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">TENT 测试</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../transfer-engine/transfer-engine-bench-tuning.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">传输引擎 基准测试 & 调优 指南</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="metrics.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">TENT 指标系统</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-design">Core 设计</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-transport-selection">动态 传输 Selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fine-grained-scheduling-with-telemetry">Fine-Grained Scheduling 使用 Telemetry</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-runtime-failure-handling">In-运行时 故障 Handling</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture-overview">架构 概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typical-use-cases">Typical 使用场景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-c-api-reference">TENT C++ API 参考</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-metrics-system">TENT 指标系统</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-transport-selection">TENT 传输 Selection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-high-performance-tcp">TENT 高性能 TCP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-quality-of-service">TENT Quality of 服务</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-slice-spraying">TENT 切片分发</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-deadline-scheduling">TENT 截止时间调度</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-failover">TENT 故障转移</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-testing">TENT 测试</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

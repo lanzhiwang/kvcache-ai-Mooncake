@@ -1,0 +1,1498 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Store-RS Python API &#8212; Mooncake
+Store-RS Python API &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/python/store-rs';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Mooncake Store Python API｜Mooncake Store Python API" href="mooncake-store.html" />
+    <link rel="prev" title="Python｜" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Store-RS Python API<br />
+Store-RS Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mooncake-store.html">Mooncake Store Python API<br />
+Mooncake Store Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dataproto-structured-object-transfer.html">DataProto structured object usage<br />
+DataProto 结构化对象用法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer-engine.html">Transfer Engine Python API<br />
+Transfer Engine Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conductor.html">Conductor Python API<br />
+Conductor Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ep-backend.html">Mooncake EP &amp; Mooncake PG<br />
+Mooncake EP 与 Mooncake PG</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/python/store-rs.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/python/store-rs.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Store-RS Python API<br />
+Store-RS Python API</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-python-layer-provides">What the Python Layer Provides<br />
+What 该 Python Layer 提供</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-modes">Execution Modes<br />
+执行 Modes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-mode">Real mode<br />
+真实模式</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dummy-mode">Dummy mode<br />
+虚拟模式</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-hot-cache">Local Hot Cache<br />
+本地 Hot Cache</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structured-object-store-helper">Structured Object Store Helper<br />
+Structured 对象 Store Helper</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#main-types">Main types<br />
+Main 类型</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#structured-object-write-and-full-read">Structured object write and full read<br />
+Structured 对象 写入 和 full 读取</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#partial-reads">Partial reads<br />
+部分读取</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reusing-caller-owned-destinations">Reusing caller-owned destinations<br />
+复用调用方拥有的目标缓冲区</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generic-bundle-fallback">Generic bundle fallback<br />
+通用捆绑包回退</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-real-mode-example">Basic Real-Mode Example<br />
+基本真实模式示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routed-writes">Routed Writes<br />
+Routed 写入</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-dummy-mode-example">Basic Dummy-Mode Example<br />
+基本虚拟模式示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#host-allocator-and-hugepages">Host Allocator and Hugepages<br />
+主机 Allocator 和 Hugepages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bufferpool">BufferPool</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-operations">Supported Operations<br />
+Supported 操作</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-i-o">Basic I/O<br />
+基本 I/O</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#buffer-oriented-i-o">Buffer-Oriented I/O<br />
+面向缓冲区的 I/O</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cache-soft-fail-semantics">Cache Soft-Fail Semantics<br />
+缓存软失败语义</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-and-capacity">Lifecycle and Capacity<br />
+Lifecycle 和 容量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">Observability</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#replication-policy">Replication Policy<br />
+复制策略</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="store-rs-python-api">
+<h1>Store-RS Python API<br />
+Store-RS Python API<a class="headerlink" href="#store-rs-python-api" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<p>The Python Store facade selects its implementation when mooncake.store is
+first imported. The shared API and default C++ backend are documented in<br />
+该 Python Store facade selects 其 implementation 当 mooncake.store 是
+first imported. 该 shared API 和 default C++ backend 是 documented 在
+<a class="reference internal" href="mooncake-store.html"><span class="std std-doc">Mooncake Store Python API<br />
+Mooncake Store Python API</span></a>. This page describes Store-RS
+runtime and API behavior. See the<br />
+. 本页面介绍了 Store-RS
+运行时 和 API behavior. See 该
+<a class="reference internal" href="../../getting_started/build.html#build-with-store-rs"><span class="std std-ref">Build with Store-RS<br />
+Build 与 Store-RS</span></a> section to build and
+install the unified root wheel.<br />
+section 到 build 和
+install 该 unified 根目录 wheel.</p>
+<section id="what-the-python-layer-provides">
+<h2>What the Python Layer Provides<br />
+What 该 Python Layer 提供<a class="headerlink" href="#what-the-python-layer-provides" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MooncakeDistributedStore</span></code> as the main compatibility API<br />
+作为 该 main compatibility API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MooncakeHostMemAllocator</span></code> for caller-owned registered buffers<br />
+用于 caller-owned registered buffers</p></li>
+<li><p>real and dummy execution modes for Mooncake / HiCache-style integration<br />
+real 和 dummy 执行 modes 用于 Mooncake / HiCache-style integration</p></li>
+<li><p>batch I/O, registered-buffer I/O, and multi-buffer I/O<br />
+batch I/O, registered-buffer I/O, 和 multi-buffer I/O</p></li>
+<li><p>the same storage-owner CLOCK eviction and route-owner CAS reclaim as Rust callers<br />
+该 相同 存储-owner CLOCK eviction 和 route-owner CAS reclaim 作为 Rust callers</p></li>
+<li><p>the same background watermark eviction defaults as Rust callers<br />
+该 相同 后台 watermark eviction defaults 作为 Rust callers</p></li>
+<li><p>route query, lifecycle, and metrics helpers<br />
+route 查询, lifecycle, 和 metrics helpers</p></li>
+</ul>
+</section>
+<section id="execution-modes">
+<h2>Execution Modes<br />
+执行 Modes<a class="headerlink" href="#execution-modes" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The Python compatibility layer supports two execution styles.<br />
+该 Python compatibility layer 支持 two 执行 styles.</p>
+<section id="real-mode">
+<h3>Real mode<br />
+真实模式<a class="headerlink" href="#real-mode" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">setup(...)</span></code> when Python should talk to the native distributed store runtime directly.<br />
+当 Python 应 talk 到 该 native distributed store 运行时 directly.</p>
+<p>For tenant-scoped routing and resource policy, prefer<br />
+用于 tenant-scoped routing 和 resource policy, prefer <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">policy</span> <span class="pre">...</span></code> and durable metadata. Python<br />
+Python<code class="docutils literal notranslate"><span class="pre">setup(...)</span></code> route knobs are kept as compatibility/bootstrap fallbacks.<br />
+route knobs 是 kept 作为 compatibility/bootstrap fallbacks.</p>
+<p>Isolation knobs:<br />
+Isolation knobs：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">keyspace</span></code> isolates metadata-backed routing, policy lookup, and object visibility<br />
+isolates 元数据-backed routing, policy lookup, 和 对象 visibility</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">object_set</span></code> select the default namespace scope applied to Python compatibility read/write operations<br />
+select 该 default namespace scope applied 到 Python compatibility 读取/写入 操作</p></li>
+<li><p>with <code class="docutils literal notranslate"><span class="pre">classic_te</span></code> and Redis-backed transport metadata, the default<br />
+和 Redis-backed 传输 元数据, 该 default <code class="docutils literal notranslate"><span class="pre">tenant</span></code> also scopes upstream transfer-engine Redis keys under<br />
+also scopes upstream 传输-引擎 Redis 键 under <code class="docutils literal notranslate"><span class="pre">mooncake/tenants/&lt;tenant&gt;/...</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> isolates compat-local worker state such as the dispatcher executor and local hot-cache domain<br />
+isolates compat-本地 worker 状态 例如 该 dispatcher executor 和 本地 hot-cache domain</p></li>
+<li><p>when <code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> is omitted, the Python layer derives it from<br />
+是 omitted, 该 Python layer derives it 从 <code class="docutils literal notranslate"><span class="pre">keyspace</span></code> when present; otherwise dummy mode falls back to the legacy<br />
+当 present; 否则 dummy mode falls back 到 该 legacy <code class="docutils literal notranslate"><span class="pre">worker-1</span></code> scope so omitted-scope clients keep matching standalone daemon side-channel aliases<br />
+scope so omitted-scope clients keep 匹配 standalone daemon side-channel aliases</p></li>
+</ul>
+<p>This mode:<br />
+此 mode：</p>
+<ul class="simple">
+<li><p>constructs a Rust<br />
+Rust<code class="docutils literal notranslate"><span class="pre">StoreClient</span></code></p></li>
+<li><p>dispatches compatibility calls directly into the native store object so concurrent Python threads are not serialized behind a single Python worker queue<br />
+dispatches compatibility calls directly 到 该 native store 对象 so concurrent Python 线程 是 不 serialized behind 一个 单个 Python worker 队列</p></li>
+<li><p>registers local memory and participates in route / allocator control plane RPC<br />
+registers 本地 内存 和 participates 在 route / allocator control plane RPC</p></li>
+<li><p>starts a background heartbeat loop after setup so long-lived Python runtimes keep their lease live and repair local metadata after Redis connectivity returns without requiring explicit<br />
+starts 一个 后台 heartbeat loop 之后 setup so long-lived Python runtimes keep 其 lease live 和 repair 本地 元数据 之后 Redis connectivity returns 不使用 requiring explicit <code class="docutils literal notranslate"><span class="pre">heartbeat()</span></code> calls</p></li>
+<li><p>participates in the same hit-report and replica-route tracking RPC used by Rust clients<br />
+participates 在 该 相同 hit-report 和 副本-route tracking RPC used 由 Rust clients</p></li>
+<li><p>supports routed writes, replication policy, segment lifecycle, metrics, and tracing<br />
+支持 routed 写入, replication policy, 段 lifecycle, metrics, 和 tracing</p></li>
+<li><p>is the normal path for Python clients that should behave like store-rs nodes<br />
+是 该 normal path 用于 Python clients 该 应 behave like store-rs 节点</p></li>
+</ul>
+<p>Registered-buffer batch restores are best-effort per item in the Python compatibility layer. If
+the fast batch restore path fails because one route is missing or one storage owner is unavailable,
+the dispatcher retries the missed entries one by one and returns a per-key status: positive byte
+counts for restored entries and negative soft-miss codes for the entries that still failed. A dead
+cache replica therefore does not turn healthy keys in the same HiCache batch into misses.<br />
+Registered-buffer batch restores 是 best-effort per item 在 该 Python compatibility layer. 如果
+该 fast batch restore path fails because 一个 route 是 missing 或 一个 存储 owner 是 unavailable,
+该 dispatcher retries 该 missed entries 一个 由 一个 和 returns 一个 per-键 状态： positive byte
+counts 用于 restored entries 和 negative soft-miss codes 用于 该 entries 该 still failed. 一个 dead
+cache 副本 therefore 不 turn healthy 键 在 该 相同 HiCache batch 到 misses.</p>
+<p>Real-mode <code class="docutils literal notranslate"><span class="pre">batch_put_from(...)</span></code> keeps the caller’s batch together by default so the Rust write path
+can coalesce placement, remote transfer, route publication, and replica tracking. Operators that
+prefer Python-side sharding for a specific workload can set<br />
+keeps 该 caller’s batch together 由 default so 该 Rust 写入 path
+可以 coalesce placement, 远程 传输, route publication, 和 副本 tracking. Operators 该
+prefer Python-side sharding 用于 一个 specific workload 可以 set
+<code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_PY_BATCH_PUT_FROM_FANOUT</span></code> to an explicit positive fanout width.
+Real-mode callers use<br />
+到 一个 explicit positive fanout width.
+Real-mode callers 使用 <code class="docutils literal notranslate"><span class="pre">register_buffer(ptr,</span> <span class="pre">size)</span></code> for registered source buffers,
+matching the upstream Mooncake Python API. CUDA buffers are transferred as
+registered sources and are not read by the CPU; writes therefore require remote
+registered-transfer placement and publish routes without a CPU payload checksum.<br />
+用于 registered 源 buffers,
+matching 该 upstream Mooncake Python API. CUDA buffers 是 transferred 作为
+registered sources 和 是 不 读取 由 该 CPU; 写入 therefore 需要 远程
+registered-传输 placement 和 publish routes 不使用 一个 CPU payload checksum.</p>
+<p><code class="docutils literal notranslate"><span class="pre">setup(...)</span></code> accepts <code class="docutils literal notranslate"><span class="pre">eviction_high_watermark_percent=</span></code> and
+<code class="docutils literal notranslate"><span class="pre">eviction_low_watermark_percent=</span></code> for storage-role runtimes. The same values can come from<br />
+用于 存储-role runtimes. 该 相同 值 可以 come 从
+<code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_EVICTION_HIGH_WATERMARK_PERCENT</span></code> and
+<code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_EVICTION_LOW_WATERMARK_PERCENT</span></code>. They feed the Rust<br />
+Rust<code class="docutils literal notranslate"><span class="pre">LocalMemoryConfig</span></code> directly;
+the high watermark must be in<br />
+directly;
+该 high watermark 必须 是 在 <code class="docutils literal notranslate"><span class="pre">1..=100</span></code>, and the low watermark must be lower than the high
+watermark.<br />
+, 和 该 low watermark 必须 是 lower 比 该 high
+watermark.</p>
+</section>
+<section id="dummy-mode">
+<h3>Dummy mode<br />
+虚拟模式<a class="headerlink" href="#dummy-mode" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">setup_dummy(...)</span></code> when Python should behave like the upstream dummy compatibility client.<br />
+当 Python 应 behave like 该 upstream dummy compatibility 客户端.</p>
+<p><code class="docutils literal notranslate"><span class="pre">setup_dummy(...)</span></code> now also accepts optional keyword-only<br />
+now also accepts 可选 keyword-only <code class="docutils literal notranslate"><span class="pre">keyspace=</span></code> and <code class="docutils literal notranslate"><span class="pre">worker_scope=</span></code> arguments. They do not change the standalone server’s underlying distributed-store namespace by themselves; they control the Python compat worker boundary used by the dummy side channels. In practice:<br />
+arguments. They do 不 change 该 standalone 服务器’s underlying distributed-store namespace 由 themselves; they control 该 Python compat worker boundary used 由 该 dummy side channels. 在 practice：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">keyspace</span></code> remains the metadata/data-plane namespace knob for the real runtime that the standalone daemon was started with<br />
+with</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> isolates dummy compat-local state such as hot-cache SHM, registered-region side channels, and worker-local dispatcher state<br />
+isolates dummy compat-本地 状态 例如 hot-cache SHM, registered-region side channels, 和 worker-本地 dispatcher 状态</p></li>
+<li><p>when <code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> is omitted, the Python layer derives it from<br />
+是 omitted, 该 Python layer derives it 从 <code class="docutils literal notranslate"><span class="pre">keyspace</span></code> when present; otherwise it allocates a unique per-setup worker scope<br />
+当 present; 否则 it allocates 一个 unique per-setup worker scope</p></li>
+<li><p>a daemon started with an explicit<br />
+一个 daemon started 与 一个 explicit <code class="docutils literal notranslate"><span class="pre">keyspace</span></code> or <code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> also exposes a legacy<br />
+also exposes 一个 legacy <code class="docutils literal notranslate"><span class="pre">worker-1</span></code> side-channel alias so omitted-scope dummy buffer clients can still register SHM regions<br />
+side-channel alias so omitted-scope dummy buffer clients 可以 still register SHM regions</p></li>
+<li><p>a daemon started with a wildcard<br />
+一个 daemon started 与 一个 wildcard <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code> such as<br />
+例如 <code class="docutils literal notranslate"><span class="pre">0.0.0.0:16590</span></code> or <code class="docutils literal notranslate"><span class="pre">[::]:16590</span></code> also exposes dummy shm and hot-cache side-channel aliases for its advertised hostname plus loopback forms, so clients may connect through a concrete host address without breaking buffer registration<br />
+also exposes dummy shm 和 hot-cache side-channel aliases 用于 其 advertised 主机名 plus loopback forms, so clients 可能 connect 通过 一个 concrete 主机 地址 不使用 breaking buffer registration</p></li>
+</ul>
+<p>This mode:<br />
+此 mode：</p>
+<ul class="simple">
+<li><p>connects to a standalone<br />
+connects 到 一个 standalone <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span></code> process over gRPC<br />
+进程 over gRPC</p></li>
+<li><p>registers shm regions by passing file descriptors over a Unix socket<br />
+registers shm regions 由 passing 文件 descriptors over 一个 Unix socket</p></li>
+<li><p>only reports dummy<br />
+仅 reports dummy<code class="docutils literal notranslate"><span class="pre">register_buffer(...)</span></code> success after the standalone daemon has installed the shared region in its dispatcher, so callers can issue<br />
+成功 之后 该 standalone daemon 具有 installed 该 shared region 在 其 dispatcher, so callers 可以 issue <code class="docutils literal notranslate"><span class="pre">batch_put_from(...)</span></code> or <code class="docutils literal notranslate"><span class="pre">batch_get_into(...)</span></code> immediately without adding an extra sleep/retry fence<br />
+immediately 不使用 adding 一个 extra sleep/retry fence</p></li>
+<li><p>derives short hashed Unix socket filenames for dummy shm and hot-cache side channels so long worker scopes stay below AF_UNIX path limits<br />
+derives short hashed Unix socket filenames 用于 dummy shm 和 hot-cache side channels so long worker scopes stay below AF_UNIX path limits</p></li>
+<li><p>keeps the Python process out of the distributed control plane<br />
+keeps 该 Python 进程 out 的 该 distributed control plane</p></li>
+<li><p>is the compatibility path used by the HiCache dummy flow<br />
+是 该 compatibility path used 由 该 HiCache dummy flow</p></li>
+</ul>
+<p>Dummy mode is intentionally narrower than real mode. It exists to preserve compatibility for callers that expect the old dummy client / standalone server split.<br />
+Dummy mode 是 intentionally narrower 比 real mode. It exists 到 preserve compatibility 用于 callers 该 expect 该 old dummy 客户端 / standalone 服务器 split.</p>
+<p>The standalone server behind dummy mode still uses the same Rust runtime internally, so route publication, reclaim, eviction, tracing, and metrics stay aligned with the real path.<br />
+该 standalone 服务器 behind dummy mode still 使用 该 相同 Rust 运行时 internally, so route publication, reclaim, eviction, tracing, 和 metrics stay aligned 与 该 real path.</p>
+<p>Compatibility note:<br />
+Compatibility note：</p>
+<ul class="simple">
+<li><p>legacy Python alias names such as<br />
+legacy Python alias names 例如 <code class="docutils literal notranslate"><span class="pre">put_batch(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">get_batch(...)</span></code> remain available<br />
+remain 可用</p></li>
+<li><p>dummy mode also supports high-level<br />
+dummy mode also 支持 high-level <code class="docutils literal notranslate"><span class="pre">batch_put(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">batch_get(...)</span></code> compatibility calls for legacy black-box tests<br />
+compatibility calls 用于 legacy black-box tests</p></li>
+<li><p>registered-buffer and multi-buffer batch APIs are still the preferred throughput path for dummy-mode validation<br />
+registered-buffer 和 multi-buffer batch APIs 是 still 该 preferred throughput path 用于 dummy-mode validation</p></li>
+</ul>
+</section>
+</section>
+<section id="local-hot-cache">
+<h2>Local Hot Cache<br />
+本地 Hot Cache<a class="headerlink" href="#local-hot-cache" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The Python compatibility layer can enable a daemon-local hot read cache for both real-mode clients and standalone dummy daemons.<br />
+该 Python compatibility layer 可以 enable 一个 daemon-本地 hot 读取 cache 用于 both real-mode clients 和 standalone dummy daemons.</p>
+<p>In real mode:<br />
+在 real mode：</p>
+<ul class="simple">
+<li><p>the first remote read populates the local cache<br />
+该 first 远程 读取 populates 该 本地 cache</p></li>
+<li><p>later reads from the same runtime can reuse the cached bytes without another remote transfer<br />
+later reads 从 该 相同 运行时 可以 reuse 该 cached 字节 不使用 another 远程 传输</p></li>
+<li><p>successful writes or deletes issued by that same runtime invalidate the matching local cache entry<br />
+successful 写入 或 deletes issued 由 该 相同 运行时 invalidate 该 matching 本地 cache entry</p></li>
+</ul>
+<p>In dummy mode:<br />
+在 dummy mode：</p>
+<ul class="simple">
+<li><p>start the standalone daemon with<br />
+with<code class="docutils literal notranslate"><span class="pre">MC_STORE_LOCAL_HOT_CACHE_USE_SHM=1</span></code></p></li>
+<li><p>each dummy client maps the daemon hot-cache shm region on connect<br />
+每个 dummy 客户端 maps 该 daemon hot-cache shm region 在 connect</p></li>
+<li><p>a dummy read first asks the daemon for a hot-cache handle and falls back to the regular dummy RPC path on miss<br />
+一个 dummy 读取 first asks 该 daemon 用于 一个 hot-cache handle 和 falls back 到 该 regular dummy RPC path 在 miss</p></li>
+<li><p>dummy clients only share hot-cache SHM hits when they connect through the same worker-scoped dummy server boundary<br />
+dummy clients only share hot-cache SHM hits 当 they connect 通过 该 相同 worker-scoped dummy 服务器 boundary</p></li>
+<li><p>different worker scopes do not reuse each other’s cached bytes, even when they point at the same underlying store client/runtime<br />
+不同 worker scopes do 不 reuse 每个 其他’s cached 字节, even 当 they point 在 该 相同 underlying store 客户端/运行时</p></li>
+</ul>
+<p>Configuration uses the upstream environment variable names:<br />
+配置 使用 该 upstream environment variable names：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_LOCAL_HOT_CACHE_SIZE</span><span class="o">=</span><span class="k">$((</span><span class="m">256</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="k">))</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_LOCAL_HOT_BLOCK_SIZE</span><span class="o">=</span><span class="k">$((</span><span class="m">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="k">))</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_LOCAL_HOT_CACHE_USE_SHM</span><span class="o">=</span><span class="m">1</span><span class="w">   </span><span class="c1"># only needed when dummy clients should share hits</span>
+</pre></div>
+</div>
+<p>Design boundary:<br />
+Design boundary：</p>
+<ul class="simple">
+<li><p>the cache is a local read accelerator only<br />
+该 cache 是 一个 本地 读取 accelerator only</p></li>
+<li><p>it is not written into Redis or etcd<br />
+it 是 不 written 到 Redis 或 etcd</p></li>
+<li><p>it does not change route ownership, replica ownership, or placement policy<br />
+it 不 change route ownership, 副本 ownership, 或 placement policy</p></li>
+<li><p>values larger than the configured block size bypass the cache<br />
+值 larger 比 该 configured block 大小 bypass 该 cache</p></li>
+</ul>
+</section>
+<section id="structured-object-store-helper">
+<h2>Structured Object Store Helper<br />
+Structured 对象 Store Helper<a class="headerlink" href="#structured-object-store-helper" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mooncake.store.rs.structured_object_store</span></code> provides a higher-level helper for one logical object that contains multiple named members.
+It is designed for cases such as rollout / batch transfer where callers want to keep their own object semantics locally while using Mooncake for fast payload movement.<br />
+provides 一个 higher-level helper 用于 一个 logical 对象 该 包含 多个 named members.
+It 是 designed 用于 cases 例如 rollout / batch 传输 其中 callers want 到 keep 其 own 对象 semantics locally while 使用 Mooncake 用于 fast payload movement.</p>
+<p>The helper separates two concepts:<br />
+该 helper separates two concepts：</p>
+<ul class="simple">
+<li><p><strong>structured object path<br />
+structured 对象 path</strong>: named members with metadata-aware materialization;<br />
+： named members 与 元数据-aware materialization;</p></li>
+<li><p><strong>generic bundle path<br />
+generic bundle 路径</strong>: manifest + named payloads when the caller only needs raw grouped objects.<br />
+： manifest + named payloads 当 该 caller only needs raw grouped 对象.</p></li>
+</ul>
+<section id="main-types">
+<h3>Main types<br />
+Main 类型<a class="headerlink" href="#main-types" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store.rs.structured_object_store</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">MooncakeBundleTransfer</span><span class="p">,</span>
+    <span class="n">StructuredMemberSlice</span><span class="p">,</span>
+    <span class="n">StructuredObjectPayload</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MooncakeBundleTransfer</span></code>: public helper facade built on a<br />
+： public helper facade built 在 一个 <code class="docutils literal notranslate"><span class="pre">MooncakeDistributedStore</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StructuredObjectPayload</span></code>: structured object to write. Members are passed in<br />
+： structured 对象 到 写入. Members 是 passed 在 <code class="docutils literal notranslate"><span class="pre">buffers</span></code>, and optional object metadata is passed in<br />
+, 和 可选 对象 元数据 是 passed 在 <code class="docutils literal notranslate"><span class="pre">metadata</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StructuredMemberSlice</span></code>: slice selection for one structured member during reads.<br />
+： slice selection 用于 一个 structured member 期间 reads.</p></li>
+</ul>
+</section>
+<section id="structured-object-write-and-full-read">
+<h3>Structured object write and full read<br />
+Structured 对象 写入 和 full 读取<a class="headerlink" href="#structured-object-write-and-full-read" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">put_structured_object()</span></code> to write one structured object. The default read path is<br />
+到 写入 一个 structured 对象. 该 default 读取 path 是 <code class="docutils literal notranslate"><span class="pre">read_spec(ref)</span></code>, and full-object materialization is just the default case of the partial-read API.<br />
+, 和 full-对象 materialization 是 just 该 default case 的 该 partial-读取 API.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeDistributedStore</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store.rs.structured_object_store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeBundleTransfer</span><span class="p">,</span> <span class="n">StructuredObjectPayload</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">MooncakeDistributedStore</span><span class="p">()</span>
+<span class="n">transfer</span> <span class="o">=</span> <span class="n">MooncakeBundleTransfer</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">key_prefix</span><span class="o">=</span><span class="s2">"demo/structured"</span><span class="p">)</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="n">StructuredObjectPayload</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"step"</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span> <span class="s2">"layout"</span><span class="p">:</span> <span class="s2">"rollout"</span><span class="p">},</span>
+    <span class="n">buffers</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"tokens"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">24</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"mask"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int8</span><span class="p">),</span>
+        <span class="s2">"prompt_ids"</span><span class="p">:</span> <span class="sa">b</span><span class="s2">"sample-ids"</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+
+<span class="n">ref</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">put_structured_object</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">materialize</span><span class="p">(</span><span class="n">transfer</span><span class="o">.</span><span class="n">read_spec</span><span class="p">(</span><span class="n">ref</span><span class="p">))</span>
+
+<span class="n">tokens</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">]</span>
+<span class="n">prompt_ids</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">"prompt_ids"</span><span class="p">]</span>
+<span class="n">metadata</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">metadata</span>
+</pre></div>
+</div>
+</section>
+<section id="partial-reads">
+<h3>Partial reads<br />
+部分读取<a class="headerlink" href="#partial-reads" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Read narrowing happens on top of<br />
+读取 narrowing happens 在 top 的 <code class="docutils literal notranslate"><span class="pre">read_spec(ref)</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">select_members([...])</span></code> keeps only selected members;<br />
+keeps 仅 selected members;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">slice_member(name,</span> <span class="pre">axis=0,</span> <span class="pre">start=...,</span> <span class="pre">end=...)</span></code> slices one ndarray member;<br />
+slices 一个 ndarray member;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">materialize(spec)</span></code> returns newly materialized objects.<br />
+returns newly materialized 对象.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spec</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">transfer</span><span class="o">.</span><span class="n">read_spec</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">select_members</span><span class="p">([</span><span class="s2">"tokens"</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">slice_member</span><span class="p">(</span><span class="s2">"tokens"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">materialize</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+
+<span class="n">selected_tokens</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Current scope:<br />
+当前 scope：</p>
+<ul class="simple">
+<li><p>byte members support full-member reads;<br />
+byte members 支持 full-member reads;</p></li>
+<li><p>ndarray members support full reads and sliced reads;<br />
+ndarray members 支持 full reads 和 sliced reads;</p></li>
+<li><p>full read is the default<br />
+full 读取 是 该 default <code class="docutils literal notranslate"><span class="pre">read_spec(ref)</span></code> case.</p></li>
+</ul>
+</section>
+<section id="reusing-caller-owned-destinations">
+<h3>Reusing caller-owned destinations<br />
+复用调用方拥有的目标缓冲区<a class="headerlink" href="#reusing-caller-owned-destinations" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">materialize_into()</span></code> when the caller already owns the destination ndarray buffers and wants Mooncake to fill them directly.<br />
+当 该 caller already owns 该 destination ndarray buffers 和 wants Mooncake 到 fill them directly.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">destination</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+<span class="n">spec</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">transfer</span><span class="o">.</span><span class="n">read_spec</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">select_members</span><span class="p">([</span><span class="s2">"tokens"</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">slice_member</span><span class="p">(</span><span class="s2">"tokens"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">materialize_into</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="p">{</span><span class="s2">"tokens"</span><span class="p">:</span> <span class="n">destination</span><span class="p">})</span>
+
+<span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">objects</span><span class="p">[</span><span class="s2">"tokens"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">destination</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">materialize_into()</span></code> is only for members whose destination layout is already known to the caller. For byte members or default object reconstruction, use<br />
+是 only 用于 members whose destination layout 是 already known 到 该 caller. 用于 byte members 或 default 对象 reconstruction, 使用 <code class="docutils literal notranslate"><span class="pre">materialize()</span></code>.</p>
+</section>
+<section id="generic-bundle-fallback">
+<h3>Generic bundle fallback<br />
+通用捆绑包回退<a class="headerlink" href="#generic-bundle-fallback" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>If the caller does not need structured member semantics, the same helper also supports raw named bundles:<br />
+如果 该 caller 不 need structured member semantics, 该 相同 helper also 支持 raw named bundles：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">put_bundle(...)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remove_bundle(...)</span></code></p></li>
+</ul>
+<p>Use the bundle path when the object is just a manifest plus named payloads, and use the structured object path when callers want member selection, slicing, and ndarray-aware materialization.<br />
+使用 该 bundle path 当 该 对象 是 just 一个 manifest plus named payloads, 和 使用 该 structured 对象 path 当 callers want member selection, slicing, 和 ndarray-aware materialization.</p>
+</section>
+</section>
+<section id="basic-real-mode-example">
+<h2>Basic Real-Mode Example<br />
+基本真实模式示例<a class="headerlink" href="#basic-real-mode-example" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeDistributedStore</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">MooncakeDistributedStore</span><span class="p">()</span>
+<span class="n">store</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span>
+    <span class="s2">"127.0.0.1"</span><span class="p">,</span>
+    <span class="s2">"P2PHANDSHAKE"</span><span class="p">,</span>                      <span class="c1"># arg2 transport_metadata_url: TE input (default for classic_te)</span>
+    <span class="mi">128</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="s2">"tcp"</span><span class="p">,</span>
+    <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"redis://127.0.0.1:6380/0"</span><span class="p">,</span>          <span class="c1"># arg7 metadata_url: Store-RS metadata backend (required)</span>
+    <span class="n">stable_id</span><span class="o">=</span><span class="s2">"py-store-a"</span><span class="p">,</span>
+    <span class="n">tenant</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span>
+    <span class="n">domain</span><span class="o">=</span><span class="s2">"sglang-chat"</span><span class="p">,</span>
+    <span class="n">object_set</span><span class="o">=</span><span class="s2">"deepseek-r1__2026-04-19-build-44"</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"pool"</span><span class="p">:</span> <span class="s2">"pool-a"</span><span class="p">,</span> <span class="s2">"storage"</span><span class="p">:</span> <span class="s2">"true"</span><span class="p">},</span>
+    <span class="n">transport_backend</span><span class="o">=</span><span class="s2">"classic_te"</span><span class="p">,</span>
+    <span class="n">transport_rpc_port</span><span class="o">=</span><span class="mi">17111</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">store</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"world"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">store</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">"world"</span>
+</pre></div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">domain</span></code> and <code class="docutils literal notranslate"><span class="pre">object_set</span></code> are omitted from<br />
+是 omitted 从 <code class="docutils literal notranslate"><span class="pre">setup(...)</span></code>, the Python wrapper also accepts<br />
+accepts<code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_DOMAIN</span></code> and <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_OBJECT_SET</span></code> as startup fallbacks. The selected default scope is applied consistently to real-mode compatibility reads, writes, route queries, removes, existence checks, size checks, batch operations, registered-buffer operations, and local hot-cache keys.<br />
+作为 startup fallbacks. 该 selected default scope 是 applied consistently 到 real-mode compatibility reads, 写入, route 查询, removes, existence checks, 大小 checks, batch 操作, registered-buffer 操作, 和 本地 hot-cache 键.</p>
+</section>
+<section id="routed-writes">
+<h2>Routed Writes<br />
+Routed 写入<a class="headerlink" href="#routed-writes" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeDistributedStore</span><span class="p">,</span> <span class="n">ReplicateConfig</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">MooncakeDistributedStore</span><span class="p">()</span>
+<span class="n">store</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span>
+    <span class="s2">"127.0.0.1"</span><span class="p">,</span>
+    <span class="s2">"P2PHANDSHAKE"</span><span class="p">,</span>                      <span class="c1"># arg2 transport_metadata_url: TE input (default for classic_te)</span>
+    <span class="mi">128</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="s2">"tcp"</span><span class="p">,</span>
+    <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"redis://127.0.0.1:6380/0"</span><span class="p">,</span>          <span class="c1"># arg7 metadata_url: Store-RS metadata backend</span>
+    <span class="n">stable_id</span><span class="o">=</span><span class="s2">"router-a"</span><span class="p">,</span>
+    <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"pool"</span><span class="p">:</span> <span class="s2">"pool-a"</span><span class="p">,</span> <span class="s2">"storage"</span><span class="p">:</span> <span class="s2">"false"</span><span class="p">},</span>
+    <span class="n">routed_writes</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">replica_count</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">route_topk</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">policy</span> <span class="o">=</span> <span class="n">ReplicateConfig</span><span class="p">(</span>
+    <span class="n">replica_num</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">prefer_local</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">preferred_storage_owners</span><span class="o">=</span><span class="p">[</span><span class="s2">"store-b"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">store</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"payload"</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="basic-dummy-mode-example">
+<h2>Basic Dummy-Mode Example<br />
+基本虚拟模式示例<a class="headerlink" href="#basic-dummy-mode-example" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>Start the standalone compatibility server first:<br />
+Start 该 standalone compatibility 服务器 first：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local-hostname<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--storage-bytes<span class="w"> </span><span class="k">$((</span><span class="m">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="k">))</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scratch-bytes<span class="w"> </span><span class="k">$((</span><span class="m">16</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="k">))</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--stable-id<span class="w"> </span>dummy-server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--client-server-address<span class="w"> </span><span class="m">127</span>.0.0.1:16590
+</pre></div>
+</div>
+<p>Then connect from Python:<br />
+Then connect 从 Python：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeDistributedStore</span><span class="p">,</span> <span class="n">MooncakeHostMemAllocator</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">MooncakeDistributedStore</span><span class="p">()</span>
+<span class="n">store</span><span class="o">.</span><span class="n">setup_dummy</span><span class="p">(</span>
+    <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="s2">"127.0.0.1:16590"</span><span class="p">,</span>
+    <span class="n">keyspace</span><span class="o">=</span><span class="s2">"tenant-a"</span><span class="p">,</span>
+    <span class="n">worker_scope</span><span class="o">=</span><span class="s2">"tenant-a-dummy-worker"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">allocator</span> <span class="o">=</span> <span class="n">MooncakeHostMemAllocator</span><span class="p">()</span>
+<span class="n">ptr</span> <span class="o">=</span> <span class="n">allocator</span><span class="o">.</span><span class="n">alloc</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+<span class="n">store</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span><span class="n">ptr</span><span class="p">,</span> <span class="mi">4096</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">setup_dummy(...)</span></code> only needs<br />
+仅 needs<code class="docutils literal notranslate"><span class="pre">client_server_address</span></code> for the remote endpoint. It does not consume<br />
+用于 该 远程 端点. It 不 consume <code class="docutils literal notranslate"><span class="pre">transport_rpc_port</span></code>, because the standalone server owns the real store runtime and data-plane endpoint on behalf of the dummy client. Use<br />
+Use<code class="docutils literal notranslate"><span class="pre">keyspace</span></code> to align with the intended metadata namespace and<br />
+and<code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> when you need an explicit compat worker boundary for dummy-side cache and shm isolation. When callers omit<br />
+当 您 need 一个 explicit compat worker boundary 用于 dummy-side cache 和 shm isolation. 当 callers omit <code class="docutils literal notranslate"><span class="pre">keyspace</span></code>, the Python wrapper now also falls back to<br />
+, 该 Python wrapper now also falls back 到 <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_KEYSPACE</span></code> before deriving the dummy worker scope, so upstream SGLang dummy mode can share the same scoped side-channel namespace as a<br />
+之前 deriving 该 dummy worker scope, so upstream SGLang dummy mode 可以 share 该 相同 scoped side-channel namespace 作为 一个 <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span> <span class="pre">--keyspace</span> <span class="pre">...</span> <span class="pre">--client-server-address</span> <span class="pre">...</span></code> gateway. A standalone daemon that binds<br />
+gateway. 一个 standalone daemon 该 binds <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code> on a wildcard host also publishes side-channel aliases for its advertised host address,<br />
+在 一个 wildcard 主机 also publishes side-channel aliases 用于 其 advertised 主机 地址, <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>, <code class="docutils literal notranslate"><span class="pre">::1</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">localhost</span></code>, so dummy buffer clients do not need the daemon to bind the exact same host string they dial.<br />
+, so dummy buffer clients do 不 need 该 daemon 到 bind 该 exact 相同 主机 字符串 they dial.</p>
+</section>
+<section id="host-allocator-and-hugepages">
+<h2>Host Allocator and Hugepages<br />
+主机 Allocator 和 Hugepages<a class="headerlink" href="#host-allocator-and-hugepages" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MooncakeHostMemAllocator</span></code> is the Python-side allocator for stable registered buffers.<br />
+是 该 Python-side allocator 用于 stable registered buffers.</p>
+<p>Default behavior:<br />
+Default behavior：</p>
+<ul class="simple">
+<li><p>when the native extension is available, it allocates shm regions with<br />
+with<code class="docutils literal notranslate"><span class="pre">memfd</span></code> and shared<br />
+和 shared <code class="docutils literal notranslate"><span class="pre">mmap</span></code></p></li>
+<li><p>when the native extension is not available, it falls back to Python<br />
+Python<code class="docutils literal notranslate"><span class="pre">mmap</span></code></p></li>
+<li><p>the pure-Python fallback does not support hugepages<br />
+该 pure-Python fallback 不 支持 hugepages</p></li>
+</ul>
+<p>Hugepage options:<br />
+Hugepage options：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">use_hugepage=True</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hugepage_size=&quot;2MB&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">hugepage_size=&quot;1GB&quot;</span></code></p></li>
+</ul>
+<p>Example:<br />
+示例：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeHostMemAllocator</span>
+
+<span class="n">allocator</span> <span class="o">=</span> <span class="n">MooncakeHostMemAllocator</span><span class="p">(</span><span class="n">use_hugepage</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">hugepage_size</span><span class="o">=</span><span class="s2">"2MB"</span><span class="p">)</span>
+<span class="n">ptr</span> <span class="o">=</span> <span class="n">allocator</span><span class="o">.</span><span class="n">alloc</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">)</span>
+<span class="n">allocator</span><span class="o">.</span><span class="n">free</span><span class="p">(</span><span class="n">ptr</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The same hugepage knobs are also accepted by<br />
+该 相同 hugepage knobs 是 also accepted 由 <code class="docutils literal notranslate"><span class="pre">MooncakeDistributedStore.setup(...)</span></code> and the config-dict path. They control the store client’s local storage and scratch allocator.<br />
+和 该 config-dict path. They control 该 store 客户端’s 本地 存储 和 scratch allocator.</p>
+<p>Supported hugepage sizes:<br />
+Supported hugepage sizes：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">2MB</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1GB</span></code></p></li>
+</ul>
+<p>Related environment variables:<br />
+Related environment variables：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_USE_HUGEPAGE</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_HUGEPAGE_SIZE</span></code></p></li>
+</ul>
+<p>If hugepage mode is requested, the host kernel must already have compatible hugepages reserved.<br />
+如果 hugepage mode 是 requested, 该 主机 kernel 必须 already 具有 compatible hugepages reserved.</p>
+</section>
+<section id="bufferpool">
+<h2>BufferPool<a class="headerlink" href="#bufferpool" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">BufferPool</span></code> is the recommended Python helper for temporary buffers used with<br />
+with
+<code class="docutils literal notranslate"><span class="pre">put_from(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">get_into(...)</span></code>, and the batch buffer-oriented APIs. It allocates
+from the store client’s setup-time registered local buffer first, so normal pool
+acquire/release operations do not repeatedly register or unregister RDMA memory.
+Only when the local buffer is exhausted does it fall back to dynamically
+registered overflow memory.<br />
+, 和 该 batch buffer-oriented APIs. It allocates
+从 该 store 客户端’s setup-时间 registered 本地 buffer first, so normal pool
+acquire/release 操作 do 不 repeatedly register 或 unregister RDMA 内存.
+Only 当 该 本地 buffer 是 exhausted does it fall back 到 dynamically
+registered overflow 内存.</p>
+<p>Import paths:<br />
+Import paths：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake</span><span class="w"> </span><span class="kn">import</span> <span class="n">BufferPool</span>
+<span class="c1"># or</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">BufferPool</span>
+<span class="c1"># or</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.buffer_pool</span><span class="w"> </span><span class="kn">import</span> <span class="n">BufferPool</span>
+</pre></div>
+</div>
+<p>Basic usage:<br />
+Basic usage：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">BufferPool</span><span class="p">,</span> <span class="n">MooncakeDistributedStore</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">MooncakeDistributedStore</span><span class="p">()</span>
+<span class="n">store</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span>
+    <span class="s2">"127.0.0.1"</span><span class="p">,</span>
+    <span class="s2">"P2PHANDSHAKE"</span><span class="p">,</span>
+    <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>  <span class="c1"># global segment size</span>
+    <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>  <span class="c1"># local buffer size used by BufferPool</span>
+    <span class="s2">"tcp"</span><span class="p">,</span>
+    <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"redis://127.0.0.1:6379/0"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">pool</span> <span class="o">=</span> <span class="n">BufferPool</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="mi">32</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">)</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"hello mooncake"</span>
+<span class="n">writer</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">acquire</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">buffer</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">)]</span> <span class="o">=</span> <span class="n">payload</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">put_from</span><span class="p">(</span><span class="s2">"example-key"</span><span class="p">,</span> <span class="n">writer</span><span class="o">.</span><span class="n">ptr</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">status</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"put_from failed: </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+
+<span class="n">reader</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">acquire</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">bytes_read</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">get_into</span><span class="p">(</span><span class="s2">"example-key"</span><span class="p">,</span> <span class="n">reader</span><span class="o">.</span><span class="n">ptr</span><span class="p">,</span> <span class="n">reader</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">bytes_read</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"get_into missed or failed"</span><span class="p">)</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">buffer</span><span class="p">[:</span><span class="n">bytes_read</span><span class="p">])</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">reader</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+
+<span class="n">pool</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Context-manager usage releases the lease automatically:<br />
+Context-manager usage releases 该 lease automatically：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">pool</span><span class="o">.</span><span class="n">acquire</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span> <span class="k">as</span> <span class="n">lease</span><span class="p">:</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">get_into</span><span class="p">(</span><span class="s2">"example-key"</span><span class="p">,</span> <span class="n">lease</span><span class="o">.</span><span class="n">ptr</span><span class="p">,</span> <span class="n">lease</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">lease</span><span class="o">.</span><span class="n">buffer</span><span class="p">[:</span><span class="n">n</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Important notes:<br />
+Important notes：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BufferPool</span></code> requires a real store that was set up with nonzero<br />
+需要 一个 real store 该 是 set up 与 nonzero
+<code class="docutils literal notranslate"><span class="pre">local_buffer_size</span></code>; dummy stores and stores without local buffer capacity
+cannot create a pool.<br />
+; dummy stores 和 stores 不使用 本地 buffer 容量
+无法 create 一个 pool.</p></li>
+<li><p>The hot path is local-buffer slice allocation and return. Dynamic<br />
+该 hot path 是 本地-buffer slice allocation 和 return. Dynamic
+<code class="docutils literal notranslate"><span class="pre">register_buffer(...)</span></code> / <code class="docutils literal notranslate"><span class="pre">unregister_buffer(...)</span></code> is only used for overflow
+allocations after the local buffer is exhausted.<br />
+是 only 用于 overflow
+allocations 之后 该 本地 buffer 是 exhausted.</p></li>
+<li><p>A lease exposes<br />
+一个 lease exposes <code class="docutils literal notranslate"><span class="pre">ptr</span></code>, <code class="docutils literal notranslate"><span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">buffer</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">release()</span></code>. Pass<br />
+. Pass<code class="docutils literal notranslate"><span class="pre">ptr</span></code> and the
+actual payload length to<br />
+和 该
+actual payload 长度 到 <code class="docutils literal notranslate"><span class="pre">put_from(...)</span></code>; pass<br />
+; pass<code class="docutils literal notranslate"><span class="pre">ptr</span></code> and destination capacity
+to<br />
+和 destination 容量
+到 <code class="docutils literal notranslate"><span class="pre">get_into(...)</span></code>.</p></li>
+<li><p>Do not call<br />
+Do 不 call <code class="docutils literal notranslate"><span class="pre">release()</span></code> while any<br />
+while any<code class="docutils literal notranslate"><span class="pre">memoryview</span></code> returned by<br />
+returned 由 <code class="docutils literal notranslate"><span class="pre">lease.buffer</span></code> is
+still alive. Drop the view first, or use short-lived slices/copies.<br />
+是
+still alive. Drop 该 view first, 或 使用 short-lived slices/copies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pool.acquire(size,</span> <span class="pre">block=True,</span> <span class="pre">timeout=None)</span></code> waits when the pool reaches its
+configured capacity. Use<br />
+Use
+configured 容量. 使用 <code class="docutils literal notranslate"><span class="pre">block=False</span></code> for immediate failure, or set<br />
+用于 immediate 失败, 或 set <code class="docutils literal notranslate"><span class="pre">timeout</span></code>
+to bound the wait.<br />
+到 bound 该 wait.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_bytes</span></code> limits total active local and overflow leases. When<br />
+When<code class="docutils literal notranslate"><span class="pre">max_bytes=0</span></code>,
+the pool defaults to a capacity derived from the local buffer size.<br />
+,
+该 pool defaults 到 一个 容量 derived 从 该 本地 buffer 大小.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_regions</span></code> can bound the number of simultaneously active leases.<br />
+可以 bound 该 数量 的 simultaneously active leases.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pool.close()</span></code> fails if leases are still active. Release all leases before
+closing the pool.<br />
+fails 如果 leases 是 still active. Release 所有 leases 之前
+closing 该 pool.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RegisteredBufferPool</span></code> is not part of the Store-RS Python API. Use<br />
+Use
+<code class="docutils literal notranslate"><span class="pre">BufferPool</span></code> for pooled temporary buffers, or<br />
+or<code class="docutils literal notranslate"><span class="pre">MooncakeHostMemAllocator</span></code> plus
+explicit<br />
+
+explicit <code class="docutils literal notranslate"><span class="pre">register_buffer(...)</span></code> for caller-owned long-lived memory.<br />
+用于 caller-owned long-lived 内存.</p></li>
+</ul>
+</section>
+<section id="supported-operations">
+<h2>Supported Operations<br />
+Supported 操作<a class="headerlink" href="#supported-operations" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="basic-i-o">
+<h3>Basic I/O<br />
+基本 I/O<a class="headerlink" href="#basic-i-o" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">put</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">remove</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_get</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_remove</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">query_route</span></code>, <code class="docutils literal notranslate"><span class="pre">is_exist</span></code>, <code class="docutils literal notranslate"><span class="pre">get_size</span></code></p></li>
+</ul>
+</section>
+<section id="buffer-oriented-i-o">
+<h3>Buffer-Oriented I/O<br />
+面向缓冲区的 I/O<a class="headerlink" href="#buffer-oriented-i-o" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BufferPool</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">register_buffer</span></code>, <code class="docutils literal notranslate"><span class="pre">unregister_buffer</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">put_from</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_from_multi_buffers</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_get_into_multi_buffers</span></code></p></li>
+<li><p>tensor-parallel <code class="docutils literal notranslate"><span class="pre">_into</span></code> reads can reconstruct full or shard targets directly into registered buffers; full batch reconstruction shares route-query results and issues combined ranged reads when possible<br />
+reads 可以 reconstruct full 或 shard targets directly 到 registered buffers; full batch reconstruction shares route-查询 结果 和 issues combined ranged reads 当 possible</p></li>
+</ul>
+</section>
+</section>
+<section id="cache-soft-fail-semantics">
+<h2>Cache Soft-Fail Semantics<br />
+缓存软失败语义<a class="headerlink" href="#cache-soft-fail-semantics" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The Python compatibility API treats KV cache data-plane failures as best-effort misses or failed cache operations so optional HiCache traffic does not crash an inference process. Strict setup, configuration, metrics, lifecycle, and admin APIs still return normal exceptions.<br />
+该 Python compatibility API treats KV cache 数据-plane failures 作为 best-effort misses 或 failed cache 操作 so 可选 HiCache traffic 不 crash 一个 inference 进程. Strict setup, 配置, metrics, lifecycle, 和 admin APIs still return normal exceptions.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">get(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">batch_get(...)</span></code> return empty byte payloads on soft failures<br />
+return 空 byte payloads 在 soft failures</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_into(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_get_into(...)</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">batch_get_into_multi_buffers(...)</span></code> return copied lengths and use<br />
+return copied lengths 和 使用 <code class="docutils literal notranslate"><span class="pre">-1</span></code> for soft misses<br />
+用于 soft misses</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">put(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">put_from(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_put_from(...)</span></code>, and related buffer write APIs return<br />
+, 和 related buffer 写入 APIs return <code class="docutils literal notranslate"><span class="pre">-1</span></code> or per-item negative statuses on true write failures<br />
+或 per-item negative statuses 在 真 写入 failures</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_from(...)</span></code> reports per-key best-effort statuses; route-CAS conflicts are success, preserving insert-if-absent cache semantics under concurrent writers, and use one exact bounded recheck only when the CAS response omits the already-published active route<br />
+reports per-键 best-effort statuses; route-CAS conflicts 是 成功, preserving insert-如果-absent cache semantics under concurrent writers, 和 使用 一个 exact bounded recheck only 当 该 CAS 响应 omits 该 already-published active route</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_is_exist(...)</span></code> returns <code class="docutils literal notranslate"><span class="pre">1</span></code> for hit,<br />
+用于 hit, <code class="docutils literal notranslate"><span class="pre">0</span></code> for miss, and negative status codes for soft backend failures<br />
+用于 miss, 和 negative 状态 codes 用于 soft backend failures</p></li>
+<li><p>soft-fail downgrade covers transient native exceptions, including metadata and transport errors, at the Python compatibility boundary<br />
+soft-fail downgrade covers transient native exceptions, 包括 元数据 和 传输 错误, 在 该 Python compatibility boundary</p></li>
+</ul>
+<section id="lifecycle-and-capacity">
+<h3>Lifecycle and Capacity<br />
+Lifecycle 和 容量<a class="headerlink" href="#lifecycle-and-capacity" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">activate</span></code>, <code class="docutils literal notranslate"><span class="pre">enter_standby</span></code>, <code class="docutils literal notranslate"><span class="pre">enter_draining</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expand_local_memory</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">drain_segment</span></code>, <code class="docutils literal notranslate"><span class="pre">retire_segment</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">evacuate_owned_replicas</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plan_handoff</span></code></p></li>
+</ul>
+</section>
+<section id="observability">
+<h3>Observability<a class="headerlink" href="#observability" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">init_tracing()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metrics_text()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start_metrics_server()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stop_metrics_server()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metrics_server_address()</span></code></p></li>
+</ul>
+<p>Python real clients also auto-initialize Rust tracing before<br />
+Python real clients also auto-initialize Rust tracing 之前 <code class="docutils literal notranslate"><span class="pre">setup(...)</span></code> when <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE=1</span></code> or <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_FILE</span></code> is set; use<br />
+是 set; 使用 <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_FILTER</span></code> to pass a<br />
+到 pass 一个 <code class="docutils literal notranslate"><span class="pre">tracing_subscriber</span></code> filter.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_FILE=/path/to/real-client.log</span></code> is set, Rust tracing appends to that file instead of writing to the process stdout/stderr stream. This is the recommended way to keep SGLang real-client logs separate from SGLang server logs.<br />
+是 set, Rust tracing appends 到 该 文件 而不是 writing 到 该 进程 stdout/stderr stream. 此 是 该 recommended way 到 keep SGLang real-客户端 logs separate 从 SGLang 服务器 logs.</p>
+<p>For short profiling windows, set<br />
+用于 short profiling windows, set <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_JSONL_FILE=/path/to/store-rs.trace.jsonl</span></code>
+or use the metrics server<br />
+或 使用 该 metrics 服务器 <code class="docutils literal notranslate"><span class="pre">/tracing?enabled=on&amp;file=...</span></code> control endpoint. The
+JSONL sink records one structured span per Store-RS API or phase and can be
+used alongside Jaeger OTLP export. Set<br />
+control 端点. 该
+JSONL sink records 一个 structured span per Store-RS API 或 phase 和 可以 是
+used alongside Jaeger OTLP export. Set <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_ITEM_METADATA=1</span></code> to
+also write<br />
+到
+also 写入 <code class="docutils literal notranslate"><span class="pre">store.api_items.v1</span></code> records for<br />
+or<code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> and
+<code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code>, including per-item namespace, runtime id, hashed key,
+readable key prefix, parsed SGLang TP rank and<br />
+and
+可读 键 prefix, parsed SGLang TP rank 和 <code class="docutils literal notranslate"><span class="pre">k</span></code>/<code class="docutils literal notranslate"><span class="pre">v</span></code> suffix, size/read
+length, and status.<br />
+suffix, 大小/读取
+长度, 和 状态. <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_KEY_MODE=hash</span></code> is the default; use<br />
+是 该 default; 使用
+<code class="docutils literal notranslate"><span class="pre">full</span></code> only for local debug captures.<br />
+only 用于 本地 debug captures.</p>
+<p>The same metrics HTTP server also exposes<br />
+该 相同 metrics HTTP 服务器 also exposes <code class="docutils literal notranslate"><span class="pre">/breakdown</span></code> for SGLang/HiCache
+diagnosis. Use<br />
+Use
+diagnosis. 使用 <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span> <span class="pre">stats</span> <span class="pre">--breakdown</span> <span class="pre">--server</span> <span class="pre">&lt;host:port&gt;</span></code>
+for a readable summary, or add<br />
+用于 一个 可读 summary, 或 add <code class="docutils literal notranslate"><span class="pre">--json</span></code> to keep the machine-readable API,
+phase, metadata, transport, runtime, and segment snapshot. The
+An external validation harness can save that endpoint after a real SGLang run.<br />
+到 keep 该 machine-可读 API,
+phase, 元数据, 传输, 运行时, 和 段 snapshot. 该
+一个 external validation harness 可以 save 该 端点 之后 一个 real SGLang run.</p>
+</section>
+</section>
+<section id="replication-policy">
+<h2>Replication Policy<br />
+复制策略<a class="headerlink" href="#replication-policy" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code> currently supports:<br />
+currently 支持：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">replica_num</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_segment</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_storage_owner</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_storage_owners</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prefer_local</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with_soft_pin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prefer_alloc_in_same_node</span></code></p></li>
+</ul>
+<p>These values map to the Rust<br />
+Rust<code class="docutils literal notranslate"><span class="pre">ReplicationPolicy</span></code> used by<br />
+used 由 <code class="docutils literal notranslate"><span class="pre">StoreClient</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">Python</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="mooncake-store.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">Mooncake Store Python API<br />
+Mooncake Store Python API</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-python-layer-provides">What the Python Layer Provides<br />
+What 该 Python Layer 提供</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-modes">Execution Modes<br />
+执行 Modes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-mode">Real mode<br />
+真实模式</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dummy-mode">Dummy mode<br />
+虚拟模式</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-hot-cache">Local Hot Cache<br />
+本地 Hot Cache</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structured-object-store-helper">Structured Object Store Helper<br />
+Structured 对象 Store Helper</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#main-types">Main types<br />
+Main 类型</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#structured-object-write-and-full-read">Structured object write and full read<br />
+Structured 对象 写入 和 full 读取</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#partial-reads">Partial reads<br />
+部分读取</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reusing-caller-owned-destinations">Reusing caller-owned destinations<br />
+复用调用方拥有的目标缓冲区</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generic-bundle-fallback">Generic bundle fallback<br />
+通用捆绑包回退</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-real-mode-example">Basic Real-Mode Example<br />
+基本真实模式示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routed-writes">Routed Writes<br />
+Routed 写入</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-dummy-mode-example">Basic Dummy-Mode Example<br />
+基本虚拟模式示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#host-allocator-and-hugepages">Host Allocator and Hugepages<br />
+主机 Allocator 和 Hugepages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bufferpool">BufferPool</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-operations">Supported Operations<br />
+Supported 操作</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-i-o">Basic I/O<br />
+基本 I/O</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#buffer-oriented-i-o">Buffer-Oriented I/O<br />
+面向缓冲区的 I/O</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cache-soft-fail-semantics">Cache Soft-Fail Semantics<br />
+缓存软失败语义</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-and-capacity">Lifecycle and Capacity<br />
+Lifecycle 和 容量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">Observability</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#replication-policy">Replication Policy<br />
+复制策略</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

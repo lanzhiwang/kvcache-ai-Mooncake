@@ -1,0 +1,1145 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Troubleshooting &#8212; Mooncake
+故障排除 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'troubleshooting/troubleshooting';</script>
+    <script src="../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../search.html" />
+    <link rel="next" title="Mooncake PG/EP Troubleshooting｜Mooncake PG/EP 故障排除" href="pg-ep-troubleshooting.html" />
+    <link rel="prev" title="Error Code Explanation｜错误代码说明" href="error-code.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span>
+入门指南</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span>
+部署</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span>
+性能</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/sglang/index.html">SGLang Integration Performance
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/vllm/index.html">vLLM Integration Performance
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span>
+设计文档</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../design/architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/transfer-engine/index.html">Transfer Engine
+Transfer Engine
+传输 Engine 传输 Engine</a>
+传输 Engine 传输 Engine</li>
+<li class="toctree-l1"><a class="reference internal" href="../design/tent/overview.html">TENT: Transfer Engine NEXT
+TENT：Transfer Engine NEXT
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</a>
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/mooncake-store.html">Mooncake Store
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/conductor/index.html">Mooncake Conductor
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-reshard/index.html">Mooncake Reshard
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/p2p-store.html">P2P Store
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span>
+API 参考</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/python/index.html">Python
+Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/http/index.html">HTTP
+HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/rust/index.html">Rust
+Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span>
+故障排除</p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="error-code.html">Error Code Explanation
+错误代码说明</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Troubleshooting
+故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排除</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span>
+社区</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态系统 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+
+代码仓库</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/troubleshooting/troubleshooting.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+
+建议编辑</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../_sources/troubleshooting/troubleshooting.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+
+.md</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+
+.pdf</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Troubleshooting
+故障排除</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-configuration-load-failures">TENT Configuration Load Failures
+TENT 配置 Load 失败</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#corrupted-data-or-garbled-output">Corrupted Data or Garbled Output
+Corrupted Data 或 Garbled Output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-and-out-of-band-communication">Metadata and Out-of-Band Communication
+Metadata 和 Out-of-Band Communication</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-configuration-parse-diagnostics">TENT Configuration Parse Diagnostics
+TENT 配置 Parse Diagnostics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-troubleshooting-directions">Recommended Troubleshooting Directions
+推荐的故障排除方向</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-resource-initialization">RDMA Resource Initialization
+RDMA 资源初始化</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Recommended Troubleshooting Directions
+推荐的故障排除方向</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-transfer-period">RDMA Transfer Period
+RDMA 传输 Period</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Recommended Troubleshooting Directions
+推荐的故障排除方向</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tcp-transport">TCP Transport
+TCP 传输</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Recommended Troubleshooting Directions
+推荐的故障排除方向</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intel-xpu-transfers">Intel XPU Transfers
+Intel XPU 传输操作</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-allocator">Memory Allocator
+内存 Allocator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sglang-common-questions">SGLang Common Questions
+SGLang 常见 Questions</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#do-i-need-rdma-to-run-sglang-and-mooncake">Do I need RDMA to run SGLang and Mooncake?
+Do I need RDMA 到 run SGLang 和 Mooncake?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-make-sure-gpudirect-rdma-gdr-is-supported">How to make sure GPUDirect RDMA (GDR) is supported
+How 到 make sure GPUDirect RDMA (GDR) is supported</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="troubleshooting">
+<h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>This document lists common errors that may occur when using Mooncake Store and provides troubleshooting and resolution measures.
+此 document lists 常见 错误 that 可能 occur 当 使用 Mooncake Store 和 提供 troubleshooting 和 resolution measures.</p>
+<blockquote>
+<div><p><strong>CheckList</strong>
+检查清单</p>
+<ul class="simple">
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">connectable_name</span></code> is not the local machine’s LAN/WAN address, such as the loopback address (<code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>/<code class="docutils literal notranslate"><span class="pre">localhost</span></code>) and address of other machines.
+[ ] connectable_name is not the 本地 machine’s LAN/WAN address, such 作为 the loopback address ( 127.0.0.1 / localhost ) 和 address 的 other machines.</p></li>
+<li><p>[ ] Incorrect MTU and GID configurations. Use the environment variables MC_MTU and MC_GID_INDEX.
+[ ] Incorrect MTU 和 GID configurations. 使用 the 环境 variables MC_MTU 和 MC_GID_INDEX.</p></li>
+<li><p>[ ] Incorrect RDMA device name and connection status is not active.
+[ ] Incorrect RDMA 设备 name 和 连接 status is not active.</p></li>
+<li><p>[ ] etcd is not started normally and it is not bind with <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>.
+[ ] etcd is not started normally 和 it is not bind 使用 0.0.0.0 .</p></li>
+</ul>
+</div></blockquote>
+<section id="tent-configuration-load-failures">
+<h2>TENT Configuration Load Failures<a class="headerlink" href="#tent-configuration-load-failures" title="Link to this heading｜链接到此标题">#</a>
+TENT 配置 Load 失败 #</h2>
+<p><code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> accepts inline JSON or a configuration file path. Malformed JSON,
+an unreadable file, or a missing path prevents TENT from starting, including
+when vLLM’s <code class="docutils literal notranslate"><span class="pre">MooncakeConnector</span></code> enables TENT through <code class="docutils literal notranslate"><span class="pre">MC_USE_TENT</span></code>.
+The log reports <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">construct</span> <span class="pre">Transfer</span> <span class="pre">Engine</span> <span class="pre">instance</span></code> with the
+configuration loading error. Check the JSON syntax and ensure the file exists
+and is readable in the worker’s environment before retrying startup.
+MC_TENT_CONF accepts inline JSON 或 a 配置 file path. Malformed JSON, an unreadable file, 或 a missing path prevents TENT 从 starting, including 当 vLLM’s MooncakeConnector enables TENT through MC_USE_TENT . 该 log reports Failed 到 construct 传输 Engine instance 使用 the 配置 loading error. Check the JSON syntax 和 ensure the file exists 和 is readable 在 the 工作线程’s 环境 之前 retrying startup.</p>
+<p>The native <code class="docutils literal notranslate"><span class="pre">TransferEngine(config_path)</span></code> constructor also rejects missing or
+malformed files: <code class="docutils literal notranslate"><span class="pre">available()</span></code> stays false and no RPC server is started. Valid
+environment defaults do not rescue a failed explicit file load.
+该 native TransferEngine(config_path) constructor 还 rejects missing 或 malformed files: 可用() stays false 和 no RPC 服务器 is started. Valid 环境 defaults do not rescue a failed explicit file load.</p>
+</section>
+<section id="corrupted-data-or-garbled-output">
+<h2>Corrupted Data or Garbled Output<a class="headerlink" href="#corrupted-data-or-garbled-output" title="Link to this heading｜链接到此标题">#</a>
+Corrupted Data 或 Garbled Output #</h2>
+<p>Use object-level checksum diagnostics when a full-object Mooncake Store read returns corrupted data or the application produces garbled output that may originate from stored data. Deploy checksum-capable Mooncake Store client, primary master, and standby master binaries from the same version, then set <code class="docutils literal notranslate"><span class="pre">MOONCAKE_STORE_CHECKSUM=1</span></code> before starting every writer and reader client process:
+使用 object-level checksum diagnostics 当 a full-object Mooncake Store 读取 returns corrupted data 或 the application produces garbled output that 可能 originate 从 stored data. Deploy checksum-capable Mooncake Store 客户端, primary master, 和 standby master binaries 从 the same version, 然后 set MOONCAKE_STORE_CHECKSUM=1 之前 starting 每个 writer 和 reader 客户端 process:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_STORE_CHECKSUM</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Reproduce the issue with full-object <code class="docutils literal notranslate"><span class="pre">put</span></code>/<code class="docutils literal notranslate"><span class="pre">upsert</span></code> and <code class="docutils literal notranslate"><span class="pre">get</span></code> operations. The writer computes a CRC-64 checksum over the source object before transfer, and the reader verifies the logical <code class="docutils literal notranslate"><span class="pre">object_size</span></code> bytes returned by <code class="docutils literal notranslate"><span class="pre">get</span></code>. Range reads, including <code class="docutils literal notranslate"><span class="pre">get_into_ranges</span></code>, are not verified.
+Reproduce the issue 使用 full-object put / upsert 和 get operations. 该 writer computes a CRC-64 checksum 跨 the source 对象 之前 传输, 和 the reader verifies the logical object_size bytes returned 通过 get . Range 读取操作, including get_into_ranges , are not verified.</p>
+<p><code class="docutils literal notranslate"><span class="pre">CHECKSUM_MISMATCH</span></code> (-801) proves that the bytes returned by the covered <code class="docutils literal notranslate"><span class="pre">get</span></code> differ from the bytes checksummed before the corresponding write. Treat the read as failed and do not use the destination buffer. It does not identify whether the corruption occurred during transfer, storage, or another covered Store stage.
+CHECKSUM_MISMATCH (-801) proves that the bytes returned 通过 the covered get differ 从 the bytes checksummed 之前 the corresponding write. Treat the 读取 作为 failed 和 do not 使用 the destination buffer. It does not identify whether the corruption occurred 期间 传输, 存储, 或 another covered Store stage.</p>
+<p>An enabled reader skips verification when the object’s metadata has no checksum, such as an object written by a client with the switch disabled or restored from an older snapshot. This case is logged as <code class="docutils literal notranslate"><span class="pre">object_checksum_absent</span></code> at VLOG(1). A successful read without a mismatch therefore does not prove that checksum verification occurred, and a verified Store read does not rule out corruption introduced elsewhere in the application.
+An 已启用 reader skips 验证 当 the 对象’s metadata has no checksum, such 作为 an 对象 written 通过 a 客户端 使用 the switch 已禁用 或 restored 从 an older snapshot. 此 case is logged 作为 object_checksum_absent at VLOG(1). A successful 读取 不使用 a mismatch therefore does not prove that checksum 验证 occurred, 和 a verified Store 读取 does not rule out corruption introduced elsewhere 在 the application.</p>
+<p>Checksum diagnostics add a full data scan to writes and reads, perform device-to-host staging for GPU buffers, and disable the local hot cache. Disable the switch after diagnosis. See the <a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html"><span class="std std-doc">Mooncake Store Deployment and Tuning Guide</span>
+Mooncake Store 部署 和 Tuning 指南</a> for deployment and snapshot compatibility details.</p>
+</section>
+<section id="metadata-and-out-of-band-communication">
+<h2>Metadata and Out-of-Band Communication<a class="headerlink" href="#metadata-and-out-of-band-communication" title="Link to this heading｜链接到此标题">#</a>
+Metadata 和 Out-of-Band Communication #</h2>
+<section id="tent-configuration-parse-diagnostics">
+<h3>TENT Configuration Parse Diagnostics<a class="headerlink" href="#tent-configuration-parse-diagnostics" title="Link to this heading｜链接到此标题">#</a>
+TENT 配置 Parse Diagnostics #</h3>
+<p>JSON parse errors report a parser code and byte position without echoing the
+configuration’s input tokens. Check the original <code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> value or file
+privately at that position. Errors from probing an inline configuration as a
+filename report the filesystem error without printing the configuration.
+Numeric parsing failures also omit the input literal. Review other log fields
+and attachments for sensitive data before sharing them.
+JSON parse 错误 report a parser code 和 byte position 不使用 echoing the 配置’s input tokens. Check the original MC_TENT_CONF 值 或 file privately at that position. 错误 从 probing an inline 配置 作为 a filename report the filesystem 错误 不使用 printing the configuration. Numeric parsing 失败 还 omit the input literal. Review other log fields 和 attachments 用于 sensitive data 之前 sharing them.</p>
+<ol class="arabic simple">
+<li><p>At startup, a <code class="docutils literal notranslate"><span class="pre">TransferMetadata</span></code> object is constructed according to the incoming <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code> parameter. During program execution, this object is used to communicate with the etcd server to maintain internal data required for connection.
+At startup, a TransferMetadata 对象 is constructed according 到 the incoming metadata_server parameter. 期间 program 执行, this 对象 is used 到 communicate 使用 the etcd 服务器 到 maintain internal data 必需 用于 connection.</p></li>
+<li><p>At startup, the current node is registered with the cluster according to the incoming <code class="docutils literal notranslate"><span class="pre">connectable_name</span></code> parameter and <code class="docutils literal notranslate"><span class="pre">rpc_port</span></code> parameter, and the TCP port specified by the <code class="docutils literal notranslate"><span class="pre">rpc_port</span></code> parameter is listened. Before other nodes send the first read/write request to the current node, they will use the above information, resolve DNS, and initiate a connection through socket’s <code class="docutils literal notranslate"><span class="pre">connect()</span></code> method.
+At startup, the 当前 node is registered 使用 the cluster according 到 the incoming connectable_name parameter 和 rpc_port parameter, 和 the TCP port specified 通过 the rpc_port parameter is listened. 之前 other nodes send the 第一 read/write 请求 到 the 当前 node, they 将 使用 the above information, resolve DNS, 和 initiate a 连接 through socket’s connect() method.</p></li>
+</ol>
+<p>Errors in this part usually indicate that the error occurred within the <code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/src/transfer_metadata.cpp</span></code> file.
+错误 在 this part usually indicate that the 错误 occurred within the mooncake-transfer-engine/src/transfer_metadata.cpp file.</p>
+</section>
+<section id="recommended-troubleshooting-directions">
+<h3>Recommended Troubleshooting Directions<a class="headerlink" href="#recommended-troubleshooting-directions" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic">
+<li><p>The incoming <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code> parameter is not a valid and reachable etcd server address (or a group of addresses). In this case, an <code class="docutils literal notranslate"><span class="pre">Error</span> <span class="pre">from</span> <span class="pre">etcd</span> <span class="pre">client</span></code> error will be displayed. It is recommended to investigate from the following aspects:
+该 incoming metadata_server parameter is not a valid 和 reachable etcd 服务器 address (或 a group 的 addresses). 在 this case, an 错误 从 etcd 客户端 错误 将 be displayed. It is recommended 到 investigate 从 the following aspects:</p>
+<ul>
+<li><p>After installing the etcd service, the default listening IP is 127.0.0.1, which other nodes cannot use. Therefore, the actual listening IP should be determined in conjunction with the network environment. In the experimental environment, 0.0.0.0 can be used. For example, the following command line can be used to start the required service:
+之后 installing the etcd service, the 默认 listening IP is 127.0.0.1, which other nodes cannot use. Therefore, the actual listening IP 应 be determined 在 conjunction 使用 the 网络 environment. 在 the experimental 环境, 0.0.0.0 可以 be used. 对于 example, the following command line 可以 be used 到 start the 必需 service:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># This is 10.0.0.1</span>
+etcd<span class="w"> </span>--listen-client-urls<span class="w"> </span>http://0.0.0.0:2379<span class="w">  </span>--advertise-client-urls<span class="w"> </span>http://10.0.0.1:2379
+</pre></div>
+</div>
+<p>You can verify this on other nodes using <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">&lt;metadata_server&gt;</span></code>.
+You 可以 验证 this 在 other nodes 使用 curl &lt;metadata_server&gt; .</p>
+</li>
+<li><p>HTTP proxies need to be disabled before starting the program.
+HTTP proxies need 到 be 已禁用 之前 starting the program.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">unset</span><span class="w"> </span>http_proxy
+<span class="nb">unset</span><span class="w"> </span>https_proxy
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Other nodes cannot establish a socket out-of-band communication with the current node through the incoming <code class="docutils literal notranslate"><span class="pre">connectable_name</span></code> parameter and <code class="docutils literal notranslate"><span class="pre">rpc_port</span></code> parameter to implement connection establishment operations. The types of errors in this case may include:
+Other nodes cannot establish a socket out-of-band communication 使用 the 当前 node through the incoming connectable_name parameter 和 rpc_port parameter 到 implement 连接 establishment operations. 该 types 的 错误 在 this case 可能 include:</p>
+<ul class="simple">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">bind</span> <span class="pre">address</span> <span class="pre">already</span> <span class="pre">in</span> <span class="pre">use</span></code> error is displayed when starting the process, usually because the port number corresponding to the <code class="docutils literal notranslate"><span class="pre">rpc_port</span></code> parameter is occupied. Try using another port number.
+A bind address already 在 使用 错误 is displayed 当 starting the 进程, usually because the port 数量 corresponding 到 the rpc_port parameter is occupied. Try 使用 another port number.</p></li>
+<li><p>Another node displays a <code class="docutils literal notranslate"><span class="pre">connection</span> <span class="pre">refused</span></code> type of error when initiating a Batch Transfer to the current node, which requires a focus on checking the correctness of these two parameters when the current node is created.
+Another node displays a 连接 refused type 的 错误 当 initiating a Batch 传输 到 the 当前 node, which requires a focus 在 checking the 正确性 的 these two parameters 当 the 当前 node is created.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">connectable_name</span></code> must be a non-Loopback IP address of the current node or a valid Hostname (with records in DNS or <code class="docutils literal notranslate"><span class="pre">/etc/hosts</span></code>), and other nodes in the cluster can use <code class="docutils literal notranslate"><span class="pre">connectable_name</span></code> and <code class="docutils literal notranslate"><span class="pre">rpc_port</span></code> parameters to connect to the current node.
+connectable_name 必须 be a non-Loopback IP address 的 the 当前 node 或 a valid Hostname (使用 records 在 DNS 或 /etc/hosts ), 和 other nodes 在 the cluster 可以 使用 connectable_name 和 rpc_port parameters 到 connect 到 the 当前 node.</p></li>
+<li><p>There may be firewall mechanisms in some networks that need to be added to the whitelist in advance.
+There 可能 be firewall mechanisms 在 some networks that need 到 be added 到 the whitelist 在 advance.</p></li>
+</ul>
+</li>
+<li><p>If the correspondence between <code class="docutils literal notranslate"><span class="pre">local_server_name</span></code> and <code class="docutils literal notranslate"><span class="pre">connectable_name</span></code>/<code class="docutils literal notranslate"><span class="pre">rpc_port</span></code> parameters changes and various errors occur, you can try clearing the etcd database and restarting the cluster.
+If the correspondence between local_server_name 和 connectable_name / rpc_port parameters changes 和 various 错误 occur, you 可以 try clearing the etcd database 和 restarting the cluster.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="rdma-resource-initialization">
+<h2>RDMA Resource Initialization<a class="headerlink" href="#rdma-resource-initialization" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p>At startup, all RDMA network cards corresponding to the incoming <code class="docutils literal notranslate"><span class="pre">nic_priority_matrix</span></code> parameter are initialized, including device contexts and other internal objects.
+At startup, all RDMA 网络 cards corresponding 到 the incoming nic_priority_matrix parameter are initialized, including 设备 contexts 和 other internal objects.</p></li>
+<li><p>Before other nodes send the first read/write request to the current node, they will exchange GID, LID, QP Num, etc., through out-of-band communication mechanisms and complete the establishment of RDMA reliable connection paths.
+之前 other nodes send the 第一 read/write 请求 到 the 当前 node, they 将 exchange GID, LID, QP Num, etc., through out-of-band communication mechanisms 和 complete the establishment 的 RDMA reliable 连接 paths.</p></li>
+</ol>
+<p>Errors in this part usually indicate that the error occurred within the <code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/src/transport/rdma_transport/rdma_*.cpp</span></code> files.
+错误 在 this part usually indicate that the 错误 occurred within the mooncake-transfer-engine/src/transport/rdma_transport/rdma_*.cpp files.</p>
+<section id="id1">
+<h3>Recommended Troubleshooting Directions<a class="headerlink" href="#id1" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic">
+<li><p>If the error <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">matched</span> <span class="pre">device</span> <span class="pre">found</span></code> is displayed, check if there are any network card names in the <code class="docutils literal notranslate"><span class="pre">nic_priority_matrix</span></code> parameter that do not exist on the machine. You can use the <code class="docutils literal notranslate"><span class="pre">ibv_devinfo</span></code> command to view the list of installed network cards on the machine.
+If the 错误 No matched 设备 found is displayed, check if there are any 网络 card names 在 the nic_priority_matrix parameter that do not exist 在 the machine. You 可以 使用 the ibv_devinfo command 到 view the list 的 installed 网络 cards 在 the machine.</p></li>
+<li><p>If the error <code class="docutils literal notranslate"><span class="pre">Device</span> <span class="pre">XXX</span> <span class="pre">port</span> <span class="pre">not</span> <span class="pre">active</span></code> is displayed, it indicates that the default RDMA Port of the corresponding device (RDMA device port, to be distinguished from the <code class="docutils literal notranslate"><span class="pre">rpc_port</span></code> TCP port) is not in the ACTIVE state. This is usually due to RDMA cables not being installed properly or the driver not being configured correctly. You can use the <code class="docutils literal notranslate"><span class="pre">MC_IB_PORT</span></code> environment variable to change the default RDMA Port used.
+If the 错误 设备 XXX port not active is displayed, it indicates that the 默认 RDMA Port 的 the corresponding 设备 (RDMA 设备 port, 到 be distinguished 从 the rpc_port TCP port) is not 在 the ACTIVE state. 这是 usually due 到 RDMA cables not being installed properly 或 the driver not being configured correctly. You 可以 使用 the MC_IB_PORT 环境 variable 到 change the 默认 RDMA Port used.</p></li>
+<li><p>If both the error <code class="docutils literal notranslate"><span class="pre">Worker:</span> <span class="pre">Cannot</span> <span class="pre">make</span> <span class="pre">connection</span> <span class="pre">for</span> <span class="pre">endpoint</span></code> and <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">exchange</span> <span class="pre">handshake</span> <span class="pre">description</span></code> are displayed, it indicates that the two parties cannot establish a reliable RDMA connection path. In most cases, it is usually due to incorrect configuration on one side or the inability of both parties to reach each other. First, use tools like <code class="docutils literal notranslate"><span class="pre">ib_send_bw</span></code> to confirm the reachability of the two nodes and pay attention to the output of GID, LID, MTU, and other parameter information. Then, analyze the possible error points based on the error message:
+If 两者 the 错误 Worker: Cannot make 连接 用于 endpoint 和 Failed 到 exchange handshake description are displayed, it indicates that the two parties cannot establish a reliable RDMA 连接 path. 在 most cases, it is usually due 到 incorrect 配置 在 one side 或 the inability 的 两者 parties 到 reach 每个 other. 第一, 使用 tools like ib_send_bw 到 confirm the reachability 的 the two nodes 和 pay attention 到 the output 的 GID, LID, MTU, 和 other parameter information. 然后, analyze the possible 错误 points based 在 the 错误 message:</p>
+<ol class="arabic simple">
+<li><p>After starting, the log output usually includes several lines of log information like <code class="docutils literal notranslate"><span class="pre">RDMA</span> <span class="pre">device:</span> <span class="pre">XXX,</span> <span class="pre">LID:</span> <span class="pre">XXX,</span> <span class="pre">GID:</span> <span class="pre">(X)</span> <span class="pre">XX:XX:XX:...</span></code>. If the displayed GID address is all 0 (the bracket indicates GID Index), you need to choose the correct GID Index according to the network environment and specify it at startup using the <code class="docutils literal notranslate"><span class="pre">MC_GID_INDEX</span></code> environment variable.
+之后 starting, the log output usually 包括 several lines 的 log information like RDMA device: XXX, LID: XXX, GID: (X) XX:XX:XX:... . If the displayed GID address is all 0 (the bracket indicates GID Index), you need 到 choose the correct GID Index according 到 the 网络 环境 和 specify it at startup 使用 the MC_GID_INDEX 环境 variable.</p></li>
+<li><p>If the error <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">modify</span> <span class="pre">QP</span> <span class="pre">to</span> <span class="pre">RTR,</span> <span class="pre">check</span> <span class="pre">mtu,</span> <span class="pre">gid,</span> <span class="pre">peer</span> <span class="pre">lid,</span> <span class="pre">peer</span> <span class="pre">qp</span> <span class="pre">num</span></code> is displayed, first determine which party the error occurred on. If there is no prefix <code class="docutils literal notranslate"><span class="pre">Handshake</span> <span class="pre">request</span> <span class="pre">rejected</span> <span class="pre">by</span> <span class="pre">peer</span> <span class="pre">endpoint:</span> </code>, it indicates that the problem comes from the party displaying the error. According to the error message, you need to check the MTU length configuration (adjust using the <code class="docutils literal notranslate"><span class="pre">MC_MTU</span></code> environment variable), whether your own and the other party’s GID addresses are valid, etc. At the same time, if the two nodes cannot achieve physical connection, it may also be hang/interrupted at this step, please pay attention.
+If the 错误 Failed 到 modify QP 到 RTR, check mtu, gid, peer lid, peer qp num is displayed, 第一 determine which party the 错误 occurred on. If there is no prefix Handshake 请求 rejected 通过 peer endpoint: , it indicates that the problem comes 从 the party displaying the error. According 到 the 错误 message, you need 到 check the MTU length 配置 (adjust 使用 the MC_MTU 环境 variable), whether your own 和 the other party’s GID addresses are valid, etc. At the same 时间, if the two nodes cannot achieve physical 连接, it 可能 还 be hang/interrupted at this step, please pay attention.</p></li>
+</ol>
+</li>
+<li><p>If you encounter an error like <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">register</span> <span class="pre">memory</span> <span class="pre">0x7efb94000000:</span> <span class="pre">Input/output</span> <span class="pre">error</span> <span class="pre">[5]</span></code>, this may indicate that RDMA memory registration has failed. This is usually caused by device limitations where some machines can only register a maximum of 64GB of memory. When the registration exceeds this limit, it will fail.
+If you encounter an 错误 like Failed 到 register 内存 0x7efb94000000: Input/output 错误 [5] , this 可能 indicate that RDMA 内存 registration has failed. 这是 usually caused 通过 设备 limitations 其中 some machines 可以 仅 register a 最大 的 64GB 的 memory. 当 the registration exceeds this limit, it 将 fail.</p>
+<p><strong>Diagnostic Commands:</strong>
+诊断命令：</p>
+<ul>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">ulimit</span> <span class="pre">-a</span></code> to check system limits, particularly the <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">locked</span> <span class="pre">memory</span></code> value
+使用 ulimit -a 到 check 系统 limits, particularly the max locked 内存 值</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">ibv_devinfo</span> <span class="pre">-v</span></code> to check RDMA device capabilities, especially the <code class="docutils literal notranslate"><span class="pre">max_mr_size</span></code> field
+使用 ibv_devinfo -v 到 check RDMA 设备 capabilities, especially the max_mr_size field</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">dmesg</span> <span class="pre">-T</span></code> to view detailed failure logs, which may show messages like:
+使用 dmesg -T 到 view detailed 失败 logs, which 可能 show messages like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">Wed</span> <span class="n">Jul</span> <span class="mi">30</span> <span class="mi">11</span><span class="p">:</span><span class="mi">49</span><span class="p">:</span><span class="mi">18</span> <span class="mi">2025</span><span class="p">]</span> <span class="n">infiniband</span> <span class="n">erdma_0</span><span class="p">:</span> <span class="n">ERROR</span><span class="p">:</span> <span class="n">Out</span> <span class="n">of</span> <span class="n">mr</span> <span class="n">size</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">max</span> <span class="mi">68719476736</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p><strong>Solution:</strong>
+Ensure that the total memory registration does not exceed the device’s upper limit. You may need to reduce the amount of memory being registered or split large memory regions into smaller chunks that fit within the device’s <code class="docutils literal notranslate"><span class="pre">max_mr_size</span></code> limit.
+Solution: Ensure that the 总计 内存 registration does not exceed the 设备’s upper limit. You 可能 need 到 reduce the amount 的 内存 being registered 或 split large 内存 regions 到 smaller chunks that fit within the 设备’s max_mr_size limit.</p>
+</li>
+<li><p>If you encounter <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">register</span> <span class="pre">memory</span> <span class="pre">0x...:</span> <span class="pre">Resource</span> <span class="pre">temporarily</span> <span class="pre">unavailable</span> <span class="pre">[11]</span></code> and kernel logs show <code class="docutils literal notranslate"><span class="pre">CREATE_MKEY</span> <span class="pre">failed,</span> <span class="pre">status</span> <span class="pre">no</span> <span class="pre">resources(0xf)</span></code>, this indicates that the RDMA NIC has exhausted its internal Memory Key (MKEY) resources, even though <code class="docutils literal notranslate"><span class="pre">ulimit</span> <span class="pre">-l</span></code> and <code class="docutils literal notranslate"><span class="pre">vm.max_map_count</span></code> may appear sufficient.
+If you encounter Failed 到 register 内存 0x...: Resource temporarily unavailable [11] 和 kernel logs show CREATE_MKEY failed, status no resources(0xf) , this indicates that the RDMA NIC has exhausted its internal 内存 键 (MKEY) resources, even though ulimit -l 和 vm.max_map_count 可能 appear sufficient.</p>
+<p>This typically happens when:
+此 typically happens when:</p>
+<ul class="simple">
+<li><p>Applications that use RDMA (e.g., SGLang with HiCache + Mooncake) have crashed or been killed multiple times without cleanly releasing RDMA resources.
+Applications that 使用 RDMA (e.g., SGLang 使用 HiCache + Mooncake) have crashed 或 been killed 多个 times 不使用 cleanly releasing RDMA resources.</p></li>
+<li><p>The leaked MKEY entries accumulate in the NIC firmware and are not reclaimed by the kernel, eventually hitting the hardware limit.
+该 leaked MKEY entries accumulate 在 the NIC firmware 和 are not reclaimed 通过 the kernel, eventually hitting the hardware limit.</p></li>
+<li><p>Large memory regions (e.g., NSA indexer buffers at ~4.68 GB each across multiple TP ranks) amplify the problem since each registration consumes more internal NIC resources.
+Large 内存 regions (e.g., NSA indexer buffers at ~4.68 GB 每个 跨多个 TP ranks) amplify the problem since 每个 registration consumes more internal NIC resources.</p></li>
+</ul>
+<p><strong>Diagnostic Commands:</strong>
+诊断命令：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check current RDMA resource usage per device</span>
+rdma<span class="w"> </span>resource<span class="w"> </span>show
+
+<span class="c1"># Check kernel logs for CREATE_MKEY failures</span>
+dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"CREATE_MKEY\|no resources\|mlx5_cmd_out_err"</span>
+<span class="c1"># Example output:</span>
+<span class="c1"># mlx5_core 0000:65:01.0: mlx5_cmd_out_err:829:(pid 3958462): CREATE_MKEY(0x200) op_mod(0x0) failed, status no resources(0xf), syndrome (0x2aac7c), err(-11)</span>
+
+<span class="c1"># Ensure vm.max_map_count is large enough (default 65530 may be too small)</span>
+sysctl<span class="w"> </span>vm.max_map_count
+</pre></div>
+</div>
+<p><strong>Solutions:</strong>
+解决方案：</p>
+<ul>
+<li><p><strong>Reboot the node</strong> to fully reset NIC firmware state and reclaim all leaked MKEY resources. This is the most reliable fix.
+Reboot the node 到 fully reset NIC firmware state 和 reclaim all leaked MKEY resources. 这是 the most reliable fix.</p></li>
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">vm.max_map_count</span></code> if it is at the default value: <code class="docutils literal notranslate"><span class="pre">sysctl</span> <span class="pre">-w</span> <span class="pre">vm.max_map_count=16777216</span></code>
+Increase vm.max_map_count if it is at the 默认 value: sysctl -w vm.max_map_count=16777216</p></li>
+<li><p>Ensure applications shut down cleanly (avoid <code class="docutils literal notranslate"><span class="pre">kill</span> <span class="pre">-9</span></code> when possible) so RDMA resources are properly deregistered.
+Ensure applications shut down cleanly (avoid kill -9 当 possible) so RDMA resources are properly deregistered.</p></li>
+<li><p>If rebooting is not feasible, try unloading and reloading the mlx5 kernel modules (may disrupt other services):
+If rebooting is not feasible, try unloading 和 reloading the mlx5 kernel modules (可能 disrupt other services):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>modprobe<span class="w"> </span>-r<span class="w"> </span>mlx5_ib<span class="w"> </span>mlx5_core<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>modprobe<span class="w"> </span>mlx5_core<span class="w"> </span>mlx5_ib
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>If you encounter errors indicating inability to allocate memory space when requesting large memory regions, this may be due to ulimit restrictions. When the total memory requirement (number of registered RDMA devices × requested space) exceeds the ulimit, the system will display errors about failing to allocate space.
+If you encounter 错误 indicating inability 到 allocate 内存 space 当 requesting large 内存 regions, this 可能 be due 到 ulimit restrictions. 当 the 总计 内存 requirement (数量 的 registered RDMA devices × requested space) exceeds the ulimit, the 系统 将 display 错误 about failing 到 allocate space.</p>
+<p><strong>Diagnostic Commands:</strong>
+诊断命令：</p>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">ulimit</span> <span class="pre">-a</span></code> to check current limits, particularly the <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">locked</span> <span class="pre">memory</span></code> value
+使用 ulimit -a 到 check 当前 limits, particularly the max locked 内存 值</p></li>
+<li><p>Calculate total memory requirement: number of RDMA devices × requested space per device
+Calculate 总计 内存 requirement: 数量 的 RDMA devices × requested space 每 设备</p></li>
+<li><p>Verify if the total requirement exceeds the ulimit
+验证 if the 总计 requirement exceeds the ulimit</p></li>
+</ul>
+<p><strong>Solutions:</strong>
+解决方案：</p>
+<ul>
+<li><p>Switch to a higher privilege level (root) to bypass ulimit restrictions
+Switch 到 a higher privilege level (root) 到 bypass ulimit restrictions</p></li>
+<li><p>Modify ulimit settings: use <code class="docutils literal notranslate"><span class="pre">ulimit</span> <span class="pre">-l</span> <span class="pre">unlimited</span></code> to remove locked memory limits (may require root privileges)
+Modify ulimit settings: 使用 ulimit -l unlimited 到 remove locked 内存 limits (可能 require root privileges)</p></li>
+<li><p>Start multiple store instances with smaller memory allocations that stay within ulimit constraints
+Start 多个 store instances 使用 smaller 内存 分配操作 that stay within ulimit constraints</p></li>
+<li><p>Add permanent ulimit configuration in <code class="docutils literal notranslate"><span class="pre">/etc/security/limits.conf</span></code>:
+Add permanent ulimit 配置 在 /etc/security/limits.conf :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">*</span>    <span class="n">soft</span>    <span class="n">memlock</span>    <span class="n">unlimited</span>
+<span class="o">*</span>    <span class="n">hard</span>    <span class="n">memlock</span>    <span class="n">unlimited</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>If the error <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">create</span> <span class="pre">QP:</span> <span class="pre">Cannot</span> <span class="pre">allocate</span> <span class="pre">memory</span></code> is displayed, it is typically caused by too many QP have been created, reaching the driver limit. You can use <code class="docutils literal notranslate"><span class="pre">rdma</span> <span class="pre">resource</span></code> to trace how many QP is created. Possible ways to resolve this issue:
+If the 错误 Failed 到 create QP: Cannot allocate 内存 is displayed, it is typically caused 通过 too many QP have been created, reaching the driver limit. You 可以 使用 rdma resource 到 trace how many QP is created. Possible ways 到 resolve this issue:</p>
+<ul class="simple">
+<li><p>Update Mooncake to version v0.3.5 or later
+Update Mooncake 到 version v0.3.5 或 later</p></li>
+<li><p>Set the environment variable <code class="docutils literal notranslate"><span class="pre">MC_ENABLE_DEST_DEVICE_AFFINITY=1</span></code> before starting the application
+Set the 环境 variable MC_ENABLE_DEST_DEVICE_AFFINITY=1 之前 starting the application</p></li>
+<li><p>If the leak persists under sustained peer failures (many <code class="docutils literal notranslate"><span class="pre">endpoint</span> <span class="pre">evicted</span></code> log lines accompanying the QP growth), update to a version that includes the fix for <a class="reference external" href="https://github.com/kvcache-ai/Mooncake/issues/1845">issue #1845</a>. Prior to that fix, the endpoint store’s <code class="docutils literal notranslate"><span class="pre">waiting_list_</span></code> only drained when new endpoints were inserted, so evictions under failure load accumulated QPs until the driver limit was hit. The fix adds a periodic reclaim tick to <code class="docutils literal notranslate"><span class="pre">monitorWorker</span></code>.
+If the leak persists under sustained peer 失败 (many endpoint evicted log lines accompanying the QP growth), update 到 a version that 包括 the fix 用于 issue #1845 . Prior 到 that fix, the endpoint store’s waiting_list_ 仅 drained 当 new endpoints were inserted, so evictions under 失败 load accumulated QPs until the driver limit was hit. 该 fix adds a periodic reclaim tick 到 monitorWorker .</p></li>
+</ul>
+</li>
+<li><p>If you encounter <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">register</span> <span class="pre">memory</span> <span class="pre">0x...:</span> <span class="pre">Bad</span> <span class="pre">address</span> <span class="pre">[14]</span></code> when registering <strong>GPU</strong> memory (for example a vLLM or SGLang KV cache), usually followed by <code class="docutils literal notranslate"><span class="pre">Memory</span> <span class="pre">region</span> <span class="pre">not</span> <span class="pre">registered</span> <span class="pre">by</span> <span class="pre">any</span> <span class="pre">active</span> <span class="pre">device(s)</span></code> and <code class="docutils literal notranslate"><span class="pre">AddressNotRegistered</span></code> on every transfer, Mooncake is registering GPU memory with the legacy <code class="docutils literal notranslate"><span class="pre">ibv_reg_mr</span></code> path, which needs the <code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code> kernel module. This is the default while <code class="docutils literal notranslate"><span class="pre">WITH_NVIDIA_PEERMEM</span></code> is unset.
+If you encounter Failed 到 register 内存 0x...: Bad address [14] 当 registering GPU 内存 (用于 example a vLLM 或 SGLang KV 缓存), usually followed 通过 内存 region not registered 通过 any active 设备(s) 和 AddressNotRegistered 在 每个 传输, Mooncake is registering GPU 内存 使用 the legacy ibv_reg_mr path, which needs the nvidia-peermem kernel module. 这是 the 默认 while WITH_NVIDIA_PEERMEM is unset.</p>
+<p><strong>Diagnostic Commands:</strong>
+诊断命令：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Is nvidia-peermem loaded? (no output: it is not)</span>
+lsmod<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>nvidia_peermem
+
+<span class="c1"># Open kernel modules? DMA-BUF needs them (and Linux &gt;= 5.12)</span>
+cat<span class="w"> </span>/proc/driver/nvidia/version<span class="w">    </span><span class="c1"># "Open Kernel Module" in the first line</span>
+</pre></div>
+</div>
+<p><strong>Solutions:</strong>
+解决方案：</p>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">WITH_NVIDIA_PEERMEM=0</span></code> before starting Mooncake to register GPU memory through DMA-BUF (<code class="docutils literal notranslate"><span class="pre">cuMemGetHandleForAddressRange</span></code> + <code class="docutils literal notranslate"><span class="pre">ibv_reg_dmabuf_mr</span></code>), which does not need <code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code>. This also works on MIG GPU instances.
+Set WITH_NVIDIA_PEERMEM=0 之前 starting Mooncake 到 register GPU 内存 through DMA-BUF ( cuMemGetHandleForAddressRange + ibv_reg_dmabuf_mr ), which does not need nvidia-peermem . 此 还 works 在 MIG GPU instances.</p></li>
+<li><p>Or install and load <code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code> (it requires MLNX_OFED or DOCA-OFED) and keep the legacy path.
+或 install 和 load nvidia-peermem (it requires MLNX_OFED 或 DOCA-OFED) 和 keep the legacy path.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="rdma-transfer-period">
+<h2>RDMA Transfer Period<a class="headerlink" href="#rdma-transfer-period" title="Link to this heading｜链接到此标题">#</a>
+RDMA 传输 Period #</h2>
+<section id="id2">
+<h3>Recommended Troubleshooting Directions<a class="headerlink" href="#id2" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>If the network state is unstable, some requests may not be delivered, displaying errors like <code class="docutils literal notranslate"><span class="pre">Worker:</span> <span class="pre">Process</span> <span class="pre">failed</span> <span class="pre">for</span> <span class="pre">slice</span></code>. Transfer Engine can avoid problems by reselecting paths, etc. In some complex cases, if a large number of such errors are output continuously, it is recommended to search for the cause of the problem according to the string prompt of the last field.
+If the 网络 state is unstable, some 请求 可能 not be delivered, displaying 错误 like Worker: 进程 failed 用于 slice . 传输 Engine 可以 avoid problems 通过 reselecting paths, etc. 在 some complex cases, if a large 数量 的 such 错误 are output continuously, it is recommended 到 search 用于 the cause 的 the problem according 到 the string prompt 的 the 最后 field.</p>
+<p>Note: In most cases, the errors output, except for the first occurrence, are <code class="docutils literal notranslate"><span class="pre">work</span> <span class="pre">request</span> <span class="pre">flushed</span> <span class="pre">error</span></code>. This is because when the first error occurs, the RDMA driver sets the connection to an unavailable state, so tasks in the submission queue are blocked from execution and subsequent errors are reported. Therefore, it is recommended to locate the first occurrence of the error and check it.
+Note: 在 most cases, the 错误 output, except 用于 the 第一 occurrence, are work 请求 flushed 错误 . 这是 because 当 the 第一 错误 occurs, the RDMA driver sets the 连接 到 an unavailable state, so tasks 在 the submission queue are blocked 从 执行 和 subsequent 错误 are reported. Therefore, it is recommended 到 locate the 第一 occurrence 的 the 错误 和 check it.</p>
+<p>In addition, if the error <code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">get</span> <span class="pre">description</span> <span class="pre">of</span> <span class="pre">XXX</span></code> is displayed, it indicates that the Segment name input by the user when calling the <code class="docutils literal notranslate"><span class="pre">openSegment</span></code> interface cannot be found in the etcd database. For memory read/write scenarios, the Segment name needs to strictly match the <code class="docutils literal notranslate"><span class="pre">local_hostname</span></code> field filled in by the other node during initialization.
+在 addition, if the 错误 Failed 到 get description 的 XXX is displayed, it indicates that the 段 name input 通过 the user 当 calling the openSegment interface cannot be found 在 the etcd database. 对于 内存 read/write scenarios, the 段 name needs 到 strictly match the local_hostname field filled 在 通过 the other node 期间 initialization.</p>
+</section>
+</section>
+<section id="tcp-transport">
+<h2>TCP Transport<a class="headerlink" href="#tcp-transport" title="Link to this heading｜链接到此标题">#</a>
+TCP 传输 #</h2>
+<section id="id3">
+<h3>Recommended Troubleshooting Directions<a class="headerlink" href="#id3" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic">
+<li><p>If sustained, high-concurrency TCP traffic (for example, PD-disaggregated KV transfers over the TCP transport) fails with <code class="docutils literal notranslate"><span class="pre">connect:</span> <span class="pre">Cannot</span> <span class="pre">assign</span> <span class="pre">requested</span> <span class="pre">address</span></code>, the initiator side has exhausted its ephemeral port range. Each transfer opens a fresh short-lived socket, and ports held in <code class="docutils literal notranslate"><span class="pre">TIME_WAIT</span></code> accumulate faster than the kernel can reclaim them.
+If sustained, high-concurrency TCP traffic (用于 example, PD-disaggregated KV 传输操作 跨 the TCP 传输) fails 使用 connect: Cannot assign requested address , the 发起端 side has exhausted its ephemeral port range. 每个 传输 opens a fresh short-lived socket, 和 ports held 在 TIME_WAIT accumulate faster than the kernel 可以 reclaim them.</p>
+<p><strong>Diagnostic Commands:</strong>
+诊断命令：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Confirm large numbers of TIME_WAIT sockets to the peer</span>
+ss<span class="w"> </span>-tan<span class="w"> </span>state<span class="w"> </span>time-wait<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+
+<span class="c1"># Check the local ephemeral port range</span>
+sysctl<span class="w"> </span>net.ipv4.ip_local_port_range
+</pre></div>
+</div>
+<p><strong>Solutions:</strong>
+解决方案：</p>
+<ul>
+<li><p>Keep the TCP connection pool enabled so that long-lived sockets are reused across transfers instead of being opened per transfer. The pool is on by default in current builds; if it was explicitly disabled, re-enable it by removing the opt-out:
+Keep the TCP 连接 pool 已启用 so that long-lived sockets are reused across 传输操作 instead 的 being opened 每 transfer. 该 pool is 在 通过 默认 在 当前 builds; if it was explicitly 已禁用, re-enable it 通过 removing the opt-out:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">unset</span><span class="w"> </span>MC_TCP_ENABLE_CONNECTION_POOL<span class="w">   </span><span class="c1"># or stop setting it to 0</span>
+</pre></div>
+</div>
+<p>On older builds where the pool is still opt-in, enable it with <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">MC_TCP_ENABLE_CONNECTION_POOL=1</span></code>.
+在 older builds 其中 the pool is still opt-in, 启用 it 使用 export MC_TCP_ENABLE_CONNECTION_POOL=1 .</p>
+</li>
+<li><p>Widen the ephemeral port range if the workload genuinely needs many distinct connections:
+Widen the ephemeral port range if the 工作负载 genuinely needs many distinct connections:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_local_port_range<span class="o">=</span><span class="s2">"1024 65535"</span>
+</pre></div>
+</div>
+</li>
+<li><p>As a last resort, enable <code class="docutils literal notranslate"><span class="pre">TIME_WAIT</span></code> reuse on the initiator. <code class="docutils literal notranslate"><span class="pre">tcp_tw_reuse</span></code> only affects outbound connections and requires TCP timestamps to be enabled on both sides:
+作为 a 最后 resort, 启用 TIME_WAIT reuse 在 the initiator. tcp_tw_reuse 仅 affects outbound connections 和 requires TCP timestamps 到 be 已启用 在 两者 sides:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.tcp_tw_reuse<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>The TCP connection pool is enabled by default (<code class="docutils literal notranslate"><span class="pre">MC_TCP_ENABLE_CONNECTION_POOL=0</span></code> opts out). The current lane-based implementation has none of the failure modes the old dynamic pool had here before; its actual operational caveats are:
+该 TCP 连接 pool is 已启用 通过 默认 ( MC_TCP_ENABLE_CONNECTION_POOL=0 opts out). 该 当前 lane-based implementation has none 的 the 失败 modes the old dynamic pool had here 之前; its actual operational caveats are:</p>
+<ul>
+<li><p><strong>Lane sockets are kept open for the life of the process.</strong> There is no idle reaping, so a long-lived initiator holds up to <code class="docutils literal notranslate"><span class="pre">MC_TCP_LANES_PER_PEER</span></code> (default 4) sockets per peer. That is bounded per peer, but the total grows with the number of distinct peers the process talks to.
+Lane sockets are kept open 用于 the life 的 the process. There is no idle reaping, so a long-lived 发起端 holds up 到 MC_TCP_LANES_PER_PEER (默认 4) sockets 每 peer. That is bounded 每 peer, but the 总计 grows 使用 the 数量 的 distinct peers the 进程 talks to.</p>
+<p><strong>Diagnostic Commands:</strong>
+诊断命令：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Watch open socket count from the process</span>
+ls<span class="w"> </span>/proc/<span class="nv">$PID</span>/fd<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+ss<span class="w"> </span>-tan<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'$1=="ESTAB"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</pre></div>
+</div>
+</li>
+<li><p><strong>Reused sockets are not probed before a transfer.</strong> A connection that a middlebox silently dropped while idle surfaces as a stall on the next transfer (TCP retransmission timeout) rather than a fast reconnect. Same-datacenter peers are unaffected in practice; if your initiators reach peers across a NAT or firewall with aggressive idle expiry, keep the pool opted out or shorten the idle gap below the middlebox timeout.
+Reused sockets are not probed 之前 a transfer. A 连接 that a middlebox silently dropped while idle surfaces 作为 a stall 在 the next 传输 (TCP retransmission timeout) rather than a fast reconnect. Same-datacenter peers are unaffected 在 practice; if your initiators reach peers across a NAT 或 firewall 使用 aggressive idle expiry, keep the pool opted out 或 shorten the idle gap below the middlebox timeout.</p></li>
+<li><p>A connection whose protocol stream went dirty is closed instead of reused, and a failed lane is retried on a cooldown, so a restarted peer costs at most the transfer that was in flight.
+A 连接 whose protocol stream went dirty is closed instead 的 reused, 和 a failed lane is retried 在 a cooldown, so a restarted peer costs at most the 传输 that was 在 flight.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="intel-xpu-transfers">
+<h2>Intel XPU Transfers<a class="headerlink" href="#intel-xpu-transfers" title="Link to this heading｜链接到此标题">#</a>
+Intel XPU 传输操作 #</h2>
+<ul class="simple">
+<li><p><strong>No Intel GPU is visible:</strong> In the same shell or container as the client,
+run <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">/opt/intel/oneapi/setvars.sh</span></code>, then check that <code class="docutils literal notranslate"><span class="pre">sycl-ls</span></code> lists a
+Level Zero GPU. An OpenCL CPU device alone does not provide GPU support.
+No Intel GPU is visible: 在 the same shell 或 container 作为 the 客户端, run source /opt/intel/oneapi/setvars.sh , 然后 check that sycl-ls lists a Level Zero GPU. An OpenCL CPU 设备 alone does not 提供 GPU support.</p></li>
+<li><p><strong>XPU buffers are not handled:</strong> Use an <a class="reference internal" href="../getting_started/build.html#build-with-intel-xpu"><span class="std std-ref">XPU-enabled build</span></a>; the default wheels do not include XPU support. Set
+<code class="docutils literal notranslate"><span class="pre">MC_USE_TENT=1</span></code> before constructing the engine or store.
+XPU buffers are not handled: 使用 an XPU-enabled build ; the 默认 wheels do not 包括 XPU support. Set MC_USE_TENT=1 之前 constructing the engine 或 store.</p></li>
+<li><p><strong>Choosing a protocol:</strong> <code class="docutils literal notranslate"><span class="pre">xpu</span></code> is a local transport (host staging and
+same-node XPU copies), not a network protocol. Pass <code class="docutils literal notranslate"><span class="pre">tcp</span></code> or <code class="docutils literal notranslate"><span class="pre">rdma</span></code> to Store
+setup; see <a class="reference internal" href="../getting_started/supported-protocols.html#intel-xpu-transport"><span class="std std-ref">Intel XPU Transport</span>
+Intel XPU 传输</a>.</p></li>
+<li><p><strong>Same-node transfers still use the network:</strong> Check that both processes
+are in the same PID namespace, that the copying device has peer access to
+the device holding the buffer, and that <code class="docutils literal notranslate"><span class="pre">/proc/sys/kernel/yama/ptrace_scope</span></code>
+is 0 or 1 (<code class="docutils literal notranslate"><span class="pre">CAP_SYS_PTRACE</span></code> covers scope 2 only; scope 3 always falls back).
+Also check that <code class="docutils literal notranslate"><span class="pre">transports/xpu/disable_ipc</span></code> is not <code class="docutils literal notranslate"><span class="pre">true</span></code>, and that any
+selector policy with a <code class="docutils literal notranslate"><span class="pre">transports</span></code> list includes <code class="docutils literal notranslate"><span class="pre">&quot;xpu&quot;</span></code> ahead of <code class="docutils literal notranslate"><span class="pre">&quot;rdma&quot;</span></code>.
+Same-node 传输操作 still 使用 the network: Check that 两者 processes are 在 the same PID namespace, that the copying 设备 has peer access 到 the 设备 holding the buffer, 和 that /proc/sys/kernel/yama/ptrace_scope is 0 或 1 ( CAP_SYS_PTRACE covers scope 2 仅; scope 3 always falls back). 还 check that transports/xpu/disable_ipc is not true , 和 that any selector policy 使用 a transports list 包括 "xpu" ahead 的 "rdma" .</p></li>
+</ul>
+</section>
+<section id="memory-allocator">
+<h2>Memory Allocator<a class="headerlink" href="#memory-allocator" title="Link to this heading｜链接到此标题">#</a>
+内存 Allocator #</h2>
+<p>Mooncake Store’s mmap arena is opt-in for mmap buffer allocations. Setting <code class="docutils literal notranslate"><span class="pre">MC_MMAP_ARENA_POOL_SIZE</span></code> explicitly enables it and pre-allocates a hugepage-backed pool; if it is enabled via gflag instead, the default pool size is <code class="docutils literal notranslate"><span class="pre">8gb</span></code>. If the arena cannot allocate hugepages, it falls back to regular pages automatically.
+Mooncake Store’s mmap arena is opt-in 用于 mmap buffer allocations. Setting MC_MMAP_ARENA_POOL_SIZE explicitly enables it 和 pre-allocates a hugepage-backed pool; if it is 已启用 通过 gflag instead, the 默认 pool 大小 is 8gb . If the arena cannot allocate hugepages, it falls back 到 regular pages automatically.</p>
+<p>If you encounter memory allocation issues related to the arena:
+If you encounter 内存 分配 问题 related 到 the arena:</p>
+<ul class="simple">
+<li><p><strong>HugeTLB pool is too small for the launch:</strong> Run <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">scripts/check_hicache_hugepage_requirements.py</span> <span class="pre">...</span></code> from a source checkout, or <code class="docutils literal notranslate"><span class="pre">mooncake-hicache-sizing</span> <span class="pre">...</span></code> inside the Docker image, using your <code class="docutils literal notranslate"><span class="pre">--hicache-size</span></code>, <code class="docutils literal notranslate"><span class="pre">MOONCAKE_GLOBAL_SEGMENT_SIZE</span></code>, and <code class="docutils literal notranslate"><span class="pre">MC_MMAP_ARENA_POOL_SIZE</span></code> values. If it reports <code class="docutils literal notranslate"><span class="pre">insufficient_for_baseline</span></code>, increase <code class="docutils literal notranslate"><span class="pre">vm.nr_hugepages</span></code>, reduce <code class="docutils literal notranslate"><span class="pre">--hicache-size</span></code>, or shrink <code class="docutils literal notranslate"><span class="pre">MOONCAKE_GLOBAL_SEGMENT_SIZE</span></code>.
+HugeTLB pool is too small 用于 the launch: Run python3 scripts/check_hicache_hugepage_requirements.py ... 从 a source checkout, 或 mooncake-hicache-sizing ... inside the Docker image, 使用 your --hicache-size , MOONCAKE_GLOBAL_SEGMENT_SIZE , 和 MC_MMAP_ARENA_POOL_SIZE values. If it reports insufficient_for_baseline , increase vm.nr_hugepages , reduce --hicache-size , 或 shrink MOONCAKE_GLOBAL_SEGMENT_SIZE .</p></li>
+<li><p><strong>Arena pool too large for available hugepages:</strong> Reduce the pool size with <code class="docutils literal notranslate"><span class="pre">MC_MMAP_ARENA_POOL_SIZE=&quot;8gb&quot;</span></code> to fit within your hugepage budget, or leave <code class="docutils literal notranslate"><span class="pre">MC_MMAP_ARENA_POOL_SIZE</span></code> unset to stay on the baseline direct-<code class="docutils literal notranslate"><span class="pre">mmap()</span></code> path.
+Arena pool too large 用于 可用 hugepages: Reduce the pool 大小 使用 MC_MMAP_ARENA_POOL_SIZE="8gb" 到 fit within your hugepage budget, 或 leave MC_MMAP_ARENA_POOL_SIZE unset 到 stay 在 the baseline direct- mmap() path.</p></li>
+<li><p><strong>Arena only partially fits:</strong> If the helper reports <code class="docutils literal notranslate"><span class="pre">baseline_fits_arena_may_fallback</span></code>, the baseline should start but some arena allocations may spill onto regular pages. Either increase <code class="docutils literal notranslate"><span class="pre">vm.nr_hugepages</span></code> or reduce <code class="docutils literal notranslate"><span class="pre">MC_MMAP_ARENA_POOL_SIZE</span></code>.
+Arena 仅 partially fits: If the helper reports baseline_fits_arena_may_fallback , the baseline 应 start but some arena 分配操作 可能 spill onto regular pages. Either increase vm.nr_hugepages 或 reduce MC_MMAP_ARENA_POOL_SIZE .</p></li>
+<li><p><strong>Need to disable the arena entirely:</strong> Set <code class="docutils literal notranslate"><span class="pre">MC_DISABLE_MMAP_ARENA=1</span></code> (also accepts <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">yes</span></code>, or <code class="docutils literal notranslate"><span class="pre">on</span></code>) before the first Mooncake mmap-buffer allocation to fall back to per-call <code class="docutils literal notranslate"><span class="pre">mmap()</span></code>.
+Need 到 禁用 the arena entirely: Set MC_DISABLE_MMAP_ARENA=1 (还 accepts true , yes , 或 在 ) 之前 the 第一 Mooncake mmap-buffer 分配 到 fall back 到 per-call mmap() .</p></li>
+<li><p><strong>Arena init failed once and the process stayed on the baseline path:</strong> Arena initialization is lazy and one-shot per process. After a failed first attempt, Mooncake keeps using direct <code class="docutils literal notranslate"><span class="pre">mmap()</span></code> until the process restarts. Fix the env / hugepage budget, then restart the process before retrying.
+Arena init failed once 和 the 进程 stayed 在 the baseline path: Arena initialization is lazy 和 one-shot 每 process. 之后 a failed 第一 attempt, Mooncake keeps 使用 direct mmap() until the 进程 restarts. Fix the env / hugepage budget, 然后 restart the 进程 之前 retrying.</p></li>
+<li><p><strong>Arena OOM during serving:</strong> The arena logs a warning and falls back to direct <code class="docutils literal notranslate"><span class="pre">mmap()</span></code> for that allocation. If this happens frequently, increase <code class="docutils literal notranslate"><span class="pre">MC_MMAP_ARENA_POOL_SIZE</span></code>.
+Arena OOM 期间 serving: 该 arena logs a warning 和 falls back 到 direct mmap() 用于 that allocation. If this happens frequently, increase MC_MMAP_ARENA_POOL_SIZE .</p></li>
+<li><p><strong>Direct hugepage mmap fails immediately:</strong> Verify the host really has hugepages reserved with <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-E</span> <span class="pre">'HugePages_Total|HugePages_Free|Hugepagesize'</span> <span class="pre">/proc/meminfo</span></code>. When <code class="docutils literal notranslate"><span class="pre">MC_STORE_USE_HUGEPAGE=1</span></code> is set, direct <code class="docutils literal notranslate"><span class="pre">mmap()</span></code> allocations depend on the OS HugeTLB pool.
+Direct hugepage mmap fails immediately: 验证 the 主机 really has hugepages reserved 使用 grep -E 'HugePages_Total|HugePages_Free|Hugepagesize' /proc/meminfo . 当 MC_STORE_USE_HUGEPAGE=1 is set, direct mmap() 分配操作 depend 在 the OS HugeTLB pool.</p></li>
+</ul>
+<p>To provision <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">MiB</span></code> hugepages on Linux:
+到 provision 2 MiB hugepages 在 Linux:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </span>vm.nr_hugepages<span class="o">=</span><span class="m">49152</span>
+grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'HugePages_Total|HugePages_Free|Hugepagesize'</span><span class="w"> </span>/proc/meminfo
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'vm.nr_hugepages=49152\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/sysctl.d/90-mooncake-hugepages.conf
+sudo<span class="w"> </span>sysctl<span class="w"> </span>--system
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">49152</span></code> pages equals <code class="docutils literal notranslate"><span class="pre">96</span> <span class="pre">GiB</span></code>; for <code class="docutils literal notranslate"><span class="pre">512</span> <span class="pre">GiB</span></code> use <code class="docutils literal notranslate"><span class="pre">262144</span></code> pages.
+49152 pages equals 96 GiB ; 用于 512 GiB 使用 262144 pages.</p>
+</section>
+<section id="sglang-common-questions">
+<h2>SGLang Common Questions<a class="headerlink" href="#sglang-common-questions" title="Link to this heading｜链接到此标题">#</a>
+SGLang 常见 Questions #</h2>
+<section id="do-i-need-rdma-to-run-sglang-and-mooncake">
+<h3>Do I need RDMA to run SGLang and Mooncake?<a class="headerlink" href="#do-i-need-rdma-to-run-sglang-and-mooncake" title="Link to this heading｜链接到此标题">#</a>
+Do I need RDMA 到 run SGLang 和 Mooncake? #</h3>
+<p>When using Mooncake for KV cache transfer in SGLang PD disaggregation deployments, GPUDirect RDMA (GDR) is required.
+当 使用 Mooncake 用于 KV 缓存 传输 在 SGLang PD disaggregation deployments, GPUDirect RDMA (GDR) is required.</p>
+<p>When using Mooncake as a KV cache storage backend in SGLang HiCache, RDMA is recommended for better performance.
+However, if RDMA NICs are not available, the TCP protocol is also supported.
+当 使用 Mooncake 作为 a KV 缓存 存储 后端 在 SGLang HiCache, RDMA is recommended 用于 better performance. However, if RDMA NICs are not 可用, the TCP protocol is 还 supported.</p>
+</section>
+<section id="how-to-make-sure-gpudirect-rdma-gdr-is-supported">
+<h3>How to make sure GPUDirect RDMA (GDR) is supported<a class="headerlink" href="#how-to-make-sure-gpudirect-rdma-gdr-is-supported" title="Link to this heading｜链接到此标题">#</a>
+How 到 make sure GPUDirect RDMA (GDR) is supported #</h3>
+<ol class="arabic simple">
+<li><p>Verify the presence of an RDMA-capable NIC (e.g., Mellanox, ERDMA) and drivers.
+验证 the presence 的 an RDMA-capable NIC (e.g., Mellanox, ERDMA) 和 drivers.</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ibv_devices</span>
+<span class="n">lspci</span> <span class="o">|</span> <span class="n">grep</span> <span class="n">rdma</span>
+<span class="n">lsmod</span> <span class="o">|</span> <span class="n">grep</span> <span class="o">-</span><span class="n">E</span> <span class="s1">'ib_core|mlx4_core|mlx5_core|nvidia_peer_mem'</span>
+</pre></div>
+</div>
+<p>If no RDMA devices appear: (1) Confirm physical NIC presence via lspci
+(2) Install vendor-specific drivers (e.g., Mellanox MLNX_OFED)
+If no RDMA devices appear: (1) Confirm physical NIC presence 通过 lspci (2) Install vendor-specific drivers (e.g., Mellanox MLNX_OFED)</p>
+<ol class="arabic simple" start="2">
+<li><p>check GDR driver is ready. With the legacy <code class="docutils literal notranslate"><span class="pre">ibv_reg_mr</span></code> path (the default while <code class="docutils literal notranslate"><span class="pre">WITH_NVIDIA_PEERMEM</span></code> is unset), the peer_memory module (part of MLNX_OFED) should be installed. Without it, set <code class="docutils literal notranslate"><span class="pre">WITH_NVIDIA_PEERMEM=0</span></code> to use the DMA-BUF path instead, which needs the NVIDIA open kernel modules and Linux 5.12 or later (see item 8 under RDMA Resource Initialization)
+check GDR driver is ready. 使用 the legacy ibv_reg_mr path (the 默认 while WITH_NVIDIA_PEERMEM is unset), the peer_memory module (part 的 MLNX_OFED) 应 be installed. 不使用 it, set WITH_NVIDIA_PEERMEM=0 到 使用 the DMA-BUF path instead, which needs the NVIDIA open kernel modules 和 Linux 5.12 或 later (see item 8 under RDMA Resource Initialization)</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check peer_memory module (from MLNX_OFED)</span>
+<span class="n">lsmod</span> <span class="o">|</span> <span class="n">grep</span> <span class="n">peer_mem</span>
+
+<span class="c1"># Verify NVIDIA peer memory module</span>
+<span class="n">lsmod</span> <span class="o">|</span> <span class="n">grep</span> <span class="n">nvidia_peer_mem</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>If you use container to run SGLang, please make sure RDMA and GDR driver are installed in the container and run container in privileged mode. Requirements: (1) privileged mode must be enabled. (2) RDMA devices/NVIDIA devices mounted into container
+If you 使用 container 到 run SGLang, please make sure RDMA 和 GDR driver are installed 在 the container 和 run container 在 privileged mode. Requirements: (1) privileged mode 必须 be enabled. (2) RDMA devices/NVIDIA devices mounted 到 container</p></li>
+<li><p>Check the connectivity
+Benchmark end-to-end performance using ib_write_bw.
+Check the connectivity 基准测试 end-to-end 性能 使用 ib_write_bw.</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">apt</span> <span class="n">install</span> <span class="n">perftest</span>
+<span class="c1"># server side</span>
+<span class="n">ib_write_bw</span> <span class="o">-</span><span class="n">d</span> <span class="p">[</span><span class="n">rdma_device</span><span class="p">]</span> <span class="o">-</span><span class="n">R</span> <span class="o">-</span><span class="n">x</span> <span class="n">gdr</span>
+<span class="c1"># client side</span>
+<span class="n">ib_write_bw</span> <span class="o">-</span><span class="n">d</span> <span class="p">[</span><span class="n">rdma_device</span><span class="p">]</span> <span class="o">-</span><span class="n">R</span> <span class="o">-</span><span class="n">x</span> <span class="n">gdr</span> <span class="p">[</span><span class="n">server_ip</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Expected Output:
+Successful bidirectional transfer with “BW peak” reported
+Errors with -x gdr indicate GDR setup failures
+Expected Output: Successful bidirectional 传输 使用 “BW peak” reported 错误 使用 -x gdr indicate GDR setup 失败</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="error-code.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">Error Code Explanation
+错误代码说明</p>
+      </div>
+
+previous 错误 Code Explanation</a>
+    <a class="right-next"
+       href="pg-ep-troubleshooting.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-configuration-load-failures">TENT Configuration Load Failures
+TENT 配置 Load 失败</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#corrupted-data-or-garbled-output">Corrupted Data or Garbled Output
+Corrupted Data 或 Garbled Output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-and-out-of-band-communication">Metadata and Out-of-Band Communication
+Metadata 和 Out-of-Band Communication</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-configuration-parse-diagnostics">TENT Configuration Parse Diagnostics
+TENT 配置 Parse Diagnostics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-troubleshooting-directions">Recommended Troubleshooting Directions
+推荐的故障排除方向</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-resource-initialization">RDMA Resource Initialization
+RDMA 资源初始化</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Recommended Troubleshooting Directions
+推荐的故障排除方向</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-transfer-period">RDMA Transfer Period
+RDMA 传输 Period</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Recommended Troubleshooting Directions
+推荐的故障排除方向</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tcp-transport">TCP Transport
+TCP 传输</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Recommended Troubleshooting Directions
+推荐的故障排除方向</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intel-xpu-transfers">Intel XPU Transfers
+Intel XPU 传输操作</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-allocator">Memory Allocator
+内存 Allocator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sglang-common-questions">SGLang Common Questions
+SGLang 常见 Questions</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#do-i-need-rdma-to-run-sglang-and-mooncake">Do I need RDMA to run SGLang and Mooncake?
+Do I need RDMA 到 run SGLang 和 Mooncake?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-make-sure-gpudirect-rdma-gdr-is-supported">How to make sure GPUDirect RDMA (GDR) is supported
+How 到 make sure GPUDirect RDMA (GDR) is supported</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+
+Mooncake 团队</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+
+© 版权所有 2026，Mooncake 团队。</p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

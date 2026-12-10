@@ -1,0 +1,1087 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake Store Rust API &#8212; Mooncake
+Mooncake Store Rust API &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/rust/mooncake-store';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Transfer Engine Rust API｜Transfer Engine Rust API" href="transfer-engine.html" />
+    <link rel="prev" title="Rust Guide｜Rust 指南" href="store-rs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../http/index.html">HTTP</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Rust</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="store-rs.html">Rust Guide<br />
+Rust 指南</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Mooncake Store Rust API<br />
+Mooncake Store Rust API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer-engine.html">Transfer Engine Rust API<br />
+Transfer Engine Rust API</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/rust/mooncake-store.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/rust/mooncake-store.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake Store Rust API<br />
+Mooncake Store Rust API</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-runtime-prerequisites">Build &amp; runtime prerequisites<br />
+Build &amp; 运行时 prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start-copy-paste">Quick start (copy-paste)<br />
+快速开始（复制粘贴）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API reference<br />
+API 参考</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mooncakestore"><code class="docutils literal notranslate"><span class="pre">MooncakeStore</span></code></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#new-result-mooncakestore-storeerror"><code class="docutils literal notranslate"><span class="pre">new()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;MooncakeStore,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-result-storeerror"><code class="docutils literal notranslate"><span class="pre">setup(...)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#health-check-result-storeerror"><code class="docutils literal notranslate"><span class="pre">health_check()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#put-key-value-config-result-storeerror"><code class="docutils literal notranslate"><span class="pre">put(key,</span> <span class="pre">value,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-key-result-vec-u8-storeerror"><code class="docutils literal notranslate"><span class="pre">get(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;u8&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-get-into-key-buffer-size-result-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">get_into(key,</span> <span class="pre">buffer,</span> <span class="pre">size)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#is-exist-key-result-bool-storeerror"><code class="docutils literal notranslate"><span class="pre">is_exist(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;bool,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-size-key-result-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">get_size(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-hostname-result-string-storeerror"><code class="docutils literal notranslate"><span class="pre">get_hostname()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;String,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-key-force-result-storeerror"><code class="docutils literal notranslate"><span class="pre">remove(key,</span> <span class="pre">force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-by-regex-pattern-force-result-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">remove_by_regex(pattern,</span> <span class="pre">force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-all-force-result-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">remove_all(force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-copy-apis-advanced">Zero-copy APIs (advanced)<br />
+零拷贝 API（高级）</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-register-buffer-buffer-size-result-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">register_buffer(buffer,</span> <span class="pre">size)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-unregister-buffer-buffer-result-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">unregister_buffer(buffer)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-put-from-key-buffer-size-config-result-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">put_from(key,</span> <span class="pre">buffer,</span> <span class="pre">size,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-apis">Batch APIs<br />
+批量 API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-batch-put-from-keys-buffers-sizes-config-result-vec-i32-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_put_from(keys,</span> <span class="pre">buffers,</span> <span class="pre">sizes,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i32&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-batch-get-into-keys-buffers-sizes-result-vec-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_get_into(keys,</span> <span class="pre">buffers,</span> <span class="pre">sizes)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i64&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-batch-put-from-multi-buffers-keys-buffers-config-result-vec-i32-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_put_from_multi_buffers(keys,</span> <span class="pre">buffers,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i32&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-batch-get-into-multi-buffers-keys-buffers-prefer-alloc-in-same-node-result-vec-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_get_into_multi_buffers(keys,</span> <span class="pre">buffers,</span> <span class="pre">prefer_alloc_in_same_node)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i64&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-is-exist-keys-result-vec-bool-storeerror"><code class="docutils literal notranslate"><span class="pre">batch_is_exist(keys)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;bool&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#replicateconfig"><code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storeerror"><code class="docutils literal notranslate"><span class="pre">StoreError</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#safety-thread-safety">Safety &amp; thread-safety<br />
+Safety &amp; 线程-safety</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-store-rust-api">
+<h1>Mooncake Store Rust API<br />
+Mooncake Store Rust API<a class="headerlink" href="#mooncake-store-rust-api" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<p>This page documents the Rust crate<br />
+此 page documents 该 Rust crate <code class="docutils literal notranslate"><span class="pre">mooncake_store</span></code> (located at<br />
+(located 在 <code class="docutils literal notranslate"><span class="pre">mooncake-store/rust</span></code>).
+It is a<br />
+).
+It 是 一个 <strong>safe wrapper<br />
+安全封装</strong> around the Mooncake Store C API (<br />
+around 该 Mooncake Store C API (<code class="docutils literal notranslate"><span class="pre">store_c.h</span></code>).</p>
+<p>For deployment and service prerequisites, also see:<br />
+用于 deployment 和 服务 prerequisites, also see：</p>
+<ul class="simple">
+<li><p>Mooncake Store deployment guide:<br />
+Mooncake Store deployment guide： <code class="docutils literal notranslate"><span class="pre">deployment/mooncake-store-deployment-guide</span></code></p></li>
+<li><p>Error code reference:<br />
+错误 code reference： <code class="docutils literal notranslate"><span class="pre">troubleshooting/error-code</span></code></p></li>
+</ul>
+<section id="build-runtime-prerequisites">
+<h2>Build &amp; runtime prerequisites<br />
+Build &amp; 运行时 prerequisites<a class="headerlink" href="#build-runtime-prerequisites" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The Rust crate links against the C++ Mooncake build outputs.<br />
+该 Rust crate links against 该 C++ Mooncake build outputs.</p>
+<ul class="simple">
+<li><p><strong>Build</strong>:</p>
+<ul>
+<li><p>Build Mooncake with Store + Rust enabled via CMake:<br />
+Build Mooncake 与 Store + Rust 已启用 via CMake： <code class="docutils literal notranslate"><span class="pre">-DWITH_STORE=ON</span> <span class="pre">-DWITH_STORE_RUST=ON</span></code></p></li>
+<li><p>Or build with Cargo after exporting the CMake build directory / include paths (see<br />
+或 build 与 Cargo 之后 exporting 该 CMake build 目录 / 包括 paths (see <code class="docutils literal notranslate"><span class="pre">mooncake-store/rust/README.md</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Runtime</strong>:</p>
+<ul>
+<li><p>Dynamic linker must find Mooncake shared libraries (typically via<br />
+a<code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> pointing at the CMake build outputs).<br />
+pointing 在 该 CMake build outputs).</p></li>
+<li><p>The store client requires:<br />
+该 store 客户端 需要：</p>
+<ul>
+<li><p>a <strong>metadata server<br />
+元数据 服务器</strong> (HTTP metadata or etcd, depending on your deployment)<br />
+(HTTP 元数据 或 etcd, depending 在 您的 deployment)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_master</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="quick-start-copy-paste">
+<h2>Quick start (copy-paste)<br />
+快速开始（复制粘贴）<a class="headerlink" href="#quick-start-copy-paste" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">mooncake_store</span><span class="p">::</span><span class="n">MooncakeStore</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="n">mooncake_store</span><span class="p">::</span><span class="n">StoreError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">store</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MooncakeStore</span><span class="p">::</span><span class="n">new</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">store</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"127.0.0.1"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"http://127.0.0.1:8080/metadata"</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">512</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="c1">// global_segment_size</span>
+<span class="w">        </span><span class="mi">128</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="c1">// local_buffer_size</span>
+<span class="w">        </span><span class="s">"tcp"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">""</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"127.0.0.1:50051"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">store</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="s">"hello"</span><span class="p">,</span><span class="w"> </span><span class="s">b"world"</span><span class="p">,</span><span class="w"> </span><span class="nb">None</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"hello"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="s">b"world"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">store</span><span class="p">.</span><span class="n">remove</span><span class="p">(</span><span class="s">"hello"</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="api-reference">
+<h2>API reference<br />
+API 参考<a class="headerlink" href="#api-reference" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="mooncakestore">
+<h3><code class="docutils literal notranslate"><span class="pre">MooncakeStore</span></code><a class="headerlink" href="#mooncakestore" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="new-result-mooncakestore-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">new()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;MooncakeStore,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#new-result-mooncakestore-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Allocate a new store handle (uninitialised). You must call<br />
+all<code class="docutils literal notranslate"><span class="pre">setup()</span></code> before any data operations.<br />
+之前 any 数据 操作.</p>
+</section>
+<section id="setup-result-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">setup(...)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#setup-result-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Initialise the store client and establish connections.<br />
+Initialise 该 store 客户端 和 establish connections.</p>
+<p>Parameters:<br />
+参数：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">local_hostname</span></code>: IP/hostname for this node.<br />
+： IP/主机名 用于 此 节点.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata_server</span></code>: metadata URI, for example:<br />
+： 元数据 URI, 例如：</p>
+<ul>
+<li><p>HTTP: <code class="docutils literal notranslate"><span class="pre">&quot;http://127.0.0.1:8080/metadata&quot;</span></code></p></li>
+<li><p>etcd: <code class="docutils literal notranslate"><span class="pre">&quot;etcd://127.0.0.1:2379&quot;</span></code></p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">global_segment_size</span></code>: per-segment size in bytes.<br />
+： per-段 大小 在 字节.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">local_buffer_size</span></code>: local staging buffer size in bytes.<br />
+： 本地 staging buffer 大小 在 字节.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code>: transport protocol string (for example<br />
+： 传输 协议 字符串 (例如 <code class="docutils literal notranslate"><span class="pre">&quot;tcp&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;rdma&quot;</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">device_name</span></code>: device selector; empty string means auto-select (when supported by the backend).<br />
+： 设备 selector; 空 字符串 means auto-select (当 supported 由 该 backend).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">master_server_addr</span></code>: <code class="docutils literal notranslate"><span class="pre">mooncake_master</span></code> address, e.g.<br />
+地址, 例如 <code class="docutils literal notranslate"><span class="pre">&quot;127.0.0.1:50051&quot;</span></code>.</p></li>
+</ul>
+<p>Returns<br />
+Returns<code class="docutils literal notranslate"><span class="pre">Ok(())</span></code> on success, otherwise<br />
+成功时, 否则 <code class="docutils literal notranslate"><span class="pre">StoreError::OperationFailed(code)</span></code>.</p>
+</section>
+<section id="health-check-result-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">health_check()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#health-check-result-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Connectivity health check. Returns<br />
+Returns<code class="docutils literal notranslate"><span class="pre">Ok(())</span></code> when the backend is reachable.<br />
+当 该 backend 是 reachable.</p>
+</section>
+<section id="put-key-value-config-result-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">put(key,</span> <span class="pre">value,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#put-key-value-config-result-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Store <code class="docutils literal notranslate"><span class="pre">value</span></code> under <code class="docutils literal notranslate"><span class="pre">key</span></code>. This is a<br />
+a<strong>copying</strong> API: <code class="docutils literal notranslate"><span class="pre">value</span></code> is copied into store-managed buffers.<br />
+是 copied 到 store-managed buffers.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code>: optional replication settings (<br />
+： 可选 replication settings (<code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code>).</p></li>
+</ul>
+</section>
+<section id="get-key-result-vec-u8-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">get(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;u8&gt;,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#get-key-result-vec-u8-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Retrieve the full value for<br />
+Retrieve 该 full 值 用于 <code class="docutils literal notranslate"><span class="pre">key</span></code> into a newly allocated<br />
+到 一个 newly allocated <code class="docutils literal notranslate"><span class="pre">Vec&lt;u8&gt;</span></code>.</p>
+<p>Notes:</p>
+<ul class="simple">
+<li><p>Internally calls<br />
+Internally 调用<code class="docutils literal notranslate"><span class="pre">get_size()</span></code> to allocate an exact-sized buffer, then<br />
+到 allocate 一个 exact-sized buffer, then <code class="docutils literal notranslate"><span class="pre">get_into()</span></code> to fill it.<br />
+到 fill it.</p></li>
+<li><p>A missing key or backend failure can surface as<br />
+一个 missing 键 或 backend 失败 可以 surface 作为 <code class="docutils literal notranslate"><span class="pre">OperationFailed(...)</span></code> because the C API does not provide a distinct NotFound code in all paths.<br />
+because 该 C API 不 provide 一个 distinct NotFound code 在 所有 paths.</p></li>
+</ul>
+</section>
+<section id="unsafe-get-into-key-buffer-size-result-i64-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">get_into(key,</span> <span class="pre">buffer,</span> <span class="pre">size)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#unsafe-get-into-key-buffer-size-result-i64-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Retrieve the value for<br />
+Retrieve 该 值 用于 <code class="docutils literal notranslate"><span class="pre">key</span></code> into a caller-provided buffer.<br />
+到 一个 caller-provided buffer.</p>
+<ul class="simple">
+<li><p><strong>Returns<br />
+Returns</strong>: number of bytes written on success.<br />
+： 数量 的 字节 written 成功时.</p></li>
+<li><p><strong>Safety</strong>: <code class="docutils literal notranslate"><span class="pre">buffer</span></code> must point to at least<br />
+必须 point 到 在 least <code class="docutils literal notranslate"><span class="pre">size</span></code> bytes of writable valid memory.<br />
+字节 的 可写 valid 内存.</p></li>
+</ul>
+</section>
+<section id="is-exist-key-result-bool-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">is_exist(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;bool,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#is-exist-key-result-bool-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Existence check.<br />
+存在性检查.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Ok(true)</span></code> if exists,<br />
+如果 exists, <code class="docutils literal notranslate"><span class="pre">Ok(false)</span></code> if missing.<br />
+如果 missing.</p></li>
+<li><p>Any other return code becomes<br />
+Any 其他 return code becomes <code class="docutils literal notranslate"><span class="pre">StoreError::OperationFailed(code)</span></code>.</p></li>
+</ul>
+</section>
+<section id="get-size-key-result-i64-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">get_size(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#get-size-key-result-i64-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Get the stored value size in bytes.<br />
+Get 该 stored 值 大小 在 字节.</p>
+<p>Important limitation:<br />
+Important limitation：</p>
+<ul class="simple">
+<li><p>The underlying C API uses a single negative return code for multiple error conditions, so Rust surfaces errors as<br />
+该 underlying C API 使用 一个 单个 negative return code 用于 多个 错误 conditions, so Rust surfaces 错误 作为 <code class="docutils literal notranslate"><span class="pre">OperationFailed(raw_code)</span></code> without distinguishing NotFound.<br />
+不使用 distinguishing NotFound.</p></li>
+</ul>
+</section>
+<section id="get-hostname-result-string-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">get_hostname()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;String,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#get-hostname-result-string-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Returns the hostname (and potentially port) that the store client is registered under.<br />
+返回 主机名 (和 potentially 端口) 该 该 store 客户端 是 registered under.</p>
+</section>
+<section id="remove-key-force-result-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">remove(key,</span> <span class="pre">force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#remove-key-force-result-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Remove a key.<br />
+Remove 一个 键.</p>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">force</span> <span class="pre">=</span> <span class="pre">true</span></code>, the key is removed even if another client is reading it.<br />
+, 该 键 是 removed even 如果 another 客户端 是 reading it.</p></li>
+</ul>
+</section>
+<section id="remove-by-regex-pattern-force-result-i64-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">remove_by_regex(pattern,</span> <span class="pre">force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#remove-by-regex-pattern-force-result-i64-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Remove keys matching a regex pattern. Returns number of removed keys.<br />
+Remove 键 matching 一个 regex pattern. Returns 数量 的 removed 键.</p>
+</section>
+<section id="remove-all-force-result-i64-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">remove_all(force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#remove-all-force-result-i64-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Remove <strong>all</strong> keys. Returns number of removed keys.<br />
+键. Returns 数量 的 removed 键.</p>
+</section>
+</section>
+<section id="zero-copy-apis-advanced">
+<h3>Zero-copy APIs (advanced)<br />
+零拷贝 API（高级）<a class="headerlink" href="#zero-copy-apis-advanced" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>The Rust wrapper exposes zero-copy APIs that map directly to the underlying RDMA-capable C++ store.<br />
+该 Rust wrapper exposes zero-copy APIs 该 映射 directly 到 该 underlying RDMA-capable C++ store.</p>
+<section id="unsafe-register-buffer-buffer-size-result-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">register_buffer(buffer,</span> <span class="pre">size)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#unsafe-register-buffer-buffer-size-result-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Register a memory region for zero-copy operations.<br />
+Register 一个 内存 region 用于 zero-copy 操作.</p>
+<ul class="simple">
+<li><p><strong>Safety</strong>: <code class="docutils literal notranslate"><span class="pre">buffer</span></code> must remain valid and pinned until<br />
+必须 remain valid 和 pinned until <code class="docutils literal notranslate"><span class="pre">unregister_buffer()</span></code> is called.<br />
+是 called.</p></li>
+<li><p>This is required before calling<br />
+此 是 必需 调用前 <code class="docutils literal notranslate"><span class="pre">put_from()</span></code> or other registered-memory operations.<br />
+或 其他 registered-内存 操作.</p></li>
+</ul>
+</section>
+<section id="unsafe-unregister-buffer-buffer-result-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">unregister_buffer(buffer)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#unsafe-unregister-buffer-buffer-result-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Deregister a previously registered buffer.<br />
+Deregister 一个 previously registered buffer.</p>
+</section>
+<section id="unsafe-put-from-key-buffer-size-config-result-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">put_from(key,</span> <span class="pre">buffer,</span> <span class="pre">size,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#unsafe-put-from-key-buffer-size-config-result-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Store from a registered buffer.<br />
+Store 从 一个 registered buffer.</p>
+<ul class="simple">
+<li><p><strong>Safety</strong>: <code class="docutils literal notranslate"><span class="pre">buffer</span></code> must have been registered via<br />
+a<code class="docutils literal notranslate"><span class="pre">register_buffer()</span></code> and be at least<br />
+和 是 在 least <code class="docutils literal notranslate"><span class="pre">size</span></code> bytes.</p></li>
+</ul>
+</section>
+</section>
+<section id="batch-apis">
+<h3>Batch APIs<br />
+批量 API<a class="headerlink" href="#batch-apis" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Batch forms are useful when you want to amortize RPC overhead.<br />
+Batch forms 是 useful 当 您 want 到 amortize RPC overhead.</p>
+<section id="unsafe-batch-put-from-keys-buffers-sizes-config-result-vec-i32-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_put_from(keys,</span> <span class="pre">buffers,</span> <span class="pre">sizes,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i32&gt;,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#unsafe-batch-put-from-keys-buffers-sizes-config-result-vec-i32-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Batch version of<br />
+Batch 版本 的 <code class="docutils literal notranslate"><span class="pre">put_from()</span></code>.</p>
+<ul class="simple">
+<li><p><strong>Returns<br />
+Returns</strong>: per-key result codes (0 = success, non-zero = error code for that key).<br />
+： per-键 结果 codes (0 = 成功, non-zero = 错误 code 用于 该 键).</p></li>
+<li><p><strong>Safety</strong>: each<br />
+： 每个 <code class="docutils literal notranslate"><span class="pre">buffers[i]</span></code> must be registered and valid for<br />
+必须 是 registered 和 valid 用于 <code class="docutils literal notranslate"><span class="pre">sizes[i]</span></code> bytes.</p></li>
+</ul>
+</section>
+<section id="unsafe-batch-get-into-keys-buffers-sizes-result-vec-i64-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_get_into(keys,</span> <span class="pre">buffers,</span> <span class="pre">sizes)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i64&gt;,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#unsafe-batch-get-into-keys-buffers-sizes-result-vec-i64-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Batch version of<br />
+Batch 版本 的 <code class="docutils literal notranslate"><span class="pre">get_into()</span></code>.</p>
+<ul class="simple">
+<li><p><strong>Returns<br />
+Returns</strong>: per-key bytes written (≥ 0) or error code (&lt; 0).<br />
+： per-键 字节 written (≥ 0) 或 错误 code (&lt; 0).</p></li>
+<li><p><strong>Safety</strong>: each destination buffer must be writable and at least<br />
+： 每个 destination buffer 必须 是 可写 和 在 least <code class="docutils literal notranslate"><span class="pre">sizes[i]</span></code> bytes.</p></li>
+</ul>
+</section>
+<section id="unsafe-batch-put-from-multi-buffers-keys-buffers-config-result-vec-i32-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_put_from_multi_buffers(keys,</span> <span class="pre">buffers,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i32&gt;,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#unsafe-batch-put-from-multi-buffers-keys-buffers-config-result-vec-i32-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>One object per key from several registered buffers each:<br />
+一个 对象 per 键 从 several registered buffers 每个： <code class="docutils literal notranslate"><span class="pre">buffers[i]</span></code> is a slice of<br />
+是 一个 slice 的 <code class="docutils literal notranslate"><span class="pre">(pointer,</span> <span class="pre">size)</span></code> pairs whose bytes, in order, are the value of<br />
+pairs whose 字节, 在 order, 是 该 值 的 <code class="docutils literal notranslate"><span class="pre">keys[i]</span></code> (a KV block’s per-layer slices, say).<br />
+(一个 KV block’s per-layer slices, say).</p>
+<ul class="simple">
+<li><p><strong>Returns<br />
+Returns</strong>: per-key result codes (0 = success, non-zero = error code for that key).<br />
+： per-键 结果 codes (0 = 成功, non-zero = 错误 code 用于 该 键).</p></li>
+<li><p><strong>Safety</strong>: every buffer must be registered and valid for its size.<br />
+： 每个 buffer 必须 是 registered 和 valid 用于 其 大小.</p></li>
+</ul>
+</section>
+<section id="unsafe-batch-get-into-multi-buffers-keys-buffers-prefer-alloc-in-same-node-result-vec-i64-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_get_into_multi_buffers(keys,</span> <span class="pre">buffers,</span> <span class="pre">prefer_alloc_in_same_node)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i64&gt;,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#unsafe-batch-get-into-multi-buffers-keys-buffers-prefer-alloc-in-same-node-result-vec-i64-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>The reverse: each key’s value is read into its<br />
+该 reverse： 每个 键’s 值 是 读取 到 其 <code class="docutils literal notranslate"><span class="pre">(pointer,</span> <span class="pre">size)</span></code> pairs in order.<br />
+pairs 在 order. <code class="docutils literal notranslate"><span class="pre">prefer_alloc_in_same_node</span></code> sends the buffers of a key that live in one segment as one transfer.<br />
+sends 该 buffers 的 一个 键 该 live 在 一个 段 作为 一个 传输.</p>
+<ul class="simple">
+<li><p><strong>Returns<br />
+Returns</strong>: per-key bytes written (≥ 0, the sum of the key’s sizes) or error code (&lt; 0).<br />
+： per-键 字节 written (≥ 0, 该 sum 的 该 键’s sizes) 或 错误 code (&lt; 0).</p></li>
+<li><p><strong>Safety</strong>: every buffer must be registered and writable for its size.<br />
+： 每个 buffer 必须 是 registered 和 可写 用于 其 大小.</p></li>
+</ul>
+<p>Example:<br />
+示例：</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">ffi</span><span class="p">::</span><span class="n">c_void</span><span class="p">;</span>
+
+<span class="c1">// One 8 MiB object held as four 2 MiB slices of registered memory.</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">slices</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="p">(</span><span class="o">*</span><span class="k">mut</span><span class="w"> </span><span class="n">c_void</span><span class="p">,</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="p">(</span><span class="mi">0</span><span class="o">..</span><span class="mi">4</span><span class="p">).</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">i</span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">base</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">21</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="o">*</span><span class="k">mut</span><span class="w"> </span><span class="n">c_void</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">21</span><span class="p">)).</span><span class="n">collect</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">put</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="n">batch_put_from_multi_buffers</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="s">"block"</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="n">slices</span><span class="p">],</span><span class="w"> </span><span class="nb">None</span><span class="p">)</span><span class="o">?</span><span class="w"> </span><span class="p">};</span>
+<span class="fm">assert_eq!</span><span class="p">(</span><span class="n">put</span><span class="p">,</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">got</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">store</span><span class="p">.</span><span class="n">batch_get_into_multi_buffers</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="s">"block"</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="n">slices</span><span class="p">],</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="o">?</span><span class="w"> </span><span class="p">};</span>
+<span class="fm">assert_eq!</span><span class="p">(</span><span class="n">got</span><span class="p">,</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">8</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">]);</span>
+</pre></div>
+</div>
+</section>
+<section id="batch-is-exist-keys-result-vec-bool-storeerror">
+<h4><code class="docutils literal notranslate"><span class="pre">batch_is_exist(keys)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;bool&gt;,</span> <span class="pre">StoreError&gt;</span></code><a class="headerlink" href="#batch-is-exist-keys-result-vec-bool-storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Batch existence check. Errors are returned as<br />
+Batch existence check. 错误 是 returned 作为 <code class="docutils literal notranslate"><span class="pre">OperationFailed(code)</span></code>.</p>
+</section>
+</section>
+<section id="replicateconfig">
+<h3><code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code><a class="headerlink" href="#replicateconfig" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Replication settings for write operations (<br />
+Replication settings 用于 写入 操作 (<code class="docutils literal notranslate"><span class="pre">put</span></code>, <code class="docutils literal notranslate"><span class="pre">put_from</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code>).</p>
+<p>Fields:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">replica_num</span></code>: number of replicas (0 means “use server default”).<br />
+： 数量 的 副本 (0 means “使用 服务器 default”).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">soft_pin_action</span></code>: soft-pin intent for the write, one of<br />
+： soft-pin intent 用于 该 写入, 一个 的 <code class="docutils literal notranslate"><span class="pre">SoftPinAction::Preserve</span></code> (default; keeps an existing unexpired deadline),<br />
+(default; keeps 一个 现有 unexpired deadline), <code class="docutils literal notranslate"><span class="pre">SoftPinAction::Enable</span></code> (commits a new soft pin when the write becomes readable), or<br />
+(commits 一个 新 soft pin 当 该 写入 becomes 可读), 或 <code class="docutils literal notranslate"><span class="pre">SoftPinAction::Disable</span></code> (removes an existing soft pin). A soft pin guards an object from eviction until a deadline fixed at write time; reads never extend it.<br />
+(removes 一个 现有 soft pin). 一个 soft pin guards 一个 对象 从 eviction until 一个 deadline fixed 在 写入 时间; reads never extend it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">soft_pin_ttl_ms</span></code>: optional soft-pin TTL override in milliseconds. Only valid with<br />
+： 可选 soft-pin TTL override 在 milliseconds. Only valid 与 <code class="docutils literal notranslate"><span class="pre">SoftPinAction::Enable</span></code>; <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the master’s default TTL.<br />
+使用 该 Master’s default TTL.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">with_hard_pin</span></code>: never evict (hard pin).<br />
+： never evict (hard pin).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code>: whitelist of segment names that should host a replica.<br />
+： whitelist 的 段 names 该 应 主机 一个 副本.</p></li>
+</ul>
+<p>Example:<br />
+示例：</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">mooncake_store</span><span class="p">::{</span><span class="n">MooncakeStore</span><span class="p">,</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="p">,</span><span class="w"> </span><span class="n">SoftPinAction</span><span class="p">};</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">write_with_replication</span><span class="p">(</span><span class="n">store</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">MooncakeStore</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="n">mooncake_store</span><span class="p">::</span><span class="n">StoreError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">replica_num</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="n">soft_pin_action</span><span class="p">:</span><span class="w"> </span><span class="nc">SoftPinAction</span><span class="p">::</span><span class="n">Enable</span><span class="p">,</span>
+<span class="w">        </span><span class="n">soft_pin_ttl_ms</span><span class="p">:</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span>
+<span class="w">        </span><span class="n">with_hard_pin</span><span class="p">:</span><span class="w"> </span><span class="nc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="n">preferred_segments</span><span class="p">:</span><span class="w"> </span><span class="nc">vec</span><span class="o">!</span><span class="p">[</span><span class="s">"seg-a"</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span><span class="w"> </span><span class="s">"seg-b"</span><span class="p">.</span><span class="n">to_string</span><span class="p">()],</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">store</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="s">"k"</span><span class="p">,</span><span class="w"> </span><span class="s">b"v"</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cfg</span><span class="p">))</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="storeerror">
+<h3><code class="docutils literal notranslate"><span class="pre">StoreError</span></code><a class="headerlink" href="#storeerror" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Errors returned by the Rust wrapper.<br />
+错误 returned 由 该 Rust wrapper.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NullHandle</span></code>: store handle allocation failed.<br />
+： store handle allocation failed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InvalidString</span></code>: input string contained an interior<br />
+： input 字符串 contained 一个 interior <code class="docutils literal notranslate"><span class="pre">\0</span></code> (cannot form C string).<br />
+(无法 form C 字符串).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OperationFailed(i32)</span></code>: underlying C layer returned a non-zero / negative code.<br />
+： underlying C layer returned 一个 non-zero / negative code.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NotFound</span></code>: convenience for consumers that implement a NotFound check externally.<br />
+： convenience 用于 consumers 该 implement 一个 NotFound check externally.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InvalidArgument(String)</span></code>: wrapper-level argument validation failure (e.g. mismatched array lengths).<br />
+： wrapper-level argument validation 失败 (例如 mismatched 数组 lengths).</p></li>
+</ul>
+</section>
+</section>
+<section id="safety-thread-safety">
+<h2>Safety &amp; thread-safety<br />
+Safety &amp; 线程-safety<a class="headerlink" href="#safety-thread-safety" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MooncakeStore</span></code> is <code class="docutils literal notranslate"><span class="pre">Send</span> <span class="pre">+</span> <span class="pre">Sync</span></code> (the underlying C object is internally synchronised).<br />
+(该 underlying C 对象 是 internally synchronised).</p></li>
+<li><p>Methods that accept raw pointers are marked<br />
+方法 该 accept raw pointers 是 marked <code class="docutils literal notranslate"><span class="pre">unsafe</span></code>:</p>
+<ul>
+<li><p>You must uphold Rust aliasing and lifetime rules for buffers passed to FFI.<br />
+您 必须 uphold Rust aliasing 和 lifetime rules 用于 buffers passed 到 FFI.</p></li>
+<li><p>For zero-copy operations, buffers must be registered and remain valid until unregistered.<br />
+用于 zero-copy 操作, buffers 必须 是 registered 和 remain valid until unregistered.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="store-rs.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">Rust Guide<br />
+Rust 指南</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="transfer-engine.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">Transfer Engine Rust API<br />
+Transfer Engine Rust API</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-runtime-prerequisites">Build &amp; runtime prerequisites<br />
+Build &amp; 运行时 prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start-copy-paste">Quick start (copy-paste)<br />
+快速开始（复制粘贴）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API reference<br />
+API 参考</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mooncakestore"><code class="docutils literal notranslate"><span class="pre">MooncakeStore</span></code></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#new-result-mooncakestore-storeerror"><code class="docutils literal notranslate"><span class="pre">new()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;MooncakeStore,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-result-storeerror"><code class="docutils literal notranslate"><span class="pre">setup(...)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#health-check-result-storeerror"><code class="docutils literal notranslate"><span class="pre">health_check()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#put-key-value-config-result-storeerror"><code class="docutils literal notranslate"><span class="pre">put(key,</span> <span class="pre">value,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-key-result-vec-u8-storeerror"><code class="docutils literal notranslate"><span class="pre">get(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;u8&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-get-into-key-buffer-size-result-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">get_into(key,</span> <span class="pre">buffer,</span> <span class="pre">size)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#is-exist-key-result-bool-storeerror"><code class="docutils literal notranslate"><span class="pre">is_exist(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;bool,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-size-key-result-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">get_size(key)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-hostname-result-string-storeerror"><code class="docutils literal notranslate"><span class="pre">get_hostname()</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;String,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-key-force-result-storeerror"><code class="docutils literal notranslate"><span class="pre">remove(key,</span> <span class="pre">force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-by-regex-pattern-force-result-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">remove_by_regex(pattern,</span> <span class="pre">force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-all-force-result-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">remove_all(force)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;i64,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-copy-apis-advanced">Zero-copy APIs (advanced)<br />
+零拷贝 API（高级）</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-register-buffer-buffer-size-result-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">register_buffer(buffer,</span> <span class="pre">size)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-unregister-buffer-buffer-result-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">unregister_buffer(buffer)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-put-from-key-buffer-size-config-result-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">put_from(key,</span> <span class="pre">buffer,</span> <span class="pre">size,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;(),</span> <span class="pre">StoreError&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-apis">Batch APIs<br />
+批量 API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-batch-put-from-keys-buffers-sizes-config-result-vec-i32-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_put_from(keys,</span> <span class="pre">buffers,</span> <span class="pre">sizes,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i32&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-batch-get-into-keys-buffers-sizes-result-vec-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_get_into(keys,</span> <span class="pre">buffers,</span> <span class="pre">sizes)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i64&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-batch-put-from-multi-buffers-keys-buffers-config-result-vec-i32-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_put_from_multi_buffers(keys,</span> <span class="pre">buffers,</span> <span class="pre">config)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i32&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unsafe-batch-get-into-multi-buffers-keys-buffers-prefer-alloc-in-same-node-result-vec-i64-storeerror"><code class="docutils literal notranslate"><span class="pre">unsafe</span> <span class="pre">batch_get_into_multi_buffers(keys,</span> <span class="pre">buffers,</span> <span class="pre">prefer_alloc_in_same_node)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;i64&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-is-exist-keys-result-vec-bool-storeerror"><code class="docutils literal notranslate"><span class="pre">batch_is_exist(keys)</span> <span class="pre">-&gt;</span> <span class="pre">Result&lt;Vec&lt;bool&gt;,</span> <span class="pre">StoreError&gt;</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#replicateconfig"><code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storeerror"><code class="docutils literal notranslate"><span class="pre">StoreError</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#safety-thread-safety">Safety &amp; thread-safety<br />
+Safety &amp; 线程-safety</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

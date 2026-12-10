@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Store-RS NoF 设计 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/store-rs/nof';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="Multi-Tenant Admin Control-Plane Design｜Multi-租户 Admin Control-Plane 设计" href="multi-tenant-admin-control-plane.html" />
+    <link rel="prev" title="Store-RS Cold-Tier Design｜Store-RS 冷-Tier 设计" href="cold-tier-design.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS 设计</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier-design.html">Store-RS 冷-Tier 设计</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Store-RS NoF 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant-admin-control-plane.html">Multi-租户 Admin Control-Plane 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tenant-quota-consistency.html">租户 配额 一致性 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">特性</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/store-rs/nof.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/store/store-rs/nof.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Store-RS NoF 设计</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#target-registration-and-owner-assignment">Target registration 和 owner assignment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device-lifecycle-and-maintenance-ownership">设备 生命周期 和 maintenance ownership</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-and-low-level">Standard 和 低-级别</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#request-lifecycle">请求 生命周期</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-path-todos">读取-路径 TODOs</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-nof-promotion">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-zero-copy-nof-reads">TODO: zero-copy NoF 读取</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#replica-write-coordination">副本 写入 coordination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managed-extentstore-and-spdk">Managed ExtentStore 和 SPDK</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-layout-and-batching">对象 布局 和 batching</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership-and-health">Ownership 和 health</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#owner-state-transitions">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graceful-drain-fast-path">Graceful drain fast 路径</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#heartbeat-health">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kvcs-maintenance-boundary">相关内容</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="store-rs-nof-design">
+<h1>Store-RS NoF 设计<a class="headerlink" href="#store-rs-nof-design" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>NoF is a 远程 persistence 数据平面 attached below 冷 Tier. It reuses Mooncake’s 现有 热 副本 生命周期, offload 路径, 恢复 admission 和 batching, heartbeat ownership, cached health state, 和 副本 selection.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">KvcsCapiExecutor::new()</span></code> 读取 进程 environment for a 单个 target. For 多个 低-级别 targets, one <code class="docutils literal notranslate"><span class="pre">KvcsLowLevelClient</span></code> owns the SDK 客户端 for an EFC socket 和 creates lightweight executors bound to 不同 mountpoint indices. 该 已选择 模式 exposes 仅 the traits supported by 该 模式. Both KVCS modes are provider-owned: KVCS can find 一个 对象 从 its derived key, so Mooncake does 不 persist KVCS placement 元数据.</p>
+<section id="architecture">
+<h2>架构<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">NofBackend</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">Arc&lt;dyn</span> <span class="pre">NofBacking&gt;</span></code>相关内容</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p>职责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>logical-对象 I/O</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NofObjectWrite</span></code>, <code class="docutils literal notranslate"><span class="pre">NofObjectRead</span></code>, <code class="docutils literal notranslate"><span class="pre">NofObjectQuery</span></code>, <code class="docutils literal notranslate"><span class="pre">NofObjectDelete</span></code></p></td>
+<td><p>provider namespace, 对象, 和 manifest semantics</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NofPhysicalWrite</span></code>, <code class="docutils literal notranslate"><span class="pre">NofPhysicalRead</span></code>, <code class="docutils literal notranslate"><span class="pre">NofPhysicalQuery</span></code>, <code class="docutils literal notranslate"><span class="pre">NofPhysicalDelete</span></code></p></td>
+<td><p>complete-对象 I/O by deterministic key; the provider owns lookup 元数据 和 privately chooses its 记录 布局</p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NofManagedWrite</span></code>, <code class="docutils literal notranslate"><span class="pre">NofManagedRead</span></code>, <code class="docutils literal notranslate"><span class="pre">NofManagedAllocator</span></code></p></td>
+<td><p>complete-对象 I/O 该 返回 an opaque locator; Mooncake persists placement in <code class="docutils literal notranslate"><span class="pre">ObjectRoute.nof_backing</span></code> 和 the target owner drives reserve/release/恢复 通过 route CAS</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NofHealth</span></code></p></td>
+<td><p>liveness 和 可选 容量 信息</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Missing capabilities remain missing. Mooncake does 不 recreate them 使用 a provider CLI, a private 服务 API, or a 并行 disk-management 实现.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">ObjectRoute</span></code>. Mooncake does 不 persist a KVCS target, owner, locator, manifest, shard map, 对象 长度, or checksum. The route keeps 仅 the logical 对象 identity. 每个 请求 derives the provider key 从 the stable scoped logical key 和 asks the configured KVCS targets 直接. <code class="docutils literal notranslate"><span class="pre">ObjectRoute.version</span></code> is control-plane state 和 is 不 part of 该 key. Target 和 owner 信息 is a 请求-本地 I/O 描述符 和 is never published 通过 route CAS or exposed by the admin API.</p>
+<p>此 route-free rule follows 元数据 authority, 不 the Standard/低-级别 or logical/physical API shape. The included ExtentStore executor is the opposite case: its 分配器 返回 an opaque location, so Mooncake persists a distinct <code class="docutils literal notranslate"><span class="pre">NofBackingRoute</span></code>. 该 route is authoritative for target 和 副本 placement 和 is replayed at startup to rebuild 该 分配器. 记录 framing, aligned extent 布局, 和 free-range management remain private to ExtentStore. KVCS never enters 此 managed-route 路径.</p>
+<section id="target-registration-and-owner-assignment">
+<h3>Target registration 和 owner assignment<a class="headerlink" href="#target-registration-and-owner-assignment" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>NoF target registration reuses 该 现有 冷 Tier target catalog 和 运行时 生命周期, 但 its owner is assigned differently 从 a 本地 disk:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>本地 disk</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ColdTierTargetConfig</span></code> is resolved 和 registered on the 节点 该 owns the disk</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NofTargetConfig</span></code> binds 该 远程 executor 和 stable target identity</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>the registering 节点’s current 运行时 is the owner</p></td>
+<td><p>an eligible active 运行时 is 已选择 在……之后 registration</p></td>
+</tr>
+<tr class="row-even"><td><p>共享 management</p></td>
+<td><p>现有 冷 Tier owner, health, 分配器, placement, 和 cleanup 路径</p></td>
+<td><p>the 相同 路径 在……之后 the owner assignment</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For a 本地 disk, <code class="docutils literal notranslate"><span class="pre">bootstrap_cold_tier_device</span></code> 记录 the current 运行时 as 该 设备 owner because 该 运行时 is the 仅 one 使用 a 本地 后端. A NoF target is visible to 每个 客户端 该 has the 相同 静态 target inventory. Managed NoF therefore registers the target in the 相同
+<code class="docutils literal notranslate"><span class="pre">ColdTierDeviceRecord</span></code> catalog 和 uses its 现有 compare-和-swap 更新 as the owner claim. 该 记录 stores the owner 运行时’s stable ID 和 epoch. Rendezvous selects the preferred owner; the current owner may hand a stable target to 该 客户端 under the 相同 management gate 和 设备-记录 CAS used for shutdown.</p>
+<p>The owner assignment is target-scoped. It uses 该 现有 active 客户端 leases 和 stable rendezvous balancing to spread targets across 客户端. The target-set fingerprint is carried in lease labels. A membership rebalance moves 仅 targets whose indexed routes are 所有 stable 和 whose 元数据 mirror is complete; the 新 owner runs 恢复 在……之前 分配. 该 设备-记录 CAS is 该 单个 owner fence; owner identity is 不 written 到 a separate route or queried on the 读取 路径.</p>
+<p>每个 客户端 keeps a 本地 executor handle for 每个 statically configured NoF target. The owner does 不 proxy 读取 or payload 写入. For provider-owned KVCS targets, the owner is used 仅 for 该 共享 heartbeat 和 target-health view; KVCS remains authoritative for provider placement, manifests, 和 disk maintenance. For Mooncake-managed ExtentStore targets, the owner 还 performs target 分配, route publication, release, 恢复, 和 maintenance.</p>
+</section>
+<section id="device-lifecycle-and-maintenance-ownership">
+<h3>设备 生命周期 和 maintenance ownership<a class="headerlink" href="#device-lifecycle-and-maintenance-ownership" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>NoF does 不 introduce a second disk register/unregister 控制平面. 本地 disks continue to use 该 现有 冷 Tier 设备 API 和 <code class="docutils literal notranslate"><span class="pre">ColdTierDeviceRecord</span></code> 相关内容<code class="docutils literal notranslate"><span class="pre">register</span></code>, <code class="docutils literal notranslate"><span class="pre">unregister</span></code>, <code class="docutils literal notranslate"><span class="pre">disable</span></code>, <code class="docutils literal notranslate"><span class="pre">enable</span></code>, 和 drain). <code class="docutils literal notranslate"><span class="pre">NofTargetConfig</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting
+<code class="docutils literal notranslate"><span class="pre">SpdkNofBlockDevice::connect</span></code> bind 该 远程 数据平面 和 然后 enter the 相同 target/运行时 management framework; they do 不 duplicate 本地 disk 生命周期 logic.</p>
+<p>Managed ExtentStore targets reuse 该 现有 冷 Tier scheduler 和 CLOCK victim tracker. The 相同 高/低 watermarks drive bounded victim selection 和 分配器 release 通过 the normal owner 路径. A target-scoped release 首先 removes 仅 该 target 从 the route 使用 CAS, 然后 invalidates 和 flushes its 记录. 该 全局 NoF backing state is 不 used as a per-target 删除 marker. Managed NoF does 不 add a separate GC 队列, LRU 实现, or compaction loop.</p>
+<p>Managed NoF maintenance is owner-scoped. 每个 background cleanup pass uses the current target owner assignment 和 仅 maintains targets owned by 该 本地 运行时. Logical 删除 和 reclaim release locators 通过 该 现有 managed owner/CAS 路径; there is no provider list scan. Watermark cleanup uses the 相同 冷 Tier 高/低 thresholds: if a managed target reports 容量 和 可用 bytes 和 its used space reaches the 高 watermark, the owner selects bounded candidates 从 the target route 索引 和 releases target copies until the target falls below the 低 watermark or no candidate remains. Managed NoF is a cache: reclaim may 移除 the last payload copy; in 该 case the owner deletes the logical route 而不是 leaving an empty <code class="docutils literal notranslate"><span class="pre">Active</span></code> 相关内容</p>
+<p>Health is heartbeat based, 不 checked on 每个 请求. 在……之后 short consecutive heartbeat 故障, the owner publishes the target in <code class="docutils literal notranslate"><span class="pre">nof.unhealthy-targets</span></code>, so writers stop selecting it 和 readers fail over to other route copies. 在……之后 a longer consecutive 故障 window, the owner performs route-仅 downline: the bad target is removed 从 <code class="docutils literal notranslate"><span class="pre">ObjectRoute.nof_backing</span></code> 无需 calling the unavailable executor. If it was the last payload copy, the route remains as an active route 使用 no payload location: 读取 cannot 选择 the failed disk, an explicit user 删除 can still advance the normal deletion fence, 和 the old physical 记录 remains recoverable. A pre-现有 删除 or reclaim intent remains <code class="docutils literal notranslate"><span class="pre">Deleting</span></code>, so 恢复 completes the physical release 而不是 restoring 该 对象. 当 heartbeat later observes the target as healthy, the owner keeps it unavailable for 分配, runs the 相同 manifest-恢复 路径 used at startup, rebuilds the route 和 分配器 state 从 the surviving 记录, 和 仅 然后 返回 the target to 服务.</p>
+<p>Released NoF extents do 不 have a second 持久化 quarantine journal. The ExtentStore executor invalidates 和 flushes 该 记录 header 在……之前 returning the extent to its free-span set, so a later 恢复 scan cannot republish a reclaimed cache 条目. Graceful handoff 包括 active
+<code class="docutils literal notranslate"><span class="pre">PendingOffload</span></code> routes, 和 full 恢复 reserves authoritative <code class="docutils literal notranslate"><span class="pre">PendingOffload</span></code> locators even 当 their 记录 header is 不 visible yet. A writer 该 prepared 通过 the old owner can therefore finish 无需 the successor reallocating its extent. If 该 记录 is already present, 恢复 repairs interrupted publication to <code class="docutils literal notranslate"><span class="pre">Materialized</span></code>.</p>
+<p>Mooncake remains authoritative for logical 对象 existence, while KVCS remains authoritative for provider 布局 和 provider-internal 元数据:</p>
+<ul class="simple">
+<li><p>Standard 值 at or below the configured 限制 use one non-sharded root key (<code class="docutils literal notranslate"><span class="pre">shard_id=0</span></code>, <code class="docutils literal notranslate"><span class="pre">total_shard=1</span></code>). Larger 值 use KVCS shards, whose manifest is owned by KVCS/Redis.</p></li>
+<li><p>低-级别 stores raw 值 in KVCS. A 值 该 exceeds the configured 记录 限制 uses an executor-private sidecar 和 derived 记录 keys in the 相同 KVCS key space.</p></li>
+</ul>
+</section>
+<section id="standard-and-low-level">
+<h3>Standard 和 低-级别<a class="headerlink" href="#standard-and-low-level" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模式</p></th>
+<th class="head"><p>数据平面</p></th>
+<th class="head"><p>Replication 和 placement</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">standard</span></code></p></td>
+<td><p>KVCS logical 对象 和 shards</p></td>
+<td><p>KVCS owns placement, 副本, 和 manifest completeness; Mooncake selects one provider target</p></td>
+<td><p>KVCS owns disks, GC, watermarks, 恢复, 和 rebuild</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">low-level</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p>Mooncake selects configured NoF targets 使用 该 共享 冷 Tier 副本 policy; the 相同 derived key is stored on 每个 已选择 target</p></td>
+<td><p>KVCS/EFC owns disks, 容量 policy, GC, compaction, 恢复, 和 rebuild</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>一个 Segment <code class="docutils literal notranslate"><span class="pre">StoreClient</span></code> cannot mix logical-对象 和 physical-KV NoF targets. Use separate 客户端 当 both data planes are 所需.</p>
+</section>
+</section>
+<section id="request-lifecycle">
+<h2>请求 生命周期<a class="headerlink" href="#request-lifecycle" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>On KVCS offload, Mooncake derives the provider key, selects healthy targets, 和 写入 the payload. A Standard 写入 goes to one provider target because KVCS owns its internal replication. A 低-级别 写入 succeeds 仅 在……之后 每个 target 已选择 by <code class="docutils literal notranslate"><span class="pre">nof_replica_count</span></code> accepts 该 值. No target list is written back to 元数据.</p>
+<p>Mooncake resolves the logical route 首先. 仅 an <code class="docutils literal notranslate"><span class="pre">Active</span></code> route 无需 a readable 热 or 本地-disk copy causes 该 客户端 to derive the provider key 和 query provider 元数据 for existence 和 长度. 此 keeps KVCS queries off the 热-hit 路径. 该 现有 冷 Tier target selector, singleflight, admission control, 和 batch 恢复 路径 然后 call the provider batch-get API. A Mooncake-managed ExtentStore 读取 instead uses 该 已选择 target 和 opaque locator 从
+<code class="docutils literal notranslate"><span class="pre">ObjectRoute.nof_backing</span></code>. In both cases 该 客户端 读取 通过 its 本地 target executor 到 the caller’s destination buffer. The current ExtentStore 传输 读取 通过 SPDK DMA 内存 和 copies the decoded payload 到 该 destination. NoF 读取 do 不 enqueue 冷 Tier promotion 和 do 不 change the route. Route lookup 和 provider query are deliberately 不 issued speculatively in 并行.</p>
+<p>Removal 首先 changes the logical route 从 <code class="docutils literal notranslate"><span class="pre">Active</span></code> committed PG membership. 其 initial contents 是 ignored. 大小 it 到 <code class="docutils literal notranslate"><span class="pre">Deleting</span></code>. It 然后 fans out the stable provider key to the current target set. A provider 错误 is returned to the caller 和 the
+<code class="docutils literal notranslate"><span class="pre">Deleting</span></code> route remains as 该 重试 identity; put 和 upsert cannot replace it. 在……之后 provider deletion succeeds, Mooncake removes the logical route 和 reclaims its 热 or 本地-disk copies. 重试 is caller-driven 通过 another 移除 call; there is no NoF 删除 工作线程 or provider scan. 此 state 记录 logical deletion progress, 不 KVCS target placement or provider 元数据.</p>
+<p>Startup 恢复 is capability-specific. KVCS 对象 are discovered lazily by 请求-时间 元数据 query; Mooncake neither downloads provider 值 nor scans KVCS active routes to reconstruct a NoF 队列. Mooncake-managed ExtentStore targets are 不同: their executor stores the 相同 冷-对象 manifest shape used by 本地 冷 Tier 恢复, so the current target owner can feed recovered 对象 到 该 现有 冷 Tier manifest-恢复 路径.</p>
+<p>KVCS targets must therefore be configured consistently on 客户端 该 share a route namespace. Changing a target set does 不 创建 a 元数据 migration. Because KVCS 0.4.0 has no listing API, Mooncake cannot enumerate or reclaim provider 记录 该 are unreachable 从 a current logical route 和 target 配置.</p>
+</section>
+<section id="read-path-todos">
+<h2>读取-路径 TODOs<a class="headerlink" href="#read-path-todos" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="todo-nof-promotion">
+<h3>相关内容<a class="headerlink" href="#todo-nof-promotion" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>NoF 读取 目前 leave 该 对象 in NoF 和 do 不 创建 a 热 副本. Reuse 该 现有 冷 Tier promotion pipeline 在……之后 defining the promotion destination policy, especially for an embedded 客户端 该 has no 本地 内存 segment. The destination must be 已选择 by the normal 内存 placement policy rather than by NoF target ownership; the target owner remains a control-plane 和 maintenance role.</p>
+</section>
+<section id="todo-zero-copy-nof-reads">
+<h3>TODO: zero-copy NoF 读取<a class="headerlink" href="#todo-zero-copy-nof-reads" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Evaluate two 实现 路径 while retaining the current copy 路径 as the compatibility fallback:</p>
+<ol class="arabic simple">
+<li><p>Define an aligned ExtentStore 记录/payload contract 和 make an SPDK DMA buffer the returned destination buffer, 使用 explicit buffer ownership, registration, 和 lifetime. 此 路径 must handle 记录 headers, manifests, payload offsets, 和 请求 该 cannot meet the alignment contract 无需 introducing another full-值 staging copy.</p></li>
+<li><p>Use GDS for capable GPU destinations so data can move 直接 在……之间 NVMe 存储 和 GPU 内存. 此 路径 must be capability-gated 和 fall back cleanly 当 GDS is unavailable.</p></li>
+</ol>
+</section>
+</section>
+<section id="replica-write-coordination">
+<h2>副本 写入 coordination<a class="headerlink" href="#replica-write-coordination" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 现有 内存-副本 policy chooses one primary 客户端 for a logical 写入. 当 several 客户端 hold 内存 副本, 仅 该 primary may trigger the 冷 Tier/NoF 写入. Secondary 内存 副本 do 不 independently 写入 the 相同 对象, publish a second route, or 选择 a 不同 NoF 副本 set.</p>
+<p>The primary reuses 该 共享 冷 Tier 副本 policy to 选择 the NoF targets 和 to apply the configured success condition. Target 写入 may run in 并行, 但 该 操作 has one logical writer:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>memory-replica primary
+    -&gt; shared target placement and replica policy
+    -&gt; direct writes to selected target executors
+    -&gt; target-owner route publication for each successful target
+    -&gt; return after the existing replica success condition
+</pre></div>
+</div>
+<p>For Standard KVCS, one provider target is 已选择 because KVCS owns its internal replication 和 manifest. For 低-级别 KVCS, 所有 targets 已选择 by <code class="docutils literal notranslate"><span class="pre">nof_replica_count</span></code> receive the 相同 derived key. For Mooncake-managed ExtentStore, 每个 已选择 target has an independent
+<code class="docutils literal notranslate"><span class="pre">NofBackingRoute</span></code> location 和 its own target owner.</p>
+<p>If a 请求 arrives at a secondary 内存 副本, 该 现有 内存-副本 forwarding 路径 chooses the primary 在……之前 any NoF side effect. NoF does 不 add a second leader-election or 副本-repair 算法.</p>
+</section>
+<section id="managed-extentstore-and-spdk">
+<h2>Managed ExtentStore 和 SPDK<a class="headerlink" href="#managed-extentstore-and-spdk" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ExtentStoreExecutor</span></code> implements the managed traits. A 写入 receives the complete 对象 once, allocates an aligned ExtentStore 记录, flushes the block 设备, 和 返回 an opaque locator. Publication is owner-driven: the target owner reserves an extent 和 CAS-publishes a
+<code class="docutils literal notranslate"><span class="pre">PendingOffload</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">ObjectRoute.nof_backing</span></code>; the resulting 写入 请求 carries the route identity needed by 该 共享 冷-对象 manifest codec, so the writer does 不 need to be the target owner. The writer performs the direct 写入 和 flush, 然后 the owner CAS-publishes
+<code class="docutils literal notranslate"><span class="pre">Materialized</span></code>. If the preparation CAS fails, the reserved locator is released. 读取, deletes, 副本, load balancing, 重试, 和 owner-scoped health reuse 该 现有 冷 Tier 运行时.</p>
+<p>The managed owner has two 恢复 路径, both intentionally thin:</p>
+<ul class="simple">
+<li><p>Graceful handoff transfers the target’s current route 快照 直接 to the successor. The successor passes those opaque locators to <code class="docutils literal notranslate"><span class="pre">NofManagedAllocator::recover</span></code>; ExtentStore rebuilds its free ranges 无需 scanning the target 和 无需 keeping a second 分配 journal.</p></li>
+<li><p>Startup 无需 a 快照, crash takeover, 和 target re-online use the executor’s 恢复 scan. The scan 返回 <code class="docutils literal notranslate"><span class="pre">RecoveredColdObject</span></code> 值 backed by 该 共享 冷-对象 manifest codec. 该 现有 冷 Tier startup 恢复 CAS 路径 creates or repairs routes for physical 记录, removes stale target copies 该 no longer exist physically, 和 然后 rebuilds 该 分配器 从 the resulting live locators.</p></li>
+</ul>
+<p>此 is 不 a NoF-specific rebuild 队列 和 不 a 冷-copy planner. It is the 相同 disk-manifest route 恢复 used by 本地 冷 Tier, 使用 the final backing field switched 从
+<code class="docutils literal notranslate"><span class="pre">cold_backing</span></code> committed PG membership. 其 initial contents 是 ignored. 大小 it 到 <code class="docutils literal notranslate"><span class="pre">nof_backing</span></code>. KVCS does 不 use 此 路径 because KVCS owns its external 元数据 和 has no provider list API in the current SDK.</p>
+<p>Normal shutdown uses the graceful-drain route-快照 handoff described in
+<a class="reference internal" href="#ownership-and-health">Ownership 和 health</a>相关内容
+<code class="docutils literal notranslate"><span class="pre">NofManagedAllocator::recover</span></code> 使用 the transferred 快照 和 does 不 enumerate the target route 索引 or scan the target again. Crash takeover 和 target re-online use the full target reconciliation 路径 above. The fast 路径 transfers 元数据 仅; it does 不 move payloads or change executor locators.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SpdkNofBlockDevice</span></code> is 该 传输 below ExtentStore. It attaches an NVMe-oF controller, serializes I/O 通过 the current SPDK qpair, uses SPDK DMA buffers for submitted chunks, performs aligned block I/O, exposes geometry, 和 implements the flush barrier. Extent alignment is 不 part of the generic NoF traits. A failed health check or I/O 操作 invalidates the controller; the 下一页 操作 reattaches 使用 the saved 传输 配置, verifies 该 the target geometry is unchanged, 和 重试 该 操作 once.</p>
+<p>A StoreClient target set uses exactly one authority 模式. Provider-owned KVCS targets 和 Mooncake-managed ExtentStore targets are configured on separate 客户端 so 恢复 和 deletion semantics cannot be mixed.</p>
+</section>
+<section id="object-layout-and-batching">
+<h2>对象 布局 和 batching<a class="headerlink" href="#object-layout-and-batching" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>冷 Tier’s 现有 <code class="docutils literal notranslate"><span class="pre">ValueChunkPlan</span></code> is the 仅 对象-splitting planner:</p>
+<ul class="simple">
+<li><p>Standard stores 值 at or below the configured 限制 直接 under the root key 使用
+<code class="docutils literal notranslate"><span class="pre">shard_id=0</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">total_shard=1</span></code>. 此 路径 creates no Mooncake chunk key or manifest. Larger 值 reuse <code class="docutils literal notranslate"><span class="pre">ValueChunkPlan</span></code> 和 map its ranges to KVCS shards; KVCS owns their manifest.</p></li>
+<li><p>低-级别 stores 值 at or below the configured 限制 直接 at the root key.</p></li>
+<li><p>Larger 低-级别 值 use derived chunk keys 和 an executor-private 32-byte sidecar containing total 长度, chunk 大小, 和 chunk count.</p></li>
+</ul>
+<p>低-级别 写入 send data 记录 首先 和 publish the sidecar last. The inline 路径 remains one direct root-记录 写入 和 does 不 execute sidecar or chunk logic.</p>
+<p>在……之后 provider discovery has supplied 该 对象 长度, a Standard 读取 at or below 该 限制 issues <code class="docutils literal notranslate"><span class="pre">kvcs_batch_get_into</span></code> 直接 for root shard 0. It does 不 make a second query for shard details. Larger Standard 读取 query the KVCS-owned shard manifest 在……之前 issuing the batch get.</p>
+<p>The 低-级别 inline put/get 路径 uses one root key. It does 不 encode a sidecar, generate chunk keys, or iterate a chunk plan. Inline 删除 calls the SDK 删除 API 直接. Physical 布局 remains an executor concern 和 is 不 defined by the NoF framework.</p>
+<p>对象 splitting 和 请求 batching are separate. 对象 splitting decides how many 记录 represent one 值. 冷 Tier groups 对象 by target, 和 the executor maps those positional 对象 or 记录 直接 to the corresponding KVCS batch API.</p>
+<p>The configured 单个-值 限制 is 还 passed to the SDK 客户端:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_MAX_VALUE_SIZE</span><span class="o">=</span><span class="m">3221225472</span><span class="w"> </span><span class="c1"># 3 GiB</span>
+</pre></div>
+</div>
+<p>KVCS 0.4.0 has no 运行时 getter for 此 限制. Unset uses the documented 4 MiB SDK 默认; valid configured 值 are 1 byte 通过 4 GiB. 该 值 must remain stable for a target because it is part of the 低-级别 private 布局.</p>
+</section>
+<section id="ownership-and-health">
+<h2>Ownership 和 health<a class="headerlink" href="#ownership-and-health" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>低-级别 <code class="docutils literal notranslate"><span class="pre">nof_replica_count</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">1..=8</span></code> 和 defaults to 1. 该 共享
+<code class="docutils literal notranslate"><span class="pre">ReplicaLoadBalanceStrategy</span></code> selects 写入 targets. Provider-managed modes may supply comparable 容量 scores. Managed ExtentStore 容量 is owner-本地, so healthy targets use the 相同 score 和 该 现有 accumulated-写入 count plus target ID provide deterministic balancing.</p>
+<p>每个 managed NoF target has one current 运行时 owner for its 控制平面. Registration reuses 该 现有 <code class="docutils literal notranslate"><span class="pre">ColdTierDeviceRecord</span></code>: its stable ID 和 epoch 名称 the owner, 和 its
+<code class="docutils literal notranslate"><span class="pre">updated_at_ms</span></code> compare-和-swap guards acquisition. Active compatible leases 和 stable rendezvous choose 这 客户端 may claim an unowned target. 一个 现有 live claim is 不 moved by a competing 客户端. If membership changes the preferred assignment, 仅 the current owner may transfer a stable target under the management gate 和 设备-记录 CAS.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>target_id
+owner_runtime
+preferred = rendezvous(target-set, active-client-leases)
+owner = CAS(cold-tier-device-record, preferred)
+</pre></div>
+</div>
+<p>每个 owner-scoped 分配, publication, release, downline, 和 恢复 条目 verifies 该 共享 设备 claim 和 the owner’s active lease. 此 prevents 客户端 使用 不同 cached membership views 从 concurrently managing the 相同 ExtentStore 分配器. No owner lookup is performed for ordinary 读取 or payload 写入.</p>
+<p>此 Mooncake owner 记录 is distinct 从 provider-owned external 元数据. External 元数据 is the provider’s own 对象/manifest state (例如 KVCS shard manifests) 和 is 不 used to store NoF owner assignments or Mooncake-managed handoff snapshots.</p>
+<p>The registration section above defines the initial owner. 在……之后 assignment, 本地 disks 和 NoF targets use the 相同 冷 Tier health, placement, 副本, cleanup, 和 运行时 生命周期. A target is reassigned by a fenced transfer 从 its current owner 当 membership changes, by graceful ownership release, or 在……之后 authoritative lease expiry.</p>
+<p>所有 客户端 still 创建 their own executor handle for 每个 configured NoF target. The owner does 不 proxy data I/O:</p>
+<ul class="simple">
+<li><p>读取 use the materialized route 和 call the target executor 直接;</p></li>
+<li><p>payload 写入 are sent 直接 to the executor;</p></li>
+<li><p>仅 target 分配, route publication/deletion, 分配器 恢复, GC/reclaim, 和 owner-scoped health require the current owner.</p></li>
+</ul>
+<section id="owner-state-transitions">
+<h3>相关内容<a class="headerlink" href="#owner-state-transitions" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 设备 记录 is the persisted owner fence. An unowned target may be claimed 仅 当 the recorded owner has no active compatible lease 和 the claimant is the current rendezvous-preferred 客户端. A membership rebalance is initiated 仅 by the current owner, 在……之后 its management gate drains 和 仅 for stable materialized routes; the successor performs full manifest 恢复. On graceful shutdown the 相同 gate waits for current owner actions 和 rejects later ones 在……之前 the lease capability is withdrawn; on a crash, takeover waits for the recorded owner’s lease to expire.</p>
+</section>
+<section id="graceful-drain-fast-path">
+<h3>Graceful drain fast 路径<a class="headerlink" href="#graceful-drain-fast-path" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Normal shutdown 首先 uses 该 现有 客户端 drain order to stop 本地 offload producers 和 flush accepted 本地 offloads while the old owner is still present. Owner 操作 already in flight finish 在……之前 该 快照 is taken; later 操作 are rejected 在……之后 ownership release. 在……之前 withdrawing its NoF lease labels, the old owner:</p>
+<ol class="arabic simple">
+<li><p>相关内容</p></li>
+<li><p>selects the 下一页 compatible 运行时 using the 相同 rendezvous rule, excluding itself;</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">ObjectRoute</span></code> 条目 in 每个 live backing state filtered by 该 target ID;</p></li>
+<li><p>sends the route 快照 to the successor 通过 该 控制平面.</p></li>
+</ol>
+<p>The successor accepts 该 快照 仅 while 该 共享 设备 记录 still 名称 the declared old owner. The in-内存 快照 is retained 仅 for 该 observed owner transition. 在……之后 the successor wins 该 设备-记录 CAS, managed ExtentStore 恢复 consumes 该 快照 和 calls the executor’s 现有 <code class="docutils literal notranslate"><span class="pre">recover</span></code> 接口. 此 fast 路径 requires a complete route-索引 mirror 和 active routes; it 包括 both materialized 记录 和 <code class="docutils literal notranslate"><span class="pre">PendingOffload</span></code> reservations. Otherwise no 快照 is sent 和 the successor uses full manifest reconciliation. The target remains excluded 从 分配 until 恢复 succeeds. 该 快照 is 元数据 仅: it does 不 move payloads, change locators, or grant the successor data-proxy rights.</p>
+<p>If there is no eligible successor, the transfer fails, or 该 进程 crashes, owner takeover falls back to 该 共享 manifest scan 和 two-way route/disk reconciliation. A target 该 was route-downlined 和 later becomes healthy uses the 相同 路径 because its routes have already been removed. The target remains excluded 从 分配 until reconciliation succeeds. The fast 路径 is used 仅 by Mooncake-managed ExtentStore targets; provider-owned KVCS targets do 不 have Mooncake route snapshots.</p>
+<p>The owner management gate does 不 wrap payload I/O performed by another writer. The transferred or authoritatively recovered <code class="docutils literal notranslate"><span class="pre">PendingOffload</span></code> reservation is the protection against reallocating a locator while 该 writer is still completing its direct SPDK 写入.</p>
+</section>
+<section id="heartbeat-health">
+<h3>相关内容<a class="headerlink" href="#heartbeat-health" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Owner heartbeat is separate 从 owner handoff. A background heartbeat runs once per second 和 请求 路径 consume its cached 结果:</p>
+<ul class="simple">
+<li><p>每个 客户端 probes 仅 targets assigned to it;</p></li>
+<li><p>three consecutive 故障 exclude a target 从 placement. One success restores a target 该 was 仅 short-circuited; a target whose routes were downlined 在……之后 the long-故障 window is admitted again 仅 在……之后 its manifest 恢复 succeeds;</p></li>
+<li><p>the owner publishes unhealthy target IDs in 该 现有 客户端 lease; 容量 remains in the owner’s cached health 结果 和 is used locally by owner-scoped watermark maintenance;</p></li>
+<li><p>a target health 故障 does 不 by itself reassign the owner;</p></li>
+<li><p>owner reassignment occurs 通过 the fenced membership rebalance described above, explicit drain, or authoritative 客户端 lease expiry.</p></li>
+</ul>
+<p>KVCS 低-级别 health uses the public existence query 和 reports no 容量 because 该 0.4.0 ABI has no 容量 call. Standard exposes no KVCS health capability, so the framework treats a configured Standard target as 可用 和 does 不 probe it. Health is never checked per 对象 请求.</p>
+</section>
+</section>
+<section id="kvcs-maintenance-boundary">
+<h2>相关内容<a class="headerlink" href="#kvcs-maintenance-boundary" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The public KVCS 0.4.0 低-级别 API exposes put, get/get-到, 删除, 和 existence query. It does 不 expose key listing, 容量, disk 生命周期, GC, watermarks, compaction, 恢复, rebuild, or a separate durability barrier. KVCS/EFC owns those responsibilities. Mooncake does 不 scan KVCS, reconcile provider disks, rebuild provider 元数据, or call private maintenance APIs.</p>
+<p>For build, 运行时 配置, 和 multi-节点 validation, see the
+<a class="reference internal" href="../../../deployment/store-rs/nof.html"><span class="std std-doc">NoF 操作 指南</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cold-tier-design.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">Store-RS 冷-Tier 设计</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="multi-tenant-admin-control-plane.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">Multi-租户 Admin Control-Plane 设计</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#target-registration-and-owner-assignment">Target registration 和 owner assignment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device-lifecycle-and-maintenance-ownership">设备 生命周期 和 maintenance ownership</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-and-low-level">Standard 和 低-级别</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#request-lifecycle">请求 生命周期</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-path-todos">读取-路径 TODOs</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-nof-promotion">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-zero-copy-nof-reads">TODO: zero-copy NoF 读取</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#replica-write-coordination">副本 写入 coordination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managed-extentstore-and-spdk">Managed ExtentStore 和 SPDK</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-layout-and-batching">对象 布局 和 batching</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ownership-and-health">Ownership 和 health</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#owner-state-transitions">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graceful-drain-fast-path">Graceful drain fast 路径</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#heartbeat-health">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kvcs-maintenance-boundary">相关内容</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

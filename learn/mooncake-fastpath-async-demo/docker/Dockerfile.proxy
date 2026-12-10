@@ -1,0 +1,11 @@
+FROM kvcacheai/mooncake:0.3.14-cuda13
+
+WORKDIR /workspace
+
+# 安装高性能代理所需的异步 HTTP 库
+RUN pip install --no-cache-dir fastapi uvicorn httpx
+
+COPY proxy/ /workspace/proxy/
+COPY config/ /etc/mooncake/
+
+ENTRYPOINT ["/workspace/proxy/entrypoint.sh"]

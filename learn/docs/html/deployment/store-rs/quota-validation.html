@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Strict Tenant Quota E2E Test Guide &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deployment/store-rs/quota-validation';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Mooncake Store Rolling Upgrade Guide" href="rolling-upgrade.html" />
+    <link rel="prev" title="Route Migration Guide" href="route-migration.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS Deployment and Operations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Store-RS Deployment Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">Store-RS Python Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant.html">Multi-Tenant Isolation User Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="route-migration.html">Route Migration Guide</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Strict Tenant Quota E2E Test Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rolling-upgrade.html">Mooncake Store Rolling Upgrade Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier.html">Store-RS Cold-Tier Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Store-RS Test and Validation Guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/sglang/index.html">Mooncake x SGLang Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/vllm/index.html">Mooncake x vLLM Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep-jit.html">JIT Kernel Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmcache/index.html">Mooncake x LMCache Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmdeploy.html">Mooncake x LMDeploy Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/deployment/store-rs/quota-validation.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/deployment/store-rs/quota-validation.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Strict Tenant Quota E2E Test Guide</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goal">Goal</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-location">Code Location</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preconditions">Preconditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-fast-validation-command">Recommended Fast Validation Command</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#expected-success-signal">Expected Success Signal</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-scenario-checks">What the Scenario Checks</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seed-tenant-quota-policy">1. Seed tenant quota policy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#successful-admitted-write">2. Successful admitted write</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-rejection-without-state-drift">3. Strict rejection without state drift</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authoritative-delete-refund">4. Authoritative delete refund</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#immediate-quota-reuse">5. Immediate quota reuse</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-qa-checklist">Suggested QA Checklist</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-operator-follow-up">Recommended Operator Follow-Up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-follow-up-checks">Optional Follow-Up Checks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="strict-tenant-quota-e2e-test-guide">
+<h1>Strict Tenant Quota E2E Test Guide<a class="headerlink" href="#strict-tenant-quota-e2e-test-guide" title="Link to this heading">#</a></h1>
+<p>This document is for QA handoff of the new strict tenant quota end-to-end coverage in Store-RS.</p>
+<section id="goal">
+<h2>Goal<a class="headerlink" href="#goal" title="Link to this heading">#</a></h2>
+<p>Validate that Store-RS exercises the new metadata-authoritative tenant quota logic in the real local e2e harness, not only in unit tests.</p>
+<p>The e2e scenario proves all of the following in one run:</p>
+<ul class="simple">
+<li><p>tenant quota policy is authored in metadata before the quota-scoped writer starts</p></li>
+<li><p>a write within quota succeeds</p></li>
+<li><p>quota usage becomes committed metadata state after finalize</p></li>
+<li><p>a second over-limit write is rejected</p></li>
+<li><p>the rejection does not drift quota state or reservation count</p></li>
+<li><p>delete refunds quota at authoritative delete time</p></li>
+<li><p>the refunded quota can be reused immediately</p></li>
+<li><p>object accounting and reservation records are visible in metadata for the quota test tenant</p></li>
+</ul>
+</section>
+<section id="code-location">
+<h2>Code Location<a class="headerlink" href="#code-location" title="Link to this heading">#</a></h2>
+<p>The strict quota e2e scenario lives in:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-e2e/src/main.rs</span></code></p></li>
+</ul>
+<p>Relevant helpers:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">put_tenant_quota_policy(...)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verify_strict_tenant_quota(...)</span></code></p></li>
+</ul>
+</section>
+<section id="preconditions">
+<h2>Preconditions<a class="headerlink" href="#preconditions" title="Link to this heading">#</a></h2>
+<p>Before running the e2e locally, ensure:</p>
+<ul class="simple">
+<li><p>Redis is available on the configured port</p></li>
+<li><p>the workspace builds successfully</p></li>
+<li><p>the local environment can run the standard e2e harness</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> can reach the same metadata namespace if you want follow-up inspection after the run</p></li>
+</ul>
+<p>The default local script uses the same conventions as the rest of the repository.</p>
+</section>
+<section id="recommended-fast-validation-command">
+<h2>Recommended Fast Validation Command<a class="headerlink" href="#recommended-fast-validation-command" title="Link to this heading">#</a></h2>
+<p>Use this command for QA verification with minimal benchmark noise:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MC_STORE_RS_ENABLE_RDMA</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MC_STORE_RS_BENCH_ITERS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+mooncake-store-rs/scripts/e2e/run-local-e2e.sh
+</pre></div>
+</div>
+</section>
+<section id="expected-success-signal">
+<h2>Expected Success Signal<a class="headerlink" href="#expected-success-signal" title="Link to this heading">#</a></h2>
+<p>The run should finish with an <code class="docutils literal notranslate"><span class="pre">e2e</span> <span class="pre">ok:</span></code> line that includes:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>strict tenant quota
+</pre></div>
+</div>
+<p>Current success output includes:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>e2e ok: single put/get, strict tenant quota, batch put/get, request-level replication policy, true delete reclaim, routed remote write, multi-replica publish, registered-buffer path, overwrite reclaim, multi-tenant, scale-out, elastic expand-shrink, true client shrink, hot-upgrade, rdma bandwidth isolation
+</pre></div>
+</div>
+</section>
+<section id="what-the-scenario-checks">
+<h2>What the Scenario Checks<a class="headerlink" href="#what-the-scenario-checks" title="Link to this heading">#</a></h2>
+<p>The strict quota scenario uses a dedicated tenant:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant-quota-e2e</span></code></p></li>
+</ul>
+<p>It then performs these checks in order.</p>
+<section id="seed-tenant-quota-policy">
+<h3>1. Seed tenant quota policy<a class="headerlink" href="#seed-tenant-quota-policy" title="Link to this heading">#</a></h3>
+<p>A tenant-root quota policy is written to metadata before constructing the quota-specific writer.</p>
+<p>Test shape:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">max_bytes</span> <span class="pre">=</span> <span class="pre">value_size</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_objects</span> <span class="pre">=</span> <span class="pre">1</span></code></p></li>
+</ul>
+<p>Expected result:</p>
+<ul class="simple">
+<li><p>the subsequent writer for <code class="docutils literal notranslate"><span class="pre">tenant-quota-e2e</span></code> resolves and uses this strict quota policy</p></li>
+</ul>
+</section>
+<section id="successful-admitted-write">
+<h3>2. Successful admitted write<a class="headerlink" href="#successful-admitted-write" title="Link to this heading">#</a></h3>
+<p>The scenario writes one object that exactly fits the quota.</p>
+<p>Expected result:</p>
+<ul class="simple">
+<li><p>write succeeds</p></li>
+<li><p>another client can read the object back from the same tenant</p></li>
+<li><p>metadata quota state shows:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">used_bytes</span> <span class="pre">==</span> <span class="pre">value_size</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">used_objects</span> <span class="pre">==</span> <span class="pre">1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pending_reserved_bytes</span> <span class="pre">==</span> <span class="pre">0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pending_reserved_objects</span> <span class="pre">==</span> <span class="pre">0</span></code></p></li>
+</ul>
+</li>
+<li><p>metadata object accounting exists and shows:</p>
+<ul>
+<li><p>active state</p></li>
+<li><p>committed length equal to payload size</p></li>
+</ul>
+</li>
+<li><p>metadata reservations contain a finalized positive reservation for the object</p></li>
+</ul>
+</section>
+<section id="strict-rejection-without-state-drift">
+<h3>3. Strict rejection without state drift<a class="headerlink" href="#strict-rejection-without-state-drift" title="Link to this heading">#</a></h3>
+<p>The scenario attempts a second object of the same size in the same tenant.</p>
+<p>Expected result:</p>
+<ul class="simple">
+<li><p>write fails with a tenant quota conflict</p></li>
+<li><p>quota state remains unchanged from the successful first write</p></li>
+<li><p>reservation count remains unchanged</p></li>
+</ul>
+<p>This proves the new metadata-authoritative admission path rejects without corrupting committed state.</p>
+</section>
+<section id="authoritative-delete-refund">
+<h3>4. Authoritative delete refund<a class="headerlink" href="#authoritative-delete-refund" title="Link to this heading">#</a></h3>
+<p>The scenario deletes the first object.</p>
+<p>Expected result:</p>
+<ul class="simple">
+<li><p>quota state returns to zero used bytes and zero used objects</p></li>
+<li><p>pending counters remain zero</p></li>
+<li><p>object accounting for the deleted object disappears</p></li>
+<li><p>reservations contain a finalized negative reservation for the refund</p></li>
+</ul>
+<p>This proves quota is refunded at authoritative delete time, not only after later reclaim.</p>
+</section>
+<section id="immediate-quota-reuse">
+<h3>5. Immediate quota reuse<a class="headerlink" href="#immediate-quota-reuse" title="Link to this heading">#</a></h3>
+<p>The scenario writes a new object of the same size after delete.</p>
+<p>Expected result:</p>
+<ul class="simple">
+<li><p>write succeeds immediately</p></li>
+<li><p>another client can read it back</p></li>
+</ul>
+<p>This is the final proof that delete refund made quota reusable right away.</p>
+</section>
+</section>
+<section id="suggested-qa-checklist">
+<h2>Suggested QA Checklist<a class="headerlink" href="#suggested-qa-checklist" title="Link to this heading">#</a></h2>
+<p>When coordinating with QA, ask them to verify:</p>
+<ul class="simple">
+<li><p>the script exits successfully</p></li>
+<li><p>the final success line includes <code class="docutils literal notranslate"><span class="pre">strict</span> <span class="pre">tenant</span> <span class="pre">quota</span></code></p></li>
+<li><p>there is no error indicating quota state drift, missing accounting, or missing reservations</p></li>
+<li><p>the scenario passes with the recommended fast command above</p></li>
+<li><p>metadata inspection after the run matches the expected tenant-root strict quota behavior</p></li>
+</ul>
+</section>
+<section id="recommended-operator-follow-up">
+<h2>Recommended Operator Follow-Up<a class="headerlink" href="#recommended-operator-follow-up" title="Link to this heading">#</a></h2>
+<p>After a successful or failed run, operators can inspect the same tenant through admin:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>quota<span class="w"> </span>state<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-quota-e2e
+
+mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>quota<span class="w"> </span>reservations<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-quota-e2e
+</pre></div>
+</div>
+<p>If the run is interrupted mid-flight and pending reservations remain visible, inspect the repair plan first:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>quota<span class="w"> </span>reconcile<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-quota-e2e<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dry-run
+</pre></div>
+</div>
+<p>Expected operator interpretation:</p>
+<ul class="simple">
+<li><p>after a clean success, <code class="docutils literal notranslate"><span class="pre">pending_reserved_*</span></code> should be <code class="docutils literal notranslate"><span class="pre">0</span></code></p></li>
+<li><p>finalized reservations should explain the admitted write and the later refund path during the terminal retention window</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">quota</span> <span class="pre">reconcile</span> <span class="pre">--dry-run</span></code> should usually report no work on a healthy completed run</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Finalized</span></code> / <code class="docutils literal notranslate"><span class="pre">Aborted</span></code> reservations are retained for <code class="docutils literal notranslate"><span class="pre">24h</span></code> by default and then age out of Redis automatically</p></li>
+</ul>
+</section>
+<section id="optional-follow-up-checks">
+<h2>Optional Follow-Up Checks<a class="headerlink" href="#optional-follow-up-checks" title="Link to this heading">#</a></h2>
+<p>If QA needs deeper inspection, they can also confirm the repository already has supporting lower-level tests for strict quota semantics in:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/tests/mod.rs</span></code></p></li>
+</ul>
+<p>Examples include coverage for:</p>
+<ul class="simple">
+<li><p>over-limit write rejection</p></li>
+<li><p>overwrite delta charging</p></li>
+<li><p>delete refund behavior</p></li>
+<li><p>routed batch all-or-nothing quota admission</p></li>
+<li><p>tenant-local quota eviction observability via <code class="docutils literal notranslate"><span class="pre">mooncake_store_tenant_local_eviction_total</span></code></p></li>
+<li><p>successful eviction-triggered writes remaining readable while tenant usage stays within quota</p></li>
+<li><p>cross-tenant isolation during tenant-local quota recovery</p></li>
+</ul>
+<p>Focused commands for the tenant-local recovery path:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>namespace_quota_evicts_within_same_tenant_before_rejecting<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>--nocapture
+
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tenant_local_quota_eviction_does_not_touch_other_tenants<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>--nocapture
+</pre></div>
+</div>
+<p>If you run the commands inside a container, enter the actual repository root
+first before invoking Cargo; running from the container’s default
+<code class="docutils literal notranslate"><span class="pre">/workspace</span></code> directory can target the wrong tree.</p>
+<p>Those tests are complementary. The e2e described here is the process-level proof that the Redis-backed runtime path exercises the new logic in a real harness.</p>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The e2e is intentionally focused and does not try to cover every admin repair flow.</p></li>
+<li><p>Its purpose is to prove the newly added strict quota runtime path is wired into the real end-to-end execution path.</p></li>
+<li><p>Repair-specific behaviors such as admin reconcile/abort remain covered by targeted tests elsewhere in the repository.</p></li>
+<li><p>The recommended mental model is now admin-authored policy plus runtime enforcement, not runtime-local quota configuration alone.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="route-migration.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Route Migration Guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="rolling-upgrade.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Mooncake Store Rolling Upgrade Guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goal">Goal</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-location">Code Location</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preconditions">Preconditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-fast-validation-command">Recommended Fast Validation Command</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#expected-success-signal">Expected Success Signal</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-scenario-checks">What the Scenario Checks</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#seed-tenant-quota-policy">1. Seed tenant quota policy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#successful-admitted-write">2. Successful admitted write</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-rejection-without-state-drift">3. Strict rejection without state drift</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authoritative-delete-refund">4. Authoritative delete refund</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#immediate-quota-reuse">5. Immediate quota reuse</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-qa-checklist">Suggested QA Checklist</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-operator-follow-up">Recommended Operator Follow-Up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-follow-up-checks">Optional Follow-Up Checks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

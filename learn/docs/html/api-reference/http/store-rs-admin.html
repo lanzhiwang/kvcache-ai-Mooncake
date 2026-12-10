@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Store-RS Admin HTTP API &#8212; Mooncake
+Store-RS 管理 HTTP API &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/http/store-rs-admin';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Rust｜" href="../rust/index.html" />
+    <link rel="prev" title="Mooncake Conductor Indexer API｜Mooncake Conductor 索引器 API" href="conductor-indexer.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">HTTP</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="http-service.html">Mooncake Store HTTP Service<br />
+Mooncake Store HTTP 服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conductor-indexer.html">Mooncake Conductor Indexer API<br />
+Mooncake Conductor 索引器 API</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Store-RS Admin HTTP API<br />
+Store-RS 管理 HTTP API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/http/store-rs-admin.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/http/store-rs-admin.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Store-RS Admin HTTP API<br />
+Store-RS 管理 HTTP API</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-migration-api">Route Migration API<br />
+路由迁移 API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-endpoints">HTTP endpoints<br />
+HTTP 端点</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-fields">Request fields<br />
+请求字段</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#retry-and-completion">Retry and completion<br />
+重试与完成</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cold-tier-device-administration">Cold-Tier Device Administration<br />
+冷层设备管理</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="store-rs-admin-http-api">
+<h1>Store-RS Admin HTTP API<br />
+Store-RS 管理 HTTP API<a class="headerlink" href="#store-rs-admin-http-api" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<p>This reference documents HTTP endpoints served by the standalone
+mooncake-store-rs-admin server. Operator workflows and CLI examples are in the<br />
+此 reference documents HTTP 端点 served 由 该 standalone
+mooncake-store-rs-admin 服务器. Operator workflows 和 CLI examples 是 在 该
+<a class="reference internal" href="../../deployment/store-rs/route-migration.html"><span class="std std-doc">route migration guide<br />
+路由迁移指南</span></a> and
+<a class="reference internal" href="../../deployment/store-rs/index.html"><span class="std std-doc">Store-RS operations<br />
+Store-RS 操作</span></a>.</p>
+<section id="route-migration-api">
+<h2>Route Migration API<br />
+路由迁移 API<a class="headerlink" href="#route-migration-api" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="http-endpoints">
+<h3>HTTP endpoints<br />
+HTTP 端点<a class="headerlink" href="#http-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>The long-lived<br />
+该 long-lived <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">server</span></code> exposes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/v1/route-migrations/copy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/v1/route-migrations/move</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/v1/route-migrations</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/v1/route-migrations/&lt;task_id&gt;</span></code></p></li>
+</ul>
+<p>Implementation entry points:<br />
+Implementation entry points：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-rs-admin/src/admin/http.rs">http.rs</a></p></li>
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-rs-admin/src/admin/service.rs">service.rs</a></p></li>
+</ul>
+</section>
+<section id="request-fields">
+<h3>Request fields<br />
+请求字段<a class="headerlink" href="#request-fields" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>The current request surface uses these key fields:<br />
+该 当前 请求 surface 使用 这些 键 字段：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">authority</span></code></p>
+<ul>
+<li><p>route authority stable id<br />
+route authority stable id</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant</span></code></p>
+<ul>
+<li><p>required</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p>
+<ul>
+<li><p>optional, defaults to the default domain<br />
+可选, defaults 到 该 default domain</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">object_set</span></code></p>
+<ul>
+<li><p>optional, defaults to the default object set<br />
+可选, defaults 到 该 default 对象 set</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code></p>
+<ul>
+<li><p>logical object key<br />
+logical 对象 键</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source_segment</span></code></p>
+<ul>
+<li><p>segment that currently hosts the source replica<br />
+段 该 currently hosts 该 源 副本</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_segments</span></code></p>
+<ul>
+<li><p>explicit target segment list<br />
+explicit 目标 段 列表</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">task_executor</span></code></p>
+<ul>
+<li><p>stable id of the runtime that executes the task<br />
+stable id 的 该 运行时 该 executes 该 任务</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_retries</span></code></p>
+<ul>
+<li><p>admin-side retry budget override; default is<br />
+admin-side retry budget override; default 是 <code class="docutils literal notranslate"><span class="pre">5</span></code></p></li>
+</ul>
+</li>
+</ul>
+<p>Constraints:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">copy</span></code> requires at least one target<br />
+需要 在 least 一个 目标</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">move</span></code> currently requires exactly one target<br />
+currently 需要 exactly 一个 目标</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">task_executor</span></code> must not be empty<br />
+必须 不 是 空</p></li>
+<li><p>the admin queue is not persisted; queued tasks are lost if the admin server
+restarts<br />
+该 admin 队列 是 不 persisted; queued 任务 是 lost 如果 该 admin 服务器
+restarts</p></li>
+</ul>
+</section>
+<section id="retry-and-completion">
+<h3>Retry and completion<br />
+重试与完成<a class="headerlink" href="#retry-and-completion" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Retry is owned by the admin server, not by the CLI.<br />
+Retry 是 owned 由 该 admin 服务器, 不 由 该 CLI.</p>
+<p>Current semantics:<br />
+当前 semantics：</p>
+<ul class="simple">
+<li><p>while admin is alive, it automatically retries executor loss and transient RPC
+failures<br />
+while admin 是 alive, it automatically retries executor loss 和 transient RPC
+failures</p></li>
+<li><p>the default retry budget is<br />
+该 default retry budget 是 <code class="docutils literal notranslate"><span class="pre">5</span></code></p></li>
+<li><p>if executor status is lost but the authoritative route already shows the task
+is complete, admin marks the task as<br />
+如果 executor 状态 是 lost but 该 authoritative route already shows 该 任务
+是 complete, admin marks 该 任务 作为 <code class="docutils literal notranslate"><span class="pre">succeeded</span></code></p></li>
+<li><p>if the admin process restarts, the in-memory queue is lost; the durable truth
+remains the route<br />
+如果 该 admin 进程 restarts, 该 在-内存 队列 是 lost; 该 durable truth
+remains 该 route</p></li>
+</ul>
+<p>Task states currently exposed to callers:<br />
+任务 states currently exposed 到 callers：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pending</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dispatching</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">running</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">retry_wait</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">succeeded</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">failed</span></code></p></li>
+</ul>
+<p>Reserved but not currently exposed in P1:<br />
+Reserved but 不 currently exposed 在 P1：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cancelled</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="cold-tier-device-administration">
+<h2>Cold-Tier Device Administration<br />
+冷层设备管理<a class="headerlink" href="#cold-tier-device-administration" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The Admin HTTP API uses<br />
+该 Admin HTTP API 使用 <code class="docutils literal notranslate"><span class="pre">/v1/cold-tier</span></code> as its base path. It manages Mooncake cold tier devices, not operating-system block devices or mounts. Operating-system provisioning remains the responsibility of deployment tooling.<br />
+作为 其 base path. It manages Mooncake cold 层 设备, 不 operating-系统 block 设备 或 mounts. Operating-系统 provisioning remains 该 responsibility 的 deployment tooling.</p>
+<p>Device identity fields:<br />
+设备 身份 字段：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field<br />
+Field</p></th>
+<th class="head"><p>Meaning<br />
+Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">device_id</span></code></p></td>
+<td><p>Mooncake-managed logical device identity used by routes and placement<br />
+Mooncake-managed logical 设备 身份 used 由 routes 和 placement</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cold_tier_id</span></code></p></td>
+<td><p>Human-readable cold tier alias, for example<br />
+Human-可读 cold 层 alias, 例如 <code class="docutils literal notranslate"><span class="pre">ssd-0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stable_id</span></code></p></td>
+<td><p>Storage runtime stable identity<br />
+存储 运行时 stable 身份</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">epoch</span></code></p></td>
+<td><p>Current live runtime incarnation for fencing<br />
+当前 live 运行时 incarnation 用于 fencing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td><p>Cold tier kind, for example<br />
+Cold 层 kind, 例如 <code class="docutils literal notranslate"><span class="pre">ssd</span></code> or <code class="docutils literal notranslate"><span class="pre">nfs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p>Runtime-resolved target spec such as a directory or filesystem UUID<br />
+运行时-resolved 目标 spec 例如 一个 目录 或 filesystem UUID</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">root_dir</span></code></p></td>
+<td><p>Resolved cold root directory<br />
+Resolved cold 根目录 目录</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state</span></code></p></td>
+<td><p>Device lifecycle state<br />
+设备 lifecycle 状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schedulable</span></code></p></td>
+<td><p>Whether the device accepts new offload placement<br />
+Whether 该 设备 accepts 新 offload placement</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Implemented device operations include create, list, get, register, unregister, disable, enable, drain, blockers query, manual GC, manual free, object cold backing query, pending offload trigger, offload task status/listing, and quarantine reporting.<br />
+Implemented 设备 操作 包括 create, 列表, get, register, unregister, disable, enable, drain, blockers 查询, manual GC, manual free, 对象 cold backing 查询, pending offload trigger, offload 任务 状态/listing, 和 quarantine reporting.</p>
+<p><code class="docutils literal notranslate"><span class="pre">register</span></code> and <code class="docutils literal notranslate"><span class="pre">unregister</span></code> are Mooncake registry operations.<br />
+是 Mooncake registry 操作. <code class="docutils literal notranslate"><span class="pre">unregister</span></code> without force must not strand cold-only objects on the removed device. Safe forced unregister is allowed only when materialized objects still have hot replicas and can be marked<br />
+不使用 force 必须 不 strand cold-only 对象 在 该 removed 设备. Safe forced unregister 是 allowed only 当 materialized 对象 still 具有 hot 副本 和 可以 是 marked <code class="docutils literal notranslate"><span class="pre">PendingDelete</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="conductor-indexer.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">Mooncake Conductor Indexer API<br />
+Mooncake Conductor 索引器 API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../rust/index.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">Rust</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-migration-api">Route Migration API<br />
+路由迁移 API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-endpoints">HTTP endpoints<br />
+HTTP 端点</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-fields">Request fields<br />
+请求字段</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#retry-and-completion">Retry and completion<br />
+重试与完成</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cold-tier-device-administration">Cold-Tier Device Administration<br />
+冷层设备管理</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

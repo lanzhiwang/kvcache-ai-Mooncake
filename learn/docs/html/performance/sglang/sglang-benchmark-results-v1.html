@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SGLang PD Disaggregation Performance &#8212; Mooncake
+SGLang PD Disaggregation 性能 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'performance/sglang/sglang-benchmark-results-v1';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="SGLang HiCache x Mooncake Store Performance｜SGLang HiCache x Mooncake Store 性能" href="sglang-hicache-benchmark-results-v1.html" />
+    <link rel="prev" title="SGLang Integration Performance｜SGLang 集成性能" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span>
+入门指南</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span>
+部署</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span>
+性能</p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">SGLang Integration Performance
+SGLang 集成性能</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">SGLang PD Disaggregation Performance
+SGLang PD Disaggregation 性能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sglang-hicache-benchmark-results-v1.html">SGLang HiCache x Mooncake Store Performance
+SGLang HiCache x Mooncake Store 性能</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../vllm/index.html">vLLM Integration Performance
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span>
+设计文档</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine
+Transfer Engine
+传输 Engine 传输 Engine</a>
+传输 Engine 传输 Engine</li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT
+TENT：Transfer Engine NEXT
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</a>
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span>
+API 参考</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python
+Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP
+HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust
+Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span>
+故障排除</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation
+错误代码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting
+故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排除</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span>
+社区</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态系统 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+
+代码仓库</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/performance/sglang/sglang-benchmark-results-v1.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+
+建议编辑</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/performance/sglang/sglang-benchmark-results-v1.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+
+.md</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+
+.pdf</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>SGLang PD Disaggregation Performance
+SGLang PD Disaggregation 性能</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-result">Benchmark Result
+基准测试结果</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bandwidth-performance">Bandwidth Performance
+Bandwidth 性能</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-to-first-token-ttft">Time to First Token (TTFT)
+时间 到 第一 Token (TTFT)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-setup">Benchmark Setup
+基准测试设置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#h20-cluster">H20 Cluster
+H20 集群</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launch-commands">Launch Commands
+启动命令</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-script">Benchmark Script
+基准测试脚本</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pd-disaggregation-vs-regular-sglang">PD Disaggregation vs. Regular SGLang
+PD 解耦与常规 SGLang 对比</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traffic-request-rate-1-0">Traffic Request Rate: 1.0
+Traffic 请求 Rate: 1.0</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traffic-request-rate-4-0">Traffic Request Rate: 4.0
+Traffic 请求 Rate: 4.0</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="sglang-pd-disaggregation-performance">
+<h1>SGLang PD Disaggregation Performance<br />
+SGLang PD Disaggregation 性能<a class="headerlink" href="#sglang-pd-disaggregation-performance" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>Mooncake provides a KV transfer backend for SGLang, enabling Prefill-Decode (PD) disaggregation through the Mooncake Transfer Engine. We evaluated this integration, focusing on the efficiency of cross-node KV cache transfer over RoCE.
+Mooncake 提供 a KV 传输 后端 用于 SGLang, enabling Prefill-Decode (PD) disaggregation through the Mooncake 传输 Engine. We evaluated this integration, focusing 在 the efficiency 的 cross-node KV 缓存 传输 跨 RoCE.</p>
+<section id="benchmark-result">
+<h2>Benchmark Result<a class="headerlink" href="#benchmark-result" title="Link to this heading｜链接到此标题">#</a>
+基准测试 结果 #</h2>
+<section id="bandwidth-performance">
+<h3>Bandwidth Performance<a class="headerlink" href="#bandwidth-performance" title="Link to this heading｜链接到此标题">#</a>
+Bandwidth 性能 #</h3>
+<p>We measured the transfer bandwidth during the execution of requests with varying prompt lengths.
+We measured the 传输 bandwidth 期间 the 执行 的 请求 使用 varying prompt lengths.</p>
+<p><img alt="Mooncake KV Cache Transfer Bandwidth｜Mooncake KV 缓存 传输 Bandwidth" src="../../_images/sglang_pd_qwen3_235b_bandwidth.png" /></p>
+<p>In a 1P1D (1 Prefiller, 1 Decoder) configuration using the Qwen3-235B-A22B-Instruct-2507 model, Mooncake achieved a peak transfer bandwidth of <strong>164.3 GB/s</strong>. Compared with the 200 GB/s aggregate line rate of four 400GbE links per node, this represents <strong>82.2% bandwidth utilization</strong>. This result demonstrates that the Mooncake Transfer Engine and GPUDirect RDMA can sustain high aggregate throughput over the cross-node RoCE fabric.
+在 a 1P1D (1 Prefiller, 1 Decoder) 配置 使用 the Qwen3-235B-A22B-Instruct-2507 model, Mooncake achieved a peak 传输 bandwidth 的 164.3 GB/s . Compared 使用 the 200 GB/s aggregate line 速率 的 four 400GbE links 每 node, this represents 82.2% bandwidth 利用率 . 此 result demonstrates that the Mooncake 传输 Engine 和 GPUDirect RDMA 可以 sustain high aggregate 吞吐量 跨 the cross-node RoCE fabric.</p>
+</section>
+<section id="time-to-first-token-ttft">
+<h3>Time to First Token (TTFT)<a class="headerlink" href="#time-to-first-token-ttft" title="Link to this heading｜链接到此标题">#</a>
+时间 到 第一 Token (TTFT) #</h3>
+<p>We analyzed the Time To First Token (TTFT) to understand the impact of KV transfer overhead on end-to-end latency. The curve peaks at 2,048 tokens. Beyond this point, prefill computation grows faster than KV transfer time, so transfer accounts for a smaller share of TTFT.
+We analyzed the 时间 到 第一 Token (TTFT) 到 understand the impact 的 KV 传输 开销 在 end-to-end latency. 该 curve peaks at 2,048 tokens. Beyond this point, prefill computation grows faster than KV 传输 时间, so 传输 accounts 用于 a smaller share 的 TTFT.</p>
+<p><img alt="TTFT Breakdown｜TTFT 分解" src="../../_images/sglang_pd_qwen3_235b_ttft_breakdown.png" /></p>
+<p><img alt="KV Cache Transfer Time vs. Size｜KV 缓存 传输 时间 vs. 大小" src="../../_images/sglang_pd_qwen3_235b_transfer_time.png" /></p>
+<p>The results show that Mooncake’s high-speed transfer keeps the overhead of moving the KV cache small relative to computation time. For a prompt length of 32,768 tokens (transferring 12.62 GB of KV data), the KV transfer took <strong>76.78 ms</strong>, accounting for <strong>2.4%</strong> of the total TTFT.
+该 结果 show that Mooncake’s high-speed 传输 keeps the 开销 的 moving the KV 缓存 small relative 到 computation time. 对于 a prompt length 的 32,768 tokens (transferring 12.62 GB 的 KV data), the KV 传输 took 76.78 ms , accounting 用于 2.4% 的 the 总计 TTFT.</p>
+<p><strong>Detailed Performance Data:</strong>
+Detailed 性能 Data:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Prompt Length</p></th>
+<th class="head text-right"><p>TTFT (ms)</p></th>
+<th class="head text-right"><p>KV Size
+KV 大小</p></th>
+<th class="head text-right"><p>Transfer Time (ms)
+传输 时间 (ms)</p></th>
+<th class="head text-right"><p>Bandwidth (GB/s)</p></th>
+<th class="head text-right"><p>Bandwidth Utilization
+Bandwidth 利用率</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>128 tokens</p></td>
+<td class="text-right"><p>129.21</p></td>
+<td class="text-right"><p>49 MB</p></td>
+<td class="text-right"><p>2.07</p></td>
+<td class="text-right"><p>23.79</p></td>
+<td class="text-right"><p>11.9%</p></td>
+</tr>
+<tr class="row-odd"><td><p>256 tokens</p></td>
+<td class="text-right"><p>125.76</p></td>
+<td class="text-right"><p>99 MB</p></td>
+<td class="text-right"><p>2.58</p></td>
+<td class="text-right"><p>38.27</p></td>
+<td class="text-right"><p>19.1%</p></td>
+</tr>
+<tr class="row-even"><td><p>512 tokens</p></td>
+<td class="text-right"><p>133.91</p></td>
+<td class="text-right"><p>197 MB</p></td>
+<td class="text-right"><p>2.98</p></td>
+<td class="text-right"><p>66.18</p></td>
+<td class="text-right"><p>33.1%</p></td>
+</tr>
+<tr class="row-odd"><td><p>1,024 tokens</p></td>
+<td class="text-right"><p>125.84</p></td>
+<td class="text-right"><p>394 MB</p></td>
+<td class="text-right"><p>3.96</p></td>
+<td class="text-right"><p>99.47</p></td>
+<td class="text-right"><p>49.7%</p></td>
+</tr>
+<tr class="row-even"><td><p>2,048 tokens</p></td>
+<td class="text-right"><p>172.05</p></td>
+<td class="text-right"><p>789 MB</p></td>
+<td class="text-right"><p>6.43</p></td>
+<td class="text-right"><p>122.66</p></td>
+<td class="text-right"><p>61.3%</p></td>
+</tr>
+<tr class="row-odd"><td><p>4,096 tokens</p></td>
+<td class="text-right"><p>304.02</p></td>
+<td class="text-right"><p>1.58 GB</p></td>
+<td class="text-right"><p>10.95</p></td>
+<td class="text-right"><p>144.05</p></td>
+<td class="text-right"><p>72.0%</p></td>
+</tr>
+<tr class="row-even"><td><p>8,192 tokens</p></td>
+<td class="text-right"><p>591.14</p></td>
+<td class="text-right"><p>3.15 GB</p></td>
+<td class="text-right"><p>20.31</p></td>
+<td class="text-right"><p>155.26</p></td>
+<td class="text-right"><p>77.6%</p></td>
+</tr>
+<tr class="row-odd"><td><p>16,384 tokens</p></td>
+<td class="text-right"><p>1,305.15</p></td>
+<td class="text-right"><p>6.31 GB</p></td>
+<td class="text-right"><p>39.14</p></td>
+<td class="text-right"><p>161.19</p></td>
+<td class="text-right"><p>80.6%</p></td>
+</tr>
+<tr class="row-even"><td><p>32,768 tokens</p></td>
+<td class="text-right"><p>3,260.14</p></td>
+<td class="text-right"><p>12.62 GB</p></td>
+<td class="text-right"><p>76.78</p></td>
+<td class="text-right"><p>164.33</p></td>
+<td class="text-right"><p>82.2%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="benchmark-setup">
+<h2>Benchmark Setup<a class="headerlink" href="#benchmark-setup" title="Link to this heading｜链接到此标题">#</a>
+基准测试 设置 #</h2>
+<section id="h20-cluster">
+<h3>H20 Cluster<a class="headerlink" href="#h20-cluster" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong>Hardware Configuration</strong>: NVIDIA H20-3e (143 GB) x 16 (8 per node), 8x NVIDIA/Mellanox ConnectX-7 400GbE ports (4 per node).
+Hardware 配置 : NVIDIA H20-3e (143 GB) x 16 (8 每 node), 8x NVIDIA/Mellanox ConnectX-7 400GbE ports (4 每 node).</p></li>
+<li><p><strong>Topology</strong>: 1P1D. The Prefiller and Decoder are connected through RoCE v2. The SGLang Router runs on the Decoder node.
+Topology : 1P1D. 该 Prefiller 和 Decoder are connected through RoCE v2. 该 SGLang Router runs 在 the Decoder node.</p></li>
+<li><p><strong>Model</strong>: Qwen3-235B-A22B-Instruct-2507 (BF16).</p></li>
+<li><p><strong>SGLang version</strong>: main at commit <a class="reference external" href="https://github.com/sgl-project/sglang/commit/43124cdd"><code class="docutils literal notranslate"><span class="pre">43124cdd</span></code></a>, pulled on July 15, 2026.
+SGLang version : main at commit 43124cdd , pulled 在 July 15, 2026.</p></li>
+<li><p><strong>Mooncake version</strong>: main at commit <a class="reference external" href="https://github.com/kvcache-ai/Mooncake/commit/6e3a11b9"><code class="docutils literal notranslate"><span class="pre">6e3a11b9</span></code></a>, pulled on July 15, 2026.
+Mooncake version : main at commit 6e3a11b9 , pulled 在 July 15, 2026.</p></li>
+<li><p><strong>KV Transfer Backend</strong>: Mooncake Transfer Engine.
+KV 传输 后端 : Mooncake 传输 Engine.</p></li>
+<li><p><strong>Transfer Method</strong>: Cross-node RDMA over RoCE v2.
+传输 Method : Cross-node RDMA 跨 RoCE v2.</p></li>
+<li><p><strong>Cache Configuration</strong>: HiCache and radix cache disabled; chunked prefill disabled.
+缓存 配置 : HiCache 和 radix 缓存 已禁用; chunked prefill disabled.</p></li>
+</ul>
+</section>
+<section id="launch-commands">
+<h3>Launch Commands<a class="headerlink" href="#launch-commands" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><strong>Prefiller:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SGLANG_HOST_IP</span><span class="o">=</span>&lt;PREFILL_HOST_IP&gt;<span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span>rdma<span class="w"> </span><span class="se">\</span>
+<span class="nv">WITH_NVIDIA_PEERMEM</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>/path/to/Qwen3-235B-A22B-Instruct-2507<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">30000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tp-size<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dtype<span class="w"> </span>bfloat16<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--trust-remote-code<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--stream-interval<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--chunked-prefill-size<span class="w"> </span>-1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disable-radix-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disaggregation-mode<span class="w"> </span>prefill<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disaggregation-bootstrap-port<span class="w"> </span><span class="m">8998</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disaggregation-transfer-backend<span class="w"> </span>mooncake<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disaggregation-ib-device<span class="w"> </span>/path/to/ib_devices.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-request-time-stats-logging
+</pre></div>
+</div>
+<p><strong>Decoder:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SGLANG_HOST_IP</span><span class="o">=</span>&lt;DECODE_HOST_IP&gt;<span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span>rdma<span class="w"> </span><span class="se">\</span>
+<span class="nv">WITH_NVIDIA_PEERMEM</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>/path/to/Qwen3-235B-A22B-Instruct-2507<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">30001</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tp-size<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dtype<span class="w"> </span>bfloat16<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--trust-remote-code<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--stream-interval<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--chunked-prefill-size<span class="w"> </span>-1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disable-radix-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disaggregation-mode<span class="w"> </span>decode<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disaggregation-transfer-backend<span class="w"> </span>mooncake<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--disaggregation-ib-device<span class="w"> </span>/path/to/ib_devices.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-request-time-stats-logging
+</pre></div>
+</div>
+<p><strong>Router (Decoder Node):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>sglang_router.launch_router<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pd-disaggregation<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prefill<span class="w"> </span>http://&lt;PREFILL_HOST_IP&gt;:30000<span class="w"> </span><span class="m">8998</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decode<span class="w"> </span>http://&lt;DECODE_HOST_IP&gt;:30001<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--policy<span class="w"> </span>round_robin
+</pre></div>
+</div>
+</section>
+<section id="benchmark-script">
+<h3>Benchmark Script<a class="headerlink" href="#benchmark-script" title="Link to this heading｜链接到此标题">#</a>
+基准测试 Script #</h3>
+<p>We used the official <code class="docutils literal notranslate"><span class="pre">sglang.benchmark.serving</span></code> module to generate traffic with varying prompt lengths. Each prompt length contains 50 requests with an output length of 128 tokens.
+We used the official sglang.benchmark.serving module 到 generate traffic 使用 varying prompt lengths. 每个 prompt length 包含 50 请求 使用 an output length 的 128 tokens.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>prompt_len<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="m">256</span><span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="m">2048</span><span class="w"> </span><span class="m">4096</span><span class="w"> </span><span class="m">8192</span><span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="m">32768</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>python<span class="w"> </span>-m<span class="w"> </span>sglang.benchmark.serving<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--backend<span class="w"> </span>sglang<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--base-url<span class="w"> </span>http://127.0.0.1:8000<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model<span class="w"> </span>/path/to/Qwen3-235B-A22B-Instruct-2507<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--served-model-name<span class="w"> </span>Qwen3-235B-A22B-Instruct-2507<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tokenizer<span class="w"> </span>/path/to/Qwen3-235B-A22B-Instruct-2507<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset-name<span class="w"> </span>random<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset-path<span class="w"> </span>/path/to/ShareGPT_V3_unfiltered_cleaned_split.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num-prompts<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--random-input-len<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">prompt_len</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--random-output-len<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--random-range-ratio<span class="w"> </span><span class="m">1</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--request-rate<span class="w"> </span>inf<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-concurrency<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--seed<span class="w"> </span><span class="m">42</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--flush-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--warmup-requests<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tokenize-prompt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-details<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-file<span class="w"> </span><span class="s2">"result-</span><span class="si">${</span><span class="nv">prompt_len</span><span class="si">}</span><span class="s2">.jsonl"</span>
+<span class="k">done</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="pd-disaggregation-vs-regular-sglang">
+<h2>PD Disaggregation vs. Regular SGLang<a class="headerlink" href="#pd-disaggregation-vs-regular-sglang" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>We evaluated the earlier implementation on two A10 servers. By comparing the performance of a 1P1D configuration with that of two regular (non-disaggregated) instances, we observed that P/D disaggregation achieves approximately 30% lower ITL while maintaining comparable total throughput. This aligns with findings from the Mooncake paper, which highlighted that P/D disaggregation is effective in reducing TBT/ITL under similar throughput conditions—or conversely, in enabling higher throughput under stricter ITL/TBT SLOs.
+We evaluated the earlier implementation 在 two A10 servers. 通过 comparing the 性能 的 a 1P1D 配置 使用 that 的 two regular (non-disaggregated) instances, we observed that P/D disaggregation achieves approximately 30% lower ITL while maintaining comparable 总计 throughput. 此 aligns 使用 findings 从 the Mooncake paper, which highlighted that P/D disaggregation is effective 在 reducing TBT/ITL under similar 吞吐量 conditions—或 conversely, 在 enabling higher 吞吐量 under stricter ITL/TBT SLOs.</p>
+<p>Moreover, we anticipate even greater benefits in larger-scale clusters where both the number of prefill and decode nodes (x and y in xPyD configurations) increase, offering enhanced scheduling flexibility and resource efficiency.
+Moreover, we anticipate even greater benefits 在 larger-scale clusters 其中 两者 the 数量 的 prefill 和 decode nodes (x 和 y 在 xPyD 配置) increase, offering enhanced scheduling flexibility 和 resource efficiency.</p>
+<section id="traffic-request-rate-1-0">
+<h3>Traffic Request Rate: 1.0<a class="headerlink" href="#traffic-request-rate-1-0" title="Link to this heading｜链接到此标题">#</a>
+Traffic 请求 Rate: 1.0 #</h3>
+<ul class="simple">
+<li><p>model: Qwen2.5-7B-Instruct-GPTQ-Int4</p></li>
+<li><p>TP: 4</p></li>
+<li><p>random_input_len=8192, random_output_len=512</p></li>
+<li><p>num prompt=50</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration
+配置</p></th>
+<th class="head"><p>Output Token Throughput (tok/s)
+Output Token 吞吐量 (tok/s)</p></th>
+<th class="head"><p>Mean E2E Latency (ms)
+Mean E2E 延迟 (ms)</p></th>
+<th class="head"><p>Total Token Throughput (tok/s)
+总计 Token 吞吐量 (tok/s)</p></th>
+<th class="head"><p>Mean TTFT (ms)</p></th>
+<th class="head"><p>P99 TTFT (ms)</p></th>
+<th class="head"><p>Mean ITL (ms)</p></th>
+<th class="head"><p>P99 ITL (ms)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1P1D</p></td>
+<td><p>407.59</p></td>
+<td><p>3413.86</p></td>
+<td><p>7084.46</p></td>
+<td><p>732.54</p></td>
+<td><p>2952.57</p></td>
+<td><p>7.23</p></td>
+<td><p>10.76</p></td>
+</tr>
+<tr class="row-odd"><td><p>2 Regular</p></td>
+<td><p>427.65</p></td>
+<td><p>4586.54</p></td>
+<td><p>7433.27</p></td>
+<td><p>767.18</p></td>
+<td><p>1264.88</p></td>
+<td><p>10.30</p></td>
+<td><p>12.73</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="traffic-request-rate-4-0">
+<h3>Traffic Request Rate: 4.0<a class="headerlink" href="#traffic-request-rate-4-0" title="Link to this heading｜链接到此标题">#</a>
+Traffic 请求 Rate: 4.0 #</h3>
+<ul class="simple">
+<li><p>model: Qwen2.5-7B-Instruct-GPTQ-Int4</p></li>
+<li><p>TP: 2</p></li>
+<li><p>random_input_len=2048, random_output_len=512</p></li>
+<li><p>num prompt=200</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration
+配置</p></th>
+<th class="head"><p>Output Token Throughput (tok/s)
+Output Token 吞吐量 (tok/s)</p></th>
+<th class="head"><p>Mean E2E Latency (ms)
+Mean E2E 延迟 (ms)</p></th>
+<th class="head"><p>Total Token Throughput (tok/s)
+总计 Token 吞吐量 (tok/s)</p></th>
+<th class="head"><p>Mean TTFT (ms)</p></th>
+<th class="head"><p>P99 TTFT (ms)</p></th>
+<th class="head"><p>Mean ITL (ms)</p></th>
+<th class="head"><p>P99 ITL (ms)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1P1D</p></td>
+<td><p>1215.17</p></td>
+<td><p>11519.24</p></td>
+<td><p>6161.43</p></td>
+<td><p>1111.94</p></td>
+<td><p>2725.89</p></td>
+<td><p>17.06</p></td>
+<td><p>19.72</p></td>
+</tr>
+<tr class="row-odd"><td><p>2 Regular</p></td>
+<td><p>1223.03</p></td>
+<td><p>11683.15</p></td>
+<td><p>6201.29</p></td>
+<td><p>310.01</p></td>
+<td><p>720.91</p></td>
+<td><p>25.74</p></td>
+<td><p>294.89</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>By the Mooncake Team
+Mooncake 团队</p>
+<p>© Copyright 2026, Mooncake Team.
+© 版权所有 2026，Mooncake 团队。</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">SGLang Integration Performance
+SGLang 集成性能</p>
+      </div>
+
+previous SGLang Integration 性能</a>
+    <a class="right-next"
+       href="sglang-hicache-benchmark-results-v1.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">SGLang HiCache x Mooncake Store Performance
+SGLang HiCache x Mooncake Store 性能</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+
+next SGLang HiCache x Mooncake Store 性能</a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-result">Benchmark Result
+基准测试结果</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bandwidth-performance">Bandwidth Performance
+Bandwidth 性能</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-to-first-token-ttft">Time to First Token (TTFT)
+时间 到 第一 Token (TTFT)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-setup">Benchmark Setup
+基准测试设置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#h20-cluster">H20 Cluster
+H20 集群</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#launch-commands">Launch Commands
+启动命令</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-script">Benchmark Script
+基准测试脚本</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pd-disaggregation-vs-regular-sglang">PD Disaggregation vs. Regular SGLang
+PD 解耦与常规 SGLang 对比</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traffic-request-rate-1-0">Traffic Request Rate: 1.0
+Traffic 请求 Rate: 1.0</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traffic-request-rate-4-0">Traffic Request Rate: 4.0
+Traffic 请求 Rate: 4.0</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+
+Mooncake 团队</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+
+© 版权所有 2026，Mooncake 团队。</p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

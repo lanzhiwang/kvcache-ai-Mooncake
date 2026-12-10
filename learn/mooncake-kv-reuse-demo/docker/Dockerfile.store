@@ -1,0 +1,8 @@
+FROM kvcacheai/mooncake:0.3.14-cuda13
+
+WORKDIR /workspace
+
+COPY config/ /etc/mooncake/
+COPY store/entrypoint.sh /workspace/entrypoint.sh
+
+ENTRYPOINT ["/workspace/entrypoint.sh"]

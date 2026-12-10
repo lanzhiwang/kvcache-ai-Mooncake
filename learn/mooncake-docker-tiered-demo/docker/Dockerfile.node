@@ -1,0 +1,28 @@
+FROM kvcacheai/mooncake:0.3.14-cuda13
+
+USER root
+
+WORKDIR /workspace
+
+# 安装基础系统工具与 curl
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    iputils-ping \
+    && rm -rf /var/lib/apt/lists/*
+
+# 安装 numpy (解决 No module named numpy), torch, minio 等
+RUN pip install --no-cache-dir \
+    numpy \
+    torch \
+    minio \
+    requests \
+    fastapi \
+    uvicorn
+
+# 核心关键修复: 删除 /usr/local/lib 下屏蔽真驱动的 stub 假驱动, 并刷新系统链接缓存
+RUN rm -f /usr/local/lib/libcuda.so* /usr/local/cuda/lib64/stubs/libcuda.so* 2>/dev/null || true
+RUN ldconfig
+
+COPY config/ /etc/mooncake/
+
+CMD ["sleep", "infinity"]

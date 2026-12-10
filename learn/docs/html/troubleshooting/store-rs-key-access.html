@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Store-RS Troubleshooting &#8212; Mooncake
+Store-RS 故障排除 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'troubleshooting/store-rs-key-access';</script>
+    <script src="../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../search.html" />
+    <link rel="next" title="Governance｜治理" href="../community/governance.html" />
+    <link rel="prev" title="Mooncake PG/EP Troubleshooting｜Mooncake PG/EP 故障排除" href="pg-ep-troubleshooting.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span>
+入门指南</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span>
+部署</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span>
+性能</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/sglang/index.html">SGLang Integration Performance
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/vllm/index.html">vLLM Integration Performance
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span>
+设计文档</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../design/architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/transfer-engine/index.html">Transfer Engine
+Transfer Engine
+传输 Engine 传输 Engine</a>
+传输 Engine 传输 Engine</li>
+<li class="toctree-l1"><a class="reference internal" href="../design/tent/overview.html">TENT: Transfer Engine NEXT
+TENT：Transfer Engine NEXT
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</a>
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/mooncake-store.html">Mooncake Store
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/conductor/index.html">Mooncake Conductor
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-reshard/index.html">Mooncake Reshard
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/p2p-store.html">P2P Store
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span>
+API 参考</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/python/index.html">Python
+Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/http/index.html">HTTP
+HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/rust/index.html">Rust
+Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span>
+故障排除</p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="error-code.html">Error Code Explanation
+错误代码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting
+故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Store-RS Troubleshooting
+Store-RS 故障排除</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span>
+社区</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态系统 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+
+代码仓库</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/troubleshooting/store-rs-key-access.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+
+建议编辑</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../_sources/troubleshooting/store-rs-key-access.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+
+.md</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+
+.pdf</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Store-RS Troubleshooting
+Store-RS 故障排除</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-can-see-today">What You Can See Today
+What You 可以 See Today</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enable-tracing">Enable Tracing
+启用 Tracing</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standalone-store-client">Standalone Store Client
+Standalone Store 客户端</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-real-client-sglang-real-client">Python Real Client / SGLang Real Client
+Python Real 客户端 / SGLang Real 客户端</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-one-key-in-logs">Find One Key in Logs
+Find One 键 在 Logs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#put-path">Put Path
+写入路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-path">Get Path
+读取路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#query-where-a-key-is-stored">Query Where a Key Is Stored
+Query 其中 a 键 Is Stored</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-lookup-and-route-authority">Route Lookup and Route Authority
+Route Lookup 和 Route Authority</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics-for-correlation">Metrics for Correlation
+Metrics 用于 Correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-debug-procedure">Recommended Debug Procedure
+推荐调试流程</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-limitation">Current Limitation
+当前 Limitation</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="store-rs-troubleshooting">
+<h1>Store-RS Troubleshooting<a class="headerlink" href="#store-rs-troubleshooting" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>This guide explains how to trace a single key through Mooncake Store RS: where a
+<code class="docutils literal notranslate"><span class="pre">put</span></code> writes the object, how a <code class="docutils literal notranslate"><span class="pre">get</span></code> resolves and reads it, which route layer is
+involved, and which storage node finally owns the data.
+此 guide explains how 到 trace a 单个 键 through Mooncake Store RS: 其中 a put 写入操作 the 对象, how a get resolves 和 读取操作 it, which route layer is involved, 和 which 存储 node finally owns the data.</p>
+<section id="what-you-can-see-today">
+<h2>What You Can See Today<a class="headerlink" href="#what-you-can-see-today" title="Link to this heading｜链接到此标题">#</a>
+What You 可以 See Today #</h2>
+<p>Mooncake Store RS already exposes two useful observability surfaces:
+Mooncake Store RS 已提供两个有用的可观测性入口：</p>
+<ul class="simple">
+<li><p><strong>Tracing logs</strong> show request spans, route lookup stages, local/remote read and
+write decisions, control-plane failures, and transport fallbacks.
+Tracing logs show 请求 spans, route lookup stages, local/remote 读取 和 写入 decisions, control-plane 失败, 和 传输 fallbacks.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">query_route()</span></code></strong> returns the authoritative object route for one key,
+including replica owners, segment names, offsets, lengths, priorities, and
+route version.
+query_route() returns the authoritative 对象 route 用于 one 键, including 副本 owners, 段 names, offsets, lengths, priorities, 和 route version.</p></li>
+</ul>
+<p>Use both together:
+使用 两者 together:</p>
+<ul class="simple">
+<li><p>Use logs to answer: <strong>which client issued the request, did it go local or
+remote, and did route/control-plane access fail?</strong>
+使用 logs 到 answer: which 客户端 issued the 请求, did it go 本地 或 远程, 和 did route/control-plane access fail?</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">query_route()</span></code> to answer: <strong>where is this key stored right now?</strong>
+使用 query_route() 到 answer: 其中 is this 键 stored right now?</p></li>
+</ul>
+<p>Metrics are useful for aggregate health and throughput, but they are not
+per-key traces.
+Metrics are useful 用于 aggregate health 和 吞吐量, but they are not per-key traces.</p>
+</section>
+<section id="enable-tracing">
+<h2>Enable Tracing<a class="headerlink" href="#enable-tracing" title="Link to this heading｜链接到此标题">#</a>
+启用 Tracing #</h2>
+<section id="standalone-store-client">
+<h3>Standalone Store Client<a class="headerlink" href="#standalone-store-client" title="Link to this heading｜链接到此标题">#</a>
+Standalone Store 客户端 #</h3>
+<p>Start the daemon with a targeted trace filter:
+Start the daemon 使用 a targeted trace filter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-client<span class="w"> </span>...<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--trace-filter<span class="w"> </span><span class="s1">'info,mooncake_store_client::client=debug,mooncake_store_client::route_directory=debug,mooncake_store_client::control_plane=debug,mooncake_store_py::dummy_service=debug,hyper=warn,h2=warn,tower=warn,tonic=warn'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metrics-addr<span class="w"> </span><span class="m">0</span>.0.0.0:19101
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">hyper</span></code>, <code class="docutils literal notranslate"><span class="pre">h2</span></code>, <code class="docutils literal notranslate"><span class="pre">tower</span></code>, and <code class="docutils literal notranslate"><span class="pre">tonic</span></code> targets are intentionally kept at
+<code class="docutils literal notranslate"><span class="pre">warn</span></code>. Setting the whole process to <code class="docutils literal notranslate"><span class="pre">debug</span></code> usually produces too much HTTP/2
+and gRPC protocol noise.
+该 hyper , h2 , tower , 和 tonic targets are intentionally kept at warn . Setting the whole 进程 到 debug usually produces too much HTTP/2 和 gRPC protocol noise.</p>
+</section>
+<section id="python-real-client-sglang-real-client">
+<h3>Python Real Client / SGLang Real Client<a class="headerlink" href="#python-real-client-sglang-real-client" title="Link to this heading｜链接到此标题">#</a>
+Python Real 客户端 / SGLang Real 客户端 #</h3>
+<p>For Python real clients, including SGLang when it loads Mooncake through the
+Python package, use environment variables:
+对于 Python real clients, including SGLang 当 it loads Mooncake through the Python package, 使用 环境 variables:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_RS_TRACE</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_RS_TRACE_FILTER</span><span class="o">=</span><span class="s1">'info,mooncake_store_client::client=debug,mooncake_store_client::route_directory=debug,mooncake_store_client::control_plane=debug,hyper=warn,h2=warn,tower=warn,tonic=warn'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_RS_TRACE_FILE</span><span class="o">=</span>/tmp/mooncake-real-client-debug.log
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_RS_METRICS_ADDR</span><span class="o">=</span><span class="s1">'0.0.0.0:19101'</span>
+
+python<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span>...
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE=1</span></code> initializes Rust tracing before <code class="docutils literal notranslate"><span class="pre">setup(...)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_FILTER</span></code> is passed directly to <code class="docutils literal notranslate"><span class="pre">tracing_subscriber</span></code>.
+<code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_FILE</span></code> appends the Rust real-client trace to a dedicated file.
+<code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_METRICS_ADDR</span></code> starts the in-process <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> endpoint after
+real-client setup.
+MC_STORE_RS_TRACE=1 initializes Rust tracing 之前 setup(...) . MC_STORE_RS_TRACE_FILTER is passed directly 到 tracing_subscriber . MC_STORE_RS_TRACE_FILE appends the Rust real-client trace 到 a dedicated file. MC_STORE_RS_METRICS_ADDR starts the in-process /metrics endpoint 之后 real-client setup.</p>
+</section>
+</section>
+<section id="find-one-key-in-logs">
+<h2>Find One Key in Logs<a class="headerlink" href="#find-one-key-in-logs" title="Link to this heading｜链接到此标题">#</a>
+Find One 键 在 Logs #</h2>
+<p>Use the unscoped key and the scoped route key when grepping:
+使用 the unscoped 键 和 the scoped route 键 当 grepping:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">KEY</span><span class="o">=</span><span class="s1">'YOUR_KEY'</span>
+<span class="nv">TENANT</span><span class="o">=</span><span class="s1">'default'</span>
+
+grep<span class="w"> </span>-E<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"key=\"</span><span class="si">${</span><span class="nv">KEY</span><span class="si">}</span><span class="s2">\"|key=</span><span class="si">${</span><span class="nv">KEY</span><span class="si">}</span><span class="s2">|</span><span class="si">${</span><span class="nv">TENANT</span><span class="si">}</span><span class="s2">::</span><span class="si">${</span><span class="nv">KEY</span><span class="si">}</span><span class="s2">|route authority returned object route|resolved object routes|writing reserved replicas|batch get completed|remote direct|get fallback|route .*failed|marked route authority"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>sglang.log
+</pre></div>
+</div>
+<p>The scoped route key format is:
+该 scoped route 键 format is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;tenant&gt;::&lt;key&gt;
+</pre></div>
+</div>
+<p>For the default tenant and key <code class="docutils literal notranslate"><span class="pre">foo</span></code>, the route key is:
+对于 the 默认 tenant 和 键 foo , the route 键 is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>default::foo
+</pre></div>
+</div>
+</section>
+<section id="put-path">
+<h2>Put Path<a class="headerlink" href="#put-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>A normal single-key <code class="docutils literal notranslate"><span class="pre">put</span></code> emits a span like:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>store.put{runtime=rw-node:1 tenant="default" key="YOUR_KEY" bytes=4096}: ...
+</pre></div>
+</div>
+<p>Important fields:
+重要 fields:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">runtime</span></code> is the client runtime that issued the request.
+运行时 是 客户端 运行时 that issued the request.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant</span></code> is the logical tenant.
+tenant 是 logical tenant.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> is the user key.
+键 是 user key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bytes</span></code> is the object payload size.
+bytes 是 对象 payload size.</p></li>
+</ul>
+<p>During the data write stage, look for:
+期间 the data 写入 stage, look for:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>writing reserved replicas runtime=rw-node:1 replicas=1 local_writes=0 remote_writes=1 value_bytes=4096
+</pre></div>
+</div>
+<p>Interpretation:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">replicas</span></code> is the number of reserved replica targets for this object.
+副本 是 数量 的 reserved 副本 targets 用于 this object.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">local_writes</span></code> is the number of replicas written into the caller’s local
+storage memory.
+local_writes 是 数量 的 副本 written 到 the caller’s 本地 存储 memory.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote_writes</span></code> is the number of replicas written through the transport layer
+into remote storage memory.
+remote_writes 是 数量 的 副本 written through the 传输 layer 到 远程 存储 memory.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">value_bytes</span></code> is the object size written to each replica.
+value_bytes 是 对象 大小 written 到 每个 replica.</p></li>
+</ul>
+<p>This line tells you whether the put data path was local or remote. To see the
+exact storage owner, segment, and offset, use <code class="docutils literal notranslate"><span class="pre">query_route()</span></code>.
+此 line tells you whether the put data path was 本地 或 remote. 到 see the exact 存储 owner, 段, 和 offset, 使用 query_route() .</p>
+<p>For batched puts, the same flow is split into stage metrics and logs such as:
+对于 batched puts, the same flow is split 到 stage metrics 和 logs such as:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_stage_rank</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_stage_reserve</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_stage_load_routes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_stage_write</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_put_stage_route_cas</span></code></p></li>
+</ul>
+</section>
+<section id="get-path">
+<h2>Get Path<a class="headerlink" href="#get-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>A normal single-key <code class="docutils literal notranslate"><span class="pre">get</span></code> emits a span like:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>store.get{runtime=rw-node:1 tenant="default" key="YOUR_KEY"}:store.batch_get{runtime=rw-node:1 items=1}: ...
+</pre></div>
+</div>
+<p>When route resolution succeeds, look for:
+当 route resolution succeeds, look for:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>resolved object routes runtime=rw-node:1 items=1
+</pre></div>
+</div>
+<p>If the selected readable replica is local, the get finishes with:
+If the selected readable 副本 is 本地, the get finishes with:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>batch get completed via local copies only runtime=rw-node:1 total_items=1 local_items=1 local_bytes=4096
+</pre></div>
+</div>
+<p>If the selected readable replica is remote, the get finishes with:
+If the selected readable 副本 is 远程, the get finishes with:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>batch get completed across local and remote paths runtime=rw-node:1 total_items=1 local_items=0 local_bytes=0 remote_items=1 remote_bytes=4096 remote_batch_chunks=1 remote_direct_fallbacks=0
+</pre></div>
+</div>
+<p>Important fields:
+重要 fields:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">local_items</span></code> is the number of objects read from local memory.
+local_items 是 数量 的 对象 读取 从 本地 memory.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote_items</span></code> is the number of objects read from remote storage owners.
+remote_items 是 数量 的 对象 读取 从 远程 存储 owners.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote_bytes</span></code> is the remote data volume.
+remote_bytes 是 远程 data volume.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote_batch_chunks</span></code> is the number of batched remote transfer chunks.
+remote_batch_chunks 是 数量 的 batched 远程 传输 chunks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote_direct_fallbacks</span></code> is the number of direct remote fallback reads.
+remote_direct_fallbacks 是 数量 的 direct 远程 fallback reads.</p></li>
+</ul>
+<p>If batch scratch planning cannot serve the read path, the client may fall back
+to direct remote get:
+If batch scratch planning cannot serve the 读取 path, the 客户端 可能 fall back 到 direct 远程 get:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>executed remote direct get fallback runtime=rw-node:1 tenant="default" key="YOUR_KEY" bytes_out=4096
+</pre></div>
+</div>
+</section>
+<section id="query-where-a-key-is-stored">
+<h2>Query Where a Key Is Stored<a class="headerlink" href="#query-where-a-key-is-stored" title="Link to this heading｜链接到此标题">#</a>
+Query 其中 a 键 Is Stored #</h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">query_route()</span></code> to inspect the storage placement for one key:
+使用 query_route() 到 inspect the 存储 placement 用于 one key:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeDistributedStore</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">MooncakeDistributedStore</span><span class="p">()</span>
+<span class="n">store</span><span class="o">.</span><span class="n">setup</span><span class="p">({</span>
+    <span class="s2">"local_hostname"</span><span class="p">:</span> <span class="s2">"127.0.0.1:19999"</span><span class="p">,</span>
+    <span class="c1"># transport_metadata_url omitted: defaults to P2PHANDSHAKE in the dict-form path.</span>
+    <span class="s2">"global_segment_size"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"local_buffer_size"</span><span class="p">:</span> <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="s2">"protocol"</span><span class="p">:</span> <span class="s2">"tcp"</span><span class="p">,</span>
+    <span class="s2">"rdma_devices"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"metadata_url"</span><span class="p">:</span> <span class="s2">"redis://127.0.0.1:6379/0"</span><span class="p">,</span>
+    <span class="s2">"labels"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"storage"</span><span class="p">:</span> <span class="s2">"false"</span><span class="p">,</span>
+        <span class="s2">"route"</span><span class="p">:</span> <span class="s2">"false"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"routed_writes"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">"route_control"</span><span class="p">:</span> <span class="s2">"embedded_wrh"</span><span class="p">,</span>
+<span class="p">})</span>
+
+<span class="n">route</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">query_route</span><span class="p">(</span><span class="s2">"YOUR_KEY"</span><span class="p">,</span> <span class="n">tenant</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="n">store</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The inspector client uses <code class="docutils literal notranslate"><span class="pre">storage=false</span></code> and <code class="docutils literal notranslate"><span class="pre">route=false</span></code> so it does not join
+the storage pool or route-authority pool.
+该 inspector 客户端 使用 storage=false 和 route=false so it does not join the 存储 pool 或 route-authority pool.</p>
+<p>Example output:
+示例 output:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"default::YOUR_KEY"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Active"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"replicas"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"owner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"storage-node-a:1"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"storage-node-a-segment"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">140733193388032</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">1048576</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"length"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dram"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Field meanings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code> is the scoped route key.
+键 是 scoped route key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">version</span></code> is the route version.
+version 是 route version.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">state</span></code> should be <code class="docutils literal notranslate"><span class="pre">Active</span></code> for readable objects.
+state 应 be Active 用于 readable objects.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replicas[*].owner</span></code> is the <strong>storage owner / replica owner</strong>, not the route
+authority owner.
+副本[*].owner 是 存储 owner / 副本 owner , not the route authority owner.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replicas[*].segment_name</span></code> is the storage segment containing the object.
+副本[*].segment_name 是 存储 段 containing the object.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replicas[*].segment_offset</span></code> is the offset inside that segment.
+副本[*].segment_offset 是 offset inside that segment.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replicas[*].offset</span></code> is the optional transport-visible absolute address recorded for
+the replica. Routes written before this field existed omit it; readers then remap
+from <code class="docutils literal notranslate"><span class="pre">segment_offset</span></code>.
+副本[*].offset 是 可选 transport-visible absolute address recorded 用于 the replica. Routes written 之前 this field existed omit it; readers 然后 remap 从 segment_offset .</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replicas[*].length</span></code> is the object length in bytes.
+副本[*].length 是 对象 length 在 bytes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replicas[*].priority</span></code> is the replica priority; lower priority is preferred.
+副本[*].priority 是 副本 priority; lower priority is preferred.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replicas[*].tier</span></code> is the storage tier.
+副本[*].tier 是 存储 tier.</p></li>
+</ul>
+<p>For reads, the client selects a readable replica from this route. In normal
+cases, priority <code class="docutils literal notranslate"><span class="pre">0</span></code> is the first choice if that owner is still readable.
+对于 读取操作, the 客户端 selects a readable 副本 从 this route. 在 normal cases, priority 0 是 第一 choice if that owner is still readable.</p>
+</section>
+<section id="route-lookup-and-route-authority">
+<h2>Route Lookup and Route Authority<a class="headerlink" href="#route-lookup-and-route-authority" title="Link to this heading｜链接到此标题">#</a>
+Route Lookup 和 Route Authority #</h2>
+<p>The route control plane uses embedded WRH routing. For each scoped key, clients
+rank route-capable peers and read route state from the selected route
+authorities. Route state then points to storage owners.
+该 route control plane 使用 embedded WRH routing. 对于 每个 scoped 键, clients rank route-capable peers 和 读取 route state 从 the selected route authorities. Route state 然后 points 到 存储 owners.</p>
+<p>Keep these two owners separate:</p>
+<ul class="simple">
+<li><p><strong>Route authority owner</strong>: the client responsible for serving route metadata
+for a key shard.
+Route authority owner : the 客户端 responsible 用于 serving route metadata 用于 a 键 shard.</p></li>
+<li><p><strong>Storage owner</strong>: the client that owns the memory segment containing the
+object replica.
+存储 owner : the 客户端 that owns the 内存 段 containing the 对象 replica.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">query_route()</span></code> returns storage owners. It does not directly tell you which
+route authority answered this lookup.
+query_route() returns 存储 owners. It does not directly tell you which route authority answered this lookup.</p>
+<p>Failure paths do log the route authority. Example:
+失败 paths do log the route authority. Example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>control stream batch_get_routes failed; falling back to unary batch rpc authority=py-store-xxx items=1 error=...
+marked route authority as suspect after request failure runtime=py-store-xxx:1 context="route_batch_read_transport_failed"
+authority route batch read failed; trying mirrored authorities runtime=py-store-xxx:1 ...
+</pre></div>
+</div>
+<p>These logs tell you which route authority was tried and why the request fell
+back to another authority.
+这些 logs tell you which route authority was tried 和 why the 请求 fell back 到 another authority.</p>
+<p>Successful route lookups also emit a per-key <code class="docutils literal notranslate"><span class="pre">debug</span></code> line:
+Successful route lookups 还 emit a per-key debug line:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>route authority returned object route namespace=... key=default::YOUR_KEY authority=storage-node-a:1 rank=0 source=primary route_version=1 replica_count=1
+</pre></div>
+</div>
+<p>Important fields:
+重要 fields:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">authority</span></code> is the route authority that returned this route.
+authority 是 route authority that returned this route.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rank</span></code> is this authority’s WRH rank for the key.
+rank is this authority’s WRH rank 用于 the key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source=primary</span></code> means rank <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source=mirror</span></code> means a configured mirrored authority inside route top-K.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source=fallback</span></code> means a lower-ranked fallback authority was used after the
+primary/mirror path.
+source=fallback means a lower-ranked fallback authority was used 之后 the primary/mirror path.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">route_version</span></code> and <code class="docutils literal notranslate"><span class="pre">replica_count</span></code> describe the route returned by that
+authority.
+route_version 和 replica_count describe the route returned 通过 that authority.</p></li>
+</ul>
+</section>
+<section id="metrics-for-correlation">
+<h2>Metrics for Correlation<a class="headerlink" href="#metrics-for-correlation" title="Link to this heading｜链接到此标题">#</a>
+Metrics 用于 Correlation #</h2>
+<p>Expose metrics:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-s<span class="w"> </span>http://127.0.0.1:19101/metrics<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'route_lookup_many|control_route_batch_get|put_stage|batch_get|segment_used|replica_distribution|transport_bytes'</span>
+</pre></div>
+</div>
+<p>Useful metric families:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_store_request_total{tenant=&quot;...&quot;,operation=&quot;route_lookup_many&quot;,...}</span></code> tracks route
+lookup results.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_store_request_total{tenant=&quot;...&quot;,operation=&quot;control_route_batch_get&quot;,...}</span></code> tracks
+control-plane route reads.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_store_request_total{tenant=&quot;...&quot;,operation=&quot;put_stage_reserve&quot;,...}</span></code> tracks
+reservation stage results.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_store_request_total{tenant=&quot;...&quot;,operation=&quot;put_stage_write&quot;,...}</span></code> tracks data
+write stage results.
+mooncake_store_request_total{tenant="...",operation="put_stage_write",...} tracks data 写入 stage results.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_store_request_total{tenant=&quot;...&quot;,operation=&quot;put_stage_route_cas&quot;,...}</span></code> tracks
+route publish CAS stage results.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_store_segment_used_bytes{tenant=&quot;...&quot;,runtime=...,segment=...}</span></code> shows segment
+usage.
+mooncake_store_segment_used_bytes{tenant="...",runtime=...,segment=...} shows 段 usage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_store_replica_distribution{tenant=&quot;...&quot;,runtime=...,tier=&quot;dram&quot;}</span></code> shows replica
+distribution.
+mooncake_store_replica_distribution{tenant="...",runtime=...,tier="dram"} shows 副本 distribution.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake_store_transport_bytes_total{tenant=&quot;...&quot;,direction=&quot;read&quot;|&quot;write&quot;,peer_kind=&quot;storage&quot;}</span></code> shows
+storage transport traffic.
+mooncake_store_transport_bytes_total{tenant="...",direction="读取"|"写入",peer_kind="存储"} shows 存储 传输 traffic.</p></li>
+</ul>
+<p>Metrics are process-level aggregate signals. They cannot reconstruct one key’s
+full path by themselves.
+Metrics are process-level aggregate signals. They cannot reconstruct one 键’s full path 通过 themselves.</p>
+</section>
+<section id="recommended-debug-procedure">
+<h2>Recommended Debug Procedure<a class="headerlink" href="#recommended-debug-procedure" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p>Enable the targeted trace filter on the process that issues <code class="docutils literal notranslate"><span class="pre">put/get</span></code>.
+启用 the targeted trace filter 在 the 进程 that 问题 put/get .</p></li>
+<li><p>If using a daemon/dummy path, enable tracing on the daemon too.
+If 使用 a daemon/dummy path, 启用 tracing 在 the daemon too.</p></li>
+<li><p>Run one <code class="docutils literal notranslate"><span class="pre">put</span></code> and one <code class="docutils literal notranslate"><span class="pre">get</span></code> for a unique key prefix.
+Run one put 和 one get 用于 a unique 键 prefix.</p></li>
+<li><p>Grep logs by both raw key and scoped key.
+Grep logs 通过 两者 raw 键 和 scoped key.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">query_route()</span></code> to dump storage placement.
+使用 query_route() 到 dump 存储 placement.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> only to confirm aggregate route, control-plane, data-plane,
+and storage usage counters changed as expected.
+使用 /metrics 仅 到 confirm aggregate route, control-plane, data-plane, 和 存储 usage counters changed 作为 expected.</p></li>
+</ol>
+</section>
+<section id="current-limitation">
+<h2>Current Limitation<a class="headerlink" href="#current-limitation" title="Link to this heading｜链接到此标题">#</a>
+当前 Limitation #</h2>
+<p>The system can show the request span, route-authority hit, local/remote data
+path, failures, and final storage placement. The only remaining split is that
+logs and route inspection answer different questions:
+该 系统 可以 show the 请求 span, route-authority hit, local/remote data path, 失败, 和 final 存储 placement. 该 仅 remaining split is that logs 和 route inspection answer different questions:</p>
+<ul class="simple">
+<li><p>Logs show the request path and route-authority lookup path.
+Logs show the 请求 path 和 route-authority lookup path.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">query_route()</span></code> shows the final storage placement for the object replicas.
+query_route() shows the final 存储 placement 用于 the 对象 replicas.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pg-ep-troubleshooting.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../community/governance.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">Governance
+治理</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-can-see-today">What You Can See Today
+What You 可以 See Today</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enable-tracing">Enable Tracing
+启用 Tracing</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standalone-store-client">Standalone Store Client
+Standalone Store 客户端</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-real-client-sglang-real-client">Python Real Client / SGLang Real Client
+Python Real 客户端 / SGLang Real 客户端</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-one-key-in-logs">Find One Key in Logs
+Find One 键 在 Logs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#put-path">Put Path
+写入路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-path">Get Path
+读取路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#query-where-a-key-is-stored">Query Where a Key Is Stored
+Query 其中 a 键 Is Stored</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-lookup-and-route-authority">Route Lookup and Route Authority
+Route Lookup 和 Route Authority</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics-for-correlation">Metrics for Correlation
+Metrics 用于 Correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-debug-procedure">Recommended Debug Procedure
+推荐调试流程</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-limitation">Current Limitation
+当前 Limitation</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+
+Mooncake 团队</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+
+© 版权所有 2026，Mooncake 团队。</p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1800 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>租户 配额 一致性 设计 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/store-rs/tenant-quota-consistency';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="Features｜特性" href="features.html" />
+    <link rel="prev" title="Multi-Tenant Admin Control-Plane Design｜Multi-租户 Admin Control-Plane 设计" href="multi-tenant-admin-control-plane.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS 设计</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier-design.html">Store-RS 冷-Tier 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant-admin-control-plane.html">Multi-租户 Admin Control-Plane 设计</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">租户 配额 一致性 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">特性</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/store-rs/tenant-quota-consistency.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/store/store-rs/tenant-quota-consistency.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>租户 配额 一致性 设计</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goal">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#non-goals">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#external-design-references">External 设计 References</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-architecture-constraints">Current 架构 Constraints</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-statement">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-current-flow-is-insufficient">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concurrent-create-overshoot">1. Concurrent 创建 overshoot</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#incorrect-overwrite-accounting">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#publish-after-write-crash-window">3. Publish-在……之后-写入 crash window</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conflict-retry-ambiguity">4. Conflict 重试 ambiguity</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-summary">设计 总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-metadata-model">Proposed 元数据 Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-quota-state">1. 租户 配额 state</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authoritative-object-accounting-record">2. Authoritative 对象 accounting 记录</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#option-a-use-the-authoritative-committed-route-object-record-directly">Option A: use the authoritative committed route/对象 记录 直接</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#option-b-add-a-metadata-backed-object-accounting-record">Option B: add a 元数据-backed 对象 accounting 记录</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommendation">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-1-status">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-protocol-options">写入 Protocol Options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#option-1-atomic-metadata-commit-before-data-publish">Option 1: Atomic 元数据 commit 在……之前 data publish</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flow">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-it-is-not-the-best-fit-today">Why it is 不 the best fit today</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#option-2-reservation-finalize-abort-protocol">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">总结</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-metadata-entity">新 元数据 entity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-a-reserve-quota">Phase A: reserve 配额</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-b-write-bytes-and-publish-route">Phase B: 写入 bytes 和 publish route</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-c-finalize-reservation">相关内容</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#abort-path">Abort 路径</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-fits-store-rs-best">Why 此 fits Store-RS best</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#authoritative-semantics">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#committed-usage">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pending-usage">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#admission-rule">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-include-pending-reservations-in-admission">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#delta-computation-rules">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create">创建</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overwrite-same-object">Overwrite 相同 对象</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delete">删除</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#idempotent-retry">Idempotent 重试</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interaction-with-route-authorities">Interaction 使用 Route Authorities</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#principle">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implication">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-invariant">所需 invariant</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rule-a-finalize-immediately-after-successful-route-cas-before-returning-success">Rule A: finalize immediately 在……之后 successful route CAS, 在……之前 returning success</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rule-b-return-success-after-route-cas-and-reconcile-finalization-asynchronously">Rule B: 返回 success 在……之后 route CAS 和 reconcile finalization asynchronously</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-handling-and-recovery">故障 Handling 和 恢复</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-matrix">故障 matrix</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reservation-fails">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-write-fails-after-reservation">2. Data 写入 fails 在……之后 reservation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-cas-fails-after-data-write">3. Route CAS fails 在……之后 data 写入</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#client-crashes-after-reservation-before-finalize-abort">4. 客户端 crashes 在……之后 reservation, 在……之前 finalize/abort</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finalize-transaction-conflicts">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-reconciliation">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initial-implementation-recommendation">Initial 实现 recommendation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-trait-changes">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-traits">元数据 traits</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-operations">新 操作</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preferred-backend-shape">Preferred 后端 shape</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-changes">运行时 changes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storeclient"><code class="docutils literal notranslate"><span class="pre">StoreClient</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-io-rs"><code class="docutils literal notranslate"><span class="pre">runtime_io.rs</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-write-rs"><code class="docutils literal notranslate"><span class="pre">runtime_write.rs</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-write-semantics">Batch 写入 Semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-v1-behavior">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#delete-path">删除 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-flow">所需 flow</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overwrite-path">Overwrite 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">所需 invariant</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#redis-etcd-in-memory-backend-implications">Redis / etcd / in-内存 后端 implications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#redis">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#etcd">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-memory">In-内存</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">可观测性</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-metrics">Suggested 指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-logs">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rollout-plan">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-0-design-only-preparation">Phase 0: 设计-仅 preparation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-1-metadata-model-and-admin-inspection">Phase 1: 元数据 model 和 admin inspection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-2-single-object-strict-quota-path">Phase 2: 单个-对象 strict 配额 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#current-single-object-runtime-behavior">Current 单个-对象 运行时 behavior</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-3-batch-strict-quota-path">Phase 3: batch strict 配额 路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-4-reconciliation-automation">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-5-remove-legacy-best-effort-path">Phase 5: 移除 legacy best-effort 路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternatives-considered">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keep-current-preflight-check-and-add-more-retries">1. Keep current preflight check 和 add 更多 重试</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-route-authorities-own-quota-directly">2. Make route authorities own 配额 直接</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-only-periodic-reconciliation-scanner-based-enforcement">3. Use 仅 periodic reconciliation/scanner-based enforcement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-distributed-local-credits-from-day-one">4. Use distributed 本地 credits 从 day one</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-questions">打开 Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-decision">相关内容</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="tenant-quota-consistency-design">
+<h1>租户 配额 一致性 设计<a class="headerlink" href="#tenant-quota-consistency-design" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="background">
+<h2>背景<a class="headerlink" href="#background" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Store-RS already 支持 租户-scoped 配额 policy 通过 元数据-backed 租户 policy 和 运行时 enforcement hooks. Today, however, 配额 enforcement still happens as a 请求-路径 preflight inside 该 客户端 运行时.</p>
+<p>Relevant current 路径:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">StoreClient::put_object_with_policy_current(...)</span></code> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/runtime_io.rs</span></code></p></li>
+<li><p>routed 和 batch 写入 分配 / publication logic in:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/runtime_io.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/runtime_write.rs</span></code></p></li>
+</ul>
+</li>
+<li><p>租户 配额 policy model in:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-core/src/route.rs</span></code></p></li>
+</ul>
+</li>
+<li><p>元数据-backed 租户 policy 存储 in:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-metadata</span></code></p></li>
+</ul>
+</li>
+</ul>
+<p>Current 写入 flow is roughly:</p>
+<ol class="arabic simple">
+<li><p>load current route / 对象 state</p></li>
+<li><p>evaluate 配额 从 该 快照</p></li>
+<li><p>reserve 本地 or 远程 容量</p></li>
+<li><p>写入 bytes 到 存储 segments</p></li>
+<li><p>publish the 新 route 使用 route CAS</p></li>
+<li><p>reclaim 上一页 route allocations</p></li>
+</ol>
+<p>此 leaves a 时间-of-check/时间-of-use gap:</p>
+<ul class="simple">
+<li><p>two writers can both 读取 the 相同 租户 usage 快照</p></li>
+<li><p>both can pass 配额 admission</p></li>
+<li><p>both can 写入 bytes</p></li>
+<li><p>相关内容</p></li>
+<li><p>配额 correctness 依赖于 timing rather than protocol guarantees</p></li>
+</ul>
+<p>该 is acceptable for best-effort 配额, 但 it is 不 sufficient for hard multi-租户 isolation.</p>
+</section>
+<section id="goal">
+<h2>相关内容<a class="headerlink" href="#goal" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Make 租户 配额 enforcement <strong>strongly consistent at 该 元数据 authority 级别</strong> so concurrent 写入 cannot over-admit 租户 存储 usage beyond configured 配额, except in explicitly bounded transitional states.</p>
+<p>该设计 should:</p>
+<ul class="simple">
+<li><p>preserve 租户-scoped policy as the source of truth for 限制</p></li>
+<li><p>work 使用 current Store-RS 架构:</p>
+<ul>
+<li><p>相关内容</p></li>
+<li><p>元数据-backed 租户 policy</p></li>
+<li><p>分配器 reservations 和 route publication</p></li>
+<li><p>远程 存储-owner tracking</p></li>
+</ul>
+</li>
+<li><p>相关内容</p>
+<ul>
+<li><p>创建</p></li>
+<li><p>相关内容</p></li>
+<li><p>删除</p></li>
+<li><p>conflict 重试</p></li>
+<li><p>客户端 crash 在……期间 写入 publication</p></li>
+</ul>
+</li>
+<li><p>keep 该 请求-路径 semantics understandable 和 debuggable</p></li>
+</ul>
+</section>
+<section id="non-goals">
+<h2>相关内容<a class="headerlink" href="#non-goals" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>此 设计 does <strong>不</strong> 相关内容</p>
+<ul class="simple">
+<li><p>全局 fairness / rate limiting</p></li>
+<li><p>带宽 shaping</p></li>
+<li><p>分配器-space accounting beyond 配额 admission correctness</p></li>
+<li><p>exact real-时间 reconciliation of 每个 derived usage view</p></li>
+<li><p>elimination of 所有 background reconciliation work</p></li>
+<li><p>相关内容</p></li>
+</ul>
+<p>此 设计 is specifically about <strong>hard 租户 配额 admission</strong> for stored 对象.</p>
+</section>
+<hr class="docutils" />
+<section id="external-design-references">
+<h2>External 设计 References<a class="headerlink" href="#external-design-references" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The research across Ceph, Kubernetes, HDFS, Swift, MinIO, SeaweedFS, JuiceFS, 和 transactional KV systems led to a clear conclusion:</p>
+<ul class="simple">
+<li><p>systems 该 want <strong>hard 配额 semantics</strong> perform 配额 accounting in the 相同 authoritative 元数据 transaction as 对象 state mutation, 使用 optimistic conflict 重试</p></li>
+<li><p>systems 该 keep 配额 checks outside the authoritative commit 路径 usually become best-effort or eventual</p></li>
+</ul>
+<p>The 大多数 relevant patterns for Store-RS are:</p>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong></p>
+<ul class="simple">
+<li><p>admission-时间 enforcement against authoritative versioned state</p></li>
+<li><p>optimistic conflict 重试 on concurrent updates</p></li>
+</ul>
+</li>
+<li><p><strong>HDFS 配额 enforcement</strong></p>
+<ul class="simple">
+<li><p>namespace mutation 和 配额 accounting share a 单个 元数据 authority 路径</p></li>
+</ul>
+</li>
+<li><p><strong>相关内容</strong></p>
+<ul class="simple">
+<li><p>读取 current counter, compute delta, 更新 counter 和 entity 记录 in one serializable transaction</p></li>
+</ul>
+</li>
+<li><p><strong>相关内容</strong></p>
+<ul class="simple">
+<li><p>hard admission on authoritative state, background repair 仅 for derived accounting / cleanup</p></li>
+</ul>
+</li>
+</ol>
+<p>此 设计 follows 该 family of solutions.</p>
+</section>
+<hr class="docutils" />
+<section id="current-architecture-constraints">
+<h2>Current 架构 Constraints<a class="headerlink" href="#current-architecture-constraints" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>从 the <a class="reference internal" href="architecture.html"><span class="std std-doc">Store-RS 架构</span></a>, the current Store-RS 写入 路径 has 这些 important properties:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">StoreClient</span></code> performs 请求-路径 admission, 分配, transfer, 和 route publication</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RouteDirectory</span></code> owns route lookup 和 route CAS</p></li>
+<li><p>相关内容 <strong>不</strong> 该 元数据 后端 直接 in <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code> 模式</p></li>
+<li><p>分配器 reservation 和 数据传输 can happen 在……之前 the final route CAS commits</p></li>
+<li><p>存储 ownership 和 route ownership are intentionally decoupled</p></li>
+</ul>
+<p>Those constraints matter because a strict 配额 设计 must answer:</p>
+<ol class="arabic simple">
+<li><p>其中 配额 usage becomes authoritative</p></li>
+<li><p>相关内容</p></li>
+<li><p>what happens if data bytes are written 但 final publication does 不 commit</p></li>
+<li><p>how 重试 avoid double-charging or double-refunding</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="problem-statement">
+<h2>相关内容<a class="headerlink" href="#problem-statement" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="why-the-current-flow-is-insufficient">
+<h3>相关内容<a class="headerlink" href="#why-the-current-flow-is-insufficient" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Today 该 运行时 can ask “does 此 租户 still have room?” 在……之前 writing, 但 该 answer is 基于 a 快照 该 may already be stale by the 时间 route publication happens.</p>
+<p>此 creates several correctness gaps:</p>
+</section>
+<section id="concurrent-create-overshoot">
+<h3>1. Concurrent 创建 overshoot<a class="headerlink" href="#concurrent-create-overshoot" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Two writers can both observe usage below 限制 和 both admit 写入 该 together exceed 配额.</p>
+</section>
+<section id="incorrect-overwrite-accounting">
+<h3>相关内容<a class="headerlink" href="#incorrect-overwrite-accounting" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>配额 should be charged on <strong>相关内容</strong>:</p>
+<ul class="simple">
+<li><p>创建: <code class="docutils literal notranslate"><span class="pre">+new_size</span></code></p></li>
+<li><p>overwrite larger 值: <code class="docutils literal notranslate"><span class="pre">+(new_size</span> <span class="pre">-</span> <span class="pre">old_size)</span></code></p></li>
+<li><p>overwrite smaller 值: <code class="docutils literal notranslate"><span class="pre">-(old_size</span> <span class="pre">-</span> <span class="pre">new_size)</span></code> 相关内容</p></li>
+<li><p>删除: <code class="docutils literal notranslate"><span class="pre">-old_size</span></code></p></li>
+</ul>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">new_size</span></code> alone is 不 sufficient.</p>
+</section>
+<section id="publish-after-write-crash-window">
+<h3>3. Publish-在……之后-写入 crash window<a class="headerlink" href="#publish-after-write-crash-window" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The current 写入 路径 can 写入 bytes 在……之前 final route publication succeeds. If 该 客户端 crashes 在……之后 writing bytes 但 在……之前 authoritative 元数据 commit, 配额 state 和 stored bytes can diverge.</p>
+</section>
+<section id="conflict-retry-ambiguity">
+<h3>4. Conflict 重试 ambiguity<a class="headerlink" href="#conflict-retry-ambiguity" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>重试 must 不:</p>
+<ul class="simple">
+<li><p>charge 配额 twice</p></li>
+<li><p>leak reserved 配额</p></li>
+<li><p>reclaim 配额 for a 写入 该 never became authoritative</p></li>
+</ul>
+<p>相关内容</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="design-summary">
+<h2>设计 总结<a class="headerlink" href="#design-summary" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Introduce a 新 <strong>authoritative 租户 配额 state</strong> in 元数据 和 move 配额 admission 到 the 相同 元数据 mutation protocol 该 commits 对象 state.</p>
+<p>相关内容</p>
+<ol class="arabic simple">
+<li><p>derive the current 对象 accounting state 从 authoritative 元数据</p></li>
+<li><p>compute the requested 配额 delta</p></li>
+<li><p>atomically 更新:</p>
+<ul class="simple">
+<li><p>租户 配额 usage state</p></li>
+<li><p>authoritative 对象 accounting state</p></li>
+<li><p>route publication intent / committed 对象 元数据</p></li>
+</ul>
+</li>
+<li><p>仅 在……之后 该 authoritative commit succeeds should 该 写入 become visible as committed</p></li>
+<li><p>if data bytes must be written 在……之前 final commit, represent 该 使用 an explicit reservation / pending-写入 记录 rather than 使用 an implicit preflight check</p></li>
+</ol>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><strong>配额 becomes part of 该 元数据 commit protocol</strong></p></li>
+<li><p>不 a separate 运行时-本地 admission hook</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="proposed-metadata-model">
+<h2>Proposed 元数据 Model<a class="headerlink" href="#proposed-metadata-model" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="tenant-quota-state">
+<h3>1. 租户 配额 state<a class="headerlink" href="#tenant-quota-state" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Add a 新 元数据 entity per 租户 scope:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TenantQuotaState {
+  scope: TenantPolicyScope,
+  version: u64,
+  used_bytes: u64,
+  used_objects: u64,
+  pending_reserved_bytes: u64,
+  pending_reserved_objects: u64,
+  updated_at_ms: u64,
+  updated_by: String,
+}
+</pre></div>
+</div>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scope</span></code> should initially be 租户-级别 仅</p></li>
+<li><p>domain/对象_set 配额 usage can be added later if we want nested enforcement</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">version</span></code> is 所需 for optimistic concurrency / CAS</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pending_reserved_*</span></code> is 仅 needed if we adopt the reservation-based protocol described below</p></li>
+</ul>
+</section>
+<section id="authoritative-object-accounting-record">
+<h3>2. Authoritative 对象 accounting 记录<a class="headerlink" href="#authoritative-object-accounting-record" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>配额 logic must know the committed 大小 of 每个 对象.</p>
+<p>We can satisfy 该 in one of two ways:</p>
+<section id="option-a-use-the-authoritative-committed-route-object-record-directly">
+<h4>Option A: use the authoritative committed route/对象 记录 直接<a class="headerlink" href="#option-a-use-the-authoritative-committed-route-object-record-directly" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>If the route 记录 is always the committed source of 对象 长度, we can derive old 大小 从 it.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>更少 元数据 duplication</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code> 模式 is authority-based rather than globally centralized in 元数据</p></li>
+<li><p>tying strict 配额 to route-authority-本地 state is harder to reason about</p></li>
+</ul>
+</section>
+<section id="option-b-add-a-metadata-backed-object-accounting-record">
+<h4>Option B: add a 元数据-backed 对象 accounting 记录<a class="headerlink" href="#option-b-add-a-metadata-backed-object-accounting-record" title="Link to this heading｜链接到此标题">#</a></h4>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TenantObjectAccounting {
+  key: ObjectKey,
+  tenant_scope: TenantPolicyScope,
+  version: u64,
+  committed_length: u64,
+  route_version: Option&lt;u64&gt;,
+  state: Active | Deleted,
+  last_writer: String,
+  updated_at_ms: u64,
+}
+</pre></div>
+</div>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>配额 is anchored in one durable 元数据 plane</p></li>
+<li><p>overwrite/删除 delta is explicit</p></li>
+<li><p>route authority remains responsible for route ownership while 配额 correctness remains 元数据-authoritative</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>additional 元数据 写入 和 一致性 protocol</p></li>
+</ul>
+</section>
+</section>
+<section id="recommendation">
+<h3>相关内容<a class="headerlink" href="#recommendation" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>使用etcd as metadata storage: <strong>相关内容</strong>.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>route ownership / 副本 placement authority</p></li>
+<li><p>租户 配额 accounting authority</p></li>
+</ul>
+<p>此 matches the current Store-RS 架构 better than forcing hard 配额 semantics 到 WRH route authorities.</p>
+</section>
+<section id="phase-1-status">
+<h3>相关内容<a class="headerlink" href="#phase-1-status" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The Phase 1 元数据 foundation now exists in 该 共享 model 和 in-内存 后端:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantQuotaState</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantObjectAccounting</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantQuotaReservation</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantQuotaReservationRequest</span></code> / <code class="docutils literal notranslate"><span class="pre">TenantQuotaFinalizeRequest</span></code></p></li>
+<li><p>后端 trait 方法 for get/list/reserve/finalize/abort</p></li>
+</ul>
+<p>Current 实现 status:</p>
+<ul class="simple">
+<li><p>in-内存 后端: implemented 和 covered by unit tests</p></li>
+<li><p>Redis 后端: implemented 使用 后端-atomic Lua reserve/finalize/abort scripts plus 配额/accounting lookup helpers</p></li>
+<li><p>etcd 后端: implemented 使用 multi-key compare-和-swap txn loops for reserve/finalize/abort plus 配额/accounting lookup helpers</p></li>
+</ul>
+<p>Phase 1 后端 parity tests now cover:</p>
+<ul class="simple">
+<li><p>创建 / overwrite / 删除 reservation state transitions</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+<li><p>byte 和 对象 限制 admission</p></li>
+<li><p>reservation listing 和 配额-state lookup</p></li>
+</ul>
+<p>该 首先 实现 remains 租户-root 仅. <code class="docutils literal notranslate"><span class="pre">TenantPolicyScope</span></code> 值 使用 domain/对象-set 组件 are rejected for 配额-state mutation APIs until nested 配额 accounting is implemented.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="write-protocol-options">
+<h2>写入 Protocol Options<a class="headerlink" href="#write-protocol-options" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容</p>
+</section>
+<section id="option-1-atomic-metadata-commit-before-data-publish">
+<h2>Option 1: Atomic 元数据 commit 在……之前 data publish<a class="headerlink" href="#option-1-atomic-metadata-commit-before-data-publish" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="flow">
+<h3>相关内容<a class="headerlink" href="#flow" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p>读取 <code class="docutils literal notranslate"><span class="pre">TenantQuotaState</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">TenantObjectAccounting</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">delta_bytes</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">delta_objects</span></code></p></li>
+<li><p>CAS / transact 元数据 to:</p>
+<ul class="simple">
+<li><p>validate 限制</p></li>
+<li><p>更新 配额 usage</p></li>
+<li><p>更新 对象 accounting state to 新 committed 大小/版本</p></li>
+<li><p>创建 a pending publish marker or 下一页 route intent</p></li>
+</ul>
+</li>
+<li><p>写入 bytes to 存储</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ol>
+</section>
+<section id="why-it-is-not-the-best-fit-today">
+<h3>Why it is 不 the best fit today<a class="headerlink" href="#why-it-is-not-the-best-fit-today" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>此 gives strong 配额 semantics, 但 it means 元数据 can claim usage 在……之前 data bytes are durably published. On crash/故障, we 然后 need rollback or orphan 恢复 anyway.</p>
+<p>Given Store-RS 目前 写入 bytes 在……之前 route publication, 此 option does 不 reduce protocol complexity enough.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="option-2-reservation-finalize-abort-protocol">
+<h2>相关内容<a class="headerlink" href="#option-2-reservation-finalize-abort-protocol" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="summary">
+<h3>总结<a class="headerlink" href="#summary" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>此 is the recommended 设计 for Store-RS.</p>
+<p>而不是 doing a plain preflight 配额 check, the writer 首先 obtains an authoritative <strong>配额 reservation</strong> in 元数据. 该 reservation is 然后 either finalized 到 committed usage or aborted.</p>
+</section>
+<section id="new-metadata-entity">
+<h3>新 元数据 entity<a class="headerlink" href="#new-metadata-entity" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TenantQuotaReservation {
+  reservation_id: UUID,
+  tenant_scope: TenantPolicyScope,
+  object_key: ObjectKey,
+  object_version_hint: Option&lt;u64&gt;,
+  requested_bytes_delta: i64,
+  requested_objects_delta: i64,
+  state: Pending | Finalized | Aborted,
+  expires_at_ms: u64,
+  created_at_ms: u64,
+  writer_runtime: ClientRuntimeId,
+}
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h3>相关内容<a class="headerlink" href="#id1" title="Link to this heading｜链接到此标题">#</a></h3>
+<section id="phase-a-reserve-quota">
+<h4>Phase A: reserve 配额<a class="headerlink" href="#phase-a-reserve-quota" title="Link to this heading｜链接到此标题">#</a></h4>
+<ol class="arabic simple">
+<li><p>读取 committed <code class="docutils literal notranslate"><span class="pre">TenantObjectAccounting</span></code> for 该 对象</p></li>
+<li><p>compute tentative delta against current committed 大小</p></li>
+<li><p>元数据 transaction atomically:</p>
+<ul class="simple">
+<li><p>verifies 租户 policy 限制</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">pending_reserved_bytes</span></code> / <code class="docutils literal notranslate"><span class="pre">pending_reserved_objects</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">TenantQuotaReservation</span></code></p></li>
+<li><p>版本-checks 该 对象 accounting row used for delta calculation</p></li>
+</ul>
+</li>
+</ol>
+<p>If 此 step fails, 该 写入 is rejected 在……之前 bytes are written.</p>
+</section>
+<section id="phase-b-write-bytes-and-publish-route">
+<h4>Phase B: 写入 bytes 和 publish route<a class="headerlink" href="#phase-b-write-bytes-and-publish-route" title="Link to this heading｜链接到此标题">#</a></h4>
+<ol class="arabic simple" start="4">
+<li><p>reserve 存储 allocations</p></li>
+<li><p>写入 bytes to target segments</p></li>
+<li><p>publish the route 通过 现有 route authority flow</p></li>
+</ol>
+</section>
+<section id="phase-c-finalize-reservation">
+<h4>相关内容<a class="headerlink" href="#phase-c-finalize-reservation" title="Link to this heading｜链接到此标题">#</a></h4>
+<ol class="arabic simple" start="7">
+<li><p>元数据 transaction atomically:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">Pending</span></code></p></li>
+<li><p>verifies committed 对象 accounting 版本 still matches expected predecessor</p></li>
+<li><p>applies the committed 对象 大小/版本</p></li>
+<li><p>moves reserved 配额 到 committed usage</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">pending_reserved_*</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">Finalized</span></code></p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="abort-path">
+<h4>Abort 路径<a class="headerlink" href="#abort-path" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>元数据 transaction marks reservation <code class="docutils literal notranslate"><span class="pre">Aborted</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">pending_reserved_*</span></code></p></li>
+<li><p>相关内容</p></li>
+<li><p>本地/远程 allocations are released or scheduled for reclaim</p></li>
+</ul>
+</section>
+</section>
+<section id="why-this-fits-store-rs-best">
+<h3>Why 此 fits Store-RS best<a class="headerlink" href="#why-this-fits-store-rs-best" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>It matches the current 架构:</p>
+<ul class="simple">
+<li><p>allocations 和 数据传输 still happen 在……之前 final route visibility</p></li>
+<li><p>配额 state becomes authoritative in 元数据 rather than in route authorities</p></li>
+<li><p>故障 become explicit protocol states 而不是 hidden races</p></li>
+<li><p>恢复 is auditable 和 repairable</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="authoritative-semantics">
+<h2>相关内容<a class="headerlink" href="#authoritative-semantics" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="committed-usage">
+<h3>相关内容<a class="headerlink" href="#committed-usage" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">used_bytes</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">used_objects</span></code> reflect 仅 <strong>finalized committed 对象</strong>.</p>
+</section>
+<section id="pending-usage">
+<h3>相关内容<a class="headerlink" href="#pending-usage" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pending_reserved_*</span></code> reflects in-flight 写入 该 passed 配额 admission 但 have 不 yet finalized.</p>
+</section>
+<section id="admission-rule">
+<h3>相关内容<a class="headerlink" href="#admission-rule" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>新 reservations are allowed 仅 if:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>used_bytes + pending_reserved_bytes + requested_positive_bytes_delta &lt;= max_bytes
+used_objects + pending_reserved_objects + requested_positive_objects_delta &lt;= max_objects
+</pre></div>
+</div>
+<p>Non-positive deltas 从 shrink / overwrite-相同 / overwrite-smaller / 删除 should 不 require 配额 headroom on 该 dimension.</p>
+</section>
+<section id="why-include-pending-reservations-in-admission">
+<h3>相关内容<a class="headerlink" href="#why-include-pending-reservations-in-admission" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>无需 此, concurrent in-flight 写入 can 所有 reserve against the 相同 free space 和 oversubscribe 在……之前 finalization.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="delta-computation-rules">
+<h2>相关内容<a class="headerlink" href="#delta-computation-rules" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>配额 correctness 依赖于 consistent delta rules.</p>
+<p>Assume authoritative committed state for 对象 <code class="docutils literal notranslate"><span class="pre">O</span></code> 相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">old_size</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">old_exists</span></code></p></li>
+</ul>
+<p>然后:</p>
+<section id="create">
+<h3>创建<a class="headerlink" href="#create" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>If 对象 does 不 exist:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">delta_bytes</span> <span class="pre">=</span> <span class="pre">new_size</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delta_objects</span> <span class="pre">=</span> <span class="pre">+1</span></code></p></li>
+</ul>
+</section>
+<section id="overwrite-same-object">
+<h3>Overwrite 相同 对象<a class="headerlink" href="#overwrite-same-object" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>If 对象 exists:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">delta_bytes</span> <span class="pre">=</span> <span class="pre">new_size</span> <span class="pre">-</span> <span class="pre">old_size</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delta_objects</span> <span class="pre">=</span> <span class="pre">0</span></code></p></li>
+</ul>
+<p>此 means：</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>相同-大小 overwrite needs no 配额 expansion</p></li>
+<li><p>smaller overwrite frees 配额 on finalize</p></li>
+</ul>
+</section>
+<section id="delete">
+<h3>删除<a class="headerlink" href="#delete" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>If 对象 exists:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">delta_bytes</span> <span class="pre">=</span> <span class="pre">-old_size</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delta_objects</span> <span class="pre">=</span> <span class="pre">-1</span></code></p></li>
+</ul>
+</section>
+<section id="idempotent-retry">
+<h3>Idempotent 重试<a class="headerlink" href="#idempotent-retry" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>A 重试 of the 相同 logical 写入 must either:</p>
+<ul class="simple">
+<li><p>reuse the 相同 reservation id, or</p></li>
+<li><p>fail 版本 checks 和 recompute against latest committed state</p></li>
+</ul>
+<p>The protocol must never assume 重试 are harmless 无需 版本 checks.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="interaction-with-route-authorities">
+<h2>Interaction 使用 Route Authorities<a class="headerlink" href="#interaction-with-route-authorities" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The current 架构 deliberately keeps route control off 该 元数据 热 路径 for normal 读取/写入 in <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code> 模式.</p>
+<p>此 设计 preserves 该.</p>
+<section id="principle">
+<h3>相关内容<a class="headerlink" href="#principle" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>元数据 is authoritative for 配额 accounting</p></li>
+<li><p>route authorities remain authoritative for route publication 和 mirrored route convergence</p></li>
+</ul>
+</section>
+<section id="implication">
+<h3>相关内容<a class="headerlink" href="#implication" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>route publication 结果 determines whether 该 写入 became visible</p></li>
+<li><p>元数据 finalization determines whether 配额 usage becomes committed</p></li>
+</ul>
+</section>
+<section id="required-invariant">
+<h3>所需 invariant<a class="headerlink" href="#required-invariant" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>A route must 不 be treated as fully committed for 配额 purposes unless the matching reservation is finalized.</p>
+<p>该 means we need one of 这些 two 实现 rules:</p>
+<section id="rule-a-finalize-immediately-after-successful-route-cas-before-returning-success">
+<h4>Rule A: finalize immediately 在……之后 successful route CAS, 在……之前 returning success<a class="headerlink" href="#rule-a-finalize-immediately-after-successful-route-cas-before-returning-success" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>此 is the recommended rule.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">put(...)</span></code> 仅 返回 success once:</p>
+<ol class="arabic simple">
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ol>
+<p>If finalization fails 在……之后 route CAS succeeds, 该 客户端 must enter repair logic 而不是 blindly returning success.</p>
+</section>
+<section id="rule-b-return-success-after-route-cas-and-reconcile-finalization-asynchronously">
+<h4>Rule B: 返回 success 在……之后 route CAS 和 reconcile finalization asynchronously<a class="headerlink" href="#rule-b-return-success-after-route-cas-and-reconcile-finalization-asynchronously" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>不 recommended for 该 首先 实现.</p>
+<p>It creates user-visible ambiguity 和 can temporarily diverge committed route visibility 从 committed 配额 usage.</p>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="failure-handling-and-recovery">
+<h2>故障 Handling 和 恢复<a class="headerlink" href="#failure-handling-and-recovery" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>此 is the 主导航 reason to prefer an explicit protocol over a hidden preflight check.</p>
+</section>
+<section id="failure-matrix">
+<h2>故障 matrix<a class="headerlink" href="#failure-matrix" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="reservation-fails">
+<h3>相关内容<a class="headerlink" href="#reservation-fails" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>结果:</p>
+<ul class="simple">
+<li><p>写入 rejected</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ul>
+</section>
+<section id="data-write-fails-after-reservation">
+<h3>2. Data 写入 fails 在……之后 reservation<a class="headerlink" href="#data-write-fails-after-reservation" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>结果:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ul>
+</section>
+<section id="route-cas-fails-after-data-write">
+<h3>3. Route CAS fails 在……之后 data 写入<a class="headerlink" href="#route-cas-fails-after-data-write" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>结果:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ul>
+</section>
+<section id="client-crashes-after-reservation-before-finalize-abort">
+<h3>4. 客户端 crashes 在……之后 reservation, 在……之前 finalize/abort<a class="headerlink" href="#client-crashes-after-reservation-before-finalize-abort" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>结果:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">Pending</span></code></p></li>
+<li><p>相关内容</p></li>
+<li><p>for 每个 expired reservation:</p>
+<ul>
+<li><p>if no matching committed route/对象 accounting exists, abort it</p></li>
+<li><p>if route publication succeeded 和 对象 accounting can be proven, finalize it</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="finalize-transaction-conflicts">
+<h3>相关内容<a class="headerlink" href="#finalize-transaction-conflicts" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>结果:</p>
+<ul class="simple">
+<li><p>重试 finalization if the predecessor 版本 still matches</p></li>
+<li><p>otherwise re-读取 current 对象 accounting 和 route state</p></li>
+<li><p>if another 写入 already committed a newer 对象 版本, abort stale reservation 和 reclaim bytes</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="background-reconciliation">
+<h2>相关内容<a class="headerlink" href="#background-reconciliation" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>A strict protocol still needs bounded repair for crash 恢复.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>orphaned written allocations 使用 no finalized reservation</p></li>
+<li><p>finalized accounting 使用 missing route visibility</p></li>
+<li><p>route visibility 使用 stale pending reservation state</p></li>
+</ul>
+<section id="initial-implementation-recommendation">
+<h3>Initial 实现 recommendation<a class="headerlink" href="#initial-implementation-recommendation" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Keep reconciliation 简单 和 operator-visible:</p>
+<ul class="simple">
+<li><p>add admin inspection commands 首先</p></li>
+<li><p>background automation can come 在……之后 the protocol is stable</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">quota</span> <span class="pre">state</span> <span class="pre">--tenant</span> <span class="pre">&lt;t&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">quota</span> <span class="pre">reservations</span> <span class="pre">--tenant</span> <span class="pre">&lt;t&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">quota</span> <span class="pre">abort</span> <span class="pre">--tenant</span> <span class="pre">&lt;t&gt;</span> <span class="pre">--reservation-id</span> <span class="pre">&lt;id&gt;</span> <span class="pre">[--dry-run]</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">quota</span> <span class="pre">reconcile</span> <span class="pre">--tenant</span> <span class="pre">&lt;t&gt;</span> <span class="pre">[--dry-run]</span></code></p></li>
+</ul>
+<p>The current 实现 还 exposes matching HTTP endpoints:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/v1/tenant-quotas/&lt;scope&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/v1/tenant-quotas/&lt;scope&gt;/reservations?state=pending|finalized|aborted</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/v1/tenant-quotas/&lt;scope&gt;/reservations/&lt;reservation_id&gt;/abort</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/v1/tenant-quotas/&lt;scope&gt;/reconcile</span></code></p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>pending reservations whose route 和 对象-accounting state already match an authoritative active 对象 are finalized</p></li>
+<li><p>other mismatches remain inspectable 和 are reported as skipped for operator review</p></li>
+</ul>
+<p>Reservation retention is now split by 生命周期 state:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Pending</span></code> reservations are kept until they are finalized or aborted by normal 写入 flow or explicit reconcile</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Finalized</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">Aborted</span></code> reservations are retained 仅 for a bounded terminal window, 然后 expire 从 Redis 自动</p></li>
+<li><p>该 默认 terminal retention window is <code class="docutils literal notranslate"><span class="pre">24h</span></code></p></li>
+<li><p>terminal retention uses Redis TTL on both the reservation 记录 和 its per-租户 索引 条目 so completed history does 不 accumulate indefinitely</p></li>
+</ul>
+<p>此 matches 该 现有 admin philosophy in the <a class="reference internal" href="multi-tenant-admin-control-plane.html"><span class="std std-doc">multi-租户 admin 设计</span></a>. Runtimes now 还 export 租户-配额 reservation/finalize/abort/reconcile counters 通过 the built-in Prometheus 指标 registry.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="api-trait-changes">
+<h2>相关内容<a class="headerlink" href="#api-trait-changes" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="metadata-traits">
+<h2>元数据 traits<a class="headerlink" href="#metadata-traits" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Add 新 元数据 操作 in <code class="docutils literal notranslate"><span class="pre">mooncake-store-core</span></code> 和 implement them in 所有 后端.</p>
+<section id="new-operations">
+<h3>新 操作<a class="headerlink" href="#new-operations" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>get_tenant_quota_state(scope)
+compare_and_swap_tenant_quota_state(scope, expected_version, next)
+get_object_accounting(key)
+compare_and_swap_object_accounting(key, expected_version, next)
+create_quota_reservation(...)
+finalize_quota_reservation(...)
+abort_quota_reservation(...)
+list_quota_reservations(scope, filter)
+</pre></div>
+</div>
+</section>
+<section id="preferred-backend-shape">
+<h3>Preferred 后端 shape<a class="headerlink" href="#preferred-backend-shape" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>其中 后端 capabilities allow it, expose higher-级别 atomic 方法 而不是 forcing multi-step 客户端 orchestration:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reserve_quota_for_object_write(...)
+finalize_quota_write(...)
+abort_quota_write(...)
+</pre></div>
+</div>
+<p>此 is especially important for Redis / etcd so 该 客户端 does 不 emulate multi-key transactions unsafely.</p>
+</section>
+</section>
+<section id="runtime-changes">
+<h2>运行时 changes<a class="headerlink" href="#runtime-changes" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="storeclient">
+<h3><code class="docutils literal notranslate"><span class="pre">StoreClient</span></code><a class="headerlink" href="#storeclient" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">enforce_namespace_quota(...)</span></code> evolves 从:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+</ul>
+</section>
+<section id="runtime-io-rs">
+<h3><code class="docutils literal notranslate"><span class="pre">runtime_io.rs</span></code><a class="headerlink" href="#runtime-io-rs" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>单个-对象 写入 路径 should change 从:</p>
+<ul class="simple">
+<li><p>check 配额 n- allocate</p></li>
+<li><p>写入</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>reserve 配额 in 元数据</p></li>
+<li><p>相关内容</p></li>
+<li><p>写入</p></li>
+<li><p>相关内容</p></li>
+<li><p>finalize 配额 reservation</p></li>
+<li><p>相关内容</p></li>
+<li><p>on 故障: abort reservation 和 reclaim 新 allocations</p></li>
+</ul>
+</section>
+<section id="runtime-write-rs">
+<h3><code class="docutils literal notranslate"><span class="pre">runtime_write.rs</span></code><a class="headerlink" href="#runtime-write-rs" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Batch 写入 should 不 reserve 配额 per item independently 无需 元数据 protection.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>reserve per 对象 in a deterministic key order, or</p></li>
+<li><p>add a 后端-级别 batch reservation transaction for a set of 对象 deltas in one 租户</p></li>
+</ul>
+<p>The second option is preferable for 吞吐量, 但 该 首先 option is easier to ship 首先.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="batch-write-semantics">
+<h2>Batch 写入 Semantics<a class="headerlink" href="#batch-write-semantics" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Batch 写入 need explicit policy because 配额 admission can partially succeed.</p>
+</section>
+<section id="recommended-v1-behavior">
+<h2>相关内容<a class="headerlink" href="#recommended-v1-behavior" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>用于--seg_type=DRAM, tebench allocates one buffer of <code class="docutils literal notranslate"><span class="pre">batch_put</span></code> 和 related batch APIs:</p>
+<ul class="simple">
+<li><p>进程 reservations in stable key order</p></li>
+<li><p>相关内容</p>
+<ul>
+<li><p>相关内容</p></li>
+<li><p>返回 a conflict / 配额 exceeded 错误 for the batch</p></li>
+</ul>
+</li>
+<li><p>仅 在……之后 所有 reservations succeed do we proceed to data 写入 和 route publication</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>preserves 所有-or-nothing batch admission semantics</p></li>
+<li><p>相关内容</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>更多 元数据 coordination</p></li>
+</ul>
+<p>此 is acceptable for a correctness-首先 v1.</p>
+</section>
+<hr class="docutils" />
+<section id="delete-path">
+<h2>删除 路径<a class="headerlink" href="#delete-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>删除 must participate in authoritative 配额 accounting too.</p>
+<section id="required-flow">
+<h3>所需 flow<a class="headerlink" href="#required-flow" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p>load authoritative 对象 accounting</p></li>
+<li><p>route 删除 CAS succeeds</p></li>
+<li><p>元数据 finalization applies negative delta:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">used_bytes</span> <span class="pre">-=</span> <span class="pre">old_size</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">used_objects</span> <span class="pre">-=</span> <span class="pre">1</span></code></p></li>
+<li><p>对象 accounting moves to <code class="docutils literal notranslate"><span class="pre">Deleted</span></code></p></li>
+</ul>
+</li>
+<li><p>相关内容</p></li>
+</ol>
+<p>删除 should 不 rely on 异步 reclaim to refund 租户 配额. 该 配额 refund should happen 当 该 删除 becomes authoritative, 不 当 bytes are later garbage-collected.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="overwrite-path">
+<h2>Overwrite 路径<a class="headerlink" href="#overwrite-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Overwrite is the 大多数 important correctness case.</p>
+<section id="id2">
+<h3>所需 invariant<a class="headerlink" href="#id2" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>配额 is charged on <strong>committed 对象 delta</strong>, 不 on raw incoming payload 大小.</p>
+<p>示例：</p>
+<ul class="simple">
+<li><p>current 对象 大小 = 64 MiB</p></li>
+<li><p>max 租户 bytes = 100 MiB</p></li>
+<li><p>相关内容</p></li>
+<li><p>overwrite 使用 65 MiB should succeed</p>
+<ul>
+<li><p>相关内容</p></li>
+</ul>
+</li>
+<li><p>overwrite 使用 120 MiB should fail</p>
+<ul>
+<li><p>相关内容</p></li>
+</ul>
+</li>
+</ul>
+<p>此 is one of the 主导航 reasons an explicit 对象 accounting row is useful.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="redis-etcd-in-memory-backend-implications">
+<h2>Redis / etcd / in-内存 后端 implications<a class="headerlink" href="#redis-etcd-in-memory-backend-implications" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="redis">
+<h2>相关内容<a class="headerlink" href="#redis" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Redis can support 此 设计 if the multi-key reserve/finalize/abort steps are implemented as Lua scripts 使用 版本 checks.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>atomic 读取-check-写入 across:</p>
+<ul>
+<li><p>配额 state key</p></li>
+<li><p>对象 accounting key</p></li>
+<li><p>相关内容</p></li>
+</ul>
+</li>
+<li><p>deterministic conflict 结果</p></li>
+<li><p>no 客户端-side race window 在……之间 independent Redis commands</p></li>
+</ul>
+</section>
+<section id="etcd">
+<h2>相关内容<a class="headerlink" href="#etcd" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>etcd can support 此 设计 通过 compare-和-swap style transactions over versioned keys.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>compare 对象 accounting 版本</p></li>
+<li><p>compare 配额 state 版本</p></li>
+<li><p>写入 reservation 和 下一页 state in one txn</p></li>
+</ul>
+</section>
+<section id="in-memory">
+<h2>In-内存<a class="headerlink" href="#in-memory" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>In-内存 后端 should implement the 相同 protocol 直接 under a mutex for 测试 determinism.</p>
+</section>
+<hr class="docutils" />
+<section id="observability">
+<h2>可观测性<a class="headerlink" href="#observability" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Add explicit 指标 和 logs so 配额 behavior is diagnosable.</p>
+<section id="suggested-metrics">
+<h3>Suggested 指标<a class="headerlink" href="#suggested-metrics" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">store_quota_reservation_total{result=ok|conflict|error}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">store_quota_finalize_total{result=ok|conflict|error}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">store_quota_abort_total{reason=write_failed|route_conflict|expired|repair}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">store_quota_pending_reservations</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">store_quota_used_bytes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">store_quota_used_objects</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">store_quota_reconcile_total{result=finalized|aborted|error}</span></code></p></li>
+</ul>
+</section>
+<section id="suggested-logs">
+<h3>相关内容<a class="headerlink" href="#suggested-logs" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>每个 reservation/finalize/abort should log:</p>
+<ul class="simple">
+<li><p>租户</p></li>
+<li><p>对象 key</p></li>
+<li><p>相关内容</p></li>
+<li><p>predecessor 版本</p></li>
+<li><p>delta bytes / 对象</p></li>
+<li><p>相关内容</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="rollout-plan">
+<h2>相关内容<a class="headerlink" href="#rollout-plan" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="phase-0-design-only-preparation">
+<h2>Phase 0: 设计-仅 preparation<a class="headerlink" href="#phase-0-design-only-preparation" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>add 此 设计 doc</p></li>
+<li><p>align on 元数据 model 和 semantics</p></li>
+<li><p>decide whether 对象 accounting is route-derived or separate</p></li>
+</ul>
+</section>
+<section id="phase-1-metadata-model-and-admin-inspection">
+<h2>Phase 1: 元数据 model 和 admin inspection<a class="headerlink" href="#phase-1-metadata-model-and-admin-inspection" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">TenantQuotaState</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">TenantQuotaReservation</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">TenantObjectAccounting</span></code></p></li>
+<li><p>add 后端 support in in-内存, Redis, 和 etcd</p></li>
+<li><p>add admin 读取-仅 inspection commands</p></li>
+</ul>
+</section>
+<section id="phase-2-single-object-strict-quota-path">
+<h2>Phase 2: 单个-对象 strict 配额 路径<a class="headerlink" href="#phase-2-single-object-strict-quota-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>implement reserve/finalize/abort for 单个 <code class="docutils literal notranslate"><span class="pre">put</span></code></p></li>
+<li><p>implement 删除 refund 路径</p></li>
+<li><p>gate behind an opt-in 运行时/config flag if needed 在……期间 bring-up</p></li>
+<li><p>add crash/重试 tests</p></li>
+</ul>
+<section id="current-single-object-runtime-behavior">
+<h3>Current 单个-对象 运行时 behavior<a class="headerlink" href="#current-single-object-runtime-behavior" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>For positive-delta 写入, the current 单个-对象 路径 adds a bounded 租户-本地 恢复 step on top of 元数据-authoritative reserve/finalize/abort semantics:</p>
+<ul class="simple">
+<li><p>配额 policy resolves 从 <code class="docutils literal notranslate"><span class="pre">LogicalObjectId.scope.tenant</span></code>, 不 仅 从 the writer’s 默认 租户</p></li>
+<li><p>当 reservation 返回 <code class="docutils literal notranslate"><span class="pre">tenant</span> <span class="pre">quota</span> <span class="pre">bytes</span> <span class="pre">exceeded</span></code> 或
+<code class="docutils literal notranslate"><span class="pre">tenant</span> <span class="pre">quota</span> <span class="pre">objects</span> <span class="pre">exceeded</span></code>, 运行时 may evict one older 对象 从 the 相同 租户 和 重试</p></li>
+<li><p>恢复 is bounded by <code class="docutils literal notranslate"><span class="pre">MAX_TENANT_LOCAL_EVICTION_ATTEMPTS</span></code></p></li>
+<li><p>victim selection stays 租户-本地: skip 该 对象 being written, consider 仅 <code class="docutils literal notranslate"><span class="pre">RouteState::Active</span></code>, 和 order candidates by older 版本 首先 和 然后 larger committed 长度</p></li>
+<li><p>if no 相同-租户 victim can free enough room, the original 配额 conflict is returned unchanged</p></li>
+<li><p>cross-租户 data is never evicted to satisfy another 租户’s 写入</p></li>
+</ul>
+<p>此 keeps strict 配额 semantics intact: 元数据 reservation/finalize is still authoritative, 和 self-驱逐 仅 frees 容量 inside the 相同 租户 在……之前 the 下一页 重试.</p>
+</section>
+</section>
+<section id="phase-3-batch-strict-quota-path">
+<h2>Phase 3: batch strict 配额 路径<a class="headerlink" href="#phase-3-batch-strict-quota-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>implement deterministic multi-对象 reservation flow</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ul>
+</section>
+<section id="phase-4-reconciliation-automation">
+<h2>相关内容<a class="headerlink" href="#phase-4-reconciliation-automation" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+<li><p>指标 / dashboards</p></li>
+</ul>
+</section>
+<section id="phase-5-remove-legacy-best-effort-path">
+<h2>Phase 5: 移除 legacy best-effort 路径<a class="headerlink" href="#phase-5-remove-legacy-best-effort-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>stop treating 运行时-本地 preflight 配额 checks as authoritative</p></li>
+<li><p>keep them 仅 as early rejection hints, or 移除 them entirely</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="alternatives-considered">
+<h2>相关内容<a class="headerlink" href="#alternatives-considered" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="keep-current-preflight-check-and-add-more-retries">
+<h2>1. Keep current preflight check 和 add 更多 重试<a class="headerlink" href="#keep-current-preflight-check-and-add-more-retries" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>重试 reduces visible 故障</p></li>
+<li><p>相关内容 <strong>不</strong> eliminate 配额 TOCTOU</p></li>
+<li><p>concurrent writers can still over-admit 配额</p></li>
+</ul>
+</section>
+<section id="make-route-authorities-own-quota-directly">
+<h2>2. Make route authorities own 配额 直接<a class="headerlink" href="#make-route-authorities-own-quota-directly" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code> is intentionally off-元数据 和 mirrored</p></li>
+<li><p>配额 state wants a 单个 durable authoritative plane</p></li>
+<li><p>tying 配额 correctness to mirrored route authority convergence adds unnecessary coupling</p></li>
+</ul>
+</section>
+<section id="use-only-periodic-reconciliation-scanner-based-enforcement">
+<h2>3. Use 仅 periodic reconciliation/scanner-based enforcement<a class="headerlink" href="#use-only-periodic-reconciliation-scanner-based-enforcement" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>此 becomes best-effort 配额, 不 strict 配额</p></li>
+<li><p>unsuitable for hard multi-租户 isolation</p></li>
+</ul>
+</section>
+<section id="use-distributed-local-credits-from-day-one">
+<h2>4. Use distributed 本地 credits 从 day one<a class="headerlink" href="#use-distributed-local-credits-from-day-one" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>improves scalability under hotspot 租户</p></li>
+<li><p>但 adds bounded over-reservation / debt complexity</p></li>
+<li><p>premature 在……之前 we prove a 单个 租户 配额 row is a bottleneck</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="open-questions">
+<h2>打开 Questions<a class="headerlink" href="#open-questions" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p>Should 该 首先 strict 实现 cover 仅 租户-级别 配额, or 还 domain/对象_set scopes?</p></li>
+<li><p>Should 对象 accounting reuse route 元数据 for committed 长度, or keep a distinct 对象-accounting row? 此 doc recommends a distinct row.</p></li>
+<li><p>Do we need a separate logical 写入 id to make finalize/abort fully idempotent across 客户端 重试?</p></li>
+<li><p>For batch 写入, do we want 所有-or-nothing semantics 仅, or eventually partial acceptance 使用 per-item 结果?</p></li>
+<li><p>Should the initial reconciler be admin-driven 仅, or should we 还 run a lightweight background 工作线程 in 该 客户端/运行时?</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">enforce_namespace_quota(...)</span></code> hook to remain as an early fast-fail hint even 在……之后 strict 元数据 reservation exists?</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="recommended-decision">
+<h2>相关内容<a class="headerlink" href="#recommended-decision" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容 <strong>元数据-authoritative reservation + finalize/abort 配额 protocol</strong> 使用 这些 principles:</p>
+<ul class="simple">
+<li><p>租户 policy remains the source of 配额 限制</p></li>
+<li><p>元数据 becomes the source of truth for 配额 usage</p></li>
+<li><p>对象 accounting is explicit 和 versioned</p></li>
+<li><p>route publication stays in 该 现有 WRH authority 路径</p></li>
+<li><p>the user-visible 写入 仅 succeeds 在……之后 both route publication 和 配额 finalization succeed</p></li>
+<li><p>background reconciliation is used 仅 for crash 恢复 和 cleanup, 不 for normal correctness</p></li>
+</ul>
+<p>此 gives Store-RS a 配额 model aligned 使用 the mature systems 该 provide hard guarantees, while still fitting the current split 在……之间 元数据, route authority, 分配器, 和 存储 owner.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="multi-tenant-admin-control-plane.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">Multi-租户 Admin Control-Plane 设计</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="features.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">特性</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goal">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#non-goals">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#external-design-references">External 设计 References</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-architecture-constraints">Current 架构 Constraints</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-statement">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-current-flow-is-insufficient">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concurrent-create-overshoot">1. Concurrent 创建 overshoot</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#incorrect-overwrite-accounting">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#publish-after-write-crash-window">3. Publish-在……之后-写入 crash window</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conflict-retry-ambiguity">4. Conflict 重试 ambiguity</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-summary">设计 总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-metadata-model">Proposed 元数据 Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-quota-state">1. 租户 配额 state</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authoritative-object-accounting-record">2. Authoritative 对象 accounting 记录</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#option-a-use-the-authoritative-committed-route-object-record-directly">Option A: use the authoritative committed route/对象 记录 直接</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#option-b-add-a-metadata-backed-object-accounting-record">Option B: add a 元数据-backed 对象 accounting 记录</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommendation">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-1-status">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-protocol-options">写入 Protocol Options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#option-1-atomic-metadata-commit-before-data-publish">Option 1: Atomic 元数据 commit 在……之前 data publish</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flow">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-it-is-not-the-best-fit-today">Why it is 不 the best fit today</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#option-2-reservation-finalize-abort-protocol">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">总结</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-metadata-entity">新 元数据 entity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-a-reserve-quota">Phase A: reserve 配额</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-b-write-bytes-and-publish-route">Phase B: 写入 bytes 和 publish route</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-c-finalize-reservation">相关内容</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#abort-path">Abort 路径</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-fits-store-rs-best">Why 此 fits Store-RS best</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#authoritative-semantics">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#committed-usage">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pending-usage">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#admission-rule">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-include-pending-reservations-in-admission">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#delta-computation-rules">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create">创建</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overwrite-same-object">Overwrite 相同 对象</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delete">删除</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#idempotent-retry">Idempotent 重试</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interaction-with-route-authorities">Interaction 使用 Route Authorities</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#principle">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implication">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-invariant">所需 invariant</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rule-a-finalize-immediately-after-successful-route-cas-before-returning-success">Rule A: finalize immediately 在……之后 successful route CAS, 在……之前 returning success</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rule-b-return-success-after-route-cas-and-reconcile-finalization-asynchronously">Rule B: 返回 success 在……之后 route CAS 和 reconcile finalization asynchronously</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-handling-and-recovery">故障 Handling 和 恢复</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-matrix">故障 matrix</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reservation-fails">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-write-fails-after-reservation">2. Data 写入 fails 在……之后 reservation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-cas-fails-after-data-write">3. Route CAS fails 在……之后 data 写入</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#client-crashes-after-reservation-before-finalize-abort">4. 客户端 crashes 在……之后 reservation, 在……之前 finalize/abort</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finalize-transaction-conflicts">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-reconciliation">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initial-implementation-recommendation">Initial 实现 recommendation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-trait-changes">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-traits">元数据 traits</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-operations">新 操作</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preferred-backend-shape">Preferred 后端 shape</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-changes">运行时 changes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storeclient"><code class="docutils literal notranslate"><span class="pre">StoreClient</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-io-rs"><code class="docutils literal notranslate"><span class="pre">runtime_io.rs</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-write-rs"><code class="docutils literal notranslate"><span class="pre">runtime_write.rs</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-write-semantics">Batch 写入 Semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-v1-behavior">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#delete-path">删除 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-flow">所需 flow</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overwrite-path">Overwrite 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">所需 invariant</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#redis-etcd-in-memory-backend-implications">Redis / etcd / in-内存 后端 implications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#redis">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#etcd">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-memory">In-内存</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">可观测性</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-metrics">Suggested 指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-logs">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rollout-plan">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-0-design-only-preparation">Phase 0: 设计-仅 preparation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-1-metadata-model-and-admin-inspection">Phase 1: 元数据 model 和 admin inspection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-2-single-object-strict-quota-path">Phase 2: 单个-对象 strict 配额 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#current-single-object-runtime-behavior">Current 单个-对象 运行时 behavior</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-3-batch-strict-quota-path">Phase 3: batch strict 配额 路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-4-reconciliation-automation">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-5-remove-legacy-best-effort-path">Phase 5: 移除 legacy best-effort 路径</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternatives-considered">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keep-current-preflight-check-and-add-more-retries">1. Keep current preflight check 和 add 更多 重试</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#make-route-authorities-own-quota-directly">2. Make route authorities own 配额 直接</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-only-periodic-reconciliation-scanner-based-enforcement">3. Use 仅 periodic reconciliation/scanner-based enforcement</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-distributed-local-credits-from-day-one">4. Use distributed 本地 credits 从 day one</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-questions">打开 Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-decision">相关内容</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

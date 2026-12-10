@@ -1,0 +1,1062 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake Store C++ API Reference &#8212; Mooncake
+Mooncake Store C++ API 参考 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/cpp/mooncake-store';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="HTTP｜" href="../http/index.html" />
+    <link rel="prev" title="TENT C++ API Reference｜TENT C++ API 参考" href="tent.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">C/C++ API Reference<br />
+C/C++ API 参考</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="transfer-engine.html">Transfer Engine C++ API Reference<br />
+Transfer Engine C++ API 参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tent.html">TENT C++ API Reference<br />
+TENT C++ API 参考</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Mooncake Store C++ API Reference<br />
+Mooncake Store C++ API 参考</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/cpp/mooncake-store.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/cpp/mooncake-store.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake Store C++ API Reference<br />
+Mooncake Store C++ API 参考</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#client-c-api">Client C++ API<br />
+客户端 C++ API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constructor-and-initialization-init">Constructor and Initialization<br />
+Constructor 和 Initialization <code class="docutils literal notranslate"><span class="pre">Init</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get">Get</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#put">Put</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managed-weight-revisions">Managed Weight Revisions<br />
+托管权重修订</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upsert">Upsert</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remove">Remove</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#createcopytask">CreateCopyTask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#createmovetask">CreateMoveTask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querytask">QueryTask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batchqueryip">BatchQueryIp</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batchreplicaclear">BatchReplicaClear</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querybyregex">QueryByRegex</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removebyregex">RemoveByRegex</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-store-c-api-reference">
+<h1>Mooncake Store C++ API Reference<br />
+Mooncake Store C++ API 参考<a class="headerlink" href="#mooncake-store-c-api-reference" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<section id="client-c-api">
+<h2>Client C++ API<br />
+客户端 C++ API<a class="headerlink" href="#client-c-api" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="constructor-and-initialization-init">
+<h3>Constructor and Initialization<br />
+Constructor 和 Initialization <code class="docutils literal notranslate"><span class="pre">Init</span></code><a class="headerlink" href="#constructor-and-initialization-init" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">ErrorCode</span><span class="w"> </span><span class="nf">Init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">local_hostname</span><span class="p">,</span>
+<span class="w">               </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">metadata_connstring</span><span class="p">,</span>
+<span class="w">               </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">protocol</span><span class="p">,</span>
+<span class="w">               </span><span class="kt">void</span><span class="o">**</span><span class="w"> </span><span class="n">protocol_args</span><span class="p">,</span>
+<span class="w">               </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">master_server_entry</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Initializes the Mooncake Store client. The parameters are as follows:<br />
+初始化 Mooncake Store 客户端. 该 parameters 是 作为 follows：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">local_hostname</span></code>: The<br />
+： 该 <code class="docutils literal notranslate"><span class="pre">IP:Port</span></code> of the local machine or an accessible domain name (default value used if port is not included)<br />
+的 该 本地 machine 或 一个 accessible domain 名称 (default 值 used 如果 端口 是 不 included)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata_connstring</span></code>: The address of the metadata service (e.g., etcd/Redis) required for Transfer Engine initialization<br />
+： 该 地址 的 该 元数据 服务 (例如, etcd/Redis) 必需 用于 Transfer Engine initialization</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code>: The protocol supported by the Transfer Engine, including RDMA and TCP<br />
+： 该 协议 supported 由 该 Transfer Engine, 包括 RDMA 和 TCP</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">protocol_args</span></code>: Protocol parameters required by the Transfer Engine<br />
+： 协议 parameters 必需 由 该 Transfer Engine</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">master_server_entry</span></code>: The address information of the Master (<br />
+： 该 地址 信息 的 该 Master (<code class="docutils literal notranslate"><span class="pre">IP:Port</span></code> for default mode and<br />
+用于 default mode 和 <code class="docutils literal notranslate"><span class="pre">etcd://IP:Port;IP:Port;...;IP:Port</span></code> for high availability mode)<br />
+用于 high availability mode)</p></li>
+</ul>
+</section>
+<section id="get">
+<h3>Get<a class="headerlink" href="#get" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Get</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">object_key</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Slice</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">slices</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Get</span></code> retrieves the value of<br />
+retrieves 该 值 的 <code class="docutils literal notranslate"><span class="pre">object_key</span></code> into the provided<br />
+到 该 provided <code class="docutils literal notranslate"><span class="pre">slices</span></code>. The returned data is guaranteed to be complete and correct. Each slice must reference local DRAM/VRAM memory that has been pre-registered with<br />
+. 该 returned 数据 是 guaranteed 到 是 complete 和 correct. 每个 slice 必须 reference 本地 DRAM/VRAM 内存 该 具有 been pre-registered 与 <code class="docutils literal notranslate"><span class="pre">registerLocalMemory(addr,</span> <span class="pre">len)</span></code> (not the global segments that contribute to the distributed memory pool). The master returns the readable replica list and the client selects a complete replica. Depending on the selected replica, the data may be read from memory, NoF SSD, legacy shared-filesystem<br />
+(不 该 global 段 该 contribute 到 该 distributed 内存 pool). 该 Master returns 该 可读 副本 列表 和 该 客户端 selects 一个 complete 副本. Depending 在 该 selected 副本, 该 数据 可能 是 读取 从 内存, NoF SSD, legacy shared-filesystem <code class="docutils literal notranslate"><span class="pre">DISK</span></code>, client-owned<br />
+, 客户端-owned <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code>, or the configured descriptor-based DFS backend.<br />
+, 或 该 configured descriptor-based DFS backend.</p>
+</section>
+<section id="put">
+<h3>Put<a class="headerlink" href="#put" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Put</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ObjectKey</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span>
+<span class="w">                                  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Slice</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">slices</span><span class="p">,</span>
+<span class="w">                                  </span><span class="k">const</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Put</span></code> stores the value associated with<br />
+stores 该 值 与…关联 <code class="docutils literal notranslate"><span class="pre">key</span></code> in the configured replica tiers. The<br />
+在 该 configured 副本 层. 该 <code class="docutils literal notranslate"><span class="pre">config</span></code> parameter controls the number of memory, NoF, and DFS replicas as well as placement preferences. Legacy<br />
+parameter controls 该 数量 的 内存, NoF, 和 DFS 副本 作为 well 作为 placement preferences. Legacy <code class="docutils literal notranslate"><span class="pre">DISK</span></code> persistence and client-owned<br />
+persistence 和 客户端-owned <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> SSD offload remain asynchronous. When<br />
+SSD offload remain asynchronous. 当 <code class="docutils literal notranslate"><span class="pre">dfs_replica_num</span></code> is <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">Put</span></code> waits for the requested DFS<br />
+waits 用于 该 requested DFS <code class="docutils literal notranslate"><span class="pre">WriteAt</span></code> operation before returning success; this does not provide an additional<br />
+操作 之前 returning 成功; 此 不 provide 一个 additional <code class="docutils literal notranslate"><span class="pre">fsync</span></code> durability guarantee.<br />
+持久性保证.</p>
+<p><strong>Memory Replication Guarantees and Best Effort Behavior:<br />
+内存 Replication Guarantees 和 Best Effort Behavior：</strong></p>
+<ul class="simple">
+<li><p>Each slice of an object is guaranteed to be replicated to different segments, ensuring distribution across separate storage nodes<br />
+每个 slice 的 一个 对象 是 guaranteed 到 是 replicated 到 不同 段, ensuring distribution across separate 存储 节点</p></li>
+<li><p>Different slices from different objects may be placed in the same segment<br />
+不同 slices 从 不同 对象 可能 是 placed 在 该 相同 段</p></li>
+<li><p>Replication operates on a best-effort basis: if insufficient space is available for all requested replicas, the object will still be written with as many replicas as possible<br />
+Replication operates 在 一个 best-effort basis： 如果 insufficient space 是 可用 用于 所有 requested 副本, 该 对象 将 still 是 written 与 作为 many 副本 作为 possible</p></li>
+</ul>
+<p>Requests with<br />
+请求 与 <code class="docutils literal notranslate"><span class="pre">dfs_replica_num</span> <span class="pre">==</span> <span class="pre">1</span></code> use reliable multi-replica mode: allocation and every requested transfer must succeed, otherwise<br />
+使用 reliable multi-副本 mode： allocation 和 每个 requested 传输 必须 succeed, 否则 <code class="docutils literal notranslate"><span class="pre">Put</span></code> fails and allocated replicas are revoked.<br />
+fails 和 allocated 副本 是 revoked.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning<br />
+Warning</p>
+<p>Descriptor-based DFS is a work-in-progress feature for development and evaluation. It is not covered by the Store’s production fault-tolerance, HA, durability, or multi-tenant guarantees.<br />
+Descriptor-based DFS 是 一个 work-在-进度 feature 用于 development 和 evaluation. It 是 不 covered 由 该 Store’s production fault-tolerance, HA, durability, 或 multi-tenant guarantees.</p>
+</div>
+<p>The DFS-related replica-count fields of<br />
+该 DFS-related 副本-计数 字段 的 <code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code> are as follows:<br />
+是 作为 follows：</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ReplicateConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">replica_num</span><span class="p">{</span><span class="mi">1</span><span class="p">};</span><span class="w">                       </span><span class="c1">// Memory replicas</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">nof_replica_num</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w">                   </span><span class="c1">// NoF SSD replicas</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">dfs_replica_num</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w">                   </span><span class="c1">// Shared DFS replicas (0 or 1)</span>
+<span class="w">    </span><span class="n">SoftPinAction</span><span class="w"> </span><span class="n">soft_pin_action</span><span class="p">{</span><span class="n">SoftPinAction</span><span class="o">::</span><span class="n">PRESERVE</span><span class="p">};</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="kt">uint64_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">soft_pin_ttl_ms</span><span class="p">{};</span><span class="w">   </span><span class="c1">// ENABLE override; omitted uses the Master default</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">with_hard_pin</span><span class="p">{</span><span class="nb">false</span><span class="p">};</span><span class="w">                   </span><span class="c1">// Whether to enable hard pin (never evicted)</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">preferred_segment</span><span class="p">{};</span><span class="w">             </span><span class="c1">// Preferred segment for allocation</span>
+<span class="w">    </span><span class="c1">// Other placement, data-type, and grouping fields are omitted.</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dfs_replica_num</span></code> may currently be<br />
+可能 currently 是 <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>. DFS-only placement (<br />
+. DFS-仅 placement (<code class="docutils literal notranslate"><span class="pre">replica_num</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">nof_replica_num</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">dfs_replica_num</span> <span class="pre">=</span> <span class="pre">1</span></code>) is supported; the DFS replica is then the object’s only copy, so DFS eviction or removal deletes the object. DFS replicas currently support only the<br />
+) 是 supported; 该 DFS 副本 是 then 该 对象’s only copy, so DFS eviction 或 removal deletes 该 对象. DFS 副本 currently 支持 only 该 <code class="docutils literal notranslate"><span class="pre">default</span></code> tenant and require the master and client DFS backends to be configured with the same shared root and shard layout. See the<br />
+tenant 和 需要 该 Master 和 客户端 DFS backends 到 是 configured 与 该 相同 shared 根目录 和 shard layout. See 该 <a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html#dfs-storage"><span class="std std-ref">DFS deployment documentation<br />
+DFS 部署文档</span></a> for setup and lifecycle limitations. Native C++ clients must initialize a<br />
+用于 setup 和 lifecycle limitations. Native C++ clients 必须 initialize 一个 <code class="docutils literal notranslate"><span class="pre">DistributedStorageBackend</span></code> and attach it with<br />
+和 attach it 与 <code class="docutils literal notranslate"><span class="pre">SetDfsStorageBackend()</span></code> before issuing DFS reads or writes. DFS descriptors are carried by each<br />
+之前 issuing DFS reads 或 写入. DFS descriptors 是 carried 由 每个 <code class="docutils literal notranslate"><span class="pre">PutStart</span></code>, <code class="docutils literal notranslate"><span class="pre">UpsertStart</span></code>, or query response; there is no client-side descriptor cache. The Python/RealClient setup path attaches the backend through<br />
+, 或 查询 响应; there 是 no 客户端-side descriptor cache. 该 Python/RealClient setup path attaches 该 backend 通过 <code class="docutils literal notranslate"><span class="pre">FileStorage</span></code>.</p>
+<p>Soft pinning starts when the first replica becomes readable and has a fixed
+lifetime: reads do not extend it.<br />
+Soft pinning starts 当 该 first 副本 becomes 可读 和 具有 一个 fixed
+lifetime： reads do 不 extend it. <code class="docutils literal notranslate"><span class="pre">PRESERVE</span></code> keeps the committed deadline on an
+Upsert,<br />
+keeps 该 committed deadline 在 一个
+Upsert, <code class="docutils literal notranslate"><span class="pre">ENABLE</span></code> starts a new lifetime, and<br />
+starts 一个 新 lifetime, 和 <code class="docutils literal notranslate"><span class="pre">DISABLE</span></code> removes it when the write
+commits.<br />
+removes it 当 该 写入
+commits. <code class="docutils literal notranslate"><span class="pre">soft_pin_ttl_ms</span></code> is valid only with<br />
+是 valid only 与 <code class="docutils literal notranslate"><span class="pre">ENABLE</span></code>; zero commits ordinary
+cache, and values above the Master’s configured maximum are rejected.
+Soft-pin state is not persisted in snapshots or the HA OpLog; after recovery or
+Standby promotion, restored objects are ordinary cache until a later write
+explicitly enables soft pinning again.<br />
+; zero commits ordinary
+cache, 和 值 above 该 Master’s configured maximum 是 rejected.
+Soft-pin 状态 是 不 persisted 在 snapshots 或 该 HA OpLog; 之后 recovery 或
+Standby promotion, restored 对象 是 ordinary cache until 一个 later 写入
+explicitly enables soft pinning again.</p>
+</section>
+<section id="managed-weight-revisions">
+<h3>Managed Weight Revisions<br />
+托管权重修订<a class="headerlink" href="#managed-weight-revisions" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MasterClient</span></code> and the Store client interface expose typed revision-management
+operations:<br />
+和 该 Store 客户端 interface expose typed revision-management
+操作：</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">WeightRpcResult</span><span class="o">&lt;</span><span class="n">WeightRevisionMetadata</span><span class="o">&gt;</span><span class="w"> </span><span class="n">BeginWeightImport</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">BeginWeightImportRequest</span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+<span class="n">WeightRpcResult</span><span class="o">&lt;</span><span class="n">WeightRevisionMetadata</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CommitWeightImport</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CommitWeightImportRequest</span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+<span class="n">WeightRpcResult</span><span class="o">&lt;</span><span class="n">WeightRevisionView</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GetWeightRevision</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GetWeightRevisionRequest</span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+<span class="n">WeightRpcResult</span><span class="o">&lt;</span><span class="n">ListWeightRevisionsResponse</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ListWeightRevisions</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ListWeightRevisionsRequest</span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+<span class="n">WeightRpcResult</span><span class="o">&lt;</span><span class="n">WeightRevisionLease</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AcquireWeightRevisionLease</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">AcquireWeightRevisionLeaseRequest</span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+<span class="n">WeightRpcResult</span><span class="o">&lt;</span><span class="n">WeightResidencyOperation</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StartWeightResidencyOperation</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">StartWeightResidencyOperationRequest</span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+<span class="n">WeightRpcResult</span><span class="o">&lt;</span><span class="n">WeightRevisionMetadata</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DeleteWeightRevision</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DeleteWeightRevisionRequest</span><span class="o">&amp;</span><span class="w"> </span><span class="n">request</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The same interface also provides abort, lease renew/release, and operation
+query calls.<br />
+该 相同 interface also provides abort, lease renew/release, 和 操作
+查询 calls. <code class="docutils literal notranslate"><span class="pre">WeightRpcResult&lt;T&gt;</span></code> preserves weight-management-domain errors
+separately from RPC transport errors. Commit, abort, lease acquisition,
+operation start, and deletion check the caller’s expected metadata generation.
+Lease renewal and release use the lease identity. List requests use bounded
+deterministic pagination. Reconciliation is internal to the Master; clients
+start an operation and observe it through revision and operation queries.<br />
+preserves weight-management-domain 错误
+separately 从 RPC 传输 错误. Commit, abort, lease acquisition,
+操作 start, 和 deletion check 该 caller’s expected 元数据 generation.
+Lease renewal 和 release 使用 该 lease 身份. 列表 请求 使用 bounded
+deterministic pagination. Reconciliation 是 internal 到 该 Master; clients
+start 一个 操作 和 observe it 通过 revision 和 操作 查询.</p>
+<p><code class="docutils literal notranslate"><span class="pre">QueryWeightOperation</span></code> returns a terminal operation when its<br />
+returns 一个 terminal 操作 当 其 <code class="docutils literal notranslate"><span class="pre">message</span></code> is
+<code class="docutils literal notranslate"><span class="pre">&quot;completed&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;cancelled&quot;</span></code>. Call<br />
+. 调用<code class="docutils literal notranslate"><span class="pre">IsWeightOperationTerminal(operation.message)</span></code>
+to check both terminal outcomes. Cancellation preserves the original<br />
+到 check both terminal outcomes. Cancellation preserves 该 original <code class="docutils literal notranslate"><span class="pre">operation</span></code>
+type (<br />
+类型 (<code class="docutils literal notranslate"><span class="pre">EVICTING</span></code> or <code class="docutils literal notranslate"><span class="pre">REHYDRATING</span></code>), target, and progress; the operation type alone
+does not indicate whether work is still running.<br />
+), 目标, 和 进度; 该 操作 类型 alone
+不 indicate whether work 是 still running.</p>
+<p>Upserts of existing managed weight payload or manifest members must explicitly
+provide the revision’s<br />
+Upserts 的 现有 managed weight payload 或 manifest members 必须 explicitly
+provide 该 revision’s <code class="docutils literal notranslate"><span class="pre">group_ids</span></code>; omitting them is rejected. This requirement
+does not apply to an ordinary new key outside a managed weight revision.<br />
+; omitting them 是 rejected. 此 requirement
+不 apply 到 一个 ordinary 新 键 outside 一个 managed weight revision.</p>
+<p>The Weight metadata record contains one immutable manifest reference and aggregate
+lifecycle state. Tensor descriptors stay in<br />
+该 Weight 元数据 record 包含 一个 immutable manifest reference 和 aggregate
+lifecycle 状态. Tensor descriptors stay 在 <code class="docutils literal notranslate"><span class="pre">StoredWeightManifest</span></code>, while
+replica addresses stay in ordinary Store object metadata. See<br />
+, while
+副本 addresses stay 在 ordinary Store 对象 元数据. See
+<a class="reference internal" href="../../design/mooncake-reshard/weight-management.html"><span class="std std-doc">Weight Management Architecture<br />
+Weight Management Architecture</span></a> for the
+complete ownership and recovery contract.<br />
+用于 该
+complete ownership 和 recovery contract.</p>
+</section>
+<section id="upsert">
+<h3>Upsert<a class="headerlink" href="#upsert" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Upsert</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ObjectKey</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span>
+<span class="w">                                     </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Slice</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">slices</span><span class="p">,</span>
+<span class="w">                                     </span><span class="k">const</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">BatchUpsert</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ObjectKey</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">keys</span><span class="p">,</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Slice</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">batched_slices</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Upsert</span></code> inserts <code class="docutils literal notranslate"><span class="pre">key</span></code> if it does not exist and updates the existing object if
+it does. It uses the same replication configuration model as<br />
+如果 it 不 exist 和 updates 该 现有 对象 如果
+it does. It 使用 该 相同 replication 配置 模型 作为 <code class="docutils literal notranslate"><span class="pre">Put</span></code>, while
+allowing the store to reuse existing placement for in-place updates when the
+current layout permits it. If either the existing object or the new request has
+a DFS replica, a same-size update requires the requested memory, NoF, and DFS
+replica counts to match the existing topology. A different-size update releases
+the old placement and allocates a new topology.<br />
+, while
+allowing 该 store 到 reuse 现有 placement 用于 在-place updates 当 该
+当前 layout permits it. 如果 either 该 现有 对象 或 该 新 请求 具有
+一个 DFS 副本, 一个 相同-大小 update 需要 该 requested 内存, NoF, 和 DFS
+副本 counts 到 match 该 现有 topology. 一个 不同-大小 update releases
+该 old placement 和 allocates 一个 新 topology. <code class="docutils literal notranslate"><span class="pre">BatchUpsert</span></code> performs the same
+operation for multiple keys using a shared replication configuration.<br />
+performs 该 相同
+操作 用于 多个 键 使用 一个 shared replication 配置.</p>
+</section>
+<section id="remove">
+<h3>Remove<a class="headerlink" href="#remove" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Remove</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ObjectKey</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Used to delete the object corresponding to the specified key. This interface marks all data replicas associated with the key in the storage engine as deleted, without needing to communicate with the corresponding storage node (Client).<br />
+用于 delete 该 对象 对应于 该 specified 键. 此 interface marks 所有 数据 副本 与…关联 该 键 在 该 存储 引擎 作为 deleted, 不使用 needing 到 communicate 与 该 corresponding 存储 节点 (客户端).</p>
+</section>
+<section id="createcopytask">
+<h3>CreateCopyTask<a class="headerlink" href="#createcopytask" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">UUID</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CreateCopyTask</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">targets</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">CreateCopyTask</span></code> creates an asynchronous copy task that will be executed by the client’s task execution system. This is useful when you want to submit multiple copy operations without waiting for each one to complete. The task is submitted to the master service, assigned a unique task ID, and executed asynchronously by an available client. The task status can be queried using<br />
+creates 一个 asynchronous copy 任务 该 将 是 executed 由 该 客户端’s 任务 执行 系统. 此 是 useful 当 您 want 到 submit 多个 copy 操作 不使用 waiting 用于 每个 一个 到 complete. 该 任务 是 submitted 到 该 Master 服务, assigned 一个 unique 任务 ID, 和 executed asynchronously 由 一个 可用 客户端. 该 任务 状态 可以 是 queried 使用 <code class="docutils literal notranslate"><span class="pre">QueryTask</span></code>.</p>
+<p><strong>Task Execution and Result Reporting:<br />
+任务 执行 和 结果 Reporting：</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Task Assignment<br />
+任务 Assignment</strong>: The master service assigns the task to an available client during the client’s periodic ping operation<br />
+： 该 Master 服务 assigns 该 任务 到 一个 可用 客户端 期间 该 客户端’s periodic ping 操作</p></li>
+<li><p><strong>Task Execution<br />
+任务 执行</strong>: The assigned client executes the copy operation asynchronously in a background thread pool<br />
+： 该 assigned 客户端 executes 该 copy 操作 asynchronously 在 一个 后台 线程 pool</p></li>
+<li><p><strong>Result Reporting<br />
+结果 Reporting</strong>: Upon completion (success or failure), the client automatically reports the result to the master service via<br />
+： Upon completion (成功 或 失败), 该 客户端 automatically reports 该 结果 到 该 Master 服务 via <code class="docutils literal notranslate"><span class="pre">MarkTaskToComplete</span></code>:</p>
+<ul class="simple">
+<li><p>On success:<br />
+成功时： <code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">=</span> <span class="pre">SUCCESS</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span> <span class="pre">=</span> <span class="pre">&quot;Task</span> <span class="pre">completed</span> <span class="pre">successfully&quot;</span></code></p></li>
+<li><p>On failure:<br />
+失败时： <code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">=</span> <span class="pre">FAILED</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span> <span class="pre">=</span> <span class="pre">&lt;error</span> <span class="pre">description&gt;</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Status Query<br />
+状态 查询</strong>: You can query the task status at any time using<br />
+： 您 可以 查询 该 任务 状态 在 any 时间 使用 <code class="docutils literal notranslate"><span class="pre">QueryTask</span></code> to monitor progress<br />
+到 monitor 进度</p></li>
+</ol>
+<p><strong>Failure and retry behavior:<br />
+失败 和 retry behavior：</strong></p>
+<ul class="simple">
+<li><p>New tasks enter the queue as<br />
+新 任务 enter 该 队列 作为 <code class="docutils literal notranslate"><span class="pre">PENDING</span></code> and are moved to<br />
+和 是 moved 到 <code class="docutils literal notranslate"><span class="pre">PROCESSING</span></code> when a client starts execution.<br />
+当 一个 客户端 starts 执行.</p></li>
+<li><p>The client only retries failures caused by<br />
+该 客户端 only retries failures caused 由 <code class="docutils literal notranslate"><span class="pre">ErrorCode::NO_AVAILABLE_HANDLE</span></code>, up to the master-side<br />
+, up 到 该 Master-side <code class="docutils literal notranslate"><span class="pre">max_retry_attempts</span></code> limit.</p></li>
+<li><p>Submission can fail immediately with<br />
+Submission 可以 fail immediately 与 <code class="docutils literal notranslate"><span class="pre">ErrorCode::TASK_PENDING_LIMIT_EXCEEDED</span></code> when the task queue is full.<br />
+当 该 任务 队列 是 full.</p></li>
+</ul>
+</section>
+<section id="createmovetask">
+<h3>CreateMoveTask<a class="headerlink" href="#createmovetask" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">UUID</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CreateMoveTask</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">source</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">CreateMoveTask</span></code> creates an asynchronous move task that will be executed by the client’s task execution system. This is useful when you want to submit multiple move operations without waiting for each one to complete. The task is submitted to the master service, assigned a unique task ID, and executed asynchronously by an available client. The task status can be queried using<br />
+creates 一个 asynchronous move 任务 该 将 是 executed 由 该 客户端’s 任务 执行 系统. 此 是 useful 当 您 want 到 submit 多个 move 操作 不使用 waiting 用于 每个 一个 到 complete. 该 任务 是 submitted 到 该 Master 服务, assigned 一个 unique 任务 ID, 和 executed asynchronously 由 一个 可用 客户端. 该 任务 状态 可以 是 queried 使用 <code class="docutils literal notranslate"><span class="pre">QueryTask</span></code>.</p>
+<p><strong>Task Execution and Result Reporting:<br />
+任务 执行 和 结果 Reporting：</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Task Assignment<br />
+任务 Assignment</strong>: The master service assigns the task to an available client during the client’s periodic ping operation<br />
+： 该 Master 服务 assigns 该 任务 到 一个 可用 客户端 期间 该 客户端’s periodic ping 操作</p></li>
+<li><p><strong>Task Execution<br />
+任务 执行</strong>: The assigned client executes the move operation asynchronously in a background thread pool<br />
+： 该 assigned 客户端 executes 该 move 操作 asynchronously 在 一个 后台 线程 pool</p></li>
+<li><p><strong>Result Reporting<br />
+结果 Reporting</strong>: Upon completion (success or failure), the client automatically reports the result to the master service via<br />
+： Upon completion (成功 或 失败), 该 客户端 automatically reports 该 结果 到 该 Master 服务 via <code class="docutils literal notranslate"><span class="pre">MarkTaskToComplete</span></code>:</p>
+<ul class="simple">
+<li><p>On success:<br />
+成功时： <code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">=</span> <span class="pre">SUCCESS</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span> <span class="pre">=</span> <span class="pre">&quot;Task</span> <span class="pre">completed</span> <span class="pre">successfully&quot;</span></code></p></li>
+<li><p>On failure:<br />
+失败时： <code class="docutils literal notranslate"><span class="pre">status</span> <span class="pre">=</span> <span class="pre">FAILED</span></code>, <code class="docutils literal notranslate"><span class="pre">message</span> <span class="pre">=</span> <span class="pre">&lt;error</span> <span class="pre">description&gt;</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Status Query<br />
+状态 查询</strong>: You can query the task status at any time using<br />
+： 您 可以 查询 该 任务 状态 在 any 时间 使用 <code class="docutils literal notranslate"><span class="pre">QueryTask</span></code> to monitor progress<br />
+到 monitor 进度</p></li>
+</ol>
+<p><strong>Failure and retry behavior:<br />
+失败 和 retry behavior：</strong></p>
+<ul class="simple">
+<li><p>Move tasks follow the same state machine as copy tasks:<br />
+Move 任务 follow 该 相同 状态 machine 作为 copy 任务： <code class="docutils literal notranslate"><span class="pre">PENDING</span> <span class="pre">-&gt;</span> <span class="pre">PROCESSING</span> <span class="pre">-&gt;</span> <span class="pre">SUCCESS/FAILED</span></code>.</p></li>
+<li><p><strong>Submission-time failures<br />
+Submission-时间 failures</strong>: If the object or source replica is already missing when<br />
+： 如果 该 对象 或 源 副本 是 already missing 当 <code class="docutils literal notranslate"><span class="pre">CreateMoveTask</span></code> is called, the call returns<br />
+是 called, 该 call returns <code class="docutils literal notranslate"><span class="pre">ErrorCode::OBJECT_NOT_FOUND</span></code> or <code class="docutils literal notranslate"><span class="pre">ErrorCode::INVALID_PARAMS</span></code> directly and no task is created.<br />
+directly 和 no 任务 是 created.</p></li>
+<li><p><strong>Execution-time failures<br />
+执行-时间 failures</strong>: If the object or source replica disappears after the task is successfully submitted, the task transitions to<br />
+： 如果 该 对象 或 源 副本 disappears 之后 该 任务 是 successfully submitted, 该 任务 transitions 到 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> state. Only<br />
+状态. Only <code class="docutils literal notranslate"><span class="pre">ErrorCode::NO_AVAILABLE_HANDLE</span></code> execution failures are retried automatically.<br />
+执行 failures 是 retried automatically.</p></li>
+<li><p>Timeout and retry policy is configured on the master, not per request.<br />
+Timeout 和 retry policy 是 configured 在 该 Master, 不 per 请求.</p></li>
+</ul>
+</section>
+<section id="querytask">
+<h3>QueryTask<a class="headerlink" href="#querytask" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">QueryTaskResponse</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">QueryTask</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">UUID</span><span class="o">&amp;</span><span class="w"> </span><span class="n">task_id</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">QueryTask</span></code> queries the status of an asynchronous task (copy or move). This allows you to monitor the progress of task-based operations. The response includes task status, type, creation time, last update time, assigned client, and status message.<br />
+查询 该 状态 的 一个 asynchronous 任务 (copy 或 move). 此 allows 您 到 monitor 该 进度 的 任务-based 操作. 该 响应 包括 任务 状态, 类型, creation 时间, last update 时间, assigned 客户端, 和 状态 message.</p>
+<p>The data structure details of<br />
+该 数据 structure 详细信息 的 <code class="docutils literal notranslate"><span class="pre">QueryTaskResponse</span></code> are as follows:<br />
+是 作为 follows：</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">QueryTaskResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">UUID</span><span class="w"> </span><span class="n">id</span><span class="p">;</span><span class="w">                                    </span><span class="c1">// Task UUID</span>
+<span class="w">    </span><span class="n">TaskType</span><span class="w"> </span><span class="n">type</span><span class="p">;</span><span class="w">                              </span><span class="c1">// Task type (REPLICA_COPY or REPLICA_MOVE)</span>
+<span class="w">    </span><span class="n">TaskStatus</span><span class="w"> </span><span class="n">status</span><span class="p">;</span><span class="w">                          </span><span class="c1">// Task status (PENDING, PROCESSING, SUCCESS, or FAILED)</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">created_at_ms_epoch</span><span class="p">;</span><span class="w">                </span><span class="c1">// Task creation timestamp in milliseconds</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">last_updated_at_ms_epoch</span><span class="p">;</span><span class="w">           </span><span class="c1">// Last update timestamp in milliseconds</span>
+<span class="w">    </span><span class="n">UUID</span><span class="w"> </span><span class="n">assigned_client</span><span class="p">;</span><span class="w">                       </span><span class="c1">// UUID of the client assigned to execute the task</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">message</span><span class="p">;</span><span class="w">                        </span><span class="c1">// Status message or error description</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Typical query-time failure:<br />
+Typical 查询-时间 失败：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ErrorCode::TASK_NOT_FOUND</span></code>: the task ID is unknown or the completed task has already been evicted from the master’s retained finished-task history.<br />
+： 该 任务 ID 是 unknown 或 该 completed 任务 具有 already been evicted 从 该 Master’s retained finished-任务 history.</p></li>
+</ul>
+<p><strong>Master-side task manager settings affecting task APIs:<br />
+Master-side 任务 manager settings affecting 任务 APIs：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--max_total_finished_tasks</span></code>: number of completed tasks retained for subsequent<br />
+： 数量 的 completed 任务 retained 用于 subsequent <code class="docutils literal notranslate"><span class="pre">QueryTask</span></code> calls</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--max_total_pending_tasks</span></code>: maximum queued tasks before<br />
+： maximum queued 任务 之前 <code class="docutils literal notranslate"><span class="pre">CreateCopyTask</span></code>/<code class="docutils literal notranslate"><span class="pre">CreateMoveTask</span></code> fail with<br />
+fail 与 <code class="docutils literal notranslate"><span class="pre">TASK_PENDING_LIMIT_EXCEEDED</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--max_total_processing_tasks</span></code>: cap on concurrently processing tasks<br />
+： cap 在 concurrently processing 任务</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--pending_task_timeout_sec</span></code>: timeout for tasks that remain in<br />
+： timeout 用于 任务 该 remain 在 <code class="docutils literal notranslate"><span class="pre">PENDING</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code> disables it)<br />
+禁用它)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--processing_task_timeout_sec</span></code>: timeout for tasks that remain in<br />
+： timeout 用于 任务 该 remain 在 <code class="docutils literal notranslate"><span class="pre">PROCESSING</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code> disables it)<br />
+禁用它)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--max_retry_attempts</span></code>: retry limit for<br />
+or<code class="docutils literal notranslate"><span class="pre">NO_AVAILABLE_HANDLE</span></code> execution failures<br />
+执行 failures</p></li>
+</ul>
+</section>
+<section id="batchqueryip">
+<h3>BatchQueryIp<a class="headerlink" href="#batchqueryip" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">UUID</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">boost</span><span class="o">::</span><span class="n">hash</span><span class="o">&lt;</span><span class="n">UUID</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span>
+<span class="n">BatchQueryIp</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">UUID</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">client_ids</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Used to batch query the IP addresses for multiple client IDs. For each client ID in the input list, this interface retrieves the unique IP addresses from all segments mounted by that client. The operation is performed on the Master Service and returns a map from client ID to their IP address lists. Only client IDs that have successfully mounted segments are included in the result map. This is useful for discovering the network locations of storage nodes in the cluster.<br />
+用于 batch 查询 该 IP addresses 用于 多个 客户端 IDs. 用于 每个 客户端 ID 在 该 input 列表, 此 interface retrieves 该 unique IP addresses 从 所有 段 mounted 由 该 客户端. 该 操作 是 performed 在 该 Master 服务 和 returns 一个 映射 从 客户端 ID 到 其 IP 地址 lists. Only 客户端 IDs 该 具有 successfully mounted 段 是 included 在 该 结果 映射. 此 是 useful 用于 discovering 该 网络 locations 的 存储 节点 在 该 集群.</p>
+</section>
+<section id="batchreplicaclear">
+<h3>BatchReplicaClear<a class="headerlink" href="#batchreplicaclear" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span>
+<span class="n">BatchReplicaClear</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">object_keys</span><span class="p">,</span>
+<span class="w">                  </span><span class="k">const</span><span class="w"> </span><span class="n">UUID</span><span class="o">&amp;</span><span class="w"> </span><span class="n">client_id</span><span class="p">,</span>
+<span class="w">                  </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">segment_name</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Used to batch clear replicas for multiple object keys belonging to a specific client ID. This interface allows clearing replicas either on a specific segment or across all segments. If segment_name is empty, all replicas of the specified objects are cleared (the objects are deleted entirely). If segment_name is provided, only replicas located on that specific segment are cleared. The operation is performed on the Master Service and returns a list of object keys that were successfully cleared. Only objects that belong to the specified<br />
+Used to batch clear replicas for multiple object keys belonging to a specific client ID. This interface allows clearing replicas either on a specific segment or across all segments. If segment_name is empty, all replicas of the specified objects are cleared (the objects are deleted entirely). If segment_name is provided, only replicas located on that specific segment are cleared. The operation is performed on the Master Service and returns a list of object keys that were successfully cleared. Only objects that belong to the specified<code class="docutils literal notranslate"><span class="pre">client_id</span></code>, have expired leases, and meet the clearing criteria are processed. This is useful for managing storage resources and cleaning up data on specific storage nodes.<br />
+, 具有 expired leases, 和 meet 该 clearing criteria 是 processed. 此 是 useful 用于 managing 存储 resources 和 cleaning up 数据 在 specific 存储 节点.</p>
+</section>
+<section id="querybyregex">
+<h3>QueryByRegex<a class="headerlink" href="#querybyregex" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Replica</span><span class="o">::</span><span class="n">Descriptor</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span>
+<span class="n">QueryByRegex</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">str</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Used to query the replica information for all objects whose keys match the given regular expression. This is useful for batch operations or for retrieving a group of related objects. The operation is performed on the Master and returns a map of keys to their replica lists.<br />
+用于 查询 该 副本 信息 用于 所有 对象 whose 键 match 该 given regular expression. 此 是 useful 用于 batch 操作 或 用于 retrieving 一个 group 的 related 对象. 该 操作 是 performed 在 该 Master 和 returns 一个 映射 的 键 到 其 副本 lists.</p>
+</section>
+<section id="removebyregex">
+<h3>RemoveByRegex<a class="headerlink" href="#removebyregex" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">RemoveByRegex</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ObjectKey</span><span class="o">&amp;</span><span class="w"> </span><span class="n">str</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Used to delete all objects from the store whose keys match the specified regular expression. This provides a powerful way to perform bulk deletions. The command returns the number of objects that were successfully removed.<br />
+用于 delete 所有 对象 从 该 store whose 键 match 该 specified regular expression. 此 provides 一个 powerful way 到 perform bulk deletions. 该 command returns 该 数量 的 对象 该 是 successfully removed.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tent.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">TENT C++ API Reference<br />
+TENT C++ API 参考</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../http/index.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">HTTP</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#client-c-api">Client C++ API<br />
+客户端 C++ API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constructor-and-initialization-init">Constructor and Initialization<br />
+Constructor 和 Initialization <code class="docutils literal notranslate"><span class="pre">Init</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get">Get</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#put">Put</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managed-weight-revisions">Managed Weight Revisions<br />
+托管权重修订</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upsert">Upsert</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remove">Remove</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#createcopytask">CreateCopyTask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#createmovetask">CreateMoveTask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querytask">QueryTask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batchqueryip">BatchQueryIp</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batchreplicaclear">BatchReplicaClear</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#querybyregex">QueryByRegex</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removebyregex">RemoveByRegex</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

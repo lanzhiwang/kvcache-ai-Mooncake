@@ -1,0 +1,1983 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Transfer Engine &#8212; Mooncake
+传输引擎 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/transfer-engine/index';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Supported Communication Protocols｜支持的通信协议" href="../../getting_started/supported-protocols.html" />
+    <link rel="prev" title="Mooncake Architecture｜Mooncake 架构" href="../architecture.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl<br />
+Ctrl（术语）</kbd>+<kbd>K<br />
+K（术语）</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署 &amp; 调优 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake x SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake x vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake x LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake x LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Transfer Engine<br />
+传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/supported-protocols.html">Supported Communication Protocols<br />
+支持的通信协议</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer-engine-bench-tuning.html">Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store<br />
+P2P Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python<br />
+Python（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP<br />
+HTTP（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust<br />
+Rust（术语）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态系统 PR 仪表板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/transfer-engine/index.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/transfer-engine/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md<br />
+.md（术语）</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf<br />
+.pdf（术语）</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Transfer Engine<br />
+传输引擎</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents <br />
+ 目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment">Segment<br />
+段</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ram-segment-in-memory-address-space-dram-vram">1. RAM Segment in Memory Address Space (DRAM, VRAM)<br />
+1. 内存地址空间中的 RAM 段 (DRAM, VRAM)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#nvmeof-segment">2. NVMeof Segment<br />
+2. NVMeof 段</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batchtransfer">BatchTransfer<br />
+批量传输</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#topology-aware-path-selection">Topology Aware Path Selection<br />
+拓扑感知路径选择</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#endpoint-management">Endpoint Management<br />
+端点管理</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-handling">Fault Handling<br />
+故障处理</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-transfer-engine-bench">Example: Transfer Engine Bench<br />
+示例: 传输引擎基准测试</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-run">Sample Run<br />
+运行示例</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-engine-c-c-api">Transfer Engine C/C++ API<br />
+传输引擎 C/C++ API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-transfer">Data Transfer<br />
+数据传输</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-transport-management">Multi-Transport Management<br />
+多传输管理</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-management-and-metadata-format">Segment Management and Metadata Format<br />
+段管理与元数据格式</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-metadata-server">HTTP Metadata Server<br />
+HTTP 元数据服务器</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-transfer-engine-in-your-projects">Using Transfer Engine in Your Projects<br />
+在项目中使用传输引擎</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-python-interface">Using Python Interface<br />
+使用 Python 接口</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-prerequisites">Runtime prerequisites<br />
+运行时先决条件</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-c-c-interface">Using C/C++ Interface<br />
+使用 C/C++ 接口</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-golang-interface">Using Golang Interface<br />
+使用 Golang 接口</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-rust-interface">Using Rust Interface<br />
+使用 Rust 接口</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-runtime-options">Advanced Runtime Options<br />
+高级运行时选项</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-api-reference">C++ API Reference<br />
+C++ API 参考</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">Metrics<br />
+指标</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-recorded">What is recorded<br />
+记录内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#caveats">Caveats<br />
+注意事项</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example<br />
+示例</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-protocols">Supported Protocols<br />
+支持的协议</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-and-tuning-guide">Benchmark and Tuning Guide<br />
+基准测试与调优指南</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="transfer-engine">
+<h1>Transfer Engine<br />
+传输引擎<a class="headerlink" href="#transfer-engine" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="overview">
+<h2>Overview<br />
+概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake Transfer Engine is a high-performance, zero-copy data transfer library designed around two core abstractions: Segment and BatchTransfer.<br />
+Mooncake 传输引擎 是 一个 high-性能, 零拷贝 数据传输 库 设计 约 两个 核心 abstractions: 段 和 批量传输.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#segment"><strong>Segment<br />
+段</strong></a> represents a contiguous address space that can be remotely read and written, which can be either non-persistent storage provided by DRAM or VRAM, known as <br />
+ 表示 一个 contiguous 地址 空间 该 可以 为 remotely 读取 和 写入, 其 可以 为 either non-persistent storage 提供的 由 DRAM 或 VRAM, 称为 作为<strong>RAM Segment<br />
+RAM 段</strong>, or persistent storage provided by NVMeof, known as <br />
+, 或 persistent storage 提供的 由 NVMeof, 称为 作为<strong>NVMeof Segment<br />
+NVMeof 段</strong>.</p></li>
+<li><p><a class="reference internal" href="#batchtransfer"><strong>BatchTransfer<br />
+批量传输</strong></a> encapsulates operation requests, specifically responsible for synchronizing data between a set of non-contiguous data spaces in one Segment and the corresponding spaces in another set of Segments, supporting Read/Write in both directions, thus acting like an asynchronous and more flexible AllScatter/AllGather.<br />
+ encapsulates 操作 请求, specifically responsible 用于 synchronizing 数据 在……之间 一个 set 的 non-contiguous 数据 空间 在 一个 段 和 该 corresponding 空间 在 另一个 set 的 段, 支持 读取/写入 在 两者 directions, 因此 acting 如 一个 asynchronous 和 更多 flexible AllScatter/AllGather.</p></li>
+</ul>
+<p><img alt="transfer_engine｜传输引擎" src="../../_images/transfer-engine.png" /></p>
+<p>As shown in the diagram, each specific client corresponds to a <br />
+作为 shown 在 该 diagram, 每个 特定的 客户端 corresponds 到 一个<code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code>, which not only includes a RAM Segment but also integrates management for high-speed transfers across multiple threads and network cards. The RAM Segment, in principle, corresponds to the entire virtual address space of this <br />
+, 其 不 仅 包括 一个 RAM 段 但 还 integrates 管理 用于 high-speed transfers 跨越 多个 线程 和 网络 cards. 该 RAM 段, 在 principle, corresponds 到 该 整个 virtual 地址 空间 的 此<code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code>, but in reality, only parts of it (known as a <br />
+, 但 在 reality, 仅 parts 的 it (称为 作为 一个<code class="docutils literal notranslate"><span class="pre">Buffer</span></code>) are registered for (GPUDirect) RDMA Read/Write. Each Buffer can have separate permissions (corresponding to RDMA <br />
+) 是 已注册 用于 (GPUDirect) RDMA 读取/写入. 每个 缓冲区 可以 have 独立的 permissions (corresponding 到 RDMA<code class="docutils literal notranslate"><span class="pre">rkey</span></code>, etc.) and network card affinity (e.g., preferred NICs for different types of memory).<br />
+, 等) 和 网络 网卡 affinity (例如, preferred NICs 用于 不同的 types 的 内存).</p>
+<p>Mooncake Transfer Engine provides interfaces through the <br />
+Mooncake 传输引擎 提供 接口 通过 该<code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code> class (located in <br />
+ 类 (位于 在<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/include/transfer_engine.h</span></code>), where the specific data transfer functions for different backends are implemented by the <br />
+), 其中 该 特定的 数据传输 函数 用于 不同的 backends 是 实现 由 该<code class="docutils literal notranslate"><span class="pre">Transport</span></code> class, currently supporting <br />
+ 类, 目前 支持<code class="docutils literal notranslate"><span class="pre">TcpTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">RdmaTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">EfaTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">NVMeoFTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">NvlinkTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">IntraNodeNvlinkTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">HipTransport</span></code>, and <br />
+, 和<code class="docutils literal notranslate"><span class="pre">ShmTransport</span></code>.</p>
+<section id="segment">
+<span id="id1"></span><h3>Segment<br />
+段<a class="headerlink" href="#segment" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Segment represents a collection of source address ranges and target address ranges available during the data transfer process in Transfer Engine. That is, all local and remote addresses involved in <br />
+段 表示 一个 collection 的 源 地址 范围 和 目标端 地址 范围 可用的 在……期间 该 数据传输 进程 在 传输引擎. 该 是, 所有 本地 和 远程 地址 involved 在<code class="docutils literal notranslate"><span class="pre">BatchTransfer</span></code> requests must be within the valid segment range. Transfer Engine supports the following two types of Segments.<br />
+ 请求 必须 为 在……内 该 有效的 段 range. 传输引擎 支持 该 以下 两个 types 的 Segments.</p>
+<section id="ram-segment-in-memory-address-space-dram-vram">
+<h4>1. RAM Segment in Memory Address Space (DRAM, VRAM)<br />
+1. 内存地址空间中的 RAM 段 (DRAM, VRAM)<a class="headerlink" href="#ram-segment-in-memory-address-space-dram-vram" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>When each process starts, Transfer Engine automatically creates a segment named after its own <br />
+当 每个 进程 starts, 传输引擎 自动 creates 一个 段 named 在……之后 its own<code class="docutils literal notranslate"><span class="pre">local_hostname</span></code> (see the initialization function of <br />
+ (see 该 initialization 函数 的<code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code>, which needs to be globally unique), which logically covers the entire memory address space, including storage media such as DRAM/VRAM. When using the <br />
+, 其 需要 到 为 globally unique), 其 logically covers 该 整个 内存地址空间, 包括 storage media 此类 作为 DRAM/VRAM. 当 使用 该<code class="docutils literal notranslate"><span class="pre">BatchTransfer</span></code> interface for transfer tasks, Transfer Engine automatically determines the corresponding hardware information to choose the best transfer method. <br />
+ 接口 用于 传输 tasks, 传输引擎 自动 determines 该 corresponding hardware 信息 到 选择 该 best 传输 method.<strong>Each process has and only has one segment.<br />
+每个 进程 has 和 仅 has 一个 段.</strong> Other processes can reference the segment and complete read/write operations by calling the <br />
+ 其他 进程 可以 参考 该 段 和 complete 读取/写入 操作 由 calling 该<code class="docutils literal notranslate"><span class="pre">openSegment</span></code> interface and passing the correct name.<br />
+ 接口 和 passing 该 correct 名称.</p>
+<p>In actual deployment, application systems usually only use part of the memory address space for data transfer, so Transfer Engine further divides the segment into multiple buffers internally. Each Buffer represents a contiguous address space located on the same device, and when users use the <br />
+在 实际的 部署, 应用程序 systems 通常 仅 使用 part 的 该 内存地址空间 用于 数据传输, so 传输引擎 further divides 该 段 到 多个 缓冲区 internally. 每个 缓冲区 表示 一个 contiguous 地址 空间 位于 在 该 相同的 设备, 和 当 users 使用 该<code class="docutils literal notranslate"><span class="pre">BatchTransfer</span></code> interface to complete read/write operations, if referencing a RAM Segment, each read/write task must be within one of the valid buffers.<br />
+ 接口 到 complete 读取/写入 操作, 如果 referencing 一个 RAM 段, 每个 读取/写入 task 必须 为 在……内 一个 的 该 有效的 buffers.</p>
+<p>The memory range within a segment does not need to be contiguous, which means that multiple DRAM/VRAM address spaces can be allocated and included in the same segment.<br />
+该 内存 范围 在……内 一个 段 执行 不 需要 到 为 contiguous, 其 means 该 多个 DRAM/VRAM 地址 空间 可以 为 allocated 和 included 在 该 相同的 段.</p>
+<p>In addition, Transfer Engine also supports registering some <br />
+在 addition, 传输引擎 还 支持 registering 一些<strong>local DRAM areas<br />
+本地 DRAM areas</strong>, which are merely used as the local side storage space for data operations, such as the DRAM PageCache area of vLLM. It is also considered a part of the effective RAM Segment in the current process but cannot be referenced by other processes by calling the <br />
+, 其 是 merely 使用 作为 该 本地 side storage 空间 用于 数据 操作, 此类 作为 该 DRAM PageCache area 的 vLLM. It 是 还 considered 一个 part 的 该 effective RAM 段 在 该 当前的 进程 但 cannot 为 引用 由 其他 进程 由 calling 该<code class="docutils literal notranslate"><span class="pre">openSegment</span></code> interface.<br />
+ interface.（术语）</p>
+</section>
+<section id="nvmeof-segment">
+<h4>2. NVMeof Segment<br />
+2. NVMeof 段<a class="headerlink" href="#nvmeof-segment" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>Transfer Engine also leverages the NVMeof protocol to support direct data transfer from files on NVMe to DRAM/VRAM via PCIe, without going through the CPU and achieving zero-copy. Users need to follow the instructions to mount remote storage nodes locally and use the <br />
+传输引擎 还 leverages 该 NVMeof 协议 到 支持 直接 数据传输 从 文件 在 NVMe 到 DRAM/VRAM 通过 PCIe, 不使用 going 通过 该 CPU 和 achieving zero-copy. Users 需要 到 遵循 该 instructions 到 mount 远程 storage 节点 locally 和 使用 该<code class="docutils literal notranslate"><span class="pre">openSegment</span></code> interface for reference to complete data read/write operations.<br />
+ 接口 用于 参考 到 complete 数据 读取/写入 operations.</p>
+<p>For direct <br />
+用于 直接<code class="docutils literal notranslate"><span class="pre">NVMeoFTransport::submitTransfer</span></code> calls, each request must have a
+nonzero length and fit entirely within the concatenated NVMe-oF buffers. Requests
+may span adjacent buffers. A missing or incompatible segment, an overflowing
+segment length, or an invalid request range returns <br />
+ calls, 每个 请求 必须 have 一个
+nonzero length 和 fit entirely 在……内 该 concatenated NVMe-oF buffers. 请求
+可能 span adjacent buffers. 一个 missing 或 incompatible 段, 一个 overflowing
+段 length, 或 一个 无效的 请求 范围 返回<code class="docutils literal notranslate"><span class="pre">InvalidArgument</span></code> before any
+request in that call is prepared or submitted; existing batch tasks are unchanged.
+This validation does not make subsequent I/O execution atomic.<br />
+ 在……之前 any
+请求 在 该 call 是 prepared 或 已提交; 现有的 批次 tasks 是 unchanged.
+此 validation 执行 不 make subsequent I/O execution atomic.</p>
+</section>
+</section>
+<section id="batchtransfer">
+<span id="id2"></span><h3>BatchTransfer<br />
+批量传输<a class="headerlink" href="#batchtransfer" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>With the help of Transfer Engine, Mooncake Store can achieve local DRAM/VRAM reading and writing of specified parts in valid segments  through TCP, (GPUDirect) RDMA, NVMe-of protocols, etc.<br />
+与 该 help 的 传输引擎, Mooncake Store 可以 实现 本地 DRAM/VRAM reading 和 writing 的 specified parts 在 有效的 段  通过 TCP, (GPUDirect) RDMA, NVMe-of 协议, 等</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Remote ↓ Local →<br />
+远程 ↓ 本地 →</p></th>
+<th class="head"><p>DRAM<br />
+DRAM（术语）</p></th>
+<th class="head"><p>VRAM<br />
+VRAM（术语）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DRAM<br />
+DRAM（术语）</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>VRAM<br />
+VRAM（术语）</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-even"><td><p>NVMe-of<br />
+NVMe-of（术语）</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>Local memcpy: If the target Segment is actually in the local DRAM/VRAM, direct data copy interfaces such as memcpy, cudaMemcpy are used.<br />
+本地 memcpy: 如果 该 目标端 段 是 actually 在 该 本地 DRAM/VRAM, 直接 数据 copy 接口 此类 作为 memcpy, cudaMemcpy 是 used.</p></li>
+<li><p>SHM: Same-host DRAM transfers of POSIX shm-backed buffers (<br />
+SHM: Same-host DRAM transfers 的 POSIX shm-backed 缓冲区 (<code class="docutils literal notranslate"><span class="pre">MC_FORCE_SHM=1</span></code>). With <br />
+). 与<code class="docutils literal notranslate"><span class="pre">-DENABLE_MULTI_PROTOCOL=ON</span></code> this installs SHM alongside RDMA/TCP; without it, SHM is the only transport. Objects are <br />
+ 此 installs SHM alongside RDMA/TCP; 不使用 it, SHM 是 该 仅 传输. Objects 是<code class="docutils literal notranslate"><span class="pre">0600</span></code> (same UID). Same hostname does not imply a shared <br />
+ (相同的 UID). 相同的 hostname 执行 不 imply 一个 shared<code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code>. In-flight copies pin the cached mmap so prune/cap cannot unmap it.<br />
+. In-flight copies pin 该 cached mmap so prune/cap cannot unmap it.</p></li>
+<li><p>TCP: Supports data transfer between local DRAM and remote DRAM.<br />
+TCP: 支持 数据传输 在……之间 本地 DRAM 和 远程 DRAM.</p></li>
+<li><p>RDMA: Supports data transfer between local DRAM/VRAM and remote DRAM. It supports multi-network card pooling and retry functions in implementation.<br />
+RDMA: 支持 数据传输 在……之间 本地 DRAM/VRAM 和 远程 DRAM. It 支持 multi-network 网卡 pooling 和 retry 函数 在 implementation.</p></li>
+<li><p>HIP: Supports intra-node data transfers between GPU VRAM and GPU VRAM, as well as between GPU VRAM and CPU DRAM, using IPC handles or Shareable handles for ROCm.<br />
+HIP: 支持 intra-node 数据 transfers 在……之间 GPU VRAM 和 GPU VRAM, 作为 well 作为 在……之间 GPU VRAM 和 CPU DRAM, 使用 IPC handles 或 Shareable handles 用于 ROCm.</p></li>
+<li><p>cuFile (GPUDirect Storage): Implements data transfer between local DRAM/VRAM and Local/Remote NVMeof.<br />
+cuFile (GPUDirect Storage): Implements 数据传输 在……之间 本地 DRAM/VRAM 和 Local/Remote NVMeof.</p></li>
+</ul>
+<p>The BatchTransfer API uses an array of requests, which specify the operation type (READ or WRITE), data length, and local and remote memory addresses. The transfer operation is applicable to DRAM and GPU VRAM. The completion of these operations can be asynchronously monitored through the <br />
+该 批量传输 API 使用 一个 array 的 请求, 其 specify 该 操作 类型 (读取 或 写入), 数据 length, 和 本地 和 远程 内存 addresses. 该 传输 操作 是 applicable 到 DRAM 和 GPU VRAM. 该 完成 的 这些 操作 可以 为 asynchronously monitored 通过 该<code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code> API.<br />
+ API.（术语）</p>
+</section>
+<section id="topology-aware-path-selection">
+<h3>Topology Aware Path Selection<br />
+拓扑感知路径选择<a class="headerlink" href="#topology-aware-path-selection" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Modern inference servers often consist of multiple CPU sockets, DRAM, GPUs, and RDMA NIC devices. Although it’s technically possible to transfer data from local DRAM or VRAM to a remote location using any RDMA NIC, these transfers can be limited by the bandwidth constraints of the Ultra Path Interconnect (UPI) or PCIe Switch. To overcome these limitations, Transfer Engine implements a topology-aware path selection algorithm.<br />
+Modern inference 服务器 经常 consist 的 多个 CPU sockets, DRAM, GPUs, 和 RDMA NIC devices. Although it’s technically possible 到 传输 数据 从 本地 DRAM 或 VRAM 到 一个 远程 location 使用 any RDMA NIC, 这些 transfers 可以 为 limited 由 该 bandwidth constraints 的 该 Ultra 路径 Interconnect (UPI) 或 PCIe Switch. 到 overcome 这些 limitations, 传输引擎 implements 一个 topology-aware 路径 选择 algorithm.</p>
+<p>Before processing requests, each server generates a topology matrix and broadcasts it across the cluster.
+This matrix categorizes network interface cards (NICs) into preferred and secondary lists for various types of memory, which types are specified during memory registration.
+Under normal conditions, a NIC from the preferred list is selected for transfers, facilitating RDMA operations within the local NUMA or GPU Direct RDMA through the local PCIe switch only.
+In case of failures, NICs from both lists may be utilized.
+The process involves identifying the appropriate local and target NICs based on the memory addresses, establishing a connection, and executing the data transfer.<br />
+在……之前 处理 请求, 每个 服务器 generates 一个 topology matrix 和 broadcasts it 跨越 该 cluster.
+此 matrix categorizes 网络 接口 网卡 (NICs) 到 preferred 和 secondary lists 用于 各种 types 的 内存, 其 types 是 specified 在……期间 内存 registration.
+在……下 正常的 conditions, 一个 NIC 从 该 preferred list 是 已选择 用于 transfers, facilitating RDMA 操作 在……内 该 本地 NUMA 或 GPU 直接 RDMA 通过 该 本地 PCIe switch only.
+在 case 的 失败, NICs 从 两者 lists 可能 为 utilized.
+该 进程 involves identifying 该 appropriate 本地 和 目标端 NICs based 在 该 内存 地址, establishing 一个 连接, 和 executing 该 数据传输.</p>
+<p><img alt="topology-matrix｜拓扑矩阵" src="../../_images/topology-matrix.png" /></p>
+<p>For instance, as illustrated in figure above, to transfer data from buffer 0 (assigned to cpu:0) in the local node to buffer 1 (assigned to cpu:1) in the target node, the engine first identifies the preferred NICs for cpu:0 using the local server’s topology matrix and selects one, such as mlx5_1, as the local NIC. Similarly, the target NIC, such as mlx5_3, is selected based on the target memory address. This setup enables establishing an RDMA connection from mlx5_1&#64;local to mlx5_3&#64;target to carry out RDMA read and write operations.<br />
+用于 instance, 作为 illustrated 在 figure above, 到 传输 数据 从 缓冲区 0 (assigned 到 cpu:0) 在 该 本地 节点 到 缓冲区 1 (assigned 到 cpu:1) 在 该 目标节点, 该 engine 首先 identifies 该 preferred NICs 用于 cpu:0 使用 该 本地 服务器’s topology matrix 和 selects 一个, 此类 作为 mlx5_1, 作为 该 本地 NIC. Similarly, 该 目标端 NIC, 此类 作为 mlx5_3, 是 已选择 based 在 该 目标端 内存 address. 此 setup 启用 establishing 一个 RDMA 连接 从 mlx5_1&#64;local 到 mlx5_3&#64;目标端 到 carry out RDMA 读取 和 写入 operations.</p>
+<p>To further maximize bandwidth utilization, if a single request’s transfer is internally divided into multiple slices if its length exceeds 64KB.
+Each slice might use a different path, enabling collaborative work among all RDMA NICs.<br />
+到 further maximize bandwidth utilization, 如果 一个 单个 请求’s 传输 是 内部 divided 到 多个 slices 如果 its length exceeds 64KB.
+每个 slice might 使用 一个 不同的 路径, enabling collaborative work among 所有 RDMA NICs.</p>
+</section>
+<section id="endpoint-management">
+<h3>Endpoint Management<br />
+端点管理<a class="headerlink" href="#endpoint-management" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Mooncake Store employs a pair of endpoints to represent the connection between a local RDMA
+NIC and a remote RDMA NIC. In practice, each endpoint
+includes one or more RDMA queue pair objects. Connections in Mooncake Store are established in an on demand manner;
+endpoints remain unpaired until the first request is made.
+To prevent a large number of endpoints from slowing down
+request processing, Mooncake Store employs endpoint pooling,
+which caps the maximum number of active connections. We
+use the SIEVE algorithm to manage endpoint eviction.
+If a connection fails due to link errors, it is removed from the
+endpoint pools on both sides and re-established during the
+next data transfer attempt.<br />
+Mooncake Store employs 一个 pair 的 端点 到 represent 该 连接 在……之间 一个 本地 RDMA
+NIC 和 一个 远程 RDMA NIC. 在 practice, 每个 端点
+包括 一个 或 更多 RDMA 队列 pair objects. 连接 在 Mooncake Store 是 established 在 一个 在 demand manner;
+端点 保持 unpaired until 该 首先 请求 是 made.
+到 防止 一个 大型 数量 的 端点 从 slowing 下
+请求 处理, Mooncake Store employs 端点 pooling,
+其 caps 该 maximum 数量 的 active connections. We
+使用 该 SIEVE algorithm 到 管理 端点 eviction.
+如果 一个 连接 fails due 到 链接 错误, it 是 removed 从 该
+端点 pools 在 两者 sides 和 re-established 在……期间 该
+下一页 数据传输 attempt.</p>
+<p>Evicted and deleted endpoints are moved to an internal <br />
+Evicted 和 deleted 端点 是 moved 到 一个 internal<code class="docutils literal notranslate"><span class="pre">waiting_list_</span></code> and reclaimed asynchronously once their outstanding slices drain. Reclaim runs on every new endpoint insertion, and additionally on a ~1 Hz heartbeat from the per-context <br />
+ 和 reclaimed asynchronously once their outstanding slices drain. Reclaim runs 在 every 新的 端点 insertion, 和 additionally 在 一个 ~1 Hz heartbeat 从 该 per-context<code class="docutils literal notranslate"><span class="pre">monitorWorker</span></code>, so the waiting list drains even under failure load where new insertions stall while evictions continue.<br />
+, so 该 waiting list drains even 在……下 失败 load 其中 新的 insertions stall 而 evictions continue.</p>
+</section>
+<section id="fault-handling">
+<h3>Fault Handling<br />
+故障处理<a class="headerlink" href="#fault-handling" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>In a multi-NIC environment, one common failure scenario is the temporary unavailability of a specific NIC, while other routes may still connect two nodes.
+Mooncake Store is designed to adeptly manage such temporary
+failures effectively. If a connection is identified as unavailable,
+Mooncake Store automatically identifies an alternative, reachable
+path and resubmits the request to a different RDMA NIC
+device. Furthermore, Mooncake Store is capable of detecting problems with other RDMA resources, including RDMA contexts
+and completion queues. It temporarily avoids using these
+resources until the issue, such as a downed link, is resolved.<br />
+在 一个 multi-NIC 环境, 一个 常见的 失败 scenario 是 该 temporary unavailability 的 一个 特定的 NIC, 而 其他 routes 可能 still connect 两个 nodes.
+Mooncake Store 是 设计 到 adeptly 管理 此类 temporary
+失败 effectively. 如果 一个 连接 是 已识别 作为 unavailable,
+Mooncake Store 自动 identifies 一个 alternative, reachable
+路径 和 resubmits 该 请求 到 一个 不同的 RDMA NIC
+device. Furthermore, Mooncake Store 是 capable 的 detecting problems 与 其他 RDMA resources, 包括 RDMA contexts
+和 完成 queues. It temporarily 避免 使用 这些
+resources until 该 issue, 此类 作为 一个 downed 链接, 是 resolved.</p>
+</section>
+</section>
+<section id="example-transfer-engine-bench">
+<h2>Example: Transfer Engine Bench<br />
+示例: 传输引擎基准测试<a class="headerlink" href="#example-transfer-engine-bench" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The sample program provided in <br />
+该 sample program 提供的 在<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/example/transfer_engine_bench.cpp</span></code> demonstrates the basic usage of Transfer Engine by repeatedly reading/writing data blocks from the DRAM of the target node to the initiator node through the Transfer Engine interface. It can also be used to measure read and write throughput. Currently, the Transfer Engine Bench tool supports RDMA and TCP protocols.<br />
+ 演示 该 基本的 用法 的 传输引擎 由 repeatedly reading/writing 数据 blocks 从 该 DRAM 的 该 目标节点 到 该 发起节点 通过 该 传输引擎 interface. It 可以 还 为 使用 到 测量 读取 和 写入 throughput. 目前, 该 传输引擎基准测试 tool 支持 RDMA 和 TCP protocols.</p>
+<p>After successfully compiling Transfer Engine, the test program <br />
+在……之后 成功地 compiling 传输引擎, 该 测试 program<code class="docutils literal notranslate"><span class="pre">transfer_engine_bench</span></code> can be found in the <br />
+ 可以 为 found 在 该<code class="docutils literal notranslate"><span class="pre">build/mooncake-transfer-engine/example</span></code> directory.<br />
+ directory.（术语）</p>
+<ol class="arabic">
+<li><p><strong>Start the <br />
+启动 该<code class="docutils literal notranslate"><span class="pre">metadata</span></code> service.<br />
+ service.（术语）</strong> This service is used for the centralized highly available management of various metadata for Mooncake, including the internal connection status of Transfer Engine. It is necessary to ensure that both the initiator and target nodes can smoothly access this metadata service, so pay attention to:<br />
+ 此 服务 是 使用 用于 该 centralized highly 可用的 管理 的 各种 元数据 用于 Mooncake, 包括 该 internal 连接 状态 的 传输引擎. It 是 necessary 到 ensure 该 两者 该 发起端 和 目标端 节点 可以 smoothly 访问 此 元数据 服务, so pay attention to:</p>
+<ul class="simple">
+<li><p>The listening IP of the metadata service should not be 127.0.0.1; it should be determined in conjunction with the network environment. In the experimental environment, 0.0.0.0 can be used.<br />
+该 listening IP 的 该 元数据 服务 应 不 为 127.0.0.1; it 应 为 determined 在 conjunction 与 该 网络 environment. 在 该 experimental 环境, 0.0.0.0 可以 为 used.</p></li>
+<li><p>On some platforms, if the initiator and target nodes have set the <br />
+在 一些 platforms, 如果 该 发起端 和 目标端 节点 have set 该<code class="docutils literal notranslate"><span class="pre">http_proxy</span></code> or <br />
+ 或<code class="docutils literal notranslate"><span class="pre">https_proxy</span></code> environment variables, it will also affect the communication between Transfer Engine and the metadata service.<br />
+ 环境变量, it 将 还 affect 该 通信 在……之间 传输引擎 和 该 元数据 service.</p></li>
+</ul>
+<p>Transfer Engine support multiple kinds of metadata services, including <br />
+传输引擎 支持 多个 kinds 的 元数据 服务, 包括<code class="docutils literal notranslate"><span class="pre">etcd</span></code>, <code class="docutils literal notranslate"><span class="pre">redis</span></code>, and <br />
+, 和<code class="docutils literal notranslate"><span class="pre">http</span></code>. The following describes how to start the metadata service using <br />
+. 该 以下 describes how 到 启动 该 元数据 服务 使用<code class="docutils literal notranslate"><span class="pre">etcd</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">http</span></code> as examples.<br />
+ 作为 examples.</p>
+<p>1.1. <strong><code class="docutils literal notranslate"><span class="pre">etcd</span></code></strong></p>
+<p>By default, the use of etcd service is off. To use etcd service in transfer engine, in <br />
+由 默认值, 该 使用 的 etcd 服务 是 off. 到 使用 etcd 服务 在 传输引擎, 在<code class="docutils literal notranslate"><span class="pre">mooncake-common/common.cmake</span></code>, change the switch of <br />
+, change 该 switch 的<code class="docutils literal notranslate"><span class="pre">USE_ETCD</span></code> from <br />
+ 从<code class="docutils literal notranslate"><span class="pre">OFF</span></code> to <br />
+ 到<code class="docutils literal notranslate"><span class="pre">ON</span></code>.
+For example, the following command line can be used to start the etcd service:<br />
+.
+用于 示例, 该 以下 命令行 可以 为 使用 到 启动 该 etcd service:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>etcd<span class="w"> </span>--listen-client-urls<span class="w"> </span>http://0.0.0.0:2379<span class="w">  </span>--advertise-client-urls<span class="w"> </span>http://10.0.0.1:2379
+</pre></div>
+</div>
+<p>1.2. <strong><code class="docutils literal notranslate"><span class="pre">http</span></code></strong></p>
+<p>For example, you can use the <br />
+用于 示例, you 可以 使用 该<code class="docutils literal notranslate"><span class="pre">http</span></code> service in the <br />
+ 服务 在 该<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/example/http-metadata-server</span></code> example:<br />
+ 示例:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># cd mooncake-transfer-engine/example/http-metadata-server</span>
+go<span class="w"> </span>run<span class="w"> </span>.<span class="w"> </span>--addr<span class="o">=</span>:8080
+</pre></div>
+</div>
+</li>
+<li><p><strong>Start the target node.<br />
+启动目标节点.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./transfer_engine_bench<span class="w"> </span>--mode<span class="o">=</span>target<span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span>--metadata_server<span class="o">=</span>etcd://10.0.0.1:2379<span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span><span class="o">[</span>--local_server_name<span class="o">=</span>TARGET_NAME<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span><span class="o">[</span>--device_name<span class="o">=</span>erdma_0<span class="w"> </span><span class="p">|</span><span class="w"> </span>--auto-discovery<span class="o">]</span>
+</pre></div>
+</div>
+<p>The meanings of the various parameters are as follows:<br />
+该 meanings 的 该 各种 parameters 是 作为 follows:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">--mode=target</span></code> indicates the start of the target node. The target node does not initiate read/write requests; it passively supplies or writes data as required by the initiator node.<br />
+ 表示 该 启动 的 该 目标节点. 该 目标节点 执行 不 initiate 读取/写入 请求; it passively supplies 或 writes 数据 作为 必需的 由 该 发起节点.</p>
+<blockquote>
+<div><p>[!NOTE]
+In actual applications, there is no need to distinguish between target nodes and initiator nodes; each node can freely initiate read/write requests to other nodes in the cluster.<br />
+[!NOTE]
+在 实际的 应用程序, there 是 no 需要 到 distinguish 在……之间 目标端 节点 和 发起端 节点; 每个 节点 可以 freely initiate 读取/写入 请求 到 其他 节点 在 该 cluster.</p>
+</div></blockquote>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--metadata_server</span></code> is the address of the metadata server. Its form is <br />
+ 是 该 地址 的 该 元数据 server. Its form 是<code class="docutils literal notranslate"><span class="pre">[proto]://[hostname:port]</span></code>. For example, the following addresses are VALID:<br />
+. 用于 示例, 该 以下 地址 是 VALID:</p>
+<ul class="simple">
+<li><p>Use <br />
+使用<code class="docutils literal notranslate"><span class="pre">etcd</span></code> as metadata storage: <br />
+ 作为 元数据 storage:<code class="docutils literal notranslate"><span class="pre">&quot;10.0.0.1:2379&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;etcd://10.0.0.1:2379&quot;</span></code> or <br />
+ 或<code class="docutils literal notranslate"><span class="pre">&quot;etcd://10.0.0.1:2379,10.0.0.2:2379&quot;</span></code></p></li>
+<li><p>Use <br />
+使用<code class="docutils literal notranslate"><span class="pre">redis</span></code> as metadata storage: <br />
+ 作为 元数据 storage:<code class="docutils literal notranslate"><span class="pre">&quot;redis://10.0.0.1:6379&quot;</span></code></p></li>
+<li><p>Use <br />
+使用<code class="docutils literal notranslate"><span class="pre">http</span></code> as metadata storage: <br />
+ 作为 元数据 storage:<code class="docutils literal notranslate"><span class="pre">&quot;http://10.0.0.1:8080/metadata&quot;</span></code></p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--local_server_name</span></code> represents the segment name of current node, which does not need to be set in most cases. If this option is not set, the value is equivalent to the hostname of this machine (i.e., <br />
+ 表示 该 段 名称 的 当前的 节点, 其 执行 不 需要 到 为 set 在 most cases. 如果 此 选项 是 不 set, 该 值 是 equivalent 到 该 hostname 的 此 machine (i.e.,<code class="docutils literal notranslate"><span class="pre">hostname(2)</span></code>). This should keep unique among the cluster.<br />
+). 此 应 保持 unique among 该 cluster.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--device_name</span></code> indicates the name of the RDMA network card used in the transfer process (separated by commas without space). You can also specify <br />
+ 表示 该 名称 的 该 RDMA 网络 网卡 使用 在 该 传输 进程 (separated 由 commas 不使用 空间). You 可以 还 specify<code class="docutils literal notranslate"><span class="pre">--auto_discovery</span></code> to enable discovery topology automatically, which generates a network card priority matrix based on the operating system configuration.<br />
+ 到 启用 discovery topology 自动, 其 generates 一个 网络 网卡 priority matrix based 在 该 operating system 配置.</p></li>
+<li><p>In network environments that only support TCP, the <br />
+在 网络 environments 该 仅 支持 TCP, 该<code class="docutils literal notranslate"><span class="pre">--protocol=tcp</span></code> parameter can be used; in this case, there is no need to specify the <br />
+ parameter 可以 为 使用; 在 此 case, there 是 no 需要 到 specify 该<code class="docutils literal notranslate"><span class="pre">--device_name</span></code> parameter.<br />
+ parameter.（术语）</p></li>
+</ul>
+</li>
+<li><p><strong>Start the initiator node.<br />
+启动发起节点.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./transfer_engine_bench<span class="w"> </span>--metadata_server<span class="o">=</span>etcd://10.0.0.1:2379<span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span>--segment_id<span class="o">=</span>TARGET_NAME<span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span><span class="o">[</span>--local_server_name<span class="o">=</span>INITIATOR_NAME<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+<span class="w">                        </span><span class="o">[</span>--device_name<span class="o">=</span>erdma_1<span class="w"> </span><span class="p">|</span><span class="w"> </span>--auto-discovery<span class="o">]</span>
+</pre></div>
+</div>
+<p>The meanings of the various parameters are as follows (the rest are the same as before):<br />
+该 meanings 的 该 各种 parameters 是 作为 follows (该 rest 是 该 相同的 作为 在……之前):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--segment_id</span></code> is the segment name of target node. It needs to be consistent with the value passed to <br />
+ 是 该 段 名称 的 目标节点. It 需要 到 为 consistent 与 该 值 passed 到<code class="docutils literal notranslate"><span class="pre">--local_server_name</span></code> when starting the target node (if any).<br />
+ 当 启动 该 目标节点 (如果 any).</p></li>
+</ul>
+<p>Under normal circumstances, the initiator node will start the transfer operation, wait for 10 seconds, and then display the “Test completed” message, indicating that the test is complete.<br />
+在……下 正常的 circumstances, 该 发起节点 将 启动 该 传输 操作, 等待 用于 10 seconds, 和 然后 显示 该 “测试完成” message, indicating 该 该 测试 是 complete.</p>
+<p>The initiator node can also configure the following test parameters: <br />
+该 发起节点 可以 还 配置 该 以下 测试 parameters:<code class="docutils literal notranslate"><span class="pre">--operation</span></code> (can be <br />
+ (可以 为<code class="docutils literal notranslate"><span class="pre">&quot;read&quot;</span></code> or <br />
+ 或<code class="docutils literal notranslate"><span class="pre">&quot;write&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>, <code class="docutils literal notranslate"><span class="pre">block_size</span></code>, <code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">threads</span></code>, etc.<br />
+, 等</p>
+</li>
+</ol>
+<blockquote>
+<div><p>[!NOTE]
+If an exception occurs during execution, it is usually due to incorrect parameter settings. It is recommended to refer to the <br />
+[!NOTE]
+如果 一个 exception occurs 在……期间 execution, it 是 通常 due 到 incorrect parameter settings. It 是 recommended 到 参考 到 该<a class="reference internal" href="../../troubleshooting/troubleshooting.html"><span class="std std-doc">troubleshooting document<br />
+故障排查 document</span></a> for preliminary troubleshooting.<br />
+ 用于 preliminary 故障排查.</p>
+</div></blockquote>
+<section id="sample-run">
+<h3>Sample Run<br />
+运行示例<a class="headerlink" href="#sample-run" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The following video shows a normal run as described above, with the Target on the right and the Initiator on the left, at the end of the test the Initiator reports the test duration (10 seconds), IOPS (379008 requests/s), and throughput (19.87 GiB/s). The throughput here exceeds the maximum throughput supported by a single card on the host computer used.<br />
+该 以下 video shows 一个 正常的 运行 作为 described above, 与 该 目标端 在 该 右 和 该 发起端 在 该 左, at 该 end 的 该 测试 该 发起端 报告 该 测试 duration (10 seconds), IOPS (379008 requests/s), 和 throughput (19.87 GiB/s). 该 throughput here exceeds 该 maximum throughput 支持的 由 一个 单个 网卡 在 该 主机 computer used.</p>
+<p><img alt="transfer-engine-running｜传输引擎运行示例" src="../../_images/transfer-engine-running.gif" /></p>
+</section>
+</section>
+<section id="transfer-engine-c-c-api">
+<h2>Transfer Engine C/C++ API<br />
+传输引擎 C/C++ API<a class="headerlink" href="#transfer-engine-c-c-api" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Transfer Engine provides interfaces through the <br />
+传输引擎 提供 接口 通过 该<code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code> class (located in <br />
+ 类 (位于 在<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/include/transfer_engine.h</span></code>), where the specific data transfer functions for different backends are implemented by the <br />
+), 其中 该 特定的 数据传输 函数 用于 不同的 backends 是 实现 由 该<code class="docutils literal notranslate"><span class="pre">Transport</span></code> class, currently supporting <br />
+ 类, 目前 支持<code class="docutils literal notranslate"><span class="pre">TcpTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">RdmaTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">EfaTransport</span></code> (for AWS EFA), <br />
+ (用于 AWS EFA),<code class="docutils literal notranslate"><span class="pre">NVMeoFTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">NvlinkTransport</span></code> (for NVIDIA GPUs), <br />
+ (用于 NVIDIA GPUs),<code class="docutils literal notranslate"><span class="pre">IntraNodeNvlinkTransport</span></code> (for NVIDIA GPUs), <br />
+ (用于 NVIDIA GPUs),<code class="docutils literal notranslate"><span class="pre">HipTransport</span></code> (for AMD GPUs), and <br />
+ (用于 AMD GPUs), 和<code class="docutils literal notranslate"><span class="pre">ShmTransport</span></code> (POSIX shm for same-host DRAM).<br />
+ (POSIX shm 用于 same-host DRAM).</p>
+<p>For a complete C++ API reference, see <br />
+用于 一个 complete C++ API 参考, see<a class="reference internal" href="../../api-reference/cpp/transfer-engine.html"><span class="std std-doc">Transfer Engine C++ API Reference<br />
+传输引擎 C++ API 参考</span></a>.</p>
+<section id="data-transfer">
+<h3>Data Transfer<br />
+数据传输<a class="headerlink" href="#data-transfer" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Transfer Engine provides batch-based read/write transfers between segments (DRAM/VRAM/NVMeof). A typical flow is: register local memory, open a target segment, submit a batch, and poll status. Detailed function signatures and usage are documented in the C++ API reference.<br />
+传输引擎 提供 batch-based 读取/写入 transfers 在……之间 段 (DRAM/VRAM/NVMeof). 一个 typical flow is: 注册 本地 内存, 打开 一个 目标端 段, 提交 一个 批次, 和 轮询 status. 详细的 函数 signatures 和 用法 是 documented 在 该 C++ API 参考.</p>
+</section>
+<section id="multi-transport-management">
+<h3>Multi-Transport Management<br />
+多传输管理<a class="headerlink" href="#multi-transport-management" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The <br />
+该<code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code> class internally manages multiple backend <br />
+ 类 内部 manages 多个 backend<code class="docutils literal notranslate"><span class="pre">Transport</span></code> classes.
+And it will discover the topology between CPU/CUDA and RDMA devices automatically
+(more device types are working in progress, feedbacks are welcome when the automatic discovery mechanism is not accurate),
+and it will install <br />
+ classes.
+和 it 将 discover 该 topology 在……之间 CPU/CUDA 和 RDMA 设备 自动
+(更多 设备 types 是 working 在 progress, feedbacks 是 welcome 当 该 automatic discovery mechanism 是 不 accurate),
+和 it 将 安装<code class="docutils literal notranslate"><span class="pre">Transport</span></code> automatically based on the topology.<br />
+ 自动 based 在 该 topology.</p>
+</section>
+<section id="segment-management-and-metadata-format">
+<h3>Segment Management and Metadata Format<br />
+段管理与元数据格式<a class="headerlink" href="#segment-management-and-metadata-format" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Segment metadata is stored in the metadata service. The following format is provided for reference.<br />
+段 元数据 是 stored 在 该 元数据 service. 该 以下 格式 是 提供的 用于 reference.</p>
+<details>
+<summary><strong>Metadata Format<br />
+元数据 格式</strong></summary>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>// Used to find the communicable address and exposed rpc port based on server_name.
+// Created: when calling TransferEngine::init().
+// Deleted: when TransferEngine is destructed.
+Key = mooncake/rpc_meta/[server_name]
+Value = {
+    'ip_or_host_name': 'node01'
+    'rpc_port': 12345
+}
+
+// For segments, the key naming method of mooncake/[proto]/[segment_name] is used, and the segment name can use the Server Name.
+// A segment corresponds to a machine, and a buffer corresponds to different segments of memory or different files or different disks on the machine. Different buffers of the same segment are in the same fault domain.
+
+// RAM Segment, used by RDMA Transport to obtain transfer information.
+// Created: command line tool register.py, at this time buffers are empty, only fill in the information that can be known in advance.
+// Modified: TransferEngine at runtime through register / unregister to add or delete Buffer.
+Key = mooncake/ram/[segment_name]
+Value = {
+    'server_name': server_name,
+    'protocol': rdma,
+    'devices': [
+        { 'name': 'mlx5_2', 'lid': 17, 'gid': 'fe:00:...' },
+        { 'name': 'mlx5_3', 'lid': 22, 'gid': 'fe:00:...' }
+    ],
+    'priority_matrix': {
+        "cpu:0": [["mlx5_2"], ["mlx5_3"]],
+        "cpu:1": [["mlx5_3"], ["mlx5_2"]],
+        "cuda:0": [["mlx5_2"], ["mlx5_3"]],
+    },
+    'buffers': [
+        {
+            'name': 'cpu:0',
+            'addr': 0x7fa16bdf5000,
+            'length': 1073741824,
+            'rkey': [1fe000, 1fdf00, ...], // The length is the same as the number of elements in the 'devices' field
+        },
+    ],
+}
+
+// Created: command line tool register.py, determine the file path that can be mounted.
+// Modified: command line tool mount.py, add a mapping of the machine mounting the file to the file path on the mounting machine to the buffers.local_path_map.
+Key = mooncake/nvmeof/[segment_name]
+Value = {
+    'server_name': server_name,
+    'protocol': nvmeof,
+    'buffers':[
+    {
+        'length': 1073741824,
+        'file_path': "/mnt/nvme0" // The file path on this machine
+        'local_path_map': {
+            "node01": "/mnt/transfer_engine/node01/nvme0", // The machine mounting the file -&gt; The file path on the mounting machine
+            .....
+        },
+     }，
+     {
+        'length': 1073741824,
+        'file_path': "/mnt/nvme1",
+        'local_path_map': {
+            "node02": "/mnt/transfer_engine/node02/nvme1",
+            .....
+        },
+     }
+    ]
+}
+</pre></div>
+</div>
+</details>
+</section>
+<section id="http-metadata-server">
+<span id="id3"></span><h3>HTTP Metadata Server<br />
+HTTP 元数据服务器<a class="headerlink" href="#http-metadata-server" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The HTTP server should implement three following RESTful APIs, while the metadata server configured to <br />
+该 HTTP 服务器 应 implement three 以下 RESTful APIs, 而 该 元数据 服务器 配置 到<code class="docutils literal notranslate"><span class="pre">http://host:port/metadata</span></code> as an example:<br />
+ 作为 一个 示例:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/metadata?key=$KEY</span></code>: Get the metadata corresponding to <br />
+: Get 该 元数据 corresponding 到<code class="docutils literal notranslate"><span class="pre">$KEY</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/metadata?key=$KEY</span></code>: Update the metadata corresponding to <br />
+: Update 该 元数据 corresponding 到<code class="docutils literal notranslate"><span class="pre">$KEY</span></code> to the value of the request body.<br />
+ 到 该 值 的 该 请求 body.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/metadata?key=$KEY</span></code>: Delete the metadata corresponding to <br />
+: Delete 该 元数据 corresponding 到<code class="docutils literal notranslate"><span class="pre">$KEY</span></code>.</p></li>
+</ol>
+<p>For specific implementation, refer to the demo service implemented in Golang at <br />
+用于 特定的 implementation, 参考 到 该 demo 服务 实现 在 Golang at<a class="github reference external" href="https://github.com/kvcache-ai/Mooncake/tree/main/mooncake-transfer-engine/example/http-metadata-server">mooncake-transfer-engine/example/http-metadata-server<br />
+mooncake-transfer-engine/示例/HTTP-metadata-server</a>.</p>
+</section>
+</section>
+<section id="using-transfer-engine-in-your-projects">
+<h2>Using Transfer Engine in Your Projects<br />
+在项目中使用传输引擎<a class="headerlink" href="#using-transfer-engine-in-your-projects" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="using-python-interface">
+<span id="id4"></span><h3>Using Python Interface<br />
+使用 Python 接口<a class="headerlink" href="#using-python-interface" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>For Python applications, use <br />
+用于 Python 应用程序, 使用<code class="docutils literal notranslate"><span class="pre">mooncake.engine.TransferEngine</span></code> directly. Most
+serving-framework users should configure Mooncake through vLLM or SGLang
+instead; this example is for developers who need to call the low-level Transfer
+Engine API.<br />
+ directly. Most
+serving-framework users 应 配置 Mooncake 通过 vLLM 或 SGLang
+instead; 此 示例 是 用于 developers who 需要 到 call 该 low-level 传输
+Engine API.</p>
+<p>Install Mooncake from PyPI before running this example. The package selected in
+the <br />
+安装 Mooncake 从 PyPI 在……之前 运行 此 示例. 该 package 已选择 在
+该<a class="reference internal" href="../../getting_started/quick-start.html#installation"><span class="std std-ref">Quick Start installation step<br />
+快速开始 安装 step</span></a>
+also provides the Transfer Engine Python bindings and runtime components.<br />
+
+还 提供 该 传输引擎 Python bindings 和 runtime components.</p>
+<section id="runtime-prerequisites">
+<h4>Runtime prerequisites<br />
+运行时先决条件<a class="headerlink" href="#runtime-prerequisites" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>The Python scripts below only import the Python standard library and
+<br />
+该 Python scripts below 仅 import 该 Python standard 库 和<code class="docutils literal notranslate"><span class="pre">mooncake.engine</span></code>, but the Mooncake package still depends on the system runtime
+libraries used by the transfer stack. On Ubuntu, install them with:<br />
+, 但 该 Mooncake package still depends 在 该 system runtime
+libraries 使用 由 该 传输 stack. 在 Ubuntu, 安装 them with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>libcurl4<span class="w"> </span>libibverbs1<span class="w"> </span>rdma-core<span class="w"> </span>librdmacm1<span class="w"> </span>libnuma1<span class="w"> </span>liburing2
+</pre></div>
+</div>
+<p>The local TCP example uses <br />
+该 本地 TCP 示例 使用<code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code>, so it does not require a separate
+metadata service. When using RDMA, make sure RDMA drivers, devices, and device
+permissions are configured; you may need to run with <br />
+, so it 执行 不 需要 一个 独立的
+元数据 service. 当 使用 RDMA, make sure RDMA drivers, 设备, 和 设备
+permissions 是 配置; you 可能 需要 到 运行 与<code class="docutils literal notranslate"><span class="pre">sudo</span></code> or adjust device
+permissions.<br />
+ 或 adjust 设备
+permissions.</p>
+<p>The following two-process TCP example keeps the Python-side dependencies minimal
+by using only the Python standard library plus the Mooncake package.<br />
+该 以下 two-process TCP 示例 保持 该 Python-side 依赖 minimal
+由 使用 仅 该 Python standard 库 plus 该 Mooncake package.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Receiver (<br />
+Receiver (（术语）<code class="docutils literal notranslate"><span class="pre">receiver.py</span></code>)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Save the following as <br />
+Save 该 以下 作为<code class="docutils literal notranslate"><span class="pre">receiver.py</span></code>, then run it in the first terminal:<br />
+, 然后 运行 it 在 该 首先 terminal:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransferEngine</span>
+
+
+<span class="n">HOSTNAME</span> <span class="o">=</span> <span class="s2">"localhost"</span>
+<span class="n">METADATA_SERVER</span> <span class="o">=</span> <span class="s2">"P2PHANDSHAKE"</span>
+<span class="n">PROTOCOL</span> <span class="o">=</span> <span class="s2">"tcp"</span>
+<span class="n">DEVICE_NAME</span> <span class="o">=</span> <span class="s2">""</span>
+<span class="n">BUFFER_SIZE</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">engine</span> <span class="o">=</span> <span class="n">TransferEngine</span><span class="p">()</span>
+    <span class="n">engine</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">HOSTNAME</span><span class="p">,</span> <span class="n">METADATA_SERVER</span><span class="p">,</span> <span class="n">PROTOCOL</span><span class="p">,</span> <span class="n">DEVICE_NAME</span><span class="p">)</span>
+    <span class="n">session_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">HOSTNAME</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">engine</span><span class="o">.</span><span class="n">get_rpc_port</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="n">server_buffer</span> <span class="o">=</span> <span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span> <span class="o">*</span> <span class="n">BUFFER_SIZE</span><span class="p">)()</span>
+    <span class="n">server_ptr</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">server_buffer</span><span class="p">)</span>
+    <span class="n">server_len</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">sizeof</span><span class="p">(</span><span class="n">server_buffer</span><span class="p">)</span>
+
+    <span class="n">ret</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">register_memory</span><span class="p">(</span><span class="n">server_ptr</span><span class="p">,</span> <span class="n">server_len</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ret</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Mooncake memory registration failed."</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Receiver session ID: </span><span class="si">{</span><span class="n">session_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Receiver buffer address: </span><span class="si">{</span><span class="n">server_ptr</span><span class="si">}</span><span class="s2">, length: </span><span class="si">{</span><span class="n">server_len</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">listener</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">listener</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_STREAM</span><span class="p">)</span>
+        <span class="n">listener</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_REUSEADDR</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">listener</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="s2">"0.0.0.0"</span><span class="p">,</span> <span class="mi">5555</span><span class="p">))</span>
+        <span class="n">listener</span><span class="o">.</span><span class="n">listen</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Waiting for sender to connect on port 5555..."</span><span class="p">)</span>
+        <span class="n">conn</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">listener</span><span class="o">.</span><span class="n">accept</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">conn</span><span class="p">:</span>
+            <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"session_id"</span><span class="p">:</span> <span class="n">session_id</span><span class="p">,</span>
+                <span class="s2">"ptr"</span><span class="p">:</span> <span class="n">server_ptr</span><span class="p">,</span>
+                <span class="s2">"len"</span><span class="p">:</span> <span class="n">server_len</span><span class="p">,</span>
+            <span class="p">}</span>
+            <span class="n">conn</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="o">+</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Buffer information sent to sender."</span><span class="p">)</span>
+
+        <span class="nb">input</span><span class="p">(</span><span class="s2">"Press Enter after the sender finishes..."</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"First byte in receiver buffer: </span><span class="si">{</span><span class="n">server_buffer</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">ret</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">unregister_memory</span><span class="p">(</span><span class="n">server_ptr</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ret</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Mooncake memory deregistration failed."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">listener</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">listener</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Sender (<br />
+Sender (（术语）<code class="docutils literal notranslate"><span class="pre">sender.py</span></code>)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Save the following as <br />
+Save 该 以下 作为<code class="docutils literal notranslate"><span class="pre">sender.py</span></code>, then run it in a second terminal:<br />
+, 然后 运行 it 在 一个 second terminal:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransferEngine</span>
+
+
+<span class="n">HOSTNAME</span> <span class="o">=</span> <span class="s2">"localhost"</span>
+<span class="n">METADATA_SERVER</span> <span class="o">=</span> <span class="s2">"P2PHANDSHAKE"</span>
+<span class="n">PROTOCOL</span> <span class="o">=</span> <span class="s2">"tcp"</span>
+<span class="n">DEVICE_NAME</span> <span class="o">=</span> <span class="s2">""</span>
+<span class="n">BUFFER_SIZE</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recv_json_line</span><span class="p">(</span><span class="n">sock</span><span class="p">):</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="n">sock</span><span class="o">.</span><span class="n">recv</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">chunk</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+        <span class="k">if</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">chunk</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">socket</span><span class="o">.</span><span class="n">create_connection</span><span class="p">((</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="mi">5555</span><span class="p">))</span> <span class="k">as</span> <span class="n">sock</span><span class="p">:</span>
+        <span class="n">buffer_info</span> <span class="o">=</span> <span class="n">recv_json_line</span><span class="p">(</span><span class="n">sock</span><span class="p">)</span>
+
+    <span class="n">server_session_id</span> <span class="o">=</span> <span class="n">buffer_info</span><span class="p">[</span><span class="s2">"session_id"</span><span class="p">]</span>
+    <span class="n">server_ptr</span> <span class="o">=</span> <span class="n">buffer_info</span><span class="p">[</span><span class="s2">"ptr"</span><span class="p">]</span>
+    <span class="n">server_len</span> <span class="o">=</span> <span class="n">buffer_info</span><span class="p">[</span><span class="s2">"len"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Receiver session ID: </span><span class="si">{</span><span class="n">server_session_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Receiver buffer address: </span><span class="si">{</span><span class="n">server_ptr</span><span class="si">}</span><span class="s2">, length: </span><span class="si">{</span><span class="n">server_len</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">engine</span> <span class="o">=</span> <span class="n">TransferEngine</span><span class="p">()</span>
+    <span class="n">engine</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">HOSTNAME</span><span class="p">,</span> <span class="n">METADATA_SERVER</span><span class="p">,</span> <span class="n">PROTOCOL</span><span class="p">,</span> <span class="n">DEVICE_NAME</span><span class="p">)</span>
+    <span class="n">session_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">HOSTNAME</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">engine</span><span class="o">.</span><span class="n">get_rpc_port</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="n">client_buffer</span> <span class="o">=</span> <span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span> <span class="o">*</span> <span class="n">BUFFER_SIZE</span><span class="p">)()</span>
+    <span class="n">client_ptr</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">addressof</span><span class="p">(</span><span class="n">client_buffer</span><span class="p">)</span>
+    <span class="n">client_len</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">sizeof</span><span class="p">(</span><span class="n">client_buffer</span><span class="p">)</span>
+    <span class="n">ctypes</span><span class="o">.</span><span class="n">memset</span><span class="p">(</span><span class="n">client_ptr</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">client_len</span><span class="p">)</span>
+
+    <span class="n">ret</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">register_memory</span><span class="p">(</span><span class="n">client_ptr</span><span class="p">,</span> <span class="n">client_len</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ret</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Mooncake memory registration failed."</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sender session ID: </span><span class="si">{</span><span class="n">session_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Transferring data to receiver..."</span><span class="p">)</span>
+        <span class="n">ret</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">transfer_sync_write</span><span class="p">(</span>
+            <span class="n">server_session_id</span><span class="p">,</span>
+            <span class="n">client_ptr</span><span class="p">,</span>
+            <span class="n">server_ptr</span><span class="p">,</span>
+            <span class="nb">min</span><span class="p">(</span><span class="n">client_len</span><span class="p">,</span> <span class="n">server_len</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Transfer failed."</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Transfer successful."</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">ret</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">unregister_memory</span><span class="p">(</span><span class="n">client_ptr</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ret</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Mooncake memory deregistration failed."</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</details><p>For more Python APIs, see <br />
+用于 更多 Python APIs, see<a class="reference internal" href="../../api-reference/python/transfer-engine.html"><span class="std std-doc">Transfer Engine Python API<br />
+传输引擎 Python API</span></a>.</p>
+</section>
+</section>
+<section id="using-c-c-interface">
+<h3>Using C/C++ Interface<br />
+使用 C/C++ 接口<a class="headerlink" href="#using-c-c-interface" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>After compiling Mooncake Store, you can move the compiled static library file <br />
+在……之后 compiling Mooncake Store, you 可以 move 该 已编译 static 库 文件<code class="docutils literal notranslate"><span class="pre">libtransfer_engine.a</span></code> and the C header file <br />
+ 和 该 C header 文件<code class="docutils literal notranslate"><span class="pre">transfer_engine_c.h</span></code> into your own project. There is no need to reference other files under <br />
+ 到 your own project. There 是 no 需要 到 参考 其他 文件 在……下<code class="docutils literal notranslate"><span class="pre">src/transfer_engine</span></code>.</p>
+</section>
+<section id="using-golang-interface">
+<h3>Using Golang Interface<br />
+使用 Golang 接口<a class="headerlink" href="#using-golang-interface" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>To support the operational needs of P2P Store, Transfer Engine provides a Golang interface wrapper, see <br />
+到 支持 该 operational 需要 的 P2P Store, 传输引擎 提供 一个 Golang 接口 wrapper, see<code class="docutils literal notranslate"><span class="pre">mooncake-p2p-store/src/p2pstore/transfer_engine.go</span></code>.</p>
+<p>When compiling the project, enable the <br />
+当 compiling 该 project, 启用 该<code class="docutils literal notranslate"><span class="pre">-DWITH_P2P_STORE=ON</span></code> option to compile the P2P Store example program at the same time.<br />
+ 选项 到 编译 该 P2P Store 示例 program at 该 相同的 time.</p>
+</section>
+<section id="using-rust-interface">
+<h3>Using Rust Interface<br />
+使用 Rust 接口<a class="headerlink" href="#using-rust-interface" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/rust</span></code> ships <br />
+ ships（术语）<code class="docutils literal notranslate"><span class="pre">transfer_engine_rust</span></code>, a library crate
+that wraps the Transfer Engine C API (<br />
+, 一个 库 crate
+该 wraps 该 传输引擎 C API (<code class="docutils literal notranslate"><span class="pre">transfer_engine_c.h</span></code>). Hot-path types
+(<br />
+). Hot-path types
+(（术语）<code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code>, <code class="docutils literal notranslate"><span class="pre">BufferEntry</span></code>, <code class="docutils literal notranslate"><span class="pre">TransferStatus</span></code>) match the C ABI so
+<br />
+) match 该 C ABI so<code class="docutils literal notranslate"><span class="pre">submit_transfer</span></code> is a zero-copy FFI call. A throughput benchmark example
+(<br />
+ 是 一个 零拷贝 FFI call. 一个 throughput benchmark 示例
+(<code class="docutils literal notranslate"><span class="pre">examples/transfer_engine_bench.rs</span></code>) mirrors
+<br />
+) mirrors（术语）<a class="github reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-transfer-engine/example/transfer_engine_bench.cpp">transfer_engine_bench.cpp<br />
+transfer_engine_bench.cpp（术语）</a>.</p>
+<p>To build the library and example, install a Rust toolchain and libclang, then
+configure CMake with <br />
+到 构建 该 库 和 示例, 安装 一个 Rust toolchain 和 libclang, 然后
+配置 CMake 与<code class="docutils literal notranslate"><span class="pre">-DWITH_RUST_EXAMPLE=ON</span></code>. See the
+<br />
+. See 该<a class="reference internal" href="../../api-reference/rust/transfer-engine.html"><span class="std std-doc">Transfer Engine Rust API<br />
+传输引擎 Rust API</span></a> for
+signatures and the crate <br />
+ 用于
+signatures 和 该 crate<code class="docutils literal notranslate"><span class="pre">README.md</span></code> for Cargo-only builds.<br />
+ 用于 Cargo-only builds.</p>
+</section>
+</section>
+<section id="advanced-runtime-options">
+<h2>Advanced Runtime Options<br />
+高级运行时选项<a class="headerlink" href="#advanced-runtime-options" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>For advanced users, TransferEngine provides the following advanced runtime options, all of which can be passed in through <br />
+用于 高级的 users, TransferEngine 提供 该 以下 高级运行时选项, 所有 的 其 可以 为 passed 在 通过<strong>environment variables<br />
+环境变量</strong>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_NUM_CQ_PER_CTX</span></code> The number of CQs created per device instance, default value 1<br />
+ 该 数量 的 CQs 创建 每个 设备 instance, 默认值 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_NUM_COMP_CHANNELS_PER_CTX</span></code> The number of Completion Channel created per device instance, default value 1<br />
+ 该 数量 的 完成 Channel 创建 每个 设备 instance, 默认值 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_IB_PORT</span></code> The IB port number used per device instance, default value 1<br />
+ 该 IB 端口 数量 使用 每个 设备 instance, 默认值 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_IB_TC</span></code> Adjust RDMA NIC Traffic Class when switch/NIC defaults differ or for traffic planning. Default value -1<br />
+ Adjust RDMA NIC Traffic 类 当 switch/NIC defaults differ 或 用于 traffic planning. 默认值 -1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_IB_SL</span></code> Set the InfiniBand Service Level (0-15) of RDMA QPs. The switch maps SL to a Virtual Lane for QoS isolation, e.g. to steer KV-cache traffic into a different VL than Expert-Parallel all-to-all traffic that shares the same NIC. -1 keeps the default (0). Default value -1<br />
+ Set 该 InfiniBand 服务 级别 (0-15) 的 RDMA QPs. 该 switch maps SL 到 一个 Virtual Lane 用于 QoS isolation, 例如 到 steer KV-cache traffic 到 一个 不同的 VL 比 Expert-Parallel all-to-all traffic 该 shares 该 相同的 NIC. -1 保持 该 默认值 (0). 默认值 -1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_IB_PCI_RELAXED_ORDERING</span></code> Controls PCIe Relaxed Ordering (RO) for RDMA memory regions. <br />
+ Controls PCIe Relaxed Ordering (RO) 用于 RDMA 内存 regions.<code class="docutils literal notranslate"><span class="pre">0</span></code>: disabled, <br />
+: 禁用,<code class="docutils literal notranslate"><span class="pre">1</span></code>: enabled if supported by hardware (default), <br />
+: 已启用 如果 支持的 由 hardware (默认值),<code class="docutils literal notranslate"><span class="pre">2</span></code>: auto. Requires <br />
+: auto. 需要<code class="docutils literal notranslate"><span class="pre">ibv_reg_mr_iova2</span></code> (libibverbs ≥ 1.8); falls back to strict ordering if unavailable.<br />
+ (libibverbs ≥ 1.8); falls 返回 到 strict ordering 如果 unavailable.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MLX5_QP_UDP_SPORTS</span></code> Comma-separated list of UDP source ports (0-65535) used to override the RoCEv2 UDP source port of each QP, for spreading traffic across different ECMP/LAG paths. QP at index <br />
+ Comma-separated list 的 UDP 源 端口 (0-65535) 使用 到 override 该 RoCEv2 UDP 源 端口 的 每个 QP, 用于 spreading traffic 跨越 不同的 ECMP/LAG paths. QP at 索引<em>i<br />
+i（术语）</em> uses <br />
+ 使用<code class="docutils literal notranslate"><span class="pre">list[i</span> <span class="pre">%</span> <span class="pre">size]</span></code>. Default empty (driver chooses). <br />
+. 默认值 empty (driver chooses).<strong>Requires<br />
+需要</strong> an mlx5 NIC + RoCEv2, and the binary built with <br />
+ 一个 mlx5 NIC + RoCEv2, 和 该 binary built 与<code class="docutils literal notranslate"><span class="pre">-DUSE_MLX5DV=ON</span></code>. Recommend ports in the dynamic range 49152-65535. Example: <br />
+. Recommend 端口 在 该 动态 范围 49152-65535. 示例:<code class="docutils literal notranslate"><span class="pre">MC_MLX5_QP_UDP_SPORTS=&quot;49152,49153,49154,49155&quot;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MLX5_QP_LAG_PORT_BALANCE</span></code> Set to <br />
+ Set 到<code class="docutils literal notranslate"><span class="pre">1</span></code> or <br />
+ 或<code class="docutils literal notranslate"><span class="pre">true</span></code> to enable automatic LAG port balancing across bonded physical ports. QP at index <br />
+ 到 启用 automatic LAG 端口 balancing 跨越 bonded physical ports. QP at 索引<em>i<br />
+i（术语）</em> is pinned to port <br />
+ 是 pinned 到 端口<code class="docutils literal notranslate"><span class="pre">(i</span> <span class="pre">%</span> <span class="pre">num_lag_ports)</span> <span class="pre">+</span> <span class="pre">1</span></code>; the number of LAG ports is queried from hardware via <br />
+; 该 数量 的 LAG 端口 是 queried 从 hardware 通过<code class="docutils literal notranslate"><span class="pre">mlx5dv_query_device</span></code> at startup and printed in the device log. If the device is not in LAG mode the setting is a no-op. Default: disabled. <br />
+ at startup 和 printed 在 该 设备 log. 如果 该 设备 是 不 在 LAG 模式 该 setting 是 一个 no-op. 默认值: 禁用.<strong>Requires<br />
+需要</strong> the binary built with <br />
+ 该 binary built 与<code class="docutils literal notranslate"><span class="pre">-DUSE_MLX5DV=ON</span></code>. Example: <br />
+. 示例:<code class="docutils literal notranslate"><span class="pre">MC_MLX5_QP_LAG_PORT_BALANCE=1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_GID_INDEX</span></code> The GID index used per device instance. Unset (the default): automatic selection — the engine ranks the device’s GID table and picks the best candidate, preferring an entry with a network device. Set to <br />
+ 该 GID 索引 使用 每个 设备 instance. Unset (该 默认值): automatic 选择 — 该 engine ranks 该 设备’s GID table 和 picks 该 best candidate, preferring 一个 entry 与 一个 网络 device. Set 到<code class="docutils literal notranslate"><span class="pre">0</span></code> or higher to pin a specific GID index. When <br />
+ 或 更高 到 pin 一个 特定的 GID 索引. 当<code class="docutils literal notranslate"><span class="pre">MC_GID_INDEX</span></code> is unset, <br />
+ 是 unset,<code class="docutils literal notranslate"><span class="pre">NCCL_IB_GID_INDEX</span></code> is read as a fallback. On nodes where several pods share one RDMA device the GID table holds entries for the interfaces of all pods on the node, so pinning a fixed index (for example 3) can select another pod’s interface — leave it unset to let the engine pick per instance<br />
+ 是 读取 作为 一个 fallback. 在 节点 其中 several pods share 一个 RDMA 设备 该 GID table holds entries 用于 该 接口 的 所有 pods 在 该 节点, so pinning 一个 fixed 索引 (用于 示例 3) 可以 选择 另一个 pod’s 接口 — leave it unset 到 let 该 engine pick 每个 instance</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_PKEY_INDEX</span></code> The QP <br />
+ 该 QP<code class="docutils literal notranslate"><span class="pre">pkey_index</span></code> (partition key table index) used when transitioning the QP to the INIT state. Valid range: 0 to 65535. Default value 0. Set this when the partition key required for your fabric is not at index 0 of the HCA’s pkey table<br />
+ (partition key table 索引) 使用 当 transitioning 该 QP 到 该 INIT state. 有效的 range: 0 到 65535. 默认值 0. Set 此 当 该 partition key 必需的 用于 your fabric 是 不 at 索引 0 的 该 HCA’s pkey table</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MAX_CQE_PER_CTX</span></code> The CQ buffer size per device instance, default value 4096<br />
+ 该 CQ 缓冲区 大小 每个 设备 instance, 默认值 4096</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MAX_EP_PER_CTX</span></code> The maximum number of active EndPoint per device instance, default value 65536. <br />
+ 该 maximum 数量 的 active 端点 每个 设备 instance, 默认值 65536.<strong>Note:<br />
+Note:（术语）</strong> For versions prior to 0.3.7.post1, the default value is 256, and it cannot be manually set to 65536. The maximum supported value is 65535!<br />
+ 用于 versions prior 到 0.3.7.post1, 该 默认值 是 256, 和 it cannot 为 手动 set 到 65536. 该 maximum 支持的 值 是 65535!</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_NUM_QP_PER_EP</span></code> The number of QPs per EndPoint, the more the number, the better the fine-grained I/O performance, default value 2<br />
+ 该 数量 的 QPs 每个 端点, 该 更多 该 数量, 该 better 该 fine-grained I/O 性能, 默认值 2</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MAX_SGE</span></code> The maximum number of SGEs supported per QP, default value 4 (or the highest value supported by the platform)<br />
+ 该 maximum 数量 的 SGEs 支持的 每个 QP, 默认值 4 (或 该 highest 值 支持的 由 该 platform)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MAX_WR</span></code> The maximum number of Work Request supported per QP, default value 256 (or the highest value supported by the platform). <br />
+ 该 maximum 数量 的 Work 请求 支持的 每个 QP, 默认值 256 (或 该 highest 值 支持的 由 该 platform).<strong>On EFA this should be left unset:<br />
+在 EFA 此 应 为 左 unset:</strong> the transport derives the depth from the libfabric provider’s transmit queue (a per-device attribute, so no fixed value is right on every instance type), and an override that exceeds it is clamped. See the EFA transport page.<br />
+ 该 传输 derives 该 depth 从 该 libfabric provider’s transmit 队列 (一个 per-device attribute, so no fixed 值 是 右 在 every instance 类型), 和 一个 override 该 exceeds it 是 clamped. See 该 EFA 传输 页面.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_RDMA_SIGNAL_INTERVAL</span></code> How often classic RDMA posts a signaled WR. Default 1 (every WR produces a CQE, the historical path). Values greater than 1 post unsignaled WRs and complete them from a per-QP FIFO when a signaled CQE arrives; the last WR of each <br />
+ How 经常 classic RDMA posts 一个 signaled WR. 默认值 1 (every WR produces 一个 CQE, 该 historical 路径). 值 greater 比 1 post unsignaled WRs 和 complete them 从 一个 per-QP FIFO 当 一个 signaled CQE arrives; 该 最后 WR 的 每个<code class="docutils literal notranslate"><span class="pre">ibv_post_send</span></code> chain is always signaled so the SQ cannot fill with only unsignaled WRs. Unsignaled WRs occupy SQ slots until that CQE, so large intervals may need a larger <br />
+ chain 是 始终 signaled so 该 SQ cannot fill 与 仅 unsignaled WRs. Unsignaled WRs occupy SQ slots until 该 CQE, so 大型 intervals 可能 需要 一个 larger<code class="docutils literal notranslate"><span class="pre">MC_MAX_WR</span></code>. Interval <br />
+. Interval（术语）<code class="docutils literal notranslate"><span class="pre">&gt;1</span></code> also requires that failed and flushed WRs still generate CQEs without <br />
+ 还 需要 该 失败的 和 flushed WRs still 生成 CQEs 不使用<code class="docutils literal notranslate"><span class="pre">IBV_SEND_SIGNALED</span></code> (InfiniBand RC). Providers that omit those CQEs must keep the default of 1. Invalid values are ignored. This option applies to classic <br />
+ (InfiniBand RC). Providers 该 omit 那些 CQEs 必须 保持 该 默认值 的 1. 无效的 值 是 ignored. 此 选项 applies 到 classic<code class="docutils literal notranslate"><span class="pre">RdmaTransport</span></code> only.<br />
+ only.（术语）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MAX_INLINE</span></code> The maximum Inline write data volume (bytes) supported per QP, default value 64 (or the highest value supported by the platform)<br />
+ 该 maximum Inline 写入 数据 volume (bytes) 支持的 每个 QP, 默认值 64 (或 该 highest 值 支持的 由 该 platform)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MTU</span></code> The MTU length used per device instance, can be 512, 1024, 2048, 4096, default value 4096 (or the maximum length supported by the platform)<br />
+ 该 MTU length 使用 每个 设备 instance, 可以 为 512, 1024, 2048, 4096, 默认值 4096 (或 该 maximum length 支持的 由 该 platform)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_WORKERS_PER_CTX</span></code> The number of asynchronous worker threads corresponding to each device instance<br />
+ 该 数量 的 asynchronous 工作线程 线程 corresponding 到 每个 设备 instance</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_RDMA_WORKER_IDLE_SPIN_US</span></code> How long (in microseconds) an RDMA worker thread keeps busy-polling after its device instance becomes idle before it sleeps, default value 100000 (100 ms), range 0-10000000. Each polling worker occupies a whole CPU core, so a lower value saves CPU when transfers are intermittent, at the cost of a thread wake-up when the next transfer arrives. 0 sleeps as soon as the device instance is idle<br />
+ How long (在 microseconds) 一个 RDMA 工作线程 线程 保持 busy-polling 在……之后 its 设备 instance becomes idle 在……之前 it sleeps, 默认值 100000 (100 ms), 范围 0-10000000. 每个 polling 工作线程 occupies 一个 whole CPU 核心, so 一个 更低 值 saves CPU 当 transfers 是 intermittent, at 该 cost 的 一个 线程 wake-up 当 该 下一页 传输 arrives. 0 sleeps 作为 soon 作为 该 设备 instance 是 idle</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_SLICE_SIZE</span></code> The segmentation granularity of user requests in Transfer Engine<br />
+ 该 segmentation granularity 的 user 请求 在 传输引擎</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_RETRY_CNT</span></code> The maximum number of retries in Transfer Engine<br />
+ 该 maximum 数量 的 retries 在 传输引擎</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_FILTERS</span></code> Restrict which RDMA NICs the engine discovers and uses, as a comma-separated allow-list of device names (e.g. <br />
+ Restrict 其 RDMA NICs 该 engine discovers 和 使用, 作为 一个 comma-separated allow-list 的 设备 names (例如<code class="docutils literal notranslate"><span class="pre">mlx5_bond_0,mlx5_bond_1</span></code>). Only the listed NICs are kept; all others are ignored. Unset (default) discovers all NICs. This is the <br />
+). 仅 该 listed NICs 是 kept; 所有 others 是 ignored. Unset (默认值) discovers 所有 NICs. 此 是 该<strong>same env var and semantics as the legacy Transfer Engine’s device whitelist<br />
+相同的 env var 和 semantics 作为 该 legacy 传输引擎’s 设备 whitelist</strong> (see below), so a single variable scopes NICs across both engines. Useful on multi-NIC / multi-NUMA hosts to keep the engine (and its rail selection) off NICs that are not routable to the peer.<br />
+ (see below), so 一个 单个 变量 scopes NICs 跨越 两者 engines. Useful 在 multi-NIC / multi-NUMA 主机 到 保持 该 engine (和 its rail 选择) off NICs 该 是 不 routable 到 该 peer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_FILTERS_EXCLUDE</span></code> The deny-list counterpart of <br />
+ 该 deny-list counterpart 的<code class="docutils literal notranslate"><span class="pre">MC_TE_FILTERS</span></code>: a comma-separated list of device names to exclude from discovery. Ignored if <br />
+: 一个 comma-separated list 的 设备 names 到 exclude 从 discovery. Ignored 如果<code class="docutils literal notranslate"><span class="pre">MC_TE_FILTERS</span></code> is set (allow-list takes precedence). Unset (default) excludes nothing. (New; the legacy engine has an allow-list only.)<br />
+ 是 set (allow-list takes precedence). Unset (默认值) excludes nothing. (新的; 该 legacy engine has 一个 allow-list only.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_AUTO_GID_MAX_RETRIES</span></code> The maximum number of automatic local GID reprobe retries during classic RDMA handshake recovery. Default value 2. Set to 0 to disable automatic GID retry.<br />
+ 该 maximum 数量 的 automatic 本地 GID reprobe retries 在……期间 classic RDMA handshake recovery. 默认值 2. Set 到 0 到 disable automatic GID retry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_LOG_LEVEL</span></code> This option can be set as <br />
+ 此 选项 可以 为 set 作为<code class="docutils literal notranslate"><span class="pre">TRACE</span></code>/<code class="docutils literal notranslate"><span class="pre">INFO</span></code>/<code class="docutils literal notranslate"><span class="pre">WARNING</span></code>/<code class="docutils literal notranslate"><span class="pre">ERROR</span></code> (see <br />
+ (see（术语）<a class="reference external" href="https://github.com/google/glog/blob/master/docs/logging.md">glog doc<br />
+glog doc（术语）</a>), and more detailed logs will be output during runtime<br />
+), 和 更多 详细的 logs 将 为 output 在……期间 runtime</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_DISABLE_METACACHE</span></code> Disable local meta cache to prevent transfer failure due to dynamic memory registrations, which may downgrades the performance<br />
+ Disable 本地 meta cache 到 防止 传输 失败 due 到 动态 内存 registrations, 其 可能 downgrades 该 性能</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_METADATA_REFRESH_INTERVAL_SECONDS</span></code> Periodically refresh Transfer Engine metadata-derived local caches. Currently refreshes cached remote segment descriptors from the metadata service. Default value 0 disables background polling; callers may still manually invoke <br />
+ Periodically refresh 传输引擎 metadata-derived 本地 caches. 目前 refreshes cached 远程 段 descriptors 从 该 元数据 service. 默认值 0 disables 背景 polling; callers 可能 still 手动 invoke<code class="docutils literal notranslate"><span class="pre">syncSegmentCache()</span></code>. Set a positive interval in seconds when peers may re-register the same segment name after restart and cached descriptors must converge automatically<br />
+. Set 一个 positive interval 在 seconds 当 peers 可能 re-register 该 相同的 段 名称 在……之后 restart 和 cached descriptors 必须 converge 自动</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_HANDSHAKE_LISTEN_BACKLOG</span></code> The backlog size of socket listening for handshaking, default value is 128<br />
+ 该 backlog 大小 的 socket listening 用于 handshaking, 默认值 是 128</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_HANDSHAKE_CONNECT_TIMEOUT</span></code> Connect timeout in seconds for outbound handshake-port requests (QP handshake, probe, notify, metadata exchange), default value is 5. Bounds the stall when the peer address is unreachable; without it, a connect to an unroutable address (e.g. a removed node) blocks for the kernel’s full TCP SYN retry cycle, which can take minutes<br />
+ Connect timeout 在 seconds 用于 outbound handshake-端口 请求 (QP handshake, probe, notify, 元数据 exchange), 默认值 是 5. Bounds 该 stall 当 该 peer 地址 是 unreachable; 不使用 it, 一个 connect 到 一个 unroutable 地址 (例如 一个 removed 节点) blocks 用于 该 内核’s 完整的 TCP SYN retry cycle, 其 可以 take minutes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_HANDSHAKE_MAX_LENGTH</span></code> The maximum handshake message length in bytes for P2P mode. Valid range: 1MB to 128MB. Default value is 1MB (1048576 bytes). Increase this value when using a single RDMA instance with many registered memory buffers (&gt;10,000) to avoid handshake failures. Example: set to 10485760 for 10MB<br />
+ 该 maximum handshake message length 在 bytes 用于 P2P mode. 有效的 range: 1MB 到 128MB. 默认值 是 1MB (1048576 bytes). Increase 此 值 当 使用 一个 单个 RDMA instance 与 many 已注册 内存 缓冲区 (&gt;10,000) 到 避免 handshake failures. 示例: set 到 10485760 用于 10MB</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_LOG_DIR</span></code> Specify the directory path for log redirection files. If invalid, log to stderr instead.<br />
+ Specify 该 directory 路径 用于 log redirection files. 如果 无效的, log 到 stderr instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_REDIS_PASSWORD</span></code> The password for Redis storage plugin, only takes effect when Redis is specified as the metadata server. If not set, no authentication will be attempted to log in to the Redis.<br />
+ 该 password 用于 Redis storage plugin, 仅 takes effect 当 Redis 是 specified 作为 该 元数据 server. 如果 不 set, no authentication 将 为 attempted 到 log 在 到 该 Redis.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_REDIS_DB_INDEX</span></code> The database index for Redis storage plugin, must be an integer between 0 and 255. Only takes effect when Redis is specified as the metadata server. If not set or invalid, the default value is 0.<br />
+ 该 database 索引 用于 Redis storage plugin, 必须 为 一个 integer 在……之间 0 和 255. 仅 takes effect 当 Redis 是 specified 作为 该 元数据 server. 如果 不 set 或 无效的, 该 默认值 是 0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_FRAGMENT_RATIO</span> </code> In RdmaTransport::submitTransferTask, if the last data piece after division is ≤ 1/MC_FRAGMENT_RATIO of the block size, it merges with the previous block to reduce overhead. The default value is 4<br />
+ 在 RdmaTransport::submitTransferTask, 如果 该 最后 数据 piece 在……之后 division 是 ≤ 1/MC_FRAGMENT_RATIO 的 该 block 大小, it merges 与 该 上一页 block 到 reduce overhead. 该 默认值 是 4</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_ENABLE_DEST_DEVICE_AFFINITY</span></code> Enable device affinity for RDMA performance optimization. When enabled, Transfer Engine will prioritize communication with remote NICs that have the same name as local NICs to reduce QP count and improve network performance in rail-optimized topologies. The default value is false<br />
+ 启用 设备 affinity 用于 RDMA 性能 optimization. 当 已启用, 传输引擎 将 prioritize 通信 与 远程 NICs 该 have 该 相同的 名称 作为 本地 NICs 到 reduce QP count 和 改进 网络 性能 在 rail-optimized topologies. 该 默认值 是 假</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TRACK_RDMA_POSTED_SLICES</span></code> Enable RDMA posted-slice tracking for timeout diagnostics. When enabled, CQ timeout logs include stuck transfer groups by peer NIC path, slice count, bytes, oldest post age, and sample addresses. This adds synchronization on the RDMA post and poll hot paths, so it is disabled by default and should be enabled only while diagnosing stuck completions.<br />
+ 启用 RDMA posted-slice tracking 用于 timeout diagnostics. 当 已启用, CQ timeout logs 包括 stuck 传输 groups 由 peer NIC 路径, slice count, bytes, oldest post age, 和 sample addresses. 此 adds synchronization 在 该 RDMA post 和 轮询 hot 路径, so it 是 禁用 由 默认值 和 应 为 已启用 仅 而 diagnosing stuck completions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_ENABLE_PARALLEL_REG_MR</span></code> Control parallel memory region registration across multiple RDMA NICs. Valid values: -1 (auto, default), 0 (disabled), 1 (enabled). When set to -1, parallel registration is automatically enabled when multiple RNICs exist and memory has been pre-touched. Note: If memory hasn’t been touched before registration, parallel registration can be slower than sequential registration<br />
+ 控制 parallel 内存 region registration 跨越 多个 RDMA NICs. 有效的 values: -1 (auto, 默认值), 0 (禁用), 1 (已启用). 当 set 到 -1, parallel registration 是 自动 已启用 当 多个 RNICs exist 和 内存 has 已 pre-touched. Note: 如果 内存 hasn’t 已 touched 在……之前 registration, parallel registration 可以 为 slower 比 sequential registration</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MAX_CONCURRENT_REG_MR</span></code> Cap how many buffers the EFA and RDMA transports process concurrently in <br />
+ Cap how many 缓冲区 该 EFA 和 RDMA transports 进程 concurrently 在<code class="docutils literal notranslate"><span class="pre">registerLocalMemoryBatch</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">unregisterLocalMemoryBatch</span></code>. The default 0 means unbounded — one thread per buffer, the historical behavior. Note the cap is <br />
+. 该 默认值 0 means unbounded — 一个 线程 每个 缓冲区, 该 historical behavior. Note 该 cap 是<strong>per process<br />
+每个 进程</strong>, so a framework running one <br />
+, so 一个 framework 运行 一个<code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code> per TP rank multiplies it by the rank count. Capping can cut registration time substantially when a batch holds many large GPU buffers. Registration is CPU-bound, so a reasonable value is <br />
+ 每个 TP rank multiplies it 由 该 rank count. Capping 可以 cut registration 时间 substantially 当 一个 批次 holds many 大型 GPU buffers. Registration 是 CPU-bound, so 一个 reasonable 值 是<code class="docutils literal notranslate"><span class="pre">cores</span> <span class="pre">/</span> <span class="pre">processes-per-node</span></code> — on a 192-core node running 8 ranks, around 16. Oversubscribing costs more than undersubscribing, and the result also depends on the order the caller passes buffers in, so a poorly chosen cap can be slower than unbounded — hence opt-in.<br />
+ — 在 一个 192-核心 节点 运行 8 ranks, 约 16. Oversubscribing costs 更多 比 undersubscribing, 和 该 结果 还 depends 在 该 order 该 caller passes 缓冲区 在, so 一个 poorly 已选择 cap 可以 为 slower 比 unbounded — hence opt-in.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_EFA_NIC_SELECTION</span></code> Which NICs the EFA transport registers a buffer on. <br />
+ 其 NICs 该 EFA 传输 registers 一个 缓冲区 on.<code class="docutils literal notranslate"><span class="pre">local</span></code> (the default) restricts <br />
+ (该 默认值) restricts<strong>device<br />
+设备</strong> memory to the NICs the topology reports as closest to that GPU — 2 EFA devices per GPU on p6-b300.48xlarge, 4 on p5.48xlarge. Those are the NICs <br />
+ 内存 到 该 NICs 该 topology 报告 作为 closest 到 该 GPU — 2 EFA 设备 每个 GPU 在 p6-b300.48xlarge, 4 在 p5.48xlarge. 那些 是 该 NICs<code class="docutils literal notranslate"><span class="pre">Topology::selectDevice()</span></code> picks for that buffer on every first attempt, so narrowing the registration does not change steady-state bandwidth, while EFA charges device-memory registration in proportion to the device bytes already registered on the same libfabric domain, so it cuts registration time by close to the fan-out ratio (p6-b300.48xlarge with vLLM TP8: slowest rank 274 s → 9 s). <br />
+ picks 用于 该 缓冲区 在 every 首先 attempt, so narrowing 该 registration 执行 不 change steady-state bandwidth, 而 EFA charges device-memory registration 在 proportion 到 该 设备 bytes already 已注册 在 该 相同的 libfabric domain, so it cuts registration 时间 由 关闭 到 该 fan-out ratio (p6-b300.48xlarge 与 vLLM TP8: slowest rank 274 s → 9 s).<code class="docutils literal notranslate"><span class="pre">all</span></code> registers every buffer on every NIC; set it only if a device buffer must be able to retry over a non-local NIC. Host memory is unaffected. Combine with <br />
+ registers every 缓冲区 在 every NIC; set it 仅 如果 一个 设备 缓冲区 必须 为 able 到 retry 超过 一个 non-local NIC. 主机 内存 是 unaffected. Combine 与<code class="docutils literal notranslate"><span class="pre">MC_MAX_CONCURRENT_REG_MR</span></code>, which bounds a different variable: this reduces the cost per registration, that one reduces how many run at once.<br />
+, 其 bounds 一个 不同的 变量: 此 reduces 该 cost 每个 registration, 该 一个 reduces how many 运行 at once.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_EFA_CQ_THREADS</span></code> Cap on the number of CQ polling threads in the EFA transport, default value 1 (which already reaches ~99.9% of peak throughput). Pollers busy-wait, so each extra thread costs a full core. Set 0 to lift the cap (one poller per EFA device). Values above the device count are ignored<br />
+ Cap 在 该 数量 的 CQ polling 线程 在 该 EFA 传输, 默认值 1 (其 already reaches ~99.9% 的 peak throughput). Pollers busy-wait, so 每个 extra 线程 costs 一个 完整的 core. Set 0 到 lift 该 cap (一个 poller 每个 EFA 设备). 值 above 该 设备 count 是 ignored</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_FORCE_HCA</span></code> Force to use RDMA as the active transport, return error if no HCA has been found.<br />
+ Force 到 使用 RDMA 作为 该 active 传输, 返回 错误 如果 no HCA has 已 found.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_FORCE_MNNVL</span></code> Force to use Multi-Node NVLink as the active transport regardless whether RDMA devices are installed.<br />
+ Force 到 使用 Multi-Node NVLink 作为 该 active 传输 regardless whether RDMA 设备 是 installed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_FORCE_MUSA</span></code> (MUSA only) Force the <br />
+ (MUSA 仅) Force 该<code class="docutils literal notranslate"><span class="pre">musa</span></code> GPU IPC transport even when RDMA devices are installed. <br />
+ GPU IPC 传输 even 当 RDMA 设备 是 installed.<code class="docutils literal notranslate"><span class="pre">MC_FORCE_MNNVL</span></code> remains accepted as a compatibility alias in MUSA builds.<br />
+ 保持 accepted 作为 一个 compatibility alias 在 MUSA builds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_INTRA_NVLINK</span></code> Enable intra-node NVLINK transport, and cannot be used together with MC_FORCE_MNNVL.<br />
+ 启用 intra-node NVLINK 传输, 和 cannot 为 使用 一起 与 MC_FORCE_MNNVL.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_USE_NVLINK_IPC</span></code> How GPU memory is shared over NVLink. <br />
+ How GPU 内存 是 shared 超过 NVLink.<code class="docutils literal notranslate"><span class="pre">0</span></code> uses fabric (MNNVL) memory where every visible GPU supports it; any other value uses CUDA IPC. Unset keeps each component’s default: the NVLink transport and HOST_NUMA allocations use fabric memory when supported, while the Device API P2P transport, Mooncake PG and the HIP transport use IPC.<br />
+ 使用 fabric (MNNVL) 内存 其中 every visible GPU 支持 it; any 其他 值 使用 CUDA IPC. Unset 保持 每个 component’s 默认值: 该 NVLink 传输 和 HOST_NUMA allocations 使用 fabric 内存 当 支持的, 而 该 设备 API P2P 传输, Mooncake PG 和 该 HIP 传输 使用 IPC.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MUSA_IPC_OPEN_DEVICE</span></code> (<code class="docutils literal notranslate"><span class="pre">musa</span></code> transport only) Select the device context used to open imported IPC memory. The default <br />
+ 传输 仅) 选择 该 设备 context 使用 到 打开 imported IPC memory. 该 默认值<code class="docutils literal notranslate"><span class="pre">current</span></code> preserves the caller’s context; <br />
+ preserves 该 caller’s context;<code class="docutils literal notranslate"><span class="pre">metadata</span></code> is an opt-in that uses the runtime-visible logical ordinal advertised by the remote buffer. With <br />
+ 是 一个 opt-in 该 使用 该 runtime-visible logical ordinal advertised 由 该 远程 buffer. 与<code class="docutils literal notranslate"><span class="pre">metadata</span></code>, every peer must map each logical ordinal to the same physical GPU. <br />
+, every peer 必须 map 每个 logical ordinal 到 该 相同的 physical GPU.<code class="docutils literal notranslate"><span class="pre">MTHREADS_VISIBLE_DEVICES</span></code> is a container-toolkit setting and is not used by Mooncake to infer this mapping.<br />
+ 是 一个 container-toolkit setting 和 是 不 使用 由 Mooncake 到 infer 此 mapping.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MUSA_COPY_API</span></code> (<code class="docutils literal notranslate"><span class="pre">musa</span></code> transport only) Select <br />
+ 传输 仅) 选择<code class="docutils literal notranslate"><span class="pre">auto</span></code> (default), <br />
+ (默认值),<code class="docutils literal notranslate"><span class="pre">transfer_batch</span></code>, or <br />
+, 或<code class="docutils literal notranslate"><span class="pre">default</span></code>. On MUSA SDK 5.2 or newer, <br />
+. 在 MUSA SDK 5.2 或 newer,<code class="docutils literal notranslate"><span class="pre">auto</span></code> uses <br />
+ 使用<code class="docutils literal notranslate"><span class="pre">muMemoryTransferBatchAsync</span></code> when every copy in a batch meets <br />
+ 当 every copy 在 一个 批次 meets<code class="docutils literal notranslate"><span class="pre">MC_MUSA_TRANSFER_BATCH_MIN_BYTES</span></code>; <code class="docutils literal notranslate"><span class="pre">default</span></code> uses per-slice CUDA-compatible copies.<br />
+ 使用 per-slice CUDA-compatible copies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MUSA_TRANSFER_BATCH_MIN_BYTES</span></code> (<code class="docutils literal notranslate"><span class="pre">musa</span></code> transport only) Minimum copy size selected by <br />
+ 传输 仅) Minimum copy 大小 已选择 由<code class="docutils literal notranslate"><span class="pre">MC_MUSA_COPY_API=auto</span></code>. The default is 1048576 (1 MiB).<br />
+. 该 默认值 是 1048576 (1 MiB).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_FORCE_TCP</span></code> Force to use TCP as the active transport regardless whether RDMA devices are installed. Takes precedence over <br />
+ Force 到 使用 TCP 作为 该 active 传输 regardless whether RDMA 设备 是 installed. Takes precedence 超过<code class="docutils literal notranslate"><span class="pre">MC_FORCE_SHM</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_FORCE_SHM</span></code> Opt in to POSIX SHM (or hugetlbfs-backed SHM via <br />
+ Opt 在 到 POSIX SHM (或 hugetlbfs-backed SHM 通过<code class="docutils literal notranslate"><span class="pre">allocateSharedMemory(...,</span> <span class="pre">SharedMemoryOptions)</span></code>) for same-host DRAM copies of buffers allocated with <br />
+) 用于 same-host DRAM copies 的 缓冲区 allocated 与<code class="docutils literal notranslate"><span class="pre">allocateSharedMemory</span></code>. Default off. With <br />
+. 默认值 off. 与<code class="docutils literal notranslate"><span class="pre">-DENABLE_MULTI_PROTOCOL=ON</span></code>, SHM is installed alongside RDMA/TCP (<br />
+, SHM 是 installed alongside RDMA/TCP (<code class="docutils literal notranslate"><span class="pre">rdma,shm</span></code> / <code class="docutils literal notranslate"><span class="pre">tcp,shm</span></code>). Without multi-protocol, SHM is the only transport (skip RDMA/TCP auto-install), like <br />
+). 不使用 multi-协议, SHM 是 该 仅 传输 (skip RDMA/TCP auto-install), 如<code class="docutils literal notranslate"><span class="pre">MC_FORCE_TCP</span></code>. <code class="docutils literal notranslate"><span class="pre">MC_FORCE_TCP</span></code> is handled first in <br />
+ 是 handled 首先 在<code class="docutils literal notranslate"><span class="pre">init</span></code> and returns before SHM install. Alternative: <br />
+ 和 返回 在……之前 SHM install. Alternative:<code class="docutils literal notranslate"><span class="pre">installTransport(&quot;shm&quot;)</span></code>, which logs a WARNING if it overwrites a non-empty rdma/tcp protocol. Objects are created <br />
+, 其 logs 一个 WARNING 如果 it overwrites 一个 non-empty rdma/tcp 协议. Objects 是 创建<code class="docutils literal notranslate"><span class="pre">0600</span></code> (same UID). <br />
+ (相同的 UID).<code class="docutils literal notranslate"><span class="pre">freeSharedMemory</span></code> unlinks the object; <br />
+ unlinks 该 object;<code class="docutils literal notranslate"><span class="pre">SIGKILL</span></code> leftovers in <br />
+ leftovers 在<code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code> or on the hugetlbfs mount are not reaped (hugetlbfs files continue to reserve hugepages — do not wipe all <br />
+ 或 在 该 hugetlbfs mount 是 不 reaped (hugetlbfs 文件 continue 到 reserve hugepages — 执行 不 wipe 所有<code class="docutils literal notranslate"><span class="pre">mooncake_*</span></code> on start). A peer <br />
+ 在 启动). 一个 peer<code class="docutils literal notranslate"><span class="pre">free</span></code>+<code class="docutils literal notranslate"><span class="pre">allocate</span></code> that reuses the same virtual address is remapped after the name disappears; a new address still needs a fresh <br />
+ 该 reuses 该 相同的 virtual 地址 是 remapped 在……之后 该 名称 disappears; 一个 新的 地址 still 需要 一个 fresh<code class="docutils literal notranslate"><span class="pre">BufferDesc</span></code> (see <br />
+ (see（术语）<code class="docutils literal notranslate"><span class="pre">MC_TE_METADATA_REFRESH_INTERVAL_SECONDS</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MIN_RPC_PORT</span></code> Specifies the minimum port number for RPC service. The default value is 15000.<br />
+ Specifies 该 minimum 端口 数量 用于 RPC service. 该 默认值 是 15000.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_MAX_RPC_PORT</span></code> Specifies the maximum port number for RPC service. The default value is 17000.<br />
+ Specifies 该 maximum 端口 数量 用于 RPC service. 该 默认值 是 17000.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_PATH_ROUNDROBIN</span></code> Use round-robin mode in the RDMA path selection. This may be beneficial for transferring large bulks.<br />
+ 使用 round-robin 模式 在 该 RDMA 路径 selection. 此 可能 为 beneficial 用于 transferring 大型 bulks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_FILTERS</span></code> Optional comma-separated whitelist of IB device names (e.g. <br />
+ 可选的 comma-separated whitelist 的 IB 设备 names (例如<code class="docutils literal notranslate"><span class="pre">mlx5_0,mlx5_2</span></code>) for legacy Transfer Engine topology discovery. When unset, all available devices are discovered.<br />
+) 用于 legacy 传输引擎 topology discovery. 当 unset, 所有 可用的 设备 是 discovered.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WITH_NVIDIA_PEERMEM</span></code> Set to <br />
+ Set 到<code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">ON</span></code>, or <br />
+, 或<code class="docutils literal notranslate"><span class="pre">TRUE</span></code> to register GPU memory with <br />
+ 到 注册 GPU 内存 与<code class="docutils literal notranslate"><span class="pre">ibv_reg_mr()</span></code> directly (requires the <br />
+ 直接 (需要 该<code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code> kernel module), or to <br />
+ 内核 module), 或 到<code class="docutils literal notranslate"><span class="pre">0</span></code> to use the DMA-BUF path without it. When unset, Mooncake uses <br />
+ 到 使用 该 DMA-BUF 路径 不使用 it. 当 unset, Mooncake 使用<code class="docutils literal notranslate"><span class="pre">ibv_reg_mr()</span></code> if a peer-memory module (<br />
+ 如果 一个 peer-memory module (<code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code> or <br />
+ 或<code class="docutils literal notranslate"><span class="pre">nv_peer_mem</span></code>) is loaded and DMA-BUF otherwise. <br />
+) 是 loaded 和 DMA-BUF otherwise.<code class="docutils literal notranslate"><span class="pre">MC_RDMA_DATA_DIRECT=1</span></code> takes precedence for the classic RDMA transport.<br />
+ takes precedence 用于 该 classic RDMA 传输.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_RDMA_DATA_DIRECT</span></code> Set to <br />
+ Set 到<code class="docutils literal notranslate"><span class="pre">1</span></code> to enable NVIDIA Data Direct for CUDA device memory in the classic RDMA transport (default: disabled). Overrides <br />
+ 到 启用 NVIDIA 数据 直接 用于 CUDA 设备 内存 在 该 classic RDMA 传输 (默认值: 禁用). Overrides<code class="docutils literal notranslate"><span class="pre">WITH_NVIDIA_PEERMEM</span></code>. Requires a <br />
+. 需要 一个<a class="reference external" href="https://docs.nvidia.com/multi-node-nvlink-systems/grace-blackwell-cx8-gpudirect-rdma-guide/platform_software_and_configuration.html">supported platform<br />
+支持的 platform</a>, compatible runtime <br />
+, compatible runtime（术语）<code class="docutils literal notranslate"><span class="pre">libmlx5</span></code>, and compatible NICs selected with <br />
+, 和 compatible NICs 已选择 与<code class="docutils literal notranslate"><span class="pre">MC_TE_FILTERS</span></code> or custom topology. Unsupported configurations fail without fallback.<br />
+ 或 custom topology. Unsupported 配置 fail 不使用 fallback.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_RDMA_DATA_DIRECT_PAIRING</span></code> Set to <br />
+ Set 到<code class="docutils literal notranslate"><span class="pre">1</span></code> (with <br />
+ (与<code class="docutils literal notranslate"><span class="pre">MC_RDMA_DATA_DIRECT=1</span></code>) to pair each GPU with the NICs whose Data Direct function shares the GPU’s PCI root and to keep all other NICs out of that GPU’s HCA list. Fail-closed: topology discovery is rejected when any NIC reports no Data Direct function or any GPU has no paired NIC, instead of falling back to PCIe distance (default: disabled).<br />
+) 到 pair 每个 GPU 与 该 NICs whose 数据 直接 函数 shares 该 GPU’s PCI root 和 到 保持 所有 其他 NICs out 的 该 GPU’s HCA list. Fail-closed: topology discovery 是 rejected 当 any NIC 报告 no 数据 直接 函数 或 any GPU has no paired NIC, instead 的 falling 返回 到 PCIe distance (默认值: 禁用).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_HIP_KFD_PIN_FIX</span></code> ROCm only. amdgpu drivers before amdgpu-dkms 6.19.14 charge a NIC’s dma-buf pin of HIP device memory to the free VRAM that <br />
+ ROCm only. amdgpu drivers 在……之前 amdgpu-dkms 6.19.14 charge 一个 NIC’s dma-buf pin 的 HIP 设备 内存 到 该 free VRAM 该<code class="docutils literal notranslate"><span class="pre">hipMemGetInfo</span></code> reports and new allocations draw from, so registering a large buffer can leave too little for kernel loads. With <br />
+ 报告 和 新的 allocations draw 从, so registering 一个 大型 缓冲区 可以 leave too little 用于 内核 loads. 与<code class="docutils literal notranslate"><span class="pre">1</span></code> (the default), the first HIP registration probes the driver by pinning one page of a private 64 MiB allocation through dma-buf, and if it miscounts, Mooncake holds one page-sized <br />
+ (该 默认值), 该 首先 HIP registration probes 该 driver 由 pinning 一个 页面 的 一个 private 64 MiB allocation 通过 dma-buf, 和 如果 it miscounts, Mooncake holds 一个 页面-sized<code class="docutils literal notranslate"><span class="pre">ibv_reg_mr()</span></code> MR per registered allocation (needs the amdgpu peer-memory client) to keep free VRAM exact. <br />
+ MR 每个 已注册 allocation (需要 该 amdgpu peer-memory 客户端) 到 保持 free VRAM exact.<code class="docutils literal notranslate"><span class="pre">force</span></code> holds them without probing; <br />
+ holds them 不使用 probing;<code class="docutils literal notranslate"><span class="pre">0</span></code> disables the workaround. Cost: each registered HIP allocation takes one extra MR, always on the first NIC that accepts it rather than spread across NICs, until its last registered buffer is released. A few large KV allocations add a few entries, but many distinct <br />
+ disables 该 workaround. Cost: 每个 已注册 HIP allocation takes 一个 extra MR, 始终 在 该 首先 NIC 该 accepts it rather 比 spread 跨越 NICs, until its 最后 已注册 缓冲区 是 released. 一个 few 大型 KV allocations add 一个 few entries, 但 many distinct<code class="docutils literal notranslate"><span class="pre">hipMalloc</span></code> allocations can fill a small MR table (for example on Ionic NICs); once that <br />
+ allocations 可以 fill 一个 小型 MR table (用于 示例 在 Ionic NICs); once 该<code class="docutils literal notranslate"><span class="pre">ibv_reg_mr()</span></code> fails, anchors are turned off for the process and the double charge returns.<br />
+ fails, anchors 是 turned off 用于 该 进程 和 该 double charge returns.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_ENDPOINT_STORE_TYPE</span></code> Choose FIFO Endpoint Store (<br />
+ 选择 FIFO 端点 Store (<code class="docutils literal notranslate"><span class="pre">FIFO</span></code>) or Sieve Endpoint Store (<br />
+) 或 Sieve 端点 Store (<code class="docutils literal notranslate"><span class="pre">SIEVE</span></code>), default is <br />
+), 默认值 是<code class="docutils literal notranslate"><span class="pre">SIEVE</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TCP_ENABLE_CONNECTION_POOL</span></code> Reuse TCP connections across transfers to the same peer. Enabled by default: instead of opening a fresh socket per transfer, work for one peer runs over a bounded set of connection lanes (<br />
+ Reuse TCP 连接 跨越 transfers 到 该 相同的 peer. 已启用 由 默认值: instead 的 opening 一个 fresh socket 每个 传输, work 用于 一个 peer runs 超过 一个 bounded set 的 连接 lanes (<code class="docutils literal notranslate"><span class="pre">MC_TCP_LANES_PER_PEER</span></code>, default 4), which keeps high-concurrency TCP traffic from exhausting the initiator’s ephemeral port range. A lane’s socket is reused only after a cleanly completed exchange; a connection whose protocol stream went dirty is closed and re-established. Set to <br />
+, 默认值 4), 其 保持 high-concurrency TCP traffic 从 exhausting 该 发起端’s ephemeral 端口 range. 一个 lane’s socket 是 reused 仅 在……之后 一个 cleanly completed exchange; 一个 连接 whose 协议 stream went dirty 是 已关闭 和 re-established. Set 到<code class="docutils literal notranslate"><span class="pre">0</span></code> (or <br />
+ (或<code class="docutils literal notranslate"><span class="pre">false</span></code>/<code class="docutils literal notranslate"><span class="pre">no</span></code>) to restore one connection per transfer.<br />
+) 到 restore 一个 连接 每个 transfer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TCP_MAX_QUEUED_BYTES_PER_PEER</span></code> Optional byte limit for work waiting in each TCP connection group’s transfer queue or pending admission. Active lanes are excluded because their count is already bounded by <br />
+ 可选的 byte limit 用于 work waiting 在 每个 TCP 连接 group’s 传输 队列 或 pending admission. Active lanes 是 excluded 因为 their count 是 already bounded 由<code class="docutils literal notranslate"><span class="pre">MC_TCP_LANES_PER_PEER</span></code>. Endpoint refresh may keep retiring groups alive alongside the current group, so this is not a single aggregate limit across endpoint generations. Exceeding the limit fails the new transfer with <br />
+. 端点 refresh 可能 保持 retiring groups alive alongside 该 当前的 group, so 此 是 不 一个 单个 aggregate limit 跨越 端点 generations. Exceeding 该 limit fails 该 新的 传输 与<code class="docutils literal notranslate"><span class="pre">QUEUE_FULL</span></code>; confirm the caller’s retry and failure behavior before enabling it, because frameworks may escalate this terminal transfer failure to a request or peer-session failure. Admission is per transfer item rather than atomic across a multi-request batch: a later rejection does not roll back earlier admitted items. Callers that use synchronous batch APIs must not treat a nonzero return as proof that no destination bytes changed or that every source buffer is immediately reusable. Unset or <br />
+; confirm 该 caller’s retry 和 失败 behavior 在……之前 enabling it, 因为 frameworks 可能 escalate 此 terminal 传输 失败 到 一个 请求 或 peer-session failure. Admission 是 每个 传输 item rather 比 atomic 跨越 一个 multi-request batch: 一个 later rejection 执行 不 roll 返回 earlier admitted items. Callers 该 使用 synchronous 批次 APIs 必须 不 treat 一个 nonzero 返回 作为 proof 该 no 目标 bytes changed 或 该 every 源 缓冲区 是 immediately reusable. Unset 或<code class="docutils literal notranslate"><span class="pre">0</span></code> disables the byte limit.<br />
+ disables 该 byte limit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TCP_SLICE_SIZE</span></code> The segmentation granularity (in bytes) of TCP transport for splitting large transfers into socket read/write operations. Corresponds to <br />
+ 该 segmentation granularity (在 bytes) 的 TCP 传输 用于 splitting 大型 transfers 到 socket 读取/写入 operations. Corresponds 到<code class="docutils literal notranslate"><span class="pre">MC_SLICE_SIZE</span></code> for RDMA. Default value 65536 (64KB).<br />
+ 用于 RDMA. 默认值 65536 (64KB).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TCP_PROTO</span></code> When set to <br />
+ 当 set 到<code class="docutils literal notranslate"><span class="pre">1</span></code>, TCP initiators use the legacy unacknowledged framing even against servers that support acknowledged framing (protocol v2). Under v2 (the default against v2-capable servers), a WRITE completes only after the receiver confirms the payload has been applied to destination memory, and server-side rejections surface as failed transfers instead of silent data loss. Use this variable only as a rollback escape hatch during mixed-version upgrades.<br />
+, TCP initiators 使用 该 legacy unacknowledged framing even against 服务器 该 支持 acknowledged framing (协议 v2). 在……下 v2 (该 默认值 against v2-capable 服务器), 一个 写入 completes 仅 在……之后 该 receiver confirms 该 payload has 已 applied 到 目标 内存, 和 server-side rejections surface 作为 失败的 transfers instead 的 silent 数据 loss. 使用 此 变量 仅 作为 一个 rollback escape hatch 在……期间 mixed-version upgrades.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_METRIC</span></code> Enable Transfer Engine metrics (<br />
+ 启用 传输引擎 指标 (<code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">yes</span></code>, <code class="docutils literal notranslate"><span class="pre">on</span></code>). Disabled by default. Turns on the periodic latency/throughput log line and the <br />
+). 禁用 由 默认值. Turns 在 该 periodic latency/throughput log 行 和 该<a class="reference internal" href="#metrics">Prometheus metrics<br />
+Prometheus 指标</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_METRIC_INTERVAL_SECONDS</span></code> Interval in seconds for the periodic metrics log line. Default value 5. Must be positive.<br />
+ Interval 在 seconds 用于 该 periodic 指标 log line. 默认值 5. 必须 为 positive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_METRIC_HTTP_PORT</span></code> Port for the metrics HTTP server. Default value 0, which disables the server.<br />
+ 端口 用于 该 指标 HTTP server. 默认值 0, 其 disables 该 server.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_METRIC_HTTP_HOST</span></code> Bind address for the metrics HTTP server. Default value <br />
+ Bind 地址 用于 该 指标 HTTP server. 默认值<code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_TE_METRIC_HTTP_THREADS</span></code> Number of metrics HTTP server threads. Default value 1.<br />
+ 数量 的 指标 HTTP 服务器 threads. 默认值 1.</p></li>
+</ul>
+</section>
+<section id="c-api-reference">
+<h2>C++ API Reference<br />
+C++ API 参考<a class="headerlink" href="#c-api-reference" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>For the complete C++ API reference, see <br />
+用于 该 complete C++ API 参考, see<a class="reference internal" href="../../api-reference/cpp/index.html"><span class="doc std std-doc">Transfer Engine C++ API<br />
+传输引擎 C++ API</span></a>.</p>
+</section>
+<section id="metrics">
+<span id="id5"></span><h2>Metrics<br />
+指标<a class="headerlink" href="#metrics" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The Classic Transfer Engine can export Prometheus metrics on the same
+endpoints, in the same formats, as TENT:<br />
+该 Classic 传输引擎 可以 export Prometheus 指标 在 该 相同的
+端点, 在 该 相同的 formats, 作为 TENT:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Endpoint<br />
+端点</p></th>
+<th class="head"><p>Content<br />
+内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/metrics</span></code></p></td>
+<td><p>Prometheus text format<br />
+Prometheus text 格式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/metrics/summary</span></code></p></td>
+<td><p>One-line summary<br />
+One-line summary（术语）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/metrics/json</span></code></p></td>
+<td><p>JSON<br />
+JSON（术语）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/health</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OK</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The exporter is part of <br />
+该 exporter 是 part 的<code class="docutils literal notranslate"><span class="pre">WITH_METRICS</span></code> (on by default) and ships in the
+release wheels. Nothing is collected or served until you set <br />
+ (在 由 默认值) 和 ships 在 该
+释放 wheels. Nothing 是 collected 或 served until you set<code class="docutils literal notranslate"><span class="pre">MC_TE_METRIC=1</span></code>
+to collect and <br />
+
+到 collect 和<code class="docutils literal notranslate"><span class="pre">MC_TE_METRIC_HTTP_PORT</span></code> to serve. <br />
+ 到 serve.<code class="docutils literal notranslate"><span class="pre">USE_TENT</span></code> is not required.<br />
+ 是 不 required.</p>
+<p>The metrics follow TENT’s read/write split, units and buckets, under a
+<br />
+该 指标 遵循 TENT’s 读取/写入 split, units 和 buckets, 在……下 一个<code class="docutils literal notranslate"><span class="pre">mooncake_te_</span></code> prefix:<br />
+ prefix:（术语）</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric Name<br />
+Metric 名称</p></th>
+<th class="head"><p>Type<br />
+类型</p></th>
+<th class="head"><p>Description<br />
+描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake_te_{read,write}_bytes_total</span></code></p></td>
+<td><p>Counter<br />
+Counter（术语）</p></td>
+<td><p>Bytes transferred by completed tasks<br />
+Bytes transferred 由 completed tasks</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake_te_{read,write}_requests_total</span></code></p></td>
+<td><p>Counter<br />
+Counter（术语）</p></td>
+<td><p>Tasks that completed, failed, were canceled or timed out<br />
+Tasks 该 completed, 失败的, 是 canceled 或 timed out</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake_te_{read,write}_failures_total</span></code></p></td>
+<td><p>Counter<br />
+Counter（术语）</p></td>
+<td><p>Tasks that failed or were canceled<br />
+Tasks 该 失败的 或 是 canceled</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake_te_{read,write}_timeouts_total</span></code></p></td>
+<td><p>Counter<br />
+Counter（术语）</p></td>
+<td><p>Tasks that timed out (separate from failures)<br />
+Tasks 该 timed out (独立的 从 失败)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake_te_{read,write}_latency_us</span></code></p></td>
+<td><p>Histogram<br />
+Histogram（术语）</p></td>
+<td><p>Latency of completed tasks, in microseconds<br />
+Latency 的 completed tasks, 在 microseconds</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake_te_{read,write}_size_bytes</span></code></p></td>
+<td><p>Histogram<br />
+Histogram（术语）</p></td>
+<td><p>Size of completed tasks, in bytes<br />
+大小 的 completed tasks, 在 bytes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="what-is-recorded">
+<h3>What is recorded<br />
+记录内容<a class="headerlink" href="#what-is-recorded" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The metrics count engine tasks (one <br />
+该 指标 count engine tasks (一个<code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code> or one grouped scatter
+task). An eligible task is recorded once when the shared status-query or
+batch-free path first observes it <br />
+ 或 一个 grouped scatter
+task). 一个 eligible task 是 recorded once 当 该 shared status-query 或
+batch-free 路径 首先 observes it<code class="docutils literal notranslate"><span class="pre">COMPLETED</span></code>, <code class="docutils literal notranslate"><span class="pre">FAILED</span></code>, <code class="docutils literal notranslate"><span class="pre">CANCELED</span></code> or
+<br />
+ 或<code class="docutils literal notranslate"><span class="pre">TIMEOUT</span></code>.
+Timeouts increment requests and timeouts, but not failures. A later completion
+does not change the recorded outcome or add successful bytes or latency.
+A timeout does not stop in-flight work or make transfer buffers safe to reclaim.
+Queries may come from application task or batch polling,
+<br />
+.
+Timeouts increment 请求 和 timeouts, 但 不 failures. 一个 later 完成
+执行 不 change 该 recorded outcome 或 add 成功的 bytes 或 latency.
+一个 timeout 执行 不 停止 in-flight work 或 make 传输 缓冲区 safe 到 reclaim.
+Queries 可能 come 从 应用程序 task 或 批次 polling,<code class="docutils literal notranslate"><span class="pre">freeBatchID()</span></code>, or the deferred batch cleanup worker. Successful-task latency
+runs from submission to that observation, so it includes observation delay,
+potentially including the cleanup worker’s 100 ms wait between passes. With
+<br />
+, 或 该 deferred 批次 cleanup worker. Successful-task latency
+runs 从 submission 到 该 observation, so it 包括 observation delay,
+potentially 包括 该 cleanup 工作线程’s 100 ms 等待 在……之间 passes. 与<code class="docutils literal notranslate"><span class="pre">USE_EVENT_DRIVEN_COMPLETION</span></code>, the completion callback saves the completion
+timestamp and outcome, and latency ends at that timestamp whenever the
+callback has already stamped the task, whether a poll or a free records it.
+The task is counted once a later status poll, <br />
+, 该 完成 callback saves 该 完成
+timestamp 和 outcome, 和 latency ends at 该 timestamp whenever 该
+callback has already stamped 该 task, whether 一个 轮询 或 一个 free records it.
+该 task 是 counted once 一个 later 状态 轮询,<code class="docutils literal notranslate"><span class="pre">freeBatchID()</span></code> call, or
+cleanup-worker pass observes it finished, not when the callback runs.
+Counting does not require the batch to be freed: a free attempt records the
+finished tasks it walks even if another task or an unwinding callback keeps
+the batch busy.<br />
+ call, 或
+cleanup-worker pass observes it finished, 不 当 该 callback runs.
+Counting 执行 不 需要 该 批次 到 为 freed: 一个 free attempt records 该
+finished tasks it walks even 如果 另一个 task 或 一个 unwinding callback 保持
+该 批次 busy.</p>
+<p>Not every submitted task is recorded. A task is missed if no status call,
+<br />
+不 every 已提交 task 是 recorded. 一个 task 是 missed 如果 no 状态 call,<code class="docutils literal notranslate"><span class="pre">freeBatchID()</span></code> call, or cleanup pass sees it finish, or if the transport
+refuses it before creating any slice. Cleanup may record tasks after the
+application stops polling, but it does not guarantee coverage of every
+abandoned task. Failure ratios cover recorded tasks only. Include both
+failures and timeouts when computing the overall unsuccessful-task ratio.<br />
+ call, 或 cleanup pass sees it finish, 或 如果 该 传输
+refuses it 在……之前 creating any slice. Cleanup 可能 record tasks 在……之后 该
+应用程序 stops polling, 但 it 执行 不 guarantee coverage 的 every
+abandoned task. 失败 ratios cover recorded tasks only. 包括 两者
+失败 和 timeouts 当 computing 该 overall unsuccessful-task ratio.</p>
+</section>
+<section id="caveats">
+<h3>Caveats<br />
+注意事项<a class="headerlink" href="#caveats" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>If the port cannot be bound, the error is logged and metrics are still
+collected in-process. The bind is not retried.<br />
+如果 该 端口 cannot 为 bound, 该 错误 是 logged 和 指标 是 still
+collected in-process. 该 bind 是 不 retried.</p></li>
+<li><p>Each shared object that embeds <br />
+每个 shared object 该 embeds<code class="docutils literal notranslate"><span class="pre">libtransfer_engine</span></code> has its own registry. If
+a process loads both <br />
+ has its own registry. 如果
+一个 进程 loads 两者<code class="docutils literal notranslate"><span class="pre">mooncake.engine</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">mooncake.store</span></code>, only the first
+to start serves the port.<br />
+, 仅 该 首先
+到 启动 serves 该 端口.</p></li>
+</ul>
+</section>
+<section id="example">
+<h3>Example<br />
+示例<a class="headerlink" href="#example" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>With <br />
+与<a class="reference internal" href="#example-transfer-engine-bench"><code class="docutils literal notranslate"><span class="pre">transfer_engine_bench</span></code></a> over TCP and an
+<br />
+ 超过 TCP 和 一个<a class="reference internal" href="#http-metadata-server">HTTP metadata server<br />
+HTTP 元数据服务器</a> on <br />
+ 在<code class="docutils literal notranslate"><span class="pre">:8080</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">META</span><span class="o">=</span>http://127.0.0.1:8080/metadata
+
+<span class="c1"># Target</span>
+<span class="nv">MC_TE_METRIC</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>./transfer_engine_bench<span class="w"> </span>--mode<span class="o">=</span>target<span class="w"> </span>--protocol<span class="o">=</span>tcp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_server<span class="o">=</span><span class="nv">$META</span><span class="w"> </span>--local_server_name<span class="o">=</span><span class="m">127</span>.0.0.1:12345
+
+<span class="c1"># Initiator</span>
+<span class="nv">MC_TE_METRIC</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">MC_TE_METRIC_HTTP_PORT</span><span class="o">=</span><span class="m">9201</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./transfer_engine_bench<span class="w"> </span>--mode<span class="o">=</span>initiator<span class="w"> </span>--protocol<span class="o">=</span>tcp<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--metadata_server<span class="o">=</span><span class="nv">$META</span><span class="w"> </span>--local_server_name<span class="o">=</span><span class="m">127</span>.0.0.1:12346<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--segment_id<span class="o">=</span><span class="m">127</span>.0.0.1:12345<span class="w"> </span>--operation<span class="o">=</span><span class="nb">read</span><span class="w"> </span>--duration<span class="o">=</span><span class="m">30</span>
+
+<span class="c1"># While the initiator runs</span>
+curl<span class="w"> </span>-s<span class="w"> </span>http://127.0.0.1:9201/metrics<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'^mooncake_te_read_'</span>
+</pre></div>
+</div>
+<p>Per-transfer throughput over a window (the latency sum is in microseconds):<br />
+Per-transfer throughput 超过 一个 窗口 (该 latency sum 是 在 microseconds):</p>
+<div class="highlight-promql notranslate"><div class="highlight"><pre><span></span><span class="kr">increase</span><span class="o">(</span><span class="nv">mooncake_te_read_size_bytes_sum</span><span class="p">[</span><span class="s">2m</span><span class="p">]</span><span class="o">)</span>
+<span class="w">  </span><span class="o">/</span><span class="w"> </span><span class="o">(</span><span class="kr">increase</span><span class="o">(</span><span class="nv">mooncake_te_read_latency_us_sum</span><span class="p">[</span><span class="s">2m</span><span class="p">]</span><span class="o">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1</span><span class="nv">e6</span><span class="o">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="supported-protocols">
+<h2>Supported Protocols<br />
+支持的协议<a class="headerlink" href="#supported-protocols" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/supported-protocols.html">Supported Communication Protocols<br />
+支持的通信协议</a></li>
+</ul>
+</div>
+</section>
+<section id="benchmark-and-tuning-guide">
+<h2>Benchmark and Tuning Guide<br />
+基准测试与调优指南<a class="headerlink" href="#benchmark-and-tuning-guide" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transfer-engine-bench-tuning.html">Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../architecture.html"
+       title="previous page｜上一页 页面">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+上一页</p>
+        <p class="prev-next-title">Mooncake Architecture<br />
+Mooncake 架构</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../getting_started/supported-protocols.html"
+       title="next page｜下一页 页面">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+下一页</p>
+        <p class="prev-next-title">Supported Communication Protocols<br />
+支持的通信协议</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  <br />
+ 目录</div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment">Segment<br />
+段</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ram-segment-in-memory-address-space-dram-vram">1. RAM Segment in Memory Address Space (DRAM, VRAM)<br />
+1. 内存地址空间中的 RAM 段 (DRAM, VRAM)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#nvmeof-segment">2. NVMeof Segment<br />
+2. NVMeof 段</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#batchtransfer">BatchTransfer<br />
+批量传输</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#topology-aware-path-selection">Topology Aware Path Selection<br />
+拓扑感知路径选择</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#endpoint-management">Endpoint Management<br />
+端点管理</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-handling">Fault Handling<br />
+故障处理</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-transfer-engine-bench">Example: Transfer Engine Bench<br />
+示例: 传输引擎基准测试</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-run">Sample Run<br />
+运行示例</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-engine-c-c-api">Transfer Engine C/C++ API<br />
+传输引擎 C/C++ API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-transfer">Data Transfer<br />
+数据传输</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-transport-management">Multi-Transport Management<br />
+多传输管理</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-management-and-metadata-format">Segment Management and Metadata Format<br />
+段管理与元数据格式</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-metadata-server">HTTP Metadata Server<br />
+HTTP 元数据服务器</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-transfer-engine-in-your-projects">Using Transfer Engine in Your Projects<br />
+在项目中使用传输引擎</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-python-interface">Using Python Interface<br />
+使用 Python 接口</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-prerequisites">Runtime prerequisites<br />
+运行时先决条件</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-c-c-interface">Using C/C++ Interface<br />
+使用 C/C++ 接口</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-golang-interface">Using Golang Interface<br />
+使用 Golang 接口</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-rust-interface">Using Rust Interface<br />
+使用 Rust 接口</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-runtime-options">Advanced Runtime Options<br />
+高级运行时选项</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-api-reference">C++ API Reference<br />
+C++ API 参考</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">Metrics<br />
+指标</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-recorded">What is recorded<br />
+记录内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#caveats">Caveats<br />
+注意事项</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example<br />
+示例</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-protocols">Supported Protocols<br />
+支持的协议</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-and-tuning-guide">Benchmark and Tuning Guide<br />
+基准测试与调优指南</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+<br />
+
+由 该 Mooncake Team</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br />
+
+
+      © Copyright 2026, Mooncake Team.（术语）<br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

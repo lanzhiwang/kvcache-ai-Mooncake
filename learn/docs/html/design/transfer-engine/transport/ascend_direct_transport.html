@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Ascend Direct Transport &#8212; Mooncake
+Ascend 直连传输 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/transfer-engine/transport/ascend_direct_transport';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="Ascend Transport｜Ascend 传输" href="ascend_transport.html" />
+    <link rel="prev" title="AWS EFA Transport for Mooncake｜Mooncake 的 AWS EFA 传输" href="efa_transport.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl<br />
+Ctrl（术语）</kbd>+<kbd>K<br />
+K（术语）</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署 &amp; 调优 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake x SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake x vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake x LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake x LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake Performance<br />
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang Integration Performance<br />
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM Integration Performance<br />
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Transfer Engine<br />
+传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../getting_started/supported-protocols.html">Supported Communication Protocols<br />
+支持的通信协议</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="efa_transport.html">AWS EFA Transport for Mooncake<br />
+Mooncake 的 AWS EFA 传输</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Ascend Direct Transport<br />
+Ascend 直连传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_transport.html">Ascend Transport<br />
+Ascend 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="heterogeneous_ascend.html">Heterogeneous Ascend Transport<br />
+异构 Ascend 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kunpeng_ub_transport.html">Kunpeng UB Transport for Mooncake<br />
+鲲鹏 UB 传输 用于 Mooncake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sunrise_link_transport.html">Sunrise Link Transport<br />
+Sunrise Link 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flagcx_transport.html">FlagOS FlagCX Transport<br />
+FlagOS FlagCX 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mpcomm_transport.html">MPComm Transport<br />
+MPComm 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memfabric_transport.html">MemFabric Transport<br />
+MemFabric 传输</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../transfer-engine-bench-tuning.html">Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store<br />
+P2P Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python<br />
+Python（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP<br />
+HTTP（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust<br />
+Rust（术语）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">Governance<br />
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态系统 PR 仪表板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/transfer-engine/transport/ascend_direct_transport.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/transfer-engine/transport/ascend_direct_transport.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md<br />
+.md（术语）</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf<br />
+.pdf（术语）</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Ascend Direct Transport<br />
+Ascend 直连传输</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents <br />
+ 目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-dependencies">Additional Dependencies<br />
+额外依赖</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-cases">Test Cases<br />
+测试用例</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables-configuration">Environment Variables Configuration<br />
+环境变量配置</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-notes">Important Notes<br />
+重要说明</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="ascend-direct-transport">
+<h1>Ascend Direct Transport<br />
+Ascend 直连传输<a class="headerlink" href="#ascend-direct-transport" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>Ascend Direct Transport (referred to as Transport throughout this document) is located at <br />
+Ascend 直连传输 (referred 到 作为 传输 throughout 此 document) 是 位于 at<code class="docutils literal notranslate"><span class="pre">Mooncake/mooncake-transfer-engine/src/transport/ascend_transport/ascend_direct_transport</span></code>.</p>
+<section id="overview">
+<h2>Overview<br />
+概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Transport is a transmission adapter layer built on CANN’s ADXL capabilities, providing direct compatibility with the Mooncake Transfer Engine. With Transport, users can perform Host-to-Device, Device-to-Host, and Device-to-Device transfers in Ascend environments using various communication protocols such as HCCS and RDMA. Future enhancements will enable data transfer between heterogeneous Ascend and GPU environments.<br />
+传输 是 一个 transmission adapter layer built 在 CANN’s ADXL capabilities, 提供 直接 compatibility 与 该 Mooncake 传输引擎. 与 传输, users 可以 perform Host-to-Device, Device-to-Host, 和 Device-to-Device transfers 在 Ascend environments 使用 各种 通信 协议 此类 作为 HCCS 和 RDMA. Future enhancements 将 启用 数据传输 在……之间 异构 Ascend 和 GPU environments.</p>
+<p>To build and use the Transport library, please follow the process described in <br />
+到 构建 和 使用 该 传输 库, please 遵循 该 进程 described 在<code class="docutils literal notranslate"><span class="pre">build.md</span></code> and enable the <br />
+ 和 启用 该<code class="docutils literal notranslate"><span class="pre">USE_ASCEND_DIRECT</span></code> option.<br />
+ option.（术语）</p>
+<section id="additional-dependencies">
+<h3>Additional Dependencies<br />
+额外依赖<a class="headerlink" href="#additional-dependencies" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><strong>Ascend Compute Architecture for Neural Networks (CANN)<br />
+Ascend Compute 架构 用于 Neural Networks (CANN)</strong></p>
+<p>Please install the latest version of Ascend Compute Architecture for Neural Networks.<br />
+Please 安装 该 latest version 的 Ascend Compute 架构 用于 Neural Networks.</p>
+</section>
+<section id="test-cases">
+<h3>Test Cases<br />
+测试用例<a class="headerlink" href="#test-cases" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Transport provides a performance test file at <br />
+传输 提供 一个 性能测试 文件 at<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/example/transfer_engine_ascend_direct_perf.cpp</span></code>.</p>
+<p>When the <br />
+当 该<code class="docutils literal notranslate"><span class="pre">metadata_server</span></code> is configured as <br />
+ 是 配置 作为<code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code>, Mooncake randomly selects listening ports from the new RPC port mapping to avoid port conflicts. Therefore, testing requires the following steps:<br />
+, Mooncake randomly selects listening 端口 从 该 新的 RPC 端口 mapping 到 避免 端口 conflicts. 因此, testing 需要 该 以下 steps:</p>
+<ol class="arabic">
+<li><p>Start the target node first and observe the logs printed in <br />
+启动目标节点 首先 和 observe 该 logs printed 在<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/src/transfer_engine.cpp</span></code>. Look for a statement in the following format:<br />
+. Look 用于 一个 statement 在 该 以下 format:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Transfer</span> <span class="n">Engine</span> <span class="n">RPC</span> <span class="n">using</span> <span class="o">&lt;</span><span class="n">protocol</span><span class="o">&gt;</span> <span class="n">listening</span> <span class="n">on</span> <span class="o">&lt;</span><span class="n">IP</span><span class="o">&gt;</span><span class="p">:</span><span class="o">&lt;</span><span class="n">actual_port</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Record the actual listening port number of the target node.<br />
+Record 该 实际的 listening 端口 数量 的 该 目标节点.</p>
+</li>
+<li><p>Modify the startup command for the initiator node: Change the <br />
+Modify 该 startup 命令 用于 该 发起节点: Change 该<code class="docutils literal notranslate"><span class="pre">--segment_id</span></code> parameter value to the target node’s IP + actual listening port number (format: <br />
+ parameter 值 到 该 目标节点’s IP + 实际的 listening 端口 数量 (format:<code class="docutils literal notranslate"><span class="pre">&lt;IP&gt;:&lt;port&gt;</span></code>).</p></li>
+<li><p>Start the initiator node to complete the connection test.<br />
+启动发起节点 到 complete 该 连接 test.</p></li>
+</ol>
+<p>Complete command format is shown below:<br />
+Complete 命令 格式 是 shown below:</p>
+<p><strong>Start target node:<br />
+启动 目标节点:</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./transfer_engine_ascend_direct_perf<span class="w"> </span>--metadata_server<span class="o">=</span>P2PHANDSHAKE<span class="w"> </span>--local_server_name<span class="o">=</span><span class="m">127</span>.0.0.1:12345<span class="w"> </span>--operation<span class="o">=</span>write<span class="w"> </span>--device_logicid<span class="o">=</span><span class="m">0</span><span class="w"> </span>--mode<span class="o">=</span>target<span class="w"> </span>--block_size<span class="o">=</span><span class="m">16384</span><span class="w"> </span>--batch_size<span class="o">=</span><span class="m">32</span><span class="w"> </span>--block_iteration<span class="o">=</span><span class="m">10</span>
+</pre></div>
+</div>
+<p><strong>Start initiator node:<br />
+启动 发起节点:</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./transfer_engine_ascend_direct_perf<span class="w"> </span>--metadata_server<span class="o">=</span>P2PHANDSHAKE<span class="w"> </span>--local_server_name<span class="o">=</span><span class="m">127</span>.0.0.1:12346<span class="w"> </span>--operation<span class="o">=</span>write<span class="w"> </span>--device_logicid<span class="o">=</span><span class="m">1</span><span class="w"> </span>--mode<span class="o">=</span>initiator<span class="w"> </span>--block_size<span class="o">=</span><span class="m">16384</span><span class="w"> </span>--batch_size<span class="o">=</span><span class="m">32</span><span class="w"> </span>--block_iteration<span class="o">=</span><span class="m">10</span><span class="w">  </span>--segment_id<span class="o">=</span><span class="m">127</span>.0.0.1:real_port
+</pre></div>
+</div>
+</section>
+<section id="environment-variables-configuration">
+<h3>Environment Variables Configuration<br />
+环境变量配置<a class="headerlink" href="#environment-variables-configuration" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The following environment variables can be configured to control Ascend Direct Transport behavior:<br />
+该 以下 环境变量 可以 为 配置 到 控制 Ascend 直连传输 behavior:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable<br />
+变量</p></th>
+<th class="head"><p>Description<br />
+描述</p></th>
+<th class="head"><p>Default Value<br />
+默认值</p></th>
+<th class="head"><p>Example<br />
+示例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_AUTO_CONNECT</span></code></p></td>
+<td><p>Enable automatic connection management<br />
+启用 automatic 连接 管理</p></td>
+<td><p>1 (enabled)<br />
+1 (已启用)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_AUTO_CONNECT=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_ENABLE_USE_FABRIC_MEM</span></code></p></td>
+<td><p>Enable fabric memory transfer mode in Mooncake Store (A3 only)<br />
+启用 fabric 内存 传输 模式 在 Mooncake Store (A3 仅)</p></td>
+<td><p>0 (disabled)<br />
+0 (禁用)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_ENABLE_USE_FABRIC_MEM=1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_USE_ASYNC_TRANSFER</span></code></p></td>
+<td><p>Enable asynchronous transfer mode<br />
+启用 asynchronous 传输 模式</p></td>
+<td><p>0 (disabled)<br />
+0 (禁用)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_USE_ASYNC_TRANSFER=1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_GLOBAL_RESOURCE_CONFIG</span></code></p></td>
+<td><p>Global resource configuration<br />
+Global resource 配置</p></td>
+<td><p>-</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_GLOBAL_RESOURCE_CONFIG=&quot;{\&quot;fabric_memory.max_capacity\&quot;:32}&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_CONNECT_TIMEOUT</span></code></p></td>
+<td><p>Link establishment timeout in milliseconds<br />
+链接 establishment timeout 在 milliseconds</p></td>
+<td><p>10000</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_CONNECT_TIMEOUT=5000</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_TRANSFER_TIMEOUT</span></code></p></td>
+<td><p>Data transfer timeout in milliseconds<br />
+数据传输 timeout 在 milliseconds</p></td>
+<td><p>10000</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_TRANSFER_TIMEOUT=10000</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_THREAD_POOL_SIZE</span></code></p></td>
+<td><p>Number of worker threads in the transfer thread pool<br />
+数量 的 工作线程 线程 在 该 传输 线程 pool</p></td>
+<td><p>16 (1 for buffer pool mode)<br />
+16 (1 用于 缓冲区 pool 模式)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_THREAD_POOL_SIZE=32</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_USE_SHORT_CONNECTION</span></code></p></td>
+<td><p>Enable short connection mode (disconnect after each transfer)<br />
+启用 short 连接 模式 (disconnect 在……之后 每个 传输)</p></td>
+<td><p>0 (disabled)<br />
+0 (禁用)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_USE_SHORT_CONNECTION=1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_BUFFER_POOL</span></code></p></td>
+<td><p>Buffer pool configuration for intermediate transfer mode (BUFFER_NUM:BUFFER_SIZE_MB)<br />
+缓冲区 pool 配置 用于 intermediate 传输 模式 (BUFFER_NUM:BUFFER_大小_MB)</p></td>
+<td><p>“0:0” (disabled)<br />
+“0:0” (禁用)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_BUFFER_POOL=4:8</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_BASE_PORT</span></code></p></td>
+<td><p>Base port for ADXL engine port allocation<br />
+Base 端口 用于 ADXL engine 端口 allocation</p></td>
+<td><p>20000</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ASCEND_BASE_PORT=20000</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HCCL_INTRA_ROCE_ENABLE</span></code></p></td>
+<td><p>Enable RDMA protocol for intra-node communication<br />
+启用 RDMA 协议 用于 intra-node 通信</p></td>
+<td><p>0 (disabled)<br />
+0 (禁用)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HCCL_INTRA_ROCE_ENABLE=1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HCCL_RDMA_TIMEOUT</span></code></p></td>
+<td><p>RDMA packet retransmission timeout coefficient<br />
+RDMA packet retransmission timeout coefficient（术语）</p></td>
+<td><p>-</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HCCL_RDMA_TIMEOUT=14</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HCCL_RDMA_RETRY_CNT</span></code></p></td>
+<td><p>RDMA packet retransmission count<br />
+RDMA packet retransmission count（术语）</p></td>
+<td><p>-</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HCCL_RDMA_RETRY_CNT=7</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Detailed Descriptions:<br />
+详细说明:</strong></p>
+<ul class="simple">
+<li><p><strong>ASCEND_AUTO_CONNECT<br />
+ASCEND_AUTO_CONNECT（术语）</strong>: Requires CANN 9.0 or later. Default is 1: link can be automatically disconnected when the remote end goes offline abnormally. Set <br />
+: 需要 CANN 9.0 或 later. 默认值 是 1: 链接 可以 为 自动 disconnected 当 该 远程 end goes offline abnormally. Set<code class="docutils literal notranslate"><span class="pre">ASCEND_AUTO_CONNECT=0</span></code> to disable.<br />
+ 到 disable.</p></li>
+<li><p><strong>ASCEND_ENABLE_USE_FABRIC_MEM<br />
+ASCEND_ENABLE_USE_FABRIC_MEM（术语）</strong>: Requires CANN 9.0+ and HDK 26.0+. Recommended when using Mooncake Store on supported A3 platforms: it can significantly improve transmission performance.<br />
+: 需要 CANN 9.0+ 和 HDK 26.0+. Recommended 当 使用 Mooncake Store 在 支持的 A3 platforms: it 可以 significantly 改进 transmission 性能.</p></li>
+<li><p><strong>ASCEND_USE_ASYNC_TRANSFER<br />
+ASCEND_USE_ASYNC_TRANSFER（术语）</strong>: Requires CANN 8.5+. Enables HIXL asynchronous transfer mode, defaults to synchronous mode.<br />
+: 需要 CANN 8.5+. 启用 HIXL asynchronous 传输 模式, defaults 到 synchronous mode.</p></li>
+<li><p><strong>ASCEND_GLOBAL_RESOURCE_CONFIG<br />
+ASCEND_GLOBAL_RESOURCE_CONFIG（术语）</strong>: Configures HIXL global resources. Refer to HIXL documentation for <br />
+: Configures HIXL global resources. 参考 到 HIXL documentation 用于<code class="docutils literal notranslate"><span class="pre">OPTION_GLOBAL_RESOURCE_CONFIG</span></code> settings.<br />
+ settings.（术语）</p></li>
+<li><p><strong>MC_CUSTOM_TOPO_JSON<br />
+MC_CUSTOM_TOPO_JSON（术语）</strong>: Path to a NIC topology JSON file; Transfer Engine also uses it to configure HIXL’s <br />
+: 路径 到 一个 NIC topology JSON 文件; 传输引擎 还 使用 it 到 配置 HIXL’s<code class="docutils literal notranslate"><span class="pre">comm_resource_config.nic_topo_path</span></code> (<code class="docutils literal notranslate"><span class="pre">npu:&lt;user_device_id&gt;</span></code> key) for Host RoCE endpoint generation. Under TENT, this is read from <br />
+ key) 用于 主机 RoCE 端点 generation. 在……下 TENT, 此 是 读取 从<code class="docutils literal notranslate"><span class="pre">topology/custom_json_path</span></code> (set via <br />
+ (set 通过<code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> or <br />
+ 或<code class="docutils literal notranslate"><span class="pre">MC_CUSTOM_TOPO_JSON</span></code>); when both are set, <br />
+); 当 两者 是 set,<code class="docutils literal notranslate"><span class="pre">MC_CUSTOM_TOPO_JSON</span></code> takes precedence.<br />
+ takes precedence.（术语）</p></li>
+</ul>
+</section>
+<section id="important-notes">
+<h3>Important Notes<br />
+重要说明<a class="headerlink" href="#important-notes" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Device Setup Required<br />
+设备 Setup 必需的</strong>: Before calling <br />
+: 在……之前 calling<code class="docutils literal notranslate"><span class="pre">TransferEngine.initialize()</span></code>, you must set the device (e.g., <br />
+, you 必须 set 该 设备 (例如,<code class="docutils literal notranslate"><span class="pre">torch.npu.set_device(0)</span></code>).</p></li>
+<li><p><strong>TCP Connection<br />
+TCP 连接</strong>: Transport internally establishes a host-side TCP connection and automatically searches for available ports. An error will be reported if no ports are available.<br />
+: 传输 内部 establishes 一个 host-side TCP 连接 和 自动 searches 用于 可用的 ports. 一个 错误 将 为 reported 如果 no 端口 是 available.</p></li>
+<li><p><strong>Memory Alignment for HCCS<br />
+内存 Alignment 用于 HCCS</strong>: When using the <br />
+: 当 使用 该<code class="docutils literal notranslate"><span class="pre">HCCS</span></code> communication protocol, registered memory addresses must be aligned with page tables (device memory: 2MB alignment). Registering a remote-accessible device buffer whose base address is not 2MB-aligned (for example, a sub-block from the torch_npu caching allocator) fails immediately with <br />
+ 通信 协议, 已注册 内存 地址 必须 为 aligned 与 页面 tables (设备 memory: 2MB alignment). Registering 一个 remote-accessible 设备 缓冲区 whose base 地址 是 不 2MB-aligned (用于 示例, 一个 sub-block 从 该 torch_npu caching allocator) fails immediately 与<code class="docutils literal notranslate"><span class="pre">ERR_INVALID_ARGUMENT</span></code> instead of failing later at connection time.<br />
+ instead 的 failing later at 连接 time.</p></li>
+<li><p><strong>Configuration File<br />
+配置 文件</strong>: Ensure <br />
+: Ensure（术语）<code class="docutils literal notranslate"><span class="pre">/etc/hccn.conf</span></code> exists, especially in containers. Mount <br />
+ exists, 尤其 在 containers. Mount<code class="docutils literal notranslate"><span class="pre">/etc/hccn.conf</span></code> or copy the host file to the container’s <br />
+ 或 copy 该 主机 文件 到 该 container’s<code class="docutils literal notranslate"><span class="pre">/etc</span></code> path.<br />
+ path.（术语）</p></li>
+<li><p><strong>Timeout Configuration<br />
+Timeout 配置</strong>:</p>
+<ul class="simple">
+<li><p>Use the <br />
+使用 该<code class="docutils literal notranslate"><span class="pre">ASCEND_CONNECT_TIMEOUT</span></code> environment variable to control link establishment timeout (default: 10 seconds)<br />
+ 环境 变量 到 控制 链接 establishment timeout (默认值: 10 seconds)</p></li>
+<li><p>Use the <br />
+使用 该<code class="docutils literal notranslate"><span class="pre">ASCEND_TRANSFER_TIMEOUT</span></code> environment variable to control data transfer timeout (default: 10 seconds)<br />
+ 环境 变量 到 控制 数据传输 timeout (默认值: 10 seconds)</p></li>
+<li><p>When the caller drives transfers through the Python API, keep the outer <br />
+当 该 caller drives transfers 通过 该 Python API, 保持 该 outer<code class="docutils literal notranslate"><span class="pre">MC_TRANSFER_TIMEOUT</span></code> (seconds, default 30) <br />
+ (seconds, 默认值 30)<strong>strictly greater than twice<br />
+strictly greater 比 twice</strong> <code class="docutils literal notranslate"><span class="pre">ASCEND_TRANSFER_TIMEOUT</span></code> (milliseconds, default 10000). A transfer that hits the inner timeout is retried, so the inner budget can be spent twice; the outer deadline has to cover both attempts. If the outer timeout fires first, the transfer can still be in flight inside the Ascend transport, and the caller cannot tell whether it has quiesced — so do not reuse or unregister the target buffer until the transfer is known to have drained. Ascend Direct checks this when it initializes a transfer executor and logs a warning naming both values if the outer deadline is too small.<br />
+ (milliseconds, 默认值 10000). 一个 传输 该 hits 该 inner timeout 是 retried, so 该 inner budget 可以 为 spent twice; 该 outer deadline has 到 cover 两者 attempts. 如果 该 outer timeout fires 首先, 该 传输 可以 still 为 在 flight inside 该 Ascend 传输, 和 该 caller cannot tell whether it has quiesced — so 执行 不 reuse 或 unregister 该 目标端 缓冲区 until 该 传输 是 称为 到 have drained. Ascend 直接 checks 此 当 it initializes 一个 传输 executor 和 logs 一个 warning naming 两者 值 如果 该 outer deadline 是 too small.</p></li>
+</ul>
+</li>
+<li><p><strong>RDMA Timeout and Retry Configuration<br />
+RDMA Timeout 和 Retry 配置</strong>:</p>
+<ul class="simple">
+<li><p>Use <br />
+使用<code class="docutils literal notranslate"><span class="pre">HCCL_RDMA_TIMEOUT</span></code> to configure the RDMA NIC packet retransmission timeout coefficient. The actual packet retransmission timeout is <br />
+ 到 配置 该 RDMA NIC packet retransmission timeout coefficient. 该 实际的 packet retransmission timeout 是<code class="docutils literal notranslate"><span class="pre">4.096us</span> <span class="pre">*</span> <span class="pre">2</span> <span class="pre">^</span> <span class="pre">$HCCL_RDMA_TIMEOUT</span></code></p></li>
+<li><p>Use <br />
+使用<code class="docutils literal notranslate"><span class="pre">HCCL_RDMA_RETRY_CNT</span></code> to configure the RDMA NIC retransmission count<br />
+ 到 配置 该 RDMA NIC retransmission count</p></li>
+<li><p>It is recommended to configure <br />
+It 是 recommended 到 配置<code class="docutils literal notranslate"><span class="pre">ASCEND_TRANSFER_TIMEOUT</span></code> to be slightly larger than <br />
+ 到 为 slightly larger 比<code class="docutils literal notranslate"><span class="pre">retransmission_timeout</span> <span class="pre">*</span> <span class="pre">HCCL_RDMA_RETRY_CNT</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Communication Protocol Selection<br />
+通信 协议 选择</strong>: Within A2 servers/A3 supernodes, the default communication protocol is HCCS. You can specify RDMA by setting <br />
+: 在……内 A2 servers/A3 supernodes, 该 默认值 通信 协议 是 HCCS. You 可以 specify RDMA 由 setting<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">HCCL_INTRA_ROCE_ENABLE=1</span></code>.</p></li>
+<li><p><strong>RDMA Configuration<br />
+RDMA 配置</strong>: When using the <br />
+: 当 使用 该<code class="docutils literal notranslate"><span class="pre">RDMA</span></code> communication protocol, in scenarios where switch and NIC default configurations are inconsistent or traffic planning is required, you may need to modify the RDMA NIC’s Traffic Class and Service Level configuration:<br />
+ 通信 协议, 在 scenarios 其中 switch 和 NIC 默认值 配置 是 inconsistent 或 traffic planning 是 必需的, you 可能 需要 到 modify 该 RDMA NIC’s Traffic 类 和 服务 级别 配置:</p>
+<ul class="simple">
+<li><p>Set Traffic Class using the <br />
+Set Traffic 类 使用 该<code class="docutils literal notranslate"><span class="pre">ASCEND_RDMA_TC</span></code> environment variable<br />
+ 环境 变量</p></li>
+<li><p>Set Service Level using the <br />
+Set 服务 级别 使用 该<code class="docutils literal notranslate"><span class="pre">ASCEND_RDMA_SL</span></code> environment variable<br />
+ 环境 变量</p></li>
+</ul>
+</li>
+<li><p><strong>Buffer Pool Configuration<br />
+缓冲区 Pool 配置</strong>: Under constrained scenarios, transmission can be achieved by using intermediate buffers. The specific way to enable this is by configuring the ASCEND_BUFFER_POOL environment variable in the format BUFFER_NUM:BUFFER_SIZE (in MB). The recommended size is 4:8, which can be adjusted to the most suitable configuration based on actual scenarios.<br />
+: 在……下 constrained scenarios, transmission 可以 为 achieved 由 使用 intermediate buffers. 该 特定的 way 到 启用 此 是 由 configuring 该 ASCEND_BUFFER_POOL 环境 变量 在 该 格式 BUFFER_NUM:BUFFER_大小 (在 MB). 该 recommended 大小 是 4:8, 其 可以 为 adjusted 到 该 most suitable 配置 based 在 实际的 scenarios.</p></li>
+<li><p><strong>Async transfer<br />
+Async 传输</strong>: The asynchronous transfer mode can be enabled by configuring the ASCEND_USE_ASYNC_TRANSFER environment variable.<br />
+: 该 asynchronous 传输 模式 可以 为 已启用 由 configuring 该 ASCEND_USE_ASYNC_TRANSFER 环境 变量.</p></li>
+<li><p><strong>Fabric Memory mode<br />
+Fabric 内存 模式</strong>: On the A3, with the latest drivers and CANN installed, when using Mooncake store, the ASCEND_ENABLE_USE_FABRIC_MEM environment variable can be set to enable fabric memory transfer mode (which allows direct access remote HOST memory).<br />
+: 在 该 A3, 与 该 latest drivers 和 CANN installed, 当 使用 Mooncake Store, 该 ASCEND_ENABLE_USE_FABRIC_MEM 环境 变量 可以 为 set 到 启用 fabric 内存 传输 模式 (其 允许 直接 访问 远程 主机 内存).</p></li>
+<li><p><strong>Auto Connect<br />
+Auto Connect（术语）</strong>: The auto connect feature is enabled by default (<br />
+: 该 auto connect feature 是 已启用 由 默认值 (<code class="docutils literal notranslate"><span class="pre">ASCEND_AUTO_CONNECT=1</span></code>). Set <br />
+). Set（术语）<code class="docutils literal notranslate"><span class="pre">ASCEND_AUTO_CONNECT=0</span></code> to disable.<br />
+ 到 disable.</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="efa_transport.html"
+       title="previous page｜上一页 页面">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+上一页</p>
+        <p class="prev-next-title">AWS EFA Transport for Mooncake<br />
+Mooncake 的 AWS EFA 传输</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ascend_transport.html"
+       title="next page｜下一页 页面">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+下一页</p>
+        <p class="prev-next-title">Ascend Transport<br />
+Ascend 传输</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  <br />
+ 目录</div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-dependencies">Additional Dependencies<br />
+额外依赖</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-cases">Test Cases<br />
+测试用例</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables-configuration">Environment Variables Configuration<br />
+环境变量配置</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-notes">Important Notes<br />
+重要说明</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+<br />
+
+由 该 Mooncake Team</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br />
+
+
+      © Copyright 2026, Mooncake Team.（术语）<br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

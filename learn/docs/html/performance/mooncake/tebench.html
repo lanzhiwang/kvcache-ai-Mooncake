@@ -1,0 +1,1543 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake Transfer Engine Benchmark Tool (tebench) Guide &#8212; Mooncake
+Mooncake 传输 Engine 基准测试 Tool (tebench) 指南 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'performance/mooncake/tebench';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="SGLang Integration Performance｜SGLang 集成性能" href="../sglang/index.html" />
+    <link rel="prev" title="Store-RS Cold-Tier Performance Design｜Store-RS 冷层性能设计" href="store-rs-cold-tier-performance.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span>
+入门指南</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span>
+部署</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span>
+性能</p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Mooncake Performance
+Mooncake 性能</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="storage-benchmark.html">Mooncake KVCache Storage Benchmark
+Mooncake KVCache 存储基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="allocator-benchmark-result.html">Allocator Performance
+分配器性能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="allocation-strategy-benchmark-result.html">AllocationStrategy Performance
+AllocationStrategy 性能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd-offload-benchmark-results.html">Mooncake SSD Offload Benchmark
+Mooncake SSD 卸载基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="store-rs-benchmark.html">mooncake-store-rs-bench
+mooncake-store-rs-bench</a></li>
+<li class="toctree-l2"><a class="reference internal" href="store-rs-cold-tier-performance.html">Store-RS Cold-Tier Performance Design
+Store-RS 冷层性能设计</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Mooncake Transfer Engine Benchmark Tool (<code class="docutils literal notranslate"><span class="pre">tebench</span></code>) Guide
+Mooncake 传输 Engine 基准测试 Tool ( tebench ) 指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang/index.html">SGLang Integration Performance
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vllm/index.html">vLLM Integration Performance
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span>
+设计文档</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine
+Transfer Engine
+传输 Engine 传输 Engine</a>
+传输 Engine 传输 Engine</li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT
+TENT：Transfer Engine NEXT
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</a>
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span>
+API 参考</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python
+Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP
+HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust
+Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span>
+故障排除</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation
+错误代码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting
+故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排除</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span>
+社区</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态系统 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+
+代码仓库</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/performance/mooncake/tebench.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+
+建议编辑</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/performance/mooncake/tebench.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+
+.md</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+
+.pdf</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake Transfer Engine Benchmark Tool (tebench) Guide
+Mooncake 传输 Engine 基准测试 Tool (tebench) 指南</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-deployment">1. Build and Deployment
+1. Build 和 部署</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">1.1 Prerequisites</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-with-tent-enabled">1.2 Build with TENT Enabled
+1.2 Build 使用 TENT 已启用</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-model">2. Execution Model
+2. 执行 Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#role-selection">Role Selection
+角色选择</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-selection">Backend Selection
+后端选择</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">3. Quick Start</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-target-first">3.1 Start Target (First)
+3.1 Start 目标端 (第一)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-initiator">3.2 Start Initiator
+3.2 Start 发起端</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-pacing">3.3 Request Pacing
+3.3 请求 Pacing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mlu-device-memory">3.4 MLU Device Memory
+3.4 MLU 设备 内存</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intel-xpu-device-memory-and-file-targets">3.5 Intel XPU Device Memory and File Targets
+3.5 Intel XPU 设备 内存 和 File Targets</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-metrics">4. Output Metrics</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-metrics-baseline">4.1 QoS Metrics Baseline</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-foreground-background-traffic">4.2 Mixed Foreground/Background Traffic</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#per-target-metrics">4.3 Per-Target Metrics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#submit-wait-split-log">4.4 Submit/Wait Split Log</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-configuration">5. Runtime Configuration
+5. 运行时 配置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#workload-mode-op-type">5.1 Workload Mode (<code class="docutils literal notranslate"><span class="pre">--op_type</span></code>)
+5.1 工作负载 Mode ( --op_type )</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-consistency-check-check-consistency">5.2 Data Consistency Check (<code class="docutils literal notranslate"><span class="pre">--check_consistency</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notification-feature-notifi">5.3 Notification Feature (<code class="docutils literal notranslate"><span class="pre">--notifi</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-concurrency-and-memory-layout">5.4 Segment, Concurrency, and Memory Layout
+5.4 段, Concurrency, 和 内存 Layout</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-node-orchestration">Multi-node orchestration
+多节点编排</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpu-affinity">5.5 GPU Affinity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-transport-and-metadata">5.6 Backend, Transport, and Metadata
+5.6 后端, 传输, 和 Metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-reporting">5.7 QoS Reporting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-dram-vram-and-multi-transport">5.8 Mixed DRAM+VRAM and Multi-Transport
+5.8 Mixed DRAM+VRAM 和 Multi-Transport</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-transfer-engine-benchmark-tool-tebench-guide">
+<h1>Mooncake Transfer Engine Benchmark Tool (<code class="docutils literal notranslate"><span class="pre">tebench</span></code>) Guide<a class="headerlink" href="#mooncake-transfer-engine-benchmark-tool-tebench-guide" title="Link to this heading｜链接到此标题">#</a></h1>
+Mooncake 传输 Engine 基准测试 Tool ( tebench ) 指南
+<p><code class="docutils literal notranslate"><span class="pre">tebench</span></code> is an end-to-end benchmarking tool for the Mooncake Transfer Engine.
+It evaluates <strong>bandwidth and latency</strong> across different <code class="docutils literal notranslate"><span class="pre">(block_size,</span> <span class="pre">batch_size,</span> <span class="pre">concurrency)</span></code> combinations, and supports both the <strong>classic TE</strong> backend and the <strong>new TENT</strong> backend.
+tebench is an end-to-end benchmarking tool 用于 the Mooncake 传输 Engine. It evaluates bandwidth 和 延迟 跨不同 (block_size, batch_size, concurrency) combinations, 和 支持 两者 the classic TE 后端 和 the new TENT backend.</p>
+<section id="build-and-deployment">
+<h2>1. Build and Deployment<a class="headerlink" href="#build-and-deployment" title="Link to this heading｜链接到此标题">#</a>
+1. Build 和 部署 #</h2>
+<section id="prerequisites">
+<h3>1.1 Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>A C++ toolchain capable of building the project
+A C++ toolchain capable 的 building the project</p></li>
+<li><p>Optional: GPU(s) and corresponding transport stacks (RDMA, shared memory, io_uring, etc.)
+Optional: GPU(s) 和 corresponding 传输 stacks (RDMA, shared 内存, io_uring, etc.)</p></li>
+</ul>
+<blockquote>
+<div><p>Exact dependencies (CUDA / OFED / io_uring / etc.) depend on the transport backend being used.
+Exact dependencies (CUDA / OFED / io_uring / etc.) depend 在 the 传输 后端 being used.</p>
+</div></blockquote>
+</section>
+<section id="build-with-tent-enabled">
+<h3>1.2 Build with TENT Enabled<a class="headerlink" href="#build-with-tent-enabled" title="Link to this heading｜链接到此标题">#</a>
+1.2 Build 使用 TENT 已启用 #</h3>
+<p>Typical out-of-tree build:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>build
+<span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>..<span class="w"> </span>-DUSE_TENT<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>.<span class="w"> </span>-j
+</pre></div>
+</div>
+</section>
+</section>
+<section id="execution-model">
+<h2>2. Execution Model<a class="headerlink" href="#execution-model" title="Link to this heading｜链接到此标题">#</a>
+2. 执行 Model #</h2>
+<p><code class="docutils literal notranslate"><span class="pre">tebench</span></code> runs in <strong>two roles</strong>:
+tebench runs 在 two roles :</p>
+<ul class="simple">
+<li><p><strong>Target (receiver)</strong>: creates a memory segment and waits for connections
+目标端 (receiver) : creates a 内存 段 和 waits 用于 connections</p></li>
+<li><p><strong>Initiator (sender)</strong>: connects to a target and executes benchmark cases
+发起端 (sender) : connects 到 a 目标端 和 executes 基准测试 cases</p></li>
+</ul>
+<section id="role-selection">
+<h3>Role Selection<a class="headerlink" href="#role-selection" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">--target_seg_name</span></code> is <strong>empty</strong> → Target mode
+If --target_seg_name is empty → 目标端 mode</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">--target_seg_name</span></code> is <strong>set</strong> → Initiator mode
+If --target_seg_name is set → 发起端 mode</p></li>
+</ul>
+</section>
+<section id="backend-selection">
+<h3>Backend Selection<a class="headerlink" href="#backend-selection" title="Link to this heading｜链接到此标题">#</a>
+后端 Selection #</h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--backend=classic</span></code> → classic TE implementation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--backend=tent</span></code> → TENT implementation</p></li>
+</ul>
+</section>
+</section>
+<section id="quick-start">
+<h2>3. Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="start-target-first">
+<h3>3.1 Start Target (First)<a class="headerlink" href="#start-target-first" title="Link to this heading｜链接到此标题">#</a>
+3.1 Start 目标端 (第一) #</h3>
+<p>On the target machine:
+在 the 目标端 machine:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seg_type<span class="o">=</span>DRAM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend<span class="o">=</span>tent
+</pre></div>
+</div>
+<p>The program will print a command containing a generated segment name:
+该 program 将 print a command containing a generated 段 name:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>To start initiators, run
+  ./tebench --target_seg_name=&lt;SEG_NAME&gt; --seg_type=DRAM --backend=tent
+Press Ctrl-C to terminate
+</pre></div>
+</div>
+<p>Copy the printed <code class="docutils literal notranslate"><span class="pre">--target_seg_name</span></code> to the initiator side.
+Copy the printed --target_seg_name 到 the 发起端 side.</p>
+</section>
+<section id="start-initiator">
+<h3>3.2 Start Initiator<a class="headerlink" href="#start-initiator" title="Link to this heading｜链接到此标题">#</a>
+3.2 Start 发起端 #</h3>
+<p>On the initiator machine:
+在 the 发起端 machine:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target_seg_name<span class="o">=</span>&lt;SEG_NAME_FROM_TARGET&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seg_type<span class="o">=</span>DRAM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend<span class="o">=</span>tent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--op_type<span class="o">=</span><span class="nb">read</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--duration<span class="o">=</span><span class="m">5</span>
+</pre></div>
+</div>
+</section>
+<section id="request-pacing">
+<h3>3.3 Request Pacing<br />
+请求节奏控制<a class="headerlink" href="#request-pacing" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--request_interval_us=&lt;N&gt;</span></code> to add a per-thread delay before each
+transfer batch. The value is in microseconds; <code class="docutils literal notranslate"><span class="pre">0</span></code> disables pacing.
+使用 --request_interval_us=&lt;N&gt; 到 add a per-thread delay 之前 每个 传输 batch. 该 值 is 在 microseconds; 0 disables pacing.</p>
+<p>When pacing is enabled, <code class="docutils literal notranslate"><span class="pre">Avg</span> <span class="pre">Lat</span> <span class="pre">(us)</span></code> includes the pacing gap because it is
+computed from wall-clock runtime, while <code class="docutils literal notranslate"><span class="pre">Avg</span> <span class="pre">Tx</span> <span class="pre">(us)</span></code> and Tx percentiles only
+measure transfer execution time.
+当 pacing is 已启用, Avg Lat (us) 包括 the pacing gap because it is computed 从 wall-clock 运行时, while Avg Tx (us) 和 Tx percentiles 仅 measure 传输 执行 time.</p>
+</section>
+<section id="mlu-device-memory">
+<h3>3.4 MLU Device Memory<a class="headerlink" href="#mlu-device-memory" title="Link to this heading｜链接到此标题">#</a>
+3.4 MLU 设备 内存 #</h3>
+<p>Build with <code class="docutils literal notranslate"><span class="pre">USE_TENT=ON</span></code>, <code class="docutils literal notranslate"><span class="pre">USE_MLU=ON</span></code>, <code class="docutils literal notranslate"><span class="pre">USE_CUDA=OFF</span></code> and
+<code class="docutils literal notranslate"><span class="pre">BUILD_BENCHMARK=ON</span></code>. Set <code class="docutils literal notranslate"><span class="pre">NEUWARE_ROOT</span></code> to the installed Neuware SDK.
+In this build, <code class="docutils literal notranslate"><span class="pre">--backend=tent</span> <span class="pre">--seg_type=VRAM</span></code> allocates MLU memory.
+<code class="docutils literal notranslate"><span class="pre">--local_gpu_id=N</span></code> selects a visible MLU ordinal; <code class="docutils literal notranslate"><span class="pre">-1</span></code> allocates a buffer on
+each visible MLU. <code class="docutils literal notranslate"><span class="pre">--seg_type_mix=dram,vram</span></code> includes both host and MLU buffers.
+Build 使用 USE_TENT=ON , USE_MLU=ON , USE_CUDA=OFF 和 BUILD_BENCHMARK=ON . Set NEUWARE_ROOT 到 the installed Neuware SDK. 在 this build, --backend=tent --seg_type=VRAM allocates MLU memory. --local_gpu_id=N selects a visible MLU ordinal; -1 allocates a buffer 在 每个 visible MLU. --seg_type_mix=dram,vram 包括 两者 主机 和 MLU buffers.</p>
+<p>Start the target:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span>--backend<span class="o">=</span>tent<span class="w"> </span>--metadata_type<span class="o">=</span>p2p<span class="w"> </span>--seg_type<span class="o">=</span>VRAM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local_gpu_id<span class="o">=</span><span class="m">0</span><span class="w"> </span>--xport_type<span class="o">=</span>tcp<span class="w"> </span>--total_buffer_size<span class="o">=</span><span class="m">33554432</span>
+</pre></div>
+</div>
+<p>Use the printed segment name on the initiator:
+使用 the printed 段 name 在 the initiator:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span>--backend<span class="o">=</span>tent<span class="w"> </span>--metadata_type<span class="o">=</span>p2p<span class="w"> </span>--seg_type<span class="o">=</span>VRAM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local_gpu_id<span class="o">=</span><span class="m">0</span><span class="w"> </span>--xport_type<span class="o">=</span>tcp<span class="w"> </span>--total_buffer_size<span class="o">=</span><span class="m">33554432</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target_seg_name<span class="o">=</span>&lt;SEG_NAME_FROM_TARGET&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_block_size<span class="o">=</span><span class="m">65536</span><span class="w"> </span>--max_block_size<span class="o">=</span><span class="m">65536</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_batch_size<span class="o">=</span><span class="m">1</span><span class="w"> </span>--max_batch_size<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_num_threads<span class="o">=</span><span class="m">1</span><span class="w"> </span>--max_num_threads<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--check_consistency<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--duration<span class="o">=</span><span class="m">5</span>
+</pre></div>
+</div>
+<p>For separate hosts, configure <code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code> in <code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> with an
+address reachable from the peer. MLU transfers over TCP or HP TCP use host
+staging, which requires both the network transport and the MLU local-copy
+transport. For VRAM or mixed DRAM/VRAM runs, an explicit <code class="docutils literal notranslate"><span class="pre">--xport_type</span></code>
+also enables the MLU local-copy transport in the benchmark configuration.
+<code class="docutils literal notranslate"><span class="pre">--check_consistency</span></code> performs WRITE/READ round trips and copies the
+result back to host memory for comparison. For throughput measurements without
+payload checks, use <code class="docutils literal notranslate"><span class="pre">--check_consistency=false</span> <span class="pre">--op_type=read</span></code> or <code class="docutils literal notranslate"><span class="pre">write</span></code>.
+对于 separate hosts, configure rpc_server_hostname 在 MC_TENT_CONF 使用 an address reachable 从 the peer. MLU 传输操作 跨 TCP 或 HP TCP 使用 主机 staging, which requires 两者 the 网络 传输 和 the MLU local-copy transport. 对于 VRAM 或 mixed DRAM/VRAM runs, an explicit --xport_type 还 enables the MLU local-copy 传输 在 the 基准测试 configuration. --check_consistency performs WRITE/READ round trips 和 copies the result back 到 主机 内存 用于 comparison. 对于 吞吐量 measurements 不使用 payload checks, 使用 --check_consistency=false --op_type=read 或 写入 .</p>
+</section>
+<section id="intel-xpu-device-memory-and-file-targets">
+<h3>3.5 Intel XPU Device Memory and File Targets<a class="headerlink" href="#intel-xpu-device-memory-and-file-targets" title="Link to this heading｜链接到此标题">#</a>
+3.5 Intel XPU 设备 内存 和 File Targets #</h3>
+<p>Build with <code class="docutils literal notranslate"><span class="pre">USE_TENT=ON</span></code>, <code class="docutils literal notranslate"><span class="pre">USE_XPU=ON</span></code> and <code class="docutils literal notranslate"><span class="pre">BUILD_BENCHMARK=ON</span></code>, using the
+Intel DPC++ compiler (<code class="docutils literal notranslate"><span class="pre">CXX=icpx</span></code>). In this build,
+<code class="docutils literal notranslate"><span class="pre">--backend=tent</span> <span class="pre">--seg_type=VRAM</span></code> allocates XPU device memory. <code class="docutils literal notranslate"><span class="pre">--local_gpu_id</span></code>
+works as in Section 3.4.
+Build 使用 USE_TENT=ON , USE_XPU=ON 和 BUILD_BENCHMARK=ON , 使用 the Intel DPC++ compiler ( CXX=icpx ). 在 this build, --backend=tent --seg_type=VRAM allocates XPU 设备 memory. --local_gpu_id works 作为 在 Section 3.4.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">file://&lt;path&gt;</span></code> target segment name makes the initiator transfer to and from
+a local file, so no target process is needed. Create the file first; it must
+cover <code class="docutils literal notranslate"><span class="pre">--target_offset</span></code> plus <code class="docutils literal notranslate"><span class="pre">max_num_threads</span> <span class="pre">*</span> <span class="pre">max_block_size</span> <span class="pre">*</span> <span class="pre">max_batch_size</span></code> bytes. Select the file transport with <code class="docutils literal notranslate"><span class="pre">--xport_type</span></code>:
+A file://&lt;path&gt; 目标端 段 name makes the 发起端 传输 到 和 从 a 本地 file, so no 目标端 进程 is needed. Create the file 第一; it 必须 cover --target_offset plus max_num_threads * max_block_size * max_batch_size bytes. Select the file 传输 使用 --xport_type :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fallocate<span class="w"> </span>-l<span class="w"> </span>1G<span class="w"> </span>/mnt/nvme/tebench.dat
+./tebench<span class="w"> </span>--backend<span class="o">=</span>tent<span class="w"> </span>--metadata_type<span class="o">=</span>p2p<span class="w"> </span>--seg_type<span class="o">=</span>VRAM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local_gpu_id<span class="o">=</span><span class="m">0</span><span class="w"> </span>--xport_type<span class="o">=</span>iouring<span class="w"> </span>--total_buffer_size<span class="o">=</span><span class="m">268435456</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target_seg_name<span class="o">=</span>file:///mnt/nvme/tebench.dat<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_block_size<span class="o">=</span><span class="m">1048576</span><span class="w"> </span>--max_block_size<span class="o">=</span><span class="m">1048576</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_batch_size<span class="o">=</span><span class="m">1</span><span class="w"> </span>--max_batch_size<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_num_threads<span class="o">=</span><span class="m">1</span><span class="w"> </span>--max_num_threads<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--op_type<span class="o">=</span>write<span class="w"> </span>--duration<span class="o">=</span><span class="m">10</span>
+</pre></div>
+</div>
+<p>To check the data, run once with <code class="docutils literal notranslate"><span class="pre">--op_type=write_seed</span></code> and then with
+<code class="docutils literal notranslate"><span class="pre">--op_type=read_verify</span></code> (Section 5.4).
+到 check the data, run once 使用 --op_type=write_seed 和 然后 使用 --op_type=read_verify (Section 5.4).</p>
+</section>
+</section>
+<section id="output-metrics">
+<h2>4. Output Metrics<a class="headerlink" href="#output-metrics" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Each output row corresponds to one benchmark configuration.
+每一行输出对应一个基准测试配置。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column
+列</p></th>
+<th class="head"><p>Description
+描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BlkSize</span> <span class="pre">(B)</span></code></p></td>
+<td><p>Block size per request (bytes)
+Block 大小 每 请求 (bytes)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Batch</span></code></p></td>
+<td><p>Number of requests per submission
+数量 的 请求 每 submission</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BW</span> <span class="pre">(GB/S)</span></code></p></td>
+<td><p>Throughput (total bytes / total time)
+吞吐量 (总计 bytes / 总计 时间)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Avg</span> <span class="pre">Inst</span> <span class="pre">GB/s</span></code></p></td>
+<td><p>Average per-transfer instantaneous bandwidth
+平均 per-transfer instantaneous bandwidth</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Avg</span> <span class="pre">Lat</span> <span class="pre">(us)</span></code></p></td>
+<td><p>Average wall-clock per-operation latency, including pacing or scheduling gaps (scaled by thread count)
+平均 wall-clock per-operation 延迟, including pacing 或 scheduling gaps (scaled 通过 线程 数量)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Avg</span> <span class="pre">Tx</span> <span class="pre">(us)</span></code></p></td>
+<td><p>Average per-transfer execution time, excluding gaps
+平均 per-transfer 执行 时间, excluding gaps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">P99</span> <span class="pre">Tx</span> <span class="pre">(us)</span></code></p></td>
+<td><p>P99 transfer latency
+P99 传输 延迟</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">P999</span> <span class="pre">Tx</span> <span class="pre">(us)</span></code></p></td>
+<td><p>P999 transfer latency
+P999 传输 延迟</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A short (~1 second) warmup phase is executed before measurements begin.
+测量开始前会执行一段约 1 秒的预热阶段。</p>
+<section id="qos-metrics-baseline">
+<h3>4.1 QoS Metrics Baseline<a class="headerlink" href="#qos-metrics-baseline" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--qos_classes</span></code> to partition a fixed number of worker threads into QoS
+classes:
+使用 --qos_classes 到 partition a fixed 数量 的 工作线程 线程 到 QoS classes:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>name:threads:slo_us:weight[:isolated_gbps],...
+</pre></div>
+</div>
+<p>For readability, the same contract can be supplied as JSON with
+<code class="docutils literal notranslate"><span class="pre">--qos_classes_json</span></code>:
+对于 readability, the same contract 可以 be supplied 作为 JSON 使用 --qos_classes_json :</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foreground"</span><span class="p">,</span><span class="w"> </span><span class="nt">"threads"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"slo_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="nt">"weight"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"isolated_gbps"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.5</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkpoint"</span><span class="p">,</span><span class="w"> </span><span class="nt">"threads"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nt">"slo_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"weight"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"isolated_gbps"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Use only one of <code class="docutils literal notranslate"><span class="pre">--qos_classes</span></code> and <code class="docutils literal notranslate"><span class="pre">--qos_classes_json</span></code>.
+使用 仅 one 的 --qos_classes 和 --qos_classes_json .</p>
+<p>For example, the following closed-loop mixed workload assigns four workers to
+an SLO-constrained foreground class and twelve workers to a best-effort
+checkpoint class:
+对于 example, the following closed-loop mixed 工作负载 assigns four 工作线程 到 an SLO-constrained foreground class 和 twelve 工作线程 到 a best-effort checkpoint class:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target_seg_name<span class="o">=</span>&lt;SEG&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend<span class="o">=</span>tent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_num_threads<span class="o">=</span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max_num_threads<span class="o">=</span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--qos_classes<span class="o">=</span>foreground:4:1000:4:12.5,checkpoint:12:0:1:10.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--qos_link_capacity_gbps<span class="o">=</span><span class="m">25</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--qos_output_jsonl<span class="o">=</span>qos-results.jsonl
+</pre></div>
+</div>
+<p>The class thread counts must add up to the fixed <code class="docutils literal notranslate"><span class="pre">start_num_threads</span></code> value.
+An <code class="docutils literal notranslate"><span class="pre">slo_us</span></code> of zero marks a best-effort class. The SLO is a reporting threshold:
+QoS baseline mode measures whether each completed transfer meets it, without
+changing request scheduling policy on either backend.
+该 class 线程 counts 必须 add up 到 the fixed start_num_threads value. An slo_us 的 zero marks a best-effort class. 该 SLO is a reporting threshold: QoS baseline mode measures whether 每个 completed 传输 meets it, 不使用 changing 请求 scheduling policy 在 either backend.</p>
+<p>The human-readable summary and the optional versioned JSONL record report:
+该 human-readable summary 和 the 可选 versioned JSONL record report:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric
+指标</p></th>
+<th class="head"><p>Definition
+定义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slo_attainment</span></code></p></td>
+<td><p>Fraction of completed batches whose measured end-to-end transfer time is at most <code class="docutils literal notranslate"><span class="pre">slo_us</span></code>
+Fraction 的 completed batches whose measured end-to-end 传输 时间 is at most slo_us</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">p99_us</span></code></p></td>
+<td><p>P99 end-to-end batch transfer latency for the class
+P99 end-to-end batch 传输 延迟 用于 the class</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">goodput_gbps</span></code></p></td>
+<td><p>Class throughput multiplied by SLO attainment; best-effort classes use attainment 1
+Class 吞吐量 multiplied 通过 SLO attainment; best-effort classes 使用 attainment 1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weighted_goodput_gbps</span></code></p></td>
+<td><p>Sum of <code class="docutils literal notranslate"><span class="pre">weight</span> <span class="pre">×</span> <span class="pre">goodput_gbps</span></code>
+Sum 的 weight × goodput_gbps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jain_fairness</span></code></p></td>
+<td><p>Jain index over per-class <code class="docutils literal notranslate"><span class="pre">throughput_gbps</span> <span class="pre">/</span> <span class="pre">weight</span></code>
+Jain index 跨 per-class throughput_gbps / weight</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isolation_leakage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max(0,</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">mixed_throughput</span> <span class="pre">/</span> <span class="pre">isolated_throughput)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">total_utilization</span></code></p></td>
+<td><p>Aggregate measured throughput divided by <code class="docutils literal notranslate"><span class="pre">qos_link_capacity_gbps</span></code>
+Aggregate measured 吞吐量 divided 通过 qos_link_capacity_gbps</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Isolation leakage requires a matching class-only baseline, supplied as the
+optional fifth class field. Total utilization requires
+<code class="docutils literal notranslate"><span class="pre">--qos_link_capacity_gbps</span></code>. Missing baselines are emitted as <code class="docutils literal notranslate"><span class="pre">N/A</span></code> in text and
+<code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON rather than being inferred from the mixed run. Run isolated and
+mixed cases with the same block size, batch size, transport, memory type, and
+host pair. JSONL records retain <code class="docutils literal notranslate"><span class="pre">isolated_throughput_gbps</span></code> and
+<code class="docutils literal notranslate"><span class="pre">link_capacity_gbps</span></code> alongside the derived values so every metric can be
+recomputed from one record.
+Isolation leakage requires a matching class-only baseline, supplied 作为 the 可选 fifth class field. 总计 利用率 requires --qos_link_capacity_gbps . Missing baselines are emitted 作为 N/A 在 text 和 null 在 JSON rather than being inferred 从 the mixed run. Run isolated 和 mixed cases 使用 the same block 大小, batch 大小, 传输, 内存 type, 和 主机 pair. JSONL records retain isolated_throughput_gbps 和 link_capacity_gbps alongside the derived 值 so 每个 metric 可以 be recomputed 从 one record.</p>
+</section>
+<section id="mixed-foreground-background-traffic">
+<h3>4.2 Mixed Foreground/Background Traffic<a class="headerlink" href="#mixed-foreground-background-traffic" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The QoS class flags above use one block size, batch size, and request intent for
+all workers. Use <code class="docutils literal notranslate"><span class="pre">--workload_classes_json</span></code> when classes must generate different
+transfer shapes concurrently, for example latency-sensitive reads competing
+with a bulk KV migration:
+该 QoS class flags above 使用 one block 大小, batch 大小, 和 请求 intent 用于 all workers. 使用 --workload_classes_json 当 classes 必须 generate different 传输 shapes concurrently, 用于 example latency-sensitive 读取操作 competing 使用 a bulk KV migration:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target_seg_name<span class="o">=</span>&lt;SEG&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend<span class="o">=</span>tent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_num_threads<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max_num_threads<span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--workload_classes_json<span class="o">=</span><span class="s1">'[</span>
+<span class="s1">    {"name":"foreground","threads":2,"block_size":4096,"batch_size":1,</span>
+<span class="s1">     "intent_type":"foreground_get","deadline_us":250,"slo_us":300,"weight":4},</span>
+<span class="s1">    {"name":"migration","threads":6,"block_size":4194304,"batch_size":2,</span>
+<span class="s1">     "intent_type":"migration","slo_us":0,"weight":1}</span>
+<span class="s1">  ]'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--qos_link_capacity_gbps<span class="o">=</span><span class="m">25</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--qos_output_jsonl<span class="o">=</span>mixed-traffic.jsonl
+</pre></div>
+</div>
+<p>This mode runs one fixed workload instead of sweeping the global block and
+batch size flags. Class thread counts must add up to the fixed benchmark thread
+count. <code class="docutils literal notranslate"><span class="pre">deadline_us</span></code> is optional and controls TENT deadline tagging;
+<code class="docutils literal notranslate"><span class="pre">slo_us</span></code> remains the independent reporting threshold. Per-class
+<code class="docutils literal notranslate"><span class="pre">transferred_bytes</span></code> is included in text and JSONL output so throughput is
+computed from each class’s actual transfer size.
+此 mode runs one fixed 工作负载 instead 的 sweeping the 全局 block 和 batch 大小 flags. Class 线程 counts 必须 add up 到 the fixed 基准测试 线程 count. deadline_us is 可选 和 controls TENT deadline tagging; slo_us remains the independent reporting threshold. Per-class transferred_bytes is included 在 text 和 JSONL output so 吞吐量 is computed 从 每个 class’s actual 传输 size.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--workload_classes_json</span></code> is mutually exclusive with <code class="docutils literal notranslate"><span class="pre">--qos_classes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--qos_classes_json</span></code>, and the global <code class="docutils literal notranslate"><span class="pre">--tent_intent_type</span></code>. Non-default
+per-class intents and deadlines require the TENT backend.
+--workload_classes_json is mutually exclusive 使用 --qos_classes , --qos_classes_json , 和 the 全局 --tent_intent_type . Non-default per-class intents 和 deadlines require the TENT backend.</p>
+</section>
+<section id="per-target-metrics">
+<h3>4.3 Per-Target Metrics<a class="headerlink" href="#per-target-metrics" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Multi-target runs print one <code class="docutils literal notranslate"><span class="pre">[target-summary]</span></code> line per target. Use
+<code class="docutils literal notranslate"><span class="pre">--result_output_jsonl=&lt;path&gt;</span></code> to also append a schema-versioned JSON record for
+each benchmark configuration. The record keeps the aggregate operation, byte,
+and throughput totals plus each target’s segment name, assigned thread count,
+completed operations, transferred bytes, throughput, and latency distribution.
+The aggregate throughput uses the pooled average worker duration, matching the
+existing <code class="docutils literal notranslate"><span class="pre">BW</span> <span class="pre">(GB/s)</span></code> table calculation.
+Multi-target runs print one [target-summary] line 每 target. 使用 --result_output_jsonl=&lt;path&gt; 到 还 append a schema-versioned JSON record 用于 每个 基准测试 configuration. 该 record keeps the aggregate operation, byte, 和 吞吐量 totals plus 每个 目标端’s 段 name, assigned 线程 数量, completed operations, transferred bytes, 吞吐量, 和 延迟 distribution. 该 aggregate 吞吐量 使用 the pooled 平均 工作线程 时长, matching the existing BW (GB/s) table calculation.</p>
+<p>Targets with no assigned worker are retained with zero-valued metrics. This
+makes an under-provisioned run (<code class="docutils literal notranslate"><span class="pre">threads</span> <span class="pre">&lt;</span> <span class="pre">targets</span></code>) visible instead of silently
+dropping targets from the result.
+Targets 使用 no assigned 工作线程 are retained 使用 zero-valued metrics. 此 makes an under-provisioned run ( 线程 < targets ) visible instead 的 silently dropping targets 从 the result.</p>
+</section>
+<section id="submit-wait-split-log">
+<h3>4.4 Submit/Wait Split Log<a class="headerlink" href="#submit-wait-split-log" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Avg</span> <span class="pre">Tx</span></code> is submit plus completion wait in one timer. To separate those
+phases, pass <code class="docutils literal notranslate"><span class="pre">--split_output_jsonl=&lt;path&gt;</span></code> on the <strong>initiator</strong>. Default is
+empty: the transfer loop is unchanged, with no extra clocks or I/O.
+Avg Tx is submit plus completion wait 在 one timer. 到 separate those phases, pass --split_output_jsonl=&lt;path&gt; 在 the 发起端 . 默认 is empty: the 传输 loop is unchanged, 使用 no extra clocks 或 I/O.</p>
+<p>When set, each completed transfer appends one JSON line:
+当 set, 每个 completed 传输 appends one JSON line:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"batch_size"</span><span class="p">:</span><span class="mi">207360</span><span class="p">,</span><span class="nt">"submit_us"</span><span class="p">:</span><span class="mi">66874</span><span class="p">,</span><span class="nt">"wait_us"</span><span class="p">:</span><span class="mi">556363</span><span class="p">,</span><span class="nt">"polls"</span><span class="p">:</span><span class="mi">201</span><span class="p">}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Meaning
+含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">submit_us</span></code></p></td>
+<td><p>Time in <code class="docutils literal notranslate"><span class="pre">submitTransfer</span></code>
+时间 在 submitTransfer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wait_us</span></code></p></td>
+<td><p>Time from submit return until the batch reports COMPLETED
+时间 从 submit return until the batch reports COMPLETED</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">polls</span></code></p></td>
+<td><p>Number of status polls in that wait
+数量 的 status polls 在 that wait</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The file is opened once as <code class="docutils literal notranslate"><span class="pre">std::ofstream</span></code> and written with stream buffering. Skip the first
+couple of lines when summarizing; they include warmup. This log is for
+control-path analysis. Do not treat <code class="docutils literal notranslate"><span class="pre">wait_us</span></code> or table <code class="docutils literal notranslate"><span class="pre">BW</span></code> as a substitute
+for an application poll interval.
+该 file is opened once 作为 std::ofstream 和 written 使用 stream buffering. Skip the 第一 couple 的 lines 当 summarizing; they 包括 warmup. 此 log is 用于 control-path analysis. Do not treat wait_us 或 table BW 作为 a substitute 用于 an application poll interval.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target_seg_name<span class="o">=</span>&lt;SEG&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend<span class="o">=</span>classic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--op_type<span class="o">=</span><span class="nb">read</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--split_output_jsonl<span class="o">=</span>submit-wait.jsonl
+</pre></div>
+</div>
+</section>
+</section>
+<section id="runtime-configuration">
+<h2>5. Runtime Configuration<a class="headerlink" href="#runtime-configuration" title="Link to this heading｜链接到此标题">#</a>
+5. 运行时 配置 #</h2>
+<p>This section summarizes the key runtime options that control workload behavior,
+resource usage, and backend selection.
+本节总结控制工作负载行为、资源使用和后端选择的关键运行时选项。</p>
+<section id="workload-mode-op-type">
+<h3>5.1 Workload Mode (<code class="docutils literal notranslate"><span class="pre">--op_type</span></code>)<a class="headerlink" href="#workload-mode-op-type" title="Link to this heading｜链接到此标题">#</a>
+5.1 工作负载 Mode ( --op_type ) #</h3>
+<p>Controls the transfer pattern executed by the initiator:
+Controls the 传输 pattern executed 通过 the initiator:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">read</span></code>  — repeated READ transfers
+读取 — repeated READ transfers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">write</span></code> — repeated WRITE transfers
+写入 — repeated WRITE transfers</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mix</span></code>   — alternating WRITE followed by READ (both recorded)
+None — alternating WRITE followed by READ (both recorded)
+None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded)
+None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded)</p>
+None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded)
+None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded)
+None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded) None — alternating WRITE followed by READ (both recorded)</li>
+</ul>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>--op_type<span class="o">=</span>write
+</pre></div>
+</div>
+</section>
+<section id="data-consistency-check-check-consistency">
+<h3>5.2 Data Consistency Check (<code class="docutils literal notranslate"><span class="pre">--check_consistency</span></code>)<a class="headerlink" href="#data-consistency-check-check-consistency" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>When enabled, the benchmark runs and reports <code class="docutils literal notranslate"><span class="pre">mix</span></code> mode, including when
+<code class="docutils literal notranslate"><span class="pre">--op_type=read</span></code> or <code class="docutils literal notranslate"><span class="pre">--op_type=write</span></code> is requested. The <code class="docutils literal notranslate"><span class="pre">op_type</span></code> field in
+<code class="docutils literal notranslate"><span class="pre">--result_output_jsonl</span></code> records this effective mode. Both WRITE and READ
+batches contribute latency samples and transferred bytes:
+当 已启用, the 基准测试 runs 和 reports mix mode, including 当 --op_type=read 或 --op_type=write is requested. 该 op_type field 在 --result_output_jsonl records this effective mode. 两者 WRITE 和 READ batches contribute 延迟 samples 和 transferred bytes:</p>
+<ul class="simple">
+<li><p>Source buffers are filled with a known pattern before WRITE
+Source buffers are filled 使用 a known pattern 之前 WRITE</p></li>
+<li><p>Data is READ back and verified on the initiator
+Data is READ back 和 verified 在 the 发起端</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span>--target_seg_name<span class="o">=</span>&lt;SEG&gt;<span class="w"> </span>--op_type<span class="o">=</span>mix<span class="w"> </span>--check_consistency<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>Consistency checking introduces CPU-side overhead and should be disabled for pure performance measurements.
+Consistency checking introduces CPU-side 开销 和 应 be 已禁用 用于 pure 性能 measurements.</p>
+</div></blockquote>
+</section>
+<section id="notification-feature-notifi">
+<h3>5.3 Notification Feature (<code class="docutils literal notranslate"><span class="pre">--notifi</span></code>)<a class="headerlink" href="#notification-feature-notifi" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>When enabled, the benchmark sends a notification message along with each transfer batch:
+当 已启用, the 基准测试 sends a notification message along 使用 每个 传输 batch:</p>
+<ul class="simple">
+<li><p>The notification contains the <code class="docutils literal notranslate"><span class="pre">target_addr</span></code> as the message payload
+该 notification 包含 the target_addr 作为 the message payload</p></li>
+<li><p>The peer can verify the notification was received correctly by checking the message
+该 peer 可以 验证 the notification was received correctly 通过 checking the message</p></li>
+<li><p>Useful for testing notification delivery and end-to-end communication
+Useful 用于 testing notification delivery 和 end-to-end communication</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span>--target_seg_name<span class="o">=</span>&lt;SEG&gt;<span class="w"> </span>--notifi<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>This feature is primarily for testing notification mechanisms. The notification message contains the target address for verification purposes.
+此 feature is primarily 用于 testing notification mechanisms. 该 notification message 包含 the 目标端 address 用于 验证 purposes.</p>
+</div></blockquote>
+</section>
+<section id="segment-concurrency-and-memory-layout">
+<h3>5.4 Segment, Concurrency, and Memory Layout<a class="headerlink" href="#segment-concurrency-and-memory-layout" title="Link to this heading｜链接到此标题">#</a>
+5.4 段, Concurrency, 和 内存 Layout #</h3>
+<p><strong>Segment and role</strong>
+段 和 role</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--seg_name</span></code> : local segment name (typically left empty)
+--seg_name : 本地 段 name (typically left empty)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--seg_type</span></code> : <code class="docutils literal notranslate"><span class="pre">DRAM</span> <span class="pre">|</span> <span class="pre">VRAM</span></code> (default: <code class="docutils literal notranslate"><span class="pre">DRAM</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--seg_type_mix</span></code> : comma-separated segment types for mixed DRAM+VRAM runs,
+e.g. <code class="docutils literal notranslate"><span class="pre">dram,vram</span></code>. When set, the target registers buffers of each listed
+type in one segment, and initiator threads round-robin across them so a
+single tebench process drives traffic over multiple memory types
+concurrently. Empty falls back to <code class="docutils literal notranslate"><span class="pre">--seg_type</span></code>. See Section 5.8 for
+transport configuration examples.
+--seg_type_mix : comma-separated 段 types 用于 mixed DRAM+VRAM runs, e.g. dram,vram . 当 set, the 目标端 registers buffers 的 每个 listed type 在 one 段, 和 发起端 线程 round-robin across them so a 单个 tebench 进程 drives traffic 跨 多个 内存 types concurrently. Empty falls back 到 --seg_type . See Section 5.8 用于 传输 配置 examples.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--target_seg_name</span></code> : target segment name (empty → Target mode).
+A comma-separated list enables multi-target initiator mode, and worker
+threads are distributed across all listed target segments.
+--target_seg_name : 目标端 段 name (empty → 目标端 mode). A comma-separated list enables multi-target 发起端 mode, 和 工作线程 线程 are distributed across all listed 目标端 segments.</p></li>
+</ul>
+<p><strong>Scan ranges</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--total_buffer_size</span></code> : total buffer limit (bytes)
+--total_buffer_size : 总计 buffer limit (bytes)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--start_block_size</span></code>, <code class="docutils literal notranslate"><span class="pre">--max_block_size</span></code> : block size sweep (powers of two)
+--start_block_size , --max_block_size : block 大小 sweep (powers 的 two)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--start_batch_size</span></code>, <code class="docutils literal notranslate"><span class="pre">--max_batch_size</span></code> : batch size sweep (powers of two)
+--start_batch_size , --max_batch_size : batch 大小 sweep (powers 的 two)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--start_num_threads</span></code>, <code class="docutils literal notranslate"><span class="pre">--max_num_threads</span></code> : thread sweep (powers of two)
+--start_num_threads , --max_num_threads : 线程 sweep (powers 的 two)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--duration</span></code> : measurement time per case (seconds)
+--时长 : measurement 时间 每 case (seconds)</p></li>
+</ul>
+<p>A test case is skipped when:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>block_size × batch_size × num_threads &gt; total_buffer_size
+</pre></div>
+</div>
+<p><strong>Multi-target initiator</strong>
+Multi-target 发起端</p>
+<p>Use a comma-separated <code class="docutils literal notranslate"><span class="pre">--target_seg_name</span></code> value when one initiator process
+should send traffic to multiple target segments:
+使用 a comma-separated --target_seg_name 值 当 one 发起端 进程 应 send traffic 到 多个 目标端 segments:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend<span class="o">=</span>tent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_type<span class="o">=</span>p2p<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target_seg_name<span class="o">=</span>&lt;SEG_A&gt;,&lt;SEG_B&gt;,&lt;SEG_C&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--op_type<span class="o">=</span><span class="nb">read</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_num_threads<span class="o">=</span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max_num_threads<span class="o">=</span><span class="m">3</span>
+</pre></div>
+</div>
+<p>Thread <code class="docutils literal notranslate"><span class="pre">i</span></code> selects target <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">%</span> <span class="pre">target_count</span></code>. Within the selected target, the
+local target-thread index is <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">/</span> <span class="pre">target_count</span></code>, so increasing the thread count
+spreads traffic across targets before advancing to the next buffer slot inside
+each target. <code class="docutils literal notranslate"><span class="pre">--target_gpu_id</span></code> shifts the per-target buffer slot and does not
+change the target selection order.
+线程 i selects 目标端 i % target_count . Within the selected 目标端, the 本地 target-thread index is i / target_count , so increasing the 线程 数量 spreads traffic across targets 之前 advancing 到 the next buffer slot inside 每个 target. --target_gpu_id shifts the per-target buffer slot 和 does not change the 目标端 selection order.</p>
+<p>For multi-node benchmarks, tebench intentionally stays at the endpoint level:
+each process publishes its own segment, and an external launcher decides which
+target segment list each initiator receives. This keeps M-to-N, fan-out,
+incast, and all-to-all topologies as different launch configurations over the
+same comma-separated <code class="docutils literal notranslate"><span class="pre">--target_seg_name</span></code> primitive.
+对于 multi-node benchmarks, tebench intentionally stays at the endpoint level: 每个 进程 publishes its own 段, 和 an external launcher decides which 目标端 段 list 每个 发起端 receives. 此 keeps M-to-N, fan-out, incast, 和 all-to-all topologies 作为 different launch 配置 跨 the same comma-separated --target_seg_name primitive.</p>
+<p>For multiple initiator processes sharing the same target segment, use
+<code class="docutils literal notranslate"><span class="pre">--target_offset</span></code> and <code class="docutils literal notranslate"><span class="pre">--target_range_size</span></code> to partition the remote address
+space. The range size is relative to each initiator; tebench also validates that
+<code class="docutils literal notranslate"><span class="pre">target_offset</span> <span class="pre">+</span> <span class="pre">relative_offset</span> <span class="pre">+</span> <span class="pre">transfer_size</span></code> stays inside the actual target
+buffer.
+对于 多个 发起端 processes sharing the same 目标端 段, 使用 --target_offset 和 --target_range_size 到 partition the 远程 address space. 该 range 大小 is relative 到 每个 发起端; tebench 还 validates that target_offset + relative_offset + transfer_size stays inside the actual 目标端 buffer.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initiator 0 uses [0, 512MiB)</span>
+./tebench<span class="w"> </span>--target_seg_name<span class="o">=</span>&lt;SEG&gt;<span class="w"> </span>--target_offset<span class="o">=</span><span class="m">0</span><span class="w"> </span>--target_range_size<span class="o">=</span><span class="m">536870912</span>
+
+<span class="c1"># Initiator 1 uses [512MiB, 1GiB)</span>
+./tebench<span class="w"> </span>--target_seg_name<span class="o">=</span>&lt;SEG&gt;<span class="w"> </span>--target_offset<span class="o">=</span><span class="m">536870912</span><span class="w"> </span>--target_range_size<span class="o">=</span><span class="m">536870912</span>
+</pre></div>
+</div>
+<p>By default every operation of a thread uses the same target offset. That
+suits memory targets and isolating transport overhead, but on file targets
+the results depend heavily on the storage device: repeated writes to the
+same blocks can hit a device rewrite penalty, and repeated reads can be
+served from the device’s cache. Use <code class="docutils literal notranslate"><span class="pre">--target_access=random</span></code> for results
+comparable with storage benchmarks that use random offsets. It cannot be
+combined with <code class="docutils literal notranslate"><span class="pre">write_seed</span></code> / <code class="docutils literal notranslate"><span class="pre">read_verify</span></code>.
+通过 默认 每个 operation 的 a 线程 使用 the same 目标端 offset. That suits 内存 targets 和 isolating 传输 开销, but 在 file targets the 结果 depend heavily 在 the 存储 device: repeated 写入操作 到 the same blocks 可以 hit a 设备 rewrite penalty, 和 repeated 读取操作 可以 be served 从 the 设备’s cache. 使用 --target_access=random 用于 结果 comparable 使用 存储 benchmarks that 使用 随机 offsets. It cannot be combined 使用 write_seed / read_verify .</p>
+<p>Each thread owns its own region of the target, its window. Thread <code class="docutils literal notranslate"><span class="pre">i</span></code>’s
+window starts at <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">x</span> <span class="pre">window</span> <span class="pre">size</span></code>, so threads never touch each other’s
+blocks. With <code class="docutils literal notranslate"><span class="pre">random</span></code>, each operation (block size x batch size bytes) goes
+to a random operation-aligned offset in the window, never the same one twice
+in a row. Set the window with <code class="docutils literal notranslate"><span class="pre">--target_window_size</span></code>, normally the file size
+divided by the thread count; it must be a multiple of 4096 (file targets
+use <code class="docutils literal notranslate"><span class="pre">O_DIRECT</span></code>), at least <code class="docutils literal notranslate"><span class="pre">max_block_size</span> <span class="pre">x</span> <span class="pre">max_batch_size</span></code>, and is accepted
+only with <code class="docutils literal notranslate"><span class="pre">random</span></code>.
+Without it, the window is <code class="docutils literal notranslate"><span class="pre">max_block_size</span> <span class="pre">x</span> <span class="pre">max_batch_size</span></code> bytes, which at
+the largest block and batch size holds a single operation, so the offset
+stays fixed. <code class="docutils literal notranslate"><span class="pre">fixed</span></code> mode is unchanged: one offset per thread, spaced
+<code class="docutils literal notranslate"><span class="pre">max_block_size</span> <span class="pre">x</span> <span class="pre">max_batch_size</span></code> apart.
+每个 线程 owns its own region 的 the 目标端, its window. 线程 i ’s window starts at i x window 大小 , so 线程 never touch 每个 other’s blocks. 使用 随机 , 每个 operation (block 大小 x batch 大小 bytes) goes 到 a 随机 operation-aligned offset 在 the window, never the same one twice 在 a row. Set the window 使用 --target_window_size , normally the file 大小 divided 通过 the 线程 数量; it 必须 be a 多个 的 4096 (file targets 使用 O_DIRECT ), at least max_block_size x max_batch_size , 和 is accepted 仅 使用 随机 . 不使用 it, the window is max_block_size x max_batch_size bytes, which at the largest block 和 batch 大小 holds a 单个 operation, so the offset stays fixed. fixed mode is unchanged: one offset 每 线程, spaced max_block_size x max_batch_size apart.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 8 threads, random 4 KiB writes across a 1 GiB file:</span>
+<span class="c1"># window = 1 GiB / 8 = 128 MiB = 134217728 bytes, 32768 slots of 4 KiB</span>
+./tebench<span class="w"> </span>--target_seg_name<span class="o">=</span>file:///path/to/file<span class="w"> </span>--op_type<span class="o">=</span>write<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_num_threads<span class="o">=</span><span class="m">8</span><span class="w"> </span>--max_num_threads<span class="o">=</span><span class="m">8</span><span class="w"> </span>--start_block_size<span class="o">=</span><span class="m">4096</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max_block_size<span class="o">=</span><span class="m">4096</span><span class="w"> </span>--target_access<span class="o">=</span>random<span class="w"> </span>--target_window_size<span class="o">=</span><span class="m">134217728</span>
+</pre></div>
+</div>
+<p>For read-only verification with multiple readers, first write deterministic data
+using <code class="docutils literal notranslate"><span class="pre">--op_type=write_seed</span></code>, then run readers with <code class="docutils literal notranslate"><span class="pre">--op_type=read_verify</span></code>
+against the same target range. <code class="docutils literal notranslate"><span class="pre">read_verify</span></code> performs pure READs and validates
+the local buffer without modifying the remote data. Do not combine these modes
+with <code class="docutils literal notranslate"><span class="pre">--check_consistency</span></code>; <code class="docutils literal notranslate"><span class="pre">--check_consistency</span></code> remains the existing
+WRITE→READ self-check mode.
+对于 read-only 验证 使用 多个 readers, 第一 写入 deterministic data 使用 --op_type=write_seed , 然后 run readers 使用 --op_type=read_verify against the same 目标端 range. read_verify performs pure READs 和 validates the 本地 buffer 不使用 modifying the 远程 data. Do not combine these modes 使用 --check_consistency ; --check_consistency remains the existing WRITE→READ self-check mode.</p>
+<section id="multi-node-orchestration">
+<h4>Multi-node orchestration<a class="headerlink" href="#multi-node-orchestration" title="Link to this heading｜链接到此标题">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">benchmark/scripts/run_tebench_multinode.sh</span></code> launches targets and initiators
+over SSH, discovers the target segment names, releases all initiators from a
+start barrier, and collects each process’s log and result JSONL.
+benchmark/scripts/run_tebench_multinode.sh launches targets 和 initiators 跨 SSH, discovers the 目标端 段 names, releases all initiators 从 a start barrier, 和 collects 每个 进程’s log 和 result JSONL.</p>
+<p>The script is an orchestration layer over the existing endpoint-level
+multi-target interface. It does not add a new <code class="docutils literal notranslate"><span class="pre">peer</span></code> mode to <code class="docutils literal notranslate"><span class="pre">tebench</span></code>; an
+all-to-all node runs separate target and initiator processes. Weighted targets,
+hotspot routing, and arbitrary custom target plans remain outside this
+launcher’s scope.
+该 script is an orchestration layer 跨 the existing endpoint-level multi-target interface. It does not add a new peer mode 到 tebench ; an all-to-all node runs separate 目标端 和 发起端 processes. Weighted targets, hotspot 路由, 和 arbitrary custom 目标端 plans remain outside this launcher’s scope.</p>
+<p>Every host must provide Bash and <code class="docutils literal notranslate"><span class="pre">setsid</span></code>, and the same absolute <code class="docutils literal notranslate"><span class="pre">tebench</span></code> path
+must exist on each host. The launcher host also needs Python 3 to combine
+results. SSH public-key authentication and host-key verification
+must already be configured. Use the literal host name <code class="docutils literal notranslate"><span class="pre">local</span></code> for a role that
+should run without SSH.
+每个 主机 必须 提供 Bash 和 setsid , 和 the same absolute tebench path 必须 exist 在 每个 host. 该 launcher 主机 还 needs Python 3 到 combine results. SSH public-key authentication 和 host-key 验证 必须 already be configured. 使用 the literal 主机 name 本地 用于 a role that 应 run 不使用 SSH.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--env</span></code> entries are passed unchanged to every host. For per-host settings such
+as <code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code> or <code class="docutils literal notranslate"><span class="pre">topology/rdma_whitelist</span></code>, place a host-local TENT
+config file at the same path on each host and pass <code class="docutils literal notranslate"><span class="pre">--env=MC_TENT_CONF=&lt;path&gt;</span></code>.
+--env entries are passed unchanged 到 每个 host. 对于 per-host settings such 作为 rpc_server_hostname 或 topology/rdma_whitelist , place a host-local TENT config file at the same path 在 每个 主机 和 pass --env=MC_TENT_CONF=&lt;path&gt; .</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./mooncake-transfer-engine/benchmark/scripts/run_tebench_multinode.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--topology<span class="o">=</span>m2n<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--targets<span class="o">=</span>target-a,target-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--initiators<span class="o">=</span>initiator-a,initiator-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tebench<span class="o">=</span>/opt/mooncake/bin/tebench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backend<span class="o">=</span>tent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--xport-type<span class="o">=</span>rdma<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-threads<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--duration<span class="o">=</span><span class="m">30</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--range-policy<span class="o">=</span>per_initiator
+</pre></div>
+</div>
+<p>Supported topologies are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topology
+拓扑</p></th>
+<th class="head"><p>Target plan
+目标计划</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fanout</span></code></p></td>
+<td><p>One initiator accesses every target.
+一个发起端访问所有目标端。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">incast</span></code></p></td>
+<td><p>Every initiator accesses one target.
+每个发起端访问一个目标端。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m2n</span></code></p></td>
+<td><p>Every initiator accesses every target.
+每个发起端访问所有目标端。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">all_to_all</span></code></p></td>
+<td><p>Every node publishes a segment and accesses every other node.
+每个节点发布一个段并访问其他所有节点。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--range-policy=per_initiator</span></code> when multiple writers share a target. The
+script divides <code class="docutils literal notranslate"><span class="pre">--total-buffer-size</span></code> into non-overlapping ranges and passes the
+corresponding <code class="docutils literal notranslate"><span class="pre">--target_offset</span></code> and <code class="docutils literal notranslate"><span class="pre">--target_range_size</span></code> to each initiator.
+<code class="docutils literal notranslate"><span class="pre">--range-policy=shared</span></code> leaves every initiator on the same range and is useful
+for read-only fan-out or incast measurements.
+使用 --range-policy=per_initiator 当 多个 writers share a target. 该 script divides --total-buffer-size 到 non-overlapping ranges 和 passes the corresponding --target_offset 和 --target_range_size 到 每个 initiator. --range-policy=shared leaves 每个 发起端 在 the same range 和 is useful 用于 read-only fan-out 或 incast measurements.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--verify-data</span></code> runs two synchronized phases while the targets stay alive:
+<code class="docutils literal notranslate"><span class="pre">write_seed</span></code> followed by <code class="docutils literal notranslate"><span class="pre">read_verify</span></code>. This validates the same deterministic
+target ranges used by the performance run without relying on application data.
+--verify-data runs two synchronized phases while the targets stay alive: write_seed followed 通过 read_verify . 此 validates the same deterministic 目标端 ranges used 通过 the 性能 run 不使用 relying 在 application data.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> to validate topology expansion, target lists, thread counts,
+and range assignments without connecting to any host. Each run stores logs and
+per-target JSONL files under a new local <code class="docutils literal notranslate"><span class="pre">tebench-multinode-*</span></code> directory.
+The directory also contains <code class="docutils literal notranslate"><span class="pre">results.json</span></code>, a single JSON object with
+<code class="docutils literal notranslate"><span class="pre">schema_version</span></code>, <code class="docutils literal notranslate"><span class="pre">run_id</span></code>, <code class="docutils literal notranslate"><span class="pre">topology</span></code>, <code class="docutils literal notranslate"><span class="pre">backend</span></code>, and a <code class="docutils literal notranslate"><span class="pre">results</span></code> array.
+Each entry identifies the <code class="docutils literal notranslate"><span class="pre">host</span></code>, <code class="docutils literal notranslate"><span class="pre">phase</span></code>, <code class="docutils literal notranslate"><span class="pre">initiator_index</span></code>, and <code class="docutils literal notranslate"><span class="pre">exit_code</span></code>,
+and includes the original JSONL objects in <code class="docutils literal notranslate"><span class="pre">records</span></code>, preserving all per-target
+metrics. Failed runs include available records; an unavailable exit code is
+<code class="docutils literal notranslate"><span class="pre">null</span></code>. Invalid JSON causes collection to fail instead of publishing a partial
+summary. Original logs and JSONL files are retained.
+An existing run directory is rejected; use a new <code class="docutils literal notranslate"><span class="pre">--run-id</span></code> when rerunning with
+<code class="docutils literal notranslate"><span class="pre">--keep-remote</span></code>.
+使用 --dry-run 到 validate topology expansion, 目标端 lists, 线程 counts, 和 range assignments 不使用 connecting 到 any host. 每个 run stores logs 和 per-target JSONL files under a new 本地 tebench-multinode-* directory. 该 directory 还 包含 results.json , a 单个 JSON 对象 使用 schema_version , run_id , topology , 后端 , 和 a 结果 array. 每个 entry identifies the 主机 , phase , initiator_index , 和 exit_code , 和 包括 the original JSONL 对象 在 records , preserving all per-target metrics. Failed runs 包括 可用 records; an unavailable exit code is null . Invalid JSON causes collection 到 fail instead 的 publishing a partial summary. Original logs 和 JSONL files are retained. An existing run directory is rejected; 使用 a new --run-id 当 rerunning 使用 --keep-remote .</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="gpu-affinity">
+<h3>5.5 GPU Affinity<a class="headerlink" href="#gpu-affinity" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--local_gpu_id</span></code>  : initiator base GPU ID
+--local_gpu_id : 发起端 base GPU ID</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--target_gpu_id</span></code> : target base GPU ID
+--target_gpu_id : 目标端 base GPU ID</p></li>
+</ul>
+<p>Each worker thread uses:
+每个 工作线程 线程 uses:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gpu_id</span> <span class="o">+</span> <span class="n">thread_id</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="backend-transport-and-metadata">
+<h3>5.6 Backend, Transport, and Metadata<a class="headerlink" href="#backend-transport-and-metadata" title="Link to this heading｜链接到此标题">#</a>
+5.6 后端, 传输, 和 Metadata #</h3>
+<p><strong>Backend</strong>
+后端</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--backend</span></code> : <code class="docutils literal notranslate"><span class="pre">classic</span> <span class="pre">|</span> <span class="pre">tent</span></code> (default: <code class="docutils literal notranslate"><span class="pre">tent</span></code>)
+--后端 : classic | tent (default: tent )</p></li>
+</ul>
+<p><strong>Transport (TENT only)</strong>
+传输 (TENT 仅)</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--xport_type</span></code> : selects the benchmark transport, such as <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">hp_tcp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rdma</span></code>, <code class="docutils literal notranslate"><span class="pre">shm</span></code>, or <code class="docutils literal notranslate"><span class="pre">nvlink</span></code>, and disables the other selectable transports.
+MLU VRAM runs also enable the local-copy transport needed for host staging.
+Empty means no transport
+is explicitly enabled or disabled by tebench — the engine reads the
+transport enable list from the <code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> config file (see Section
+5.8 for multi-transport scenarios).
+Classic <code class="docutils literal notranslate"><span class="pre">--backend=classic</span> <span class="pre">--xport_type=shm</span></code> also uses this flag: DRAM
+buffers come from POSIX shm and are <code class="docutils literal notranslate"><span class="pre">mbind</span></code>’d onto the same NUMA node as
+<code class="docutils literal notranslate"><span class="pre">numa_alloc_onnode</span></code> before registering <code class="docutils literal notranslate"><span class="pre">cpu:&lt;node&gt;</span></code>.
+--xport_type : selects the 基准测试 传输, such 作为 tcp , hp_tcp , rdma , shm , 或 nvlink , 和 disables the other selectable transports. MLU VRAM runs 还 启用 the local-copy 传输 needed 用于 主机 staging. Empty means no 传输 is explicitly 已启用 或 已禁用 通过 tebench — the engine reads the transport enable list from the MC_TENT_CONF config file (see Section 5.8 for multi-transport scenarios). Classic --backend=classic --xport_type=shm also uses this flag: DRAM buffers come from POSIX shm and are mbind ’d onto the same NUMA node as numa_alloc_onnode before registering cpu:&lt;node&gt; .</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--tent_intent_type</span></code> : attach a standard transfer intent to every request,
+such as <code class="docutils literal notranslate"><span class="pre">foreground_get</span></code>, <code class="docutils literal notranslate"><span class="pre">background_prefetch</span></code>, or <code class="docutils literal notranslate"><span class="pre">checkpoint</span></code>. This is
+useful for validating intent-specific transport and QoS policy selection.
+--tent_intent_type : attach a standard 传输 intent 到 每个 请求, such 作为 foreground_get , background_prefetch , 或 checkpoint . 这是 useful 用于 validating intent-specific 传输 和 QoS policy selection.</p></li>
+</ul>
+<p><strong>Metadata service</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--metadata_type</span></code> : <code class="docutils literal notranslate"><span class="pre">p2p</span> <span class="pre">|</span> <span class="pre">etcd</span> <span class="pre">|</span> <span class="pre">redis</span> <span class="pre">|</span> <span class="pre">http</span></code> (default: <code class="docutils literal notranslate"><span class="pre">p2p</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--metadata_url_list</span></code> : comma-separated URLs (ignored in <code class="docutils literal notranslate"><span class="pre">p2p</span></code> mode)
+--metadata_url_list : comma-separated URLs (ignored 在 p2p mode)</p></li>
+</ul>
+</section>
+<section id="qos-reporting">
+<h3>5.7 QoS Reporting<a class="headerlink" href="#qos-reporting" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--qos_classes</span></code> : class/thread/SLO/weight contract described in Section 4.1
+--qos_classes : class/thread/SLO/weight contract described 在 Section 4.1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--workload_classes_json</span></code> : class-specific transfer shape, intent, deadline,
+and QoS contract described in Section 4.2
+--workload_classes_json : class-specific 传输 shape, intent, deadline, 和 QoS contract described 在 Section 4.2</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--qos_link_capacity_gbps</span></code> : measured usable link capacity in decimal GB/s
+--qos_link_capacity_gbps : measured usable link 容量 在 decimal GB/s</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--qos_output_jsonl</span></code> : append one schema-versioned JSON object per benchmark
+configuration
+--qos_output_jsonl : append one schema-versioned JSON 对象 每 基准测试 配置</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--result_output_jsonl</span></code> : append aggregate and per-target metrics for each
+benchmark configuration
+--result_output_jsonl : append aggregate 和 per-target metrics 用于 每个 基准测试 配置</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--split_output_jsonl</span></code> : initiator-only per-transfer submit/wait JSONL
+described in Section 4.4; empty disables it
+--split_output_jsonl : initiator-only per-transfer submit/wait JSONL described 在 Section 4.4; empty disables it</p></li>
+</ul>
+<p>QoS mode intentionally requires a fixed thread count. Sweep offered load by
+running explicit cases with different class thread allocations so every output
+record has an unambiguous workload contract.
+QoS mode intentionally requires a fixed 线程 count. Sweep offered load 通过 running explicit cases 使用 different class 线程 分配操作 so 每个 output record has an unambiguous 工作负载 contract.</p>
+</section>
+<section id="mixed-dram-vram-and-multi-transport">
+<h3>5.8 Mixed DRAM+VRAM and Multi-Transport<a class="headerlink" href="#mixed-dram-vram-and-multi-transport" title="Link to this heading｜链接到此标题">#</a>
+5.8 Mixed DRAM+VRAM 和 Multi-Transport #</h3>
+<p>By default, tebench allocates buffers of a single <code class="docutils literal notranslate"><span class="pre">--seg_type</span></code>.
+<code class="docutils literal notranslate"><span class="pre">--seg_type_mix=dram,vram</span></code> allocates both host and device buffers. In a
+<code class="docutils literal notranslate"><span class="pre">USE_MLU</span></code> build, combine it with <code class="docutils literal notranslate"><span class="pre">--xport_type=tcp</span></code> or <code class="docutils literal notranslate"><span class="pre">hp_tcp</span></code> to transfer
+both memory types using host staging for MLU buffers; see Section 3.4.
+通过 默认, tebench allocates buffers 的 a 单个 --seg_type . --seg_type_mix=dram,vram allocates 两者 主机 和 设备 buffers. 在 a USE_MLU build, combine it 使用 --xport_type=tcp 或 hp_tcp 到 传输 两者 内存 types 使用 主机 staging 用于 MLU buffers; see Section 3.4.</p>
+<p>The following CUDA example uses SHM for DRAM→DRAM and NVLink for VRAM→VRAM
+within one process. It requires <code class="docutils literal notranslate"><span class="pre">USE_CUDA=ON</span></code> and enables multiple transports
+through <code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code>:
+该 following CUDA example 使用 SHM 用于 DRAM→DRAM 和 NVLink 用于 VRAM→VRAM within one process. It requires USE_CUDA=ON 和 enables 多个 transports through MC_TENT_CONF :</p>
+<ol class="arabic">
+<li><p><strong>Enable multiple transports via <code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code></strong> — point it at a JSON
+config file (or inline JSON string) that enables the transports you want
+active:
+启用 多个 transports 通过 MC_TENT_CONF — point it at a JSON config file (or inline JSON string) that enables the transports you want active:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"shm"</span><span class="p">:</span><span class="w">    </span><span class="p">{</span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"nvlink"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Leave <code class="docutils literal notranslate"><span class="pre">--xport_type</span></code> empty so tebench does not override the config’s
+enable list. <code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> is read by the engine’s <code class="docutils literal notranslate"><span class="pre">ConfigHelper</span></code> and
+applies to both target and initiator.
+Leave --xport_type empty so tebench does not override the config’s 启用 list. MC_TENT_CONF is 读取 通过 the engine’s ConfigHelper 和 applies 到 两者 目标端 和 initiator.</p>
+</li>
+<li><p><strong>Register a mixed DRAM+VRAM segment via <code class="docutils literal notranslate"><span class="pre">--seg_type_mix</span></code></strong>:
+Register a mixed DRAM+VRAM 段 通过 --seg_type_mix :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Target: mixed DRAM+VRAM segment, all GPUs</span>
+<span class="nv">MC_TENT_CONF</span><span class="o">=</span>/path/to/config.json<span class="w"> </span>./tebench<span class="w"> </span>--backend<span class="o">=</span>tent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_type<span class="o">=</span>p2p<span class="w"> </span>--seg_name<span class="o">=</span>tgtmix<span class="w"> </span>--seg_type_mix<span class="o">=</span>dram,vram<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local_gpu_id<span class="o">=</span>-1<span class="w"> </span><span class="p">&amp;</span>
+
+<span class="c1"># Initiator: mixed DRAM+VRAM, 8 threads (4 DRAM→SHM, 4 VRAM→NVLink)</span>
+<span class="nv">MC_TENT_CONF</span><span class="o">=</span>/path/to/config.json<span class="w"> </span>./tebench<span class="w"> </span>--backend<span class="o">=</span>tent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_type<span class="o">=</span>p2p<span class="w"> </span>--target_seg_name<span class="o">=</span>&lt;SEG&gt;<span class="w"> </span>--seg_type_mix<span class="o">=</span>dram,vram<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local_gpu_id<span class="o">=</span>-1<span class="w"> </span>--op_type<span class="o">=</span>write<span class="w"> </span>--duration<span class="o">=</span><span class="m">30</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_num_threads<span class="o">=</span><span class="m">8</span><span class="w"> </span>--max_num_threads<span class="o">=</span><span class="m">8</span>
+</pre></div>
+</div>
+<p>Initiator threads round-robin across the listed seg_types by <code class="docutils literal notranslate"><span class="pre">thread_id</span></code>
+(even→DRAM, odd→VRAM). The engine selects transport based on the target
+buffer’s location — SHM for <code class="docutils literal notranslate"><span class="pre">cpu:N</span></code> buffers, NVLink for <code class="docutils literal notranslate"><span class="pre">cuda:N</span></code> buffers —
+so <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> will show both <code class="docutils literal notranslate"><span class="pre">transport=&quot;shm&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">transport=&quot;nvlink&quot;</span></code>
+labels with non-zero counts from a single metrics endpoint.
+发起端 线程 round-robin across the listed seg_types 通过 thread_id (even→DRAM, odd→VRAM). 该 engine selects 传输 based 在 the 目标端 buffer’s location — SHM for cpu:N buffers, NVLink for cuda:N buffers — so /metrics will show both transport="shm" and transport="nvlink" labels with non-zero counts from a single metrics endpoint.</p>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--local_gpu_id=-1</span></code></strong> is recommended for VRAM so each worker thread
+gets its own GPU buffer. With the default <code class="docutils literal notranslate"><span class="pre">--local_gpu_id=0</span></code>, all VRAM
+threads share one GPU buffer and contend, which underrepresents NVLink
+throughput.
+--local_gpu_id=-1 is recommended 用于 VRAM so 每个 工作线程 线程 gets its own GPU buffer. 使用 the 默认 --local_gpu_id=0 , all VRAM 线程 share one GPU buffer 和 contend, which underrepresents NVLink throughput.</p></li>
+</ol>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--start_num_threads</span></code> ≥ 2 to exercise both memory types. When
+<code class="docutils literal notranslate"><span class="pre">--seg_type_mix</span></code> is empty, tebench uses <code class="docutils literal notranslate"><span class="pre">--seg_type</span></code> for all buffers.
+使用 --start_num_threads ≥ 2 到 exercise 两者 内存 types. 当 --seg_type_mix is empty, tebench 使用 --seg_type 用于 all buffers.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="store-rs-cold-tier-performance.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">Store-RS Cold-Tier Performance Design
+Store-RS 冷层性能设计</p>
+      </div>
+
+previous Store-RS Cold-Tier 性能 Design</a>
+    <a class="right-next"
+       href="../sglang/index.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">SGLang Integration Performance
+SGLang 集成性能</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+
+next SGLang Integration 性能</a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-deployment">1. Build and Deployment
+1. Build 和 部署</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">1.1 Prerequisites</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-with-tent-enabled">1.2 Build with TENT Enabled
+1.2 Build 使用 TENT 已启用</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-model">2. Execution Model
+2. 执行 Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#role-selection">Role Selection
+角色选择</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-selection">Backend Selection
+后端选择</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">3. Quick Start</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-target-first">3.1 Start Target (First)
+3.1 Start 目标端 (第一)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-initiator">3.2 Start Initiator
+3.2 Start 发起端</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-pacing">3.3 Request Pacing
+3.3 请求 Pacing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mlu-device-memory">3.4 MLU Device Memory
+3.4 MLU 设备 内存</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intel-xpu-device-memory-and-file-targets">3.5 Intel XPU Device Memory and File Targets
+3.5 Intel XPU 设备 内存 和 File Targets</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-metrics">4. Output Metrics</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-metrics-baseline">4.1 QoS Metrics Baseline</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-foreground-background-traffic">4.2 Mixed Foreground/Background Traffic</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#per-target-metrics">4.3 Per-Target Metrics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#submit-wait-split-log">4.4 Submit/Wait Split Log</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-configuration">5. Runtime Configuration
+5. 运行时 配置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#workload-mode-op-type">5.1 Workload Mode (<code class="docutils literal notranslate"><span class="pre">--op_type</span></code>)
+5.1 工作负载 Mode ( --op_type )</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-consistency-check-check-consistency">5.2 Data Consistency Check (<code class="docutils literal notranslate"><span class="pre">--check_consistency</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notification-feature-notifi">5.3 Notification Feature (<code class="docutils literal notranslate"><span class="pre">--notifi</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-concurrency-and-memory-layout">5.4 Segment, Concurrency, and Memory Layout
+5.4 段, Concurrency, 和 内存 Layout</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-node-orchestration">Multi-node orchestration
+多节点编排</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpu-affinity">5.5 GPU Affinity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-transport-and-metadata">5.6 Backend, Transport, and Metadata
+5.6 后端, 传输, 和 Metadata</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-reporting">5.7 QoS Reporting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-dram-vram-and-multi-transport">5.8 Mixed DRAM+VRAM and Multi-Transport
+5.8 Mixed DRAM+VRAM 和 Multi-Transport</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+
+Mooncake 团队</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+
+© 版权所有 2026，Mooncake 团队。</p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

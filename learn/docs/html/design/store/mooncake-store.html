@@ -1,0 +1,1433 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>相关内容</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/mooncake-store';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Metadata Management｜元数据管理" href="metadata-management.html" />
+    <link rel="prev" title="TENT Testing｜TENT 测试" href="../tent/testing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Mooncake Store</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="metadata-management.html">元数据管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd-offload.html">SSD 卸载设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="immutable-dfs-bucket-allocator.html">不可变 DFS 桶分配器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd-free-ratio-first-allocation.html">SSD 空闲率优先分配设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nvme-kv-backend.html">NVMe KV 后端设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="oss-backend.html">OSS 后端设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="engram.html">EngramStore 后端</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/mooncake-store.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/store/mooncake-store.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake Store</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">简介</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-service">主节点 服务</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#snapshot-restore">快照 & 恢复</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-quota">租户 配额</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#object-information-maintenance">对象 信息 Maintenance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-object-groups">可选 对象 Groups</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buffer-allocator">Buffer 分配器</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#client-local-buffer-and-python-bufferpool">客户端 本地 Buffer 和 Python BufferPool</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#allocationstrategy">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apis">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#allocation-strategies">分配 Strategies</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-choose">相关内容</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#strategy-details">相关内容</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eviction-policy">驱逐 Policy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lease">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soft-pin">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hard-pin">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zombie-object-cleanup">Zombie 对象 Cleanup</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#putstart-preemption"><code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#space-reclaim">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preferred-segment-allocation">Preferred Segment 分配</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-layer-storage-support">Multi-layer 存储 Support</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-shared-filesystem-disk-replicas">Legacy 共享-filesystem <code class="docutils literal notranslate"><span class="pre">DISK</span></code> 副本</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descriptor-based-dfs-replicas">描述符-based DFS 副本</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hf3fs-usrbio-adapter-experimental">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#builtin-metadata-server">Builtin 元数据 服务器</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-parameters">配置 Parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">环境变量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-example">用法示例</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-management-policy">版本 Management Policy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mooncake-store-api">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#master-service-apis">主节点 服务 APIs</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-store">
+<h1>Mooncake Store<a class="headerlink" href="#mooncake-store" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="introduction">
+<h2>简介<a class="headerlink" href="#introduction" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake Store is a 高-性能 <strong>distributed key-值 (KV) cache 存储 引擎</strong> 相关内容</p>
+<p>相关内容 <strong>a distributed KV cache rather than a generic caching 系统</strong>. The key difference is 该 in the latter, the key is derived 从 该 值 通过 hashing, so 值 is 不可变 在……之后 inserting (although the key/值 pair may be evicted).</p>
+<p>Mooncake Store 提供 低-级别 对象 存储 和 management capabilities, including configurable caching 和 驱逐 strategies 该 offer 高 内存 efficiency 和 is specifically designed to accelerate LLM inference 性能.</p>
+<p>Key 功能 of Mooncake Store include:</p>
+<ul class="simple">
+<li><p><strong>对象-级别 存储 操作</strong>: Mooncake Store 提供 简单 和 easy-to-use 对象-级别 APIs, including <code class="docutils literal notranslate"><span class="pre">Put</span></code>, <code class="docutils literal notranslate"><span class="pre">Get</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">Remove</span></code> 操作.</p></li>
+<li><p><strong>可选 对象 grouping</strong>: Related 对象 can carry 一个 可选 group ID so 该 该 主节点 applies best-effort 共享 生命周期 behavior. 对象 routing stays decoupled 从 groups (always <code class="docutils literal notranslate"><span class="pre">hash(tenant,</span> <span class="pre">key)</span></code>); grouping 仅 carries a 共享 group TTL.</p></li>
+<li><p><strong>Multi-副本 support</strong>: Mooncake Store 支持 storing 多个 data 副本 for the 相同 对象, effectively alleviating hotspots in access pressure. 每个 slice 在……内 一个 对象 is guaranteed to be placed in 不同 segments, while 不同 对象’ slices may share segments. Replication operates on a best-effort basis.</p></li>
+<li><p><strong>Strong 一致性</strong>: Mooncake Store guarantees 该 <code class="docutils literal notranslate"><span class="pre">Get</span></code> 操作 always 返回 correct 和 complete data. Once 一个 对象 has been 成功地 <code class="docutils literal notranslate"><span class="pre">Put</span></code>, it remains 不可变 until removal, ensuring 该 所有 subsequent <code class="docutils literal notranslate"><span class="pre">Get</span></code> 请求 retrieve the 大多数 recent 值.</p></li>
+<li><p><strong>Zero-copy, 带宽-saturating transfers</strong>: Powered by the Transfer 引擎, Mooncake Store eliminates redundant 内存 copies 和 exploits multi-NIC GPUDirect RDMA pooling to drive data across 该 网络 at full line rate while keeping CPU overhead negligible.</p></li>
+<li><p><strong>高 带宽 utilization</strong>: Mooncake Store 支持 striping 和 并行 I/O transfer of 大型 对象, fully utilizing multi-NIC aggregated 带宽 for 高-speed data 读取 和 写入.</p></li>
+<li><p><strong>动态 resource scaling</strong>: Mooncake Store 支持 dynamically adding 和 removing 节点 to flexibly handle changes in 系统 load, achieving elastic resource management.</p></li>
+<li><p><strong>容错</strong>: Mooncake Store is designed 使用 robust fault tolerance. 故障 of any 数量 of 主节点 和 客户端 节点 will 不 结果 in incorrect data being 读取. As long as at least one 主节点 和 one 客户端 remain operational, Mooncake Store continues to 函数 correctly 和 serve 请求.</p></li>
+<li><p><strong>Multi-layer 存储 support</strong>​​: Mooncake Store 支持 offloading cached data 从 RAM to SSD, further balancing cost 和 性能 to improve 存储 系统 efficiency.</p></li>
+</ul>
+</section>
+<section id="architecture">
+<h2>架构<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><img alt="architecture｜架构" src="../../_images/mooncake-store-preview.png" /></p>
+<p>As shown in the figure above, there are two key 组件 in Mooncake Store: <strong>主节点 服务</strong> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <strong>客户端</strong>.</p>
+<p><strong>主节点 服务</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">Master</span> <span class="pre">Service</span></code> orchestrates the logical 存储 space pool across the entire 集群, managing 节点 join 和 leave events. It 负责 对象 space 分配 和 元数据 maintenance. Its 内存 分配 和 驱逐 strategies are specifically designed 和 optimized to meet the demands of LLM inference workloads.</p>
+<p>该 Master Service <code class="docutils literal notranslate"><span class="pre">Master</span> <span class="pre">Service</span></code> runs as an independent 进程 和 exposes RPC 服务 to external 组件. Note 该 the <code class="docutils literal notranslate"><span class="pre">metadata</span> <span class="pre">service</span></code> 所需 by the <code class="docutils literal notranslate"><span class="pre">Transfer</span> <span class="pre">Engine</span></code> (via etcd, Redis, or HTTP, etc.) is 不 included in the <code class="docutils literal notranslate"><span class="pre">Master</span> <span class="pre">Service</span></code> 和 needs to be deployed 分别.</p>
+<p><strong>客户端</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">Client</span></code> class is the 仅 class defined to represent 该 客户端-side logic, 但 it serves <strong>相关内容</strong>:</p>
+<ol class="arabic simple">
+<li><p>相关内容 <strong>客户端</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">Put</span></code>, <code class="docutils literal notranslate"><span class="pre">Get</span></code> 和 other 请求.</p></li>
+<li><p>相关内容 <strong>store 服务器</strong>, it hosts a segment of contiguous 内存 该 contributes to the distributed KV cache, making its 内存 可用 to other <code class="docutils literal notranslate"><span class="pre">Clients</span></code>. 数据传输 is actually 从 one <code class="docutils literal notranslate"><span class="pre">Client</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">Master</span> <span class="pre">Service</span></code>.</p></li>
+</ol>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">Client</span></code> instance to act in 仅 one of its two roles:</p>
+<ul class="simple">
+<li><p>如果transfer_engine_bench hangs with some workers never completing: <code class="docutils literal notranslate"><span class="pre">global_segment_size</span></code> is set to zero, the instance 函数 as a <strong>pure 客户端</strong>, issuing 请求 但 不 contributing 内存 to 该 系统.</p></li>
+<li><p>如果transfer_engine_bench hangs with some workers never completing: <code class="docutils literal notranslate"><span class="pre">local_buffer_size</span></code> 相关内容 <strong>pure 服务器</strong>, providing 内存 for 存储. In 此 case, 请求 操作 such as <code class="docutils literal notranslate"><span class="pre">Get</span></code> 或 <code class="docutils literal notranslate"><span class="pre">Put</span></code> are 不 permitted 从 此 instance.</p></li>
+</ul>
+<p>该 Master Service <code class="docutils literal notranslate"><span class="pre">Client</span></code> 相关内容</p>
+<ol class="arabic simple">
+<li><p><strong>Embedded 模式</strong>: Runs in the 相同 进程 as the LLM inference program (e.g., a vLLM instance), by being imported as a 共享 library. Embedded 客户端 issue 请求 直接, 和 当 configured 使用 <code class="docutils literal notranslate"><span class="pre">global_segment_size</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> they 还 contribute 内存 resources to 该 集群.</p></li>
+<li><p><strong>Embedded 模式 使用 dummy-real 客户端</strong>: 每个 LLM inference <strong>相关内容</strong> 相关内容 <strong>相关内容</strong> 客户端 (这 holds no resources). 每个 LLM inference <strong>相关内容</strong> 相关内容 <strong>相关内容</strong> 客户端 (例如, 使用 TP=8 there can be 8 dummy 客户端 和 1 real 客户端). 所有 dummy 客户端 of the 相同 inference instance forward 请求 to 该 one real 客户端. The real 客户端 owns 该 全局 segment (optionally) 和 负责 RPC handling, 内存 management, 和 数据传输. Dummy 和 real 客户端 communicate via RPC, 和 use 共享 内存/zero-copy mechanisms for 数据传输, so 该 the data 路径 remains 高效.</p></li>
+<li><p><strong>Standalone store 服务</strong>: A standalone store 服务 (e.g., <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mooncake.mooncake_store_service</span></code>) wraps a 客户端 和 提供 该 全局 内存/SSD resource pool. 使用 此 服务, embedded 客户端 can be configured 使用 <code class="docutils literal notranslate"><span class="pre">global_segment_size</span> <span class="pre">=</span> <span class="pre">0</span></code> so they contribute 网络/NIC resources 仅, while the standalone store 服务 owns 内存 和 存储 management. 此 服务 can be deployed on the 相同 服务器 as the inference 引擎 or on separate 服务器.</p></li>
+</ol>
+<p>Mooncake Store 支持 two 部署 方法 to accommodate 不同 availability requirements:</p>
+<ol class="arabic simple">
+<li><p><strong>默认 模式</strong>: In 此 模式, 该 主节点 服务 由……组成 a 单个 主节点 节点, 这 simplifies 部署 但 introduces a 单个 point of 故障. If 该 主节点 crashes or becomes unreachable, 该 系统 cannot continue to serve 请求 until it is restored.</p></li>
+<li><p><strong>高 availability 模式</strong>: 此 模式 enhances fault tolerance by running 该 主节点 服务 as a 集群 of 多个 主节点 节点 coordinated 通过 an etcd 集群. 该 主节点 节点 use etcd to elect a leader, 这 负责 handling 客户端 请求. If the current leader fails or becomes partitioned 从 该 网络, the remaining 主节点 节点 自动 perform a 新 leader election. Election alone does 不 make a 节点 ready to serve: the elected 节点 must complete standby catch-up, export 和 validate the complete promotion context, 恢复 该 context (including a valid empty context), 和 revalidate leadership. If any step fails, the 节点 remains unavailable rather than serving 从 unverified or partial 元数据.</p></li>
+</ol>
+<p>In both modes, the leader monitors the health of 所有 客户端 节点 通过 periodic heartbeats. If a 客户端 crashes or becomes unreachable, the leader quickly detects 该 故障 和 takes appropriate action. 当 a 客户端 节点 recovers or reconnects, it can 自动 rejoin 该 集群 无需 manual intervention.</p>
+</section>
+<section id="master-service">
+<h2>主节点 服务<a class="headerlink" href="#master-service" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 集群’s 可用 resources are viewed as a 大型 resource pool, managed centrally by a 主节点 进程 for space 分配 和 guiding data replication</p>
+<p><strong>Note: 该 主节点 服务 does 不 take over any data flow, 仅 providing corresponding 元数据 信息.</strong></p>
+<section id="snapshot-restore">
+<h3>快照 & 恢复<a class="headerlink" href="#snapshot-restore" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>HA 恢复 uses standby-generated batch OpLog snapshots. The standby captures 对象 元数据, segment state, 和 weight 元数据 at a durable OpLog cursor, 写入 不可变 chunk 和 manifest artifacts to the configured 对象 store, 和 publishes <code class="docutils literal notranslate"><span class="pre">latest</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">fallback</span></code> control pointers. A standby or a newly elected 主节点 restores the newest valid baseline 和 replays the remaining batch OpLog suffix 在……之前 serving.</p>
+</section>
+<section id="tenant-quota">
+<h3>租户 配额<a class="headerlink" href="#tenant-quota" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 主节点 服务 can optionally enforce strict multi-租户 内存 配额 admission. 此 功能 is disabled by 默认. 当 <code class="docutils literal notranslate"><span class="pre">enable_multi_tenants=false</span></code>, 请求 租户 IDs are ignored for 对象 placement, 所有 对象 use the <code class="docutils literal notranslate"><span class="pre">default</span></code> namespace, 和 租户 配额 management 请求 返回 <code class="docutils literal notranslate"><span class="pre">UNAVAILABLE_IN_CURRENT_MODE</span></code>.</p>
+<p>参见 Indexer API <a class="reference internal" href="../../deployment/multi-tenancy.html"><span class="std std-doc">Multi-租户 部署</span></a> for 配置 details.</p>
+<p>Effective 配额 is recomputed 从 the current registered 内存 容量:</p>
+<ul class="simple">
+<li><p>If explicit 租户 请求 fit 在……内 the registered 内存 容量, 租户 receive their requested 配额 和 remaining 容量 stays unallocated.</p></li>
+<li><p>If explicit 租户 请求 exceed registered 内存 容量, explicit 租户 receive 配额 scaled proportionally by 请求 大小.</p></li>
+<li><p>Remainders are assigned deterministically by 租户 ID, so repeated recomputes produce stable 结果.</p></li>
+<li><p>租户 present in restored 元数据 但 missing 从 the connector policy become in-内存 orphans 使用 requested 配额 <code class="docutils literal notranslate"><span class="pre">0</span></code>, effective 配额 <code class="docutils literal notranslate"><span class="pre">0</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">over_quota=true</span></code> while they still own 元数据. 读取 和 removals are allowed so operators can clean them up; 写入 remain blocked until 该 租户 is re-registered or emptied.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 和 大小-changing <code class="docutils literal notranslate"><span class="pre">UpsertStart</span></code> charge 配额 在……之前 内存 is allocated. If 该 首先 reservation fails, 该 主节点 performs 租户-scoped 内存 驱逐 for the target 租户 和 重试 the reservation. 该 重试 is bounded to two 驱逐 attempts. 租户 配额 驱逐 scans 仅 the target 租户, skips hard-pinned 对象, honors soft-pin 驱逐 配置, 和 preserves grouped-对象 lease safety checks.</p>
+<p>Admin policy changes are persisted 在……之前 the final in-内存 policy is applied. <code class="docutils literal notranslate"><span class="pre">PUT</span></code> 写入 the connector 首先 和 然后 applies the policy in 内存. <code class="docutils literal notranslate"><span class="pre">DELETE</span></code> 首先 marks 该 租户 unregistered in 内存 to block concurrent 写入, verifies 该 租户 is empty, 写入 the connector, 和 rolls back the in-内存 mark if the connector 写入 fails.</p>
+<p>Snapshots 恢复 对象 运行时 state 仅. 租户 配额 policy is always loaded 从 the connector 在……之后 元数据 恢复, 然后 usage 和 effective 配额 are rebuilt 从 restored 元数据 和 current registered 容量. If the connector cannot be loaded in strict multi-租户 模式, startup fails.</p>
+</section>
+<section id="object-information-maintenance">
+<h3>对象 信息 Maintenance<a class="headerlink" href="#object-information-maintenance" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 主节点 服务 needs to maintain mappings related to buffer allocators 和 对象 元数据 to efficiently manage 内存 resources 和 precisely control 副本 states in multi-副本 scenarios. Additionally, 该 主节点 服务 uses 读取-写入 锁 to protect critical data structures, ensuring data 一致性 和 安全性 in multi-threaded environments. 以下 are 该 接口 maintained by 该 主节点 服务 for 存储 space 信息:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+</ul>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">MountSegment</span><span class="p">(</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span>
+<span class="w">                                          </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<span class="w">                                          </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">segment_name</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>该 存储 节点 (客户端) registers 该 存储 segment space 使用 该 主节点 服务.</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+</ul>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">UnmountSegment</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">segment_name</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>该 存储 节点 (客户端) unregisters 该 存储 segment space 使用 该 主节点 服务.</p>
+<p>该 主节点 服务 handles 对象-related 接口 as follows:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+</ul>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="n">ErrorCode</span><span class="w"> </span><span class="nf">PutStart</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span>
+<span class="w">                       </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">value_length</span><span class="p">,</span>
+<span class="w">                       </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">uint64_t</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">slice_lengths</span><span class="p">,</span>
+<span class="w">                       </span><span class="k">const</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ReplicaInfo</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">replica_list</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">ErrorCode</span><span class="w"> </span><span class="nf">PutEnd</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>在……之前 writing 一个 对象, 该 客户端 calls PutStart to 请求 存储 space 分配 从 该 主节点 服务. 在……之后 completing data writing, 该 客户端 calls PutEnd to notify 该 主节点 服务 to mark 该 对象 写入 as completed.</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+</ul>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Replica</span><span class="o">::</span><span class="n">Descriptor</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">UpsertStart</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">slice_lengths</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Replica</span><span class="o">::</span><span class="n">Descriptor</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;&gt;</span>
+<span class="n">BatchUpsertStart</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">keys</span><span class="p">,</span>
+<span class="w">                 </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">uint64_t</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">slice_lengths</span><span class="p">,</span>
+<span class="w">                 </span><span class="k">const</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
+
+<span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">UpsertEnd</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">ReplicaType</span><span class="w"> </span><span class="n">replica_type</span><span class="p">);</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">BatchUpsertEnd</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">keys</span><span class="p">);</span>
+
+<span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">UpsertRevoke</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">ReplicaType</span><span class="w"> </span><span class="n">replica_type</span><span class="p">);</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">BatchUpsertRevoke</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">keys</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">UpsertStart</span></code> / <code class="docutils literal notranslate"><span class="pre">UpsertEnd</span></code> / <code class="docutils literal notranslate"><span class="pre">UpsertRevoke</span></code> mirror 该 现有 put 生命周期 但 operate on insert-or-更新 semantics. If the key does 不 exist, the flow behaves like <code class="docutils literal notranslate"><span class="pre">PutStart</span></code>. If the key already exists, 该 主节点 may reuse the current 分配 for an in-place 更新 or allocate 新 space 当 该 对象 布局 changes. The batch variants provide the 相同 control flow for 多个 keys 和 are the lower-级别 primitives used by the 高-级别 <code class="docutils literal notranslate"><span class="pre">BatchUpsert</span></code>
+路径.</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+</ul>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">ErrorCode</span><span class="w"> </span><span class="nf">GetReplicaList</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ReplicaInfo</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">replica_list</span><span class="p">);</span>
+<span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Replica</span><span class="o">::</span><span class="n">Descriptor</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span>
+<span class="n">GetReplicaListByRegex</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">str</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>该 客户端 请求 该 主节点 服务 to retrieve 该 副本 list for a specified key or for 所有 对象 keys matching a specified regular expression, allowing 该 客户端 to 选择 an appropriate 副本 for reading 基于 此 信息.</p>
+<ul class="simple">
+<li><p>Remove（术语）--check_consistency=true; it writes and reads every block back.</p></li>
+</ul>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Remove</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+<span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">RemoveByRegex</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">str</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>该 客户端 请求 该 主节点 服务 to 删除 所有 副本 corresponding to the specified key or for 所有 对象 keys 该 match the specified regular expression.</p>
+</section>
+<section id="optional-object-groups">
+<h3>可选 对象 Groups<a class="headerlink" href="#optional-object-groups" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>对象 groups are intended for workloads 其中 one logical cache 条目 is split 到 多个 Mooncake Store 对象, such as separate K/V tensors, 并行 shards, or auxiliary 索引 对象. 无需 grouping, 这些 对象 are managed independently, so lease refresh 和 内存 驱逐 may affect 不同 parts of the 相同 logical 条目 at 不同 时间.</p>
+<p>Mooncake Store remains 一个 对象-oriented KV cache: 对象 are still put, queried, 和 removed by key. For workloads 其中 one logical cache unit is represented by 多个 physical 对象, callers may attach 可选 group 元数据 通过 <code class="docutils literal notranslate"><span class="pre">ReplicateConfig::group_ids</span></code> 在……期间 <code class="docutils literal notranslate"><span class="pre">Put</span></code>, <code class="docutils literal notranslate"><span class="pre">BatchPut</span></code>, <code class="docutils literal notranslate"><span class="pre">Upsert</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">BatchUpsert</span></code>.</p>
+<p>For 单个-对象 写入, <code class="docutils literal notranslate"><span class="pre">group_ids</span></code> 包含 one 条目. For batch 写入, it must have the 相同 长度 as the key list, 和 条目 <code class="docutils literal notranslate"><span class="pre">i</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">i</span></code>. An empty string stores 该 key as ungrouped, 和 leaving the field unset preserves the legacy ungrouped behavior. For 一个 现有 对象, group membership is 不可变: <code class="docutils literal notranslate"><span class="pre">Upsert</span></code> may preserve 该 现有 group, 但 it cannot move 该 对象 to another group or clear its group while 该 对象 exists.</p>
+<p>On 该 主节点 side, 对象 are always routed by <code class="docutils literal notranslate"><span class="pre">hash(tenant,</span> <span class="pre">key)</span></code> — group membership is an annotation, 不 a routing key. Group state is 租户-scoped 和 kept in a separate, 单个 group domain (<code class="docutils literal notranslate"><span class="pre">group_domain_</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">scoped(tenant,</span> <span class="pre">group_id)</span></code>; it holds 仅 the current member key list plus one 共享 group TTL. 现有 key-based APIs locate grouped 对象 via <code class="docutils literal notranslate"><span class="pre">hash(tenant,</span> <span class="pre">key)</span></code> as usual; there is no 对象-to-group routing 索引. 该 主节点 tracks 仅 the current member set of 每个 group; it does 不 require an expected member count, a member 索引, or a commit protocol for group completeness.</p>
+<p>Group 元数据 affects 生命周期 behavior on a best-effort basis:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ExistKey</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">GetReplicaList</span></code> refresh the group’s 共享 读取 TTL. A 读取 of any member extends the 相同 group TTL, so the whole group is protected together; a grouped 对象’s own per-member lease is 不 authoritative. 对象 soft-pin deadlines are independent 和 are 不 extended.</p></li>
+<li><p>内存 驱逐 首先 consults the group’s 单个 共享 TTL: if the group was 读取 recently it is skipped as a whole; otherwise the group’s current members are evicted 所有-or-none, applying 该 现有 per-对象 safety checks (hard pins, soft pins 当 soft-pin 驱逐 is disabled, incomplete 写入, busy 副本, unavailable 副本 states) on a best-effort basis. 该 数量 of evicted 对象 is bounded by the requested 驱逐 ratio.</p></li>
+<li><p>对象 removal APIs, copy/move tasks, 和 NoF 驱逐 keep their 现有 对象-级别 semantics. Group membership 元数据 is cleaned up 当 对象 are removed.</p></li>
+<li><p>On standby 恢复, 每个 grouped 对象 rejoins its group 从 the group id in its 元数据. The standby 快照 carries no leases, so, as for a newly created group, 该 共享 TTL is unset until a member is 读取.</p></li>
+</ul>
+<p>此 设计 is intentionally lightweight 和 backward compatible. Grouping should be treated as a 生命周期 hint for related 对象, 不 as a transactional guarantee 该 所有 members are created, made visible, or evicted atomically.</p>
+</section>
+</section>
+<section id="buffer-allocator">
+<h2>Buffer 分配器<a class="headerlink" href="#buffer-allocator" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The buffer 分配器 serves as a 低-级别 内存 management 组件 在……内 the Mooncake Store 系统, primarily responsible for 高效 内存 分配 和 deallocation. It builds upon underlying 内存 allocators to perform its 函数.</p>
+<p>Importantly, 该 内存 managed by the buffer 分配器 does 不 reside 在……内 the <code class="docutils literal notranslate"><span class="pre">Master</span> <span class="pre">Service</span></code> itself. Instead, it operates on 内存 segments registered by <code class="docutils literal notranslate"><span class="pre">Clients</span></code>. 当 the <code class="docutils literal notranslate"><span class="pre">Master</span> <span class="pre">Service</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">MountSegment</span></code> 请求 to register a contiguous 内存 region, it creates a corresponding buffer 分配器 via the <code class="docutils literal notranslate"><span class="pre">AddSegment</span></code> 接口.</p>
+<p>Mooncake Store 提供 two concrete 实现 of <code class="docutils literal notranslate"><span class="pre">BufferAllocatorBase</span></code>:</p>
+<p><strong>OffsetBufferAllocator (默认 和 recommended)</strong>: 此 分配器 is derived 从 <a class="reference external" href="https://github.com/sebbbi/OffsetAllocator">相关内容</a>, 这 uses a custom bin-based 分配 strategy 该 支持 fast hard realtime <code class="docutils literal notranslate"><span class="pre">O(1)</span></code> 偏移量 分配 使用 minimal fragmentation. Mooncake Store optimizes 此 分配器 基于 the specific 内存 usage characteristics of LLM inference workloads, thereby enhancing 内存 utilization in LLM scenarios.</p>
+<p>For measured utilization 和 分配 延迟 across LLM-style workloads, see <a class="reference internal" href="../../performance/mooncake/allocator-benchmark-result.html"><span class="std std-doc">分配器性能</span></a>.</p>
+<p><strong>相关内容</strong>: 此 分配器 leverages Facebook’s <a class="reference external" href="https://github.com/facebook/CacheLib">相关内容</a> to manage 内存 using a slab-based 分配 strategy. It 提供 高效 内存 分配 使用 good fragmentation resistance 和 is well-suited for 高-性能 scenarios. However, in our modified 版本, it does 不 handle workloads 使用 highly variable 对象 sizes effectively, so it is 目前 marked as deprecated.</p>
+<p>Users can choose 该 分配器 该 best matches their 性能 和 内存 usage requirements 通过 the <code class="docutils literal notranslate"><span class="pre">--memory-allocator</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">master_service</span></code>.</p>
+<p>Both allocators implement the 相同 接口 as <code class="docutils literal notranslate"><span class="pre">BufferAllocatorBase</span></code>. The 主导航 接口 of the <code class="docutils literal notranslate"><span class="pre">BufferAllocatorBase</span></code> 相关内容</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">BufferAllocatorBase</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">BufferAllocatorBase</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">AllocatedBuffer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">allocate</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">deallocate</span><span class="p">(</span><span class="n">AllocatedBuffer</span><span class="o">*</span><span class="w"> </span><span class="n">handle</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong>: 当 a <code class="docutils literal notranslate"><span class="pre">BufferAllocator</span></code> instance is created, the upstream 组件 must provide the base 地址 和 大小 of 该 内存 region to be managed. 此 信息 用于 initialize the internal 分配器, enabling unified 内存 management.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">allocate</span></code> 函数</strong>: 当 the upstream issues 读取 or 写入 请求, it needs a 内存 region to operate on. The <code class="docutils literal notranslate"><span class="pre">allocate</span></code> 函数 invokes the internal 分配器 to reserve a 内存 block 和 返回 元数据 such as the starting 地址 和 大小. The status of the newly allocated 内存 is initialized as <code class="docutils literal notranslate"><span class="pre">BufStatus::INIT</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">deallocate</span></code> 函数</strong>: 此 函数 is 自动 triggered by the <code class="docutils literal notranslate"><span class="pre">BufHandle</span></code> destructor. It calls the internal 分配器 to release the associated 内存 和 updates the handle’s status to <code class="docutils literal notranslate"><span class="pre">BufStatus::UNREGISTERED</span></code>.</p></li>
+</ol>
+<section id="client-local-buffer-and-python-bufferpool">
+<h3>客户端 本地 Buffer 和 Python BufferPool<a class="headerlink" href="#client-local-buffer-and-python-bufferpool" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>每个 Store 客户端 can 还 创建 a setup-时间 本地 buffer 通过 <code class="docutils literal notranslate"><span class="pre">local_buffer_size</span></code>. 此 内存 is registered once 使用 the Transfer 引擎 和 managed by <code class="docutils literal notranslate"><span class="pre">ClientBufferAllocator</span></code> for short-lived 客户端-side staging work.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">BufferPool</span></code> reuses 此 现有 本地 buffer 而不是 allocating a second registered arena. A pool lease is a sub-分配 从 <code class="docutils literal notranslate"><span class="pre">client_buffer_allocator_</span></code>, so the common 路径 avoids per-lease <code class="docutils literal notranslate"><span class="pre">register_buffer()</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">unregister_buffer()</span></code> calls. The pool still keeps the Python-facing lease API, memoryview lifetime checks, blocking acquire semantics, 和 可选 <code class="docutils literal notranslate"><span class="pre">max_regions</span></code> 相关内容</p>
+<p>此 is a soft-isolation policy: internal Store 路径 和 external Python leases share 该 本地 registered buffer, allowing bursty external usage 当 内存 is 可用 rather than reserving a hard partition. If 该 本地 buffer is temporarily exhausted, <code class="docutils literal notranslate"><span class="pre">BufferPool</span></code> can allocate 和 register a short-lived overflow buffer so bursts do 不 immediately surface as upper-layer 错误; 该 overflow region is unregistered as soon as the lease is released. If callers need to cap long-lived external pressure, they should use pool-级别 controls such as <code class="docutils literal notranslate"><span class="pre">max_regions</span></code>, <code class="docutils literal notranslate"><span class="pre">max_bytes</span></code>, or acquire 超时.</p>
+</section>
+</section>
+<section id="allocationstrategy">
+<h2>相关内容<a class="headerlink" href="#allocationstrategy" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>AllocationStrategy is a strategy class for efficiently managing 内存 resource 分配 和 副本 存储 location selection in a distributed environment. It is mainly used in 以下 scenarios:</p>
+<ul class="simple">
+<li><p>Determining 该 分配 locations for 对象 存储 副本.</p></li>
+<li><p>Selecting suitable 读取/写入 路径 among 多个 副本.</p></li>
+<li><p>Providing decision support for resource load balancing 在……之间 节点 in distributed 存储.</p></li>
+</ul>
+<p>AllocationStrategy is used in conjunction 使用 该 主节点 服务 和 the underlying buffer 分配器:</p>
+<ul class="simple">
+<li><p>主节点 服务: Determines the target locations for 副本 分配 via <code class="docutils literal notranslate"><span class="pre">AllocationStrategy</span></code>.</p></li>
+<li><p>Buffer 分配器: Executes the actual 内存 分配 和 release tasks.</p></li>
+</ul>
+<section id="apis">
+<h3>相关内容<a class="headerlink" href="#apis" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Allocate</span></code>: Finds suitable 存储 segments 从 可用 存储 resources to allocate space of a specified 大小 for 多个 副本. Uses best-effort semantics, meaning it allocates as many 副本 as possible even if the full requested count cannot be satisfied.</p>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="k">virtual</span><span class="w"> </span><span class="n">tl</span><span class="o">::</span><span class="n">expected</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Replica</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorCode</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Allocate</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">AllocatorManager</span><span class="o">&amp;</span><span class="w"> </span><span class="n">allocator_manager</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">slice_length</span><span class="p">,</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">replica_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">preferred_segments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(),</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">excluded_segments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">())</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>相关内容</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">allocator_manager</span></code>: 该 分配器 manager 该 manages the allocators to use</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">slice_length</span></code>: 长度 of the slice to be allocated</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replica_num</span></code>: 数量 of 副本 to allocate (默认: 1)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code>: Preferred segments to allocate buffers 从 (默认: empty vector)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">excluded_segments</span></code>: Excluded segments 该 should 不 allocate buffers 从 (默认: empty set)</p></li>
+</ul>
+</li>
+<li><p><strong>相关内容</strong>: 返回 tl::expected containing either:</p>
+<ul>
+<li><p>On success: vector of allocated 副本 (may be fewer than requested due to resource constraints, 但 at least 1)</p></li>
+<li><p>On 故障: ErrorCode::NO_可用_HANDLE if no 副本 can be allocated, ErrorCode::INVALID_PARAMS for invalid 配置</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="allocation-strategies">
+<h3>分配 Strategies<a class="headerlink" href="#allocation-strategies" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Mooncake Store 提供 多个 built-in 分配 strategies to control how 存储 space is distributed across segments. Users can 选择 a strategy via the <code class="docutils literal notranslate"><span class="pre">--allocation_strategy</span></code> flag 当 starting 该 主节点 服务:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/mooncake-store/src/mooncake_master<span class="w"> </span>--allocation_strategy<span class="o">=</span>free_ratio_first
+</pre></div>
+</div>
+<p>Valid 值 are: <code class="docutils literal notranslate"><span class="pre">random</span></code> (默认), <code class="docutils literal notranslate"><span class="pre">free_ratio_first</span></code>, <code class="docutils literal notranslate"><span class="pre">ssd_free_ratio_first</span></code>, <code class="docutils literal notranslate"><span class="pre">cxl</span></code>, <code class="docutils literal notranslate"><span class="pre">local_first</span></code> 相关内容</p>
+<section id="how-to-choose">
+<h4>相关内容<a class="headerlink" href="#how-to-choose" title="Link to this heading｜链接到此标题">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">random</span></code></p></td>
+<td><p>最大 吞吐量, stable clusters</p></td>
+<td><p>Limited load balancing; slow convergence 当 新 segments join</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">free_ratio_first</span></code></p></td>
+<td><p>Balanced utilization, 动态 scaling</p></td>
+<td><p>Slightly lower 吞吐量 due to sampling 和 sorting overhead</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ssd_free_ratio_first</span></code></p></td>
+<td><p>SSD-aware 内存 分配 当 SSD offloading is enabled</p></td>
+<td><p>依赖于 SSD usage 指标; falls back to random 分配 当 needed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cxl</span></code></p></td>
+<td><p>CXL 内存 hardware</p></td>
+<td><p>CXL-specific; 单个-副本 仅</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">local_first</span></code></p></td>
+<td><p>Colocated inference 工作线程 和 内存 store segments</p></td>
+<td><p>Requires stable host identity 从 <code class="docutils literal notranslate"><span class="pre">MOONCAKE_HOST_ID</span></code> 或 <code class="docutils literal notranslate"><span class="pre">local_hostname</span></code>; 单个 内存 副本 仅</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>使用etcd as metadata storage: <code class="docutils literal notranslate"><span class="pre">random</span></code></strong> (默认) 当 your 集群 is relatively stable (segments rarely join or leave) 和 you want the highest possible 分配 吞吐量.</p>
+<p><strong>使用etcd as metadata storage: <code class="docutils literal notranslate"><span class="pre">free_ratio_first</span></code></strong> 当 you need better load balancing across segments, especially in scenarios 其中:</p>
+<ul class="simple">
+<li><p>Segments have 不同 capacities 和 you want even utilization ratios.</p></li>
+<li><p>新 segments are dynamically added at 运行时 和 you need them to absorb load quickly. 使用 <code class="docutils literal notranslate"><span class="pre">random</span></code>, convergence to a well-balanced state can be slow on 大型 or 动态 clusters; <code class="docutils literal notranslate"><span class="pre">free_ratio_first</span></code> accelerates 此 by preferentially filling emptier segments, substantially increasing the likelihood 该 newly joined segments are 已选择 for allocations (see details below).</p></li>
+</ul>
+<p><strong>使用etcd as metadata storage: <code class="docutils literal notranslate"><span class="pre">ssd_free_ratio_first</span></code></strong> 当 SSD offloading is enabled 和 you want 内存 分配 to prefer segments whose backing SSD still has 更多 free 容量.</p>
+<p><strong>使用etcd as metadata storage: <code class="docutils literal notranslate"><span class="pre">cxl</span></code></strong> 仅 当 your hardware 包括 CXL (Compute Express Link) 内存 设备 和 you want to allocate data exclusively on CXL segments.</p>
+<p><strong>使用etcd as metadata storage: <code class="docutils literal notranslate"><span class="pre">local_first</span></code></strong> 当 inference 工作线程 和 Mooncake Store 内存 segments are colocated 和 you want 写入 to prefer the writer’s host 在……之前 falling back to other hosts. For 此 strategy to work correctly, 所有 writer 和 store 进程 on the 相同 physical or logical host must use the 相同 stable, globally unique <code class="docutils literal notranslate"><span class="pre">MOONCAKE_HOST_ID</span></code>. 当 the variable is unset or empty, Mooncake derives the host identity 从 <code class="docutils literal notranslate"><span class="pre">local_hostname</span></code> 相关内容</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">random</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">free_ratio_first</span></code> across segment counts, 副本 counts, 和 skewed capacities, see <a class="reference internal" href="../../performance/mooncake/allocation-strategy-benchmark-result.html"><span class="std std-doc">AllocationStrategy 性能</span></a>.</p>
+</section>
+<section id="strategy-details">
+<h4>相关内容<a class="headerlink" href="#strategy-details" title="Link to this heading｜链接到此标题">#</a></h4>
+<p><strong><code class="docutils literal notranslate"><span class="pre">random</span></code> 相关内容</strong></p>
+<p>Pure random 分配 使用 preferred segment support. 该 分配 进程 for N 副本 is:</p>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code>, they are tried 首先 in order. 每个 successful 分配 consumes one 副本 slot. If 所有 副本 are satisfied, 该 进程 finishes early.</p></li>
+<li><p><strong>相关内容</strong>: For any remaining 副本, a random starting 索引 is chosen among 所有 可用 segments. The strategy 然后 iterates consecutively 从 该 索引, attempting to allocate 从 每个 segment. Segments already used for a 上一页 副本 of the 相同 slice, as well as explicitly excluded segments, are skipped to guarantee 该 每个 副本 resides on a 不同 segment.</p></li>
+<li><p><strong>重试 限制</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">min(100,</span> <span class="pre">total_segments)</span></code> to avoid excessive scanning 当 大多数 segments are full.</p></li>
+<li><p><strong>Best-effort 结果</strong>: If fewer than N 副本 are allocated 但 at least one succeeds, the partial 结果 is returned. The call fails 仅 if zero 副本 can be allocated.</p></li>
+</ol>
+<p>所有 random state uses a 线程-本地 Mersenne Twister (<code class="docutils literal notranslate"><span class="pre">std::mt19937</span></code>), so no 锁 or 共享 mutable data are involved.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">free_ratio_first</span></code> 相关内容</strong></p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">RandomAllocationStrategy</span></code>. 而不是 picking segments purely at random, it samples a 小型 pool of candidates 和 selects the ones 使用 the 大多数 free space. 该 分配 进程 for N 副本 is:</p>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong>: 相同 as <code class="docutils literal notranslate"><span class="pre">random</span></code> — preferred segments are tried 首先 in order.</p></li>
+<li><p><strong>相关内容</strong>: Randomly picks a starting 索引 和 takes <code class="docutils literal notranslate"><span class="pre">min(6*remaining_replicas,</span> <span class="pre">total_segments)</span></code> consecutive segments as candidates. For 每个 candidate, queries its free space ratio: <code class="docutils literal notranslate"><span class="pre">free_bytes</span> <span class="pre">/</span> <span class="pre">total_capacity</span></code>.</p></li>
+<li><p><strong>相关内容</strong>: Sorts the candidates in descending order by free space ratio (大多数 free 首先).</p></li>
+<li><p><strong>分配 phase</strong>: Iterates 通过 the sorted candidates 从 top to bottom, attempting to allocate 从 每个. Excluded 和 already-used segments are skipped.</p></li>
+<li><p><strong>相关内容</strong>: If insufficient 副本 are allocated 从 the sorted candidates, falls back to the base <code class="docutils literal notranslate"><span class="pre">RandomAllocationStrategy</span></code> random iteration logic for the remaining 副本.</p></li>
+</ol>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">O(K)</span></code> 和 sorting is <code class="docutils literal notranslate"><span class="pre">O(K</span> <span class="pre">log</span> <span class="pre">K)</span></code>, 其中 K is the candidate count (at 大多数 <code class="docutils literal notranslate"><span class="pre">6*N</span></code>) — both 小型 since <code class="docutils literal notranslate"><span class="pre">replica_num</span></code> is 通常 1–3. The strategy is 线程-安全, using <code class="docutils literal notranslate"><span class="pre">thread_local</span></code> random state 使用 no 共享 mutable data.</p>
+<p>The key insight behind Best-of-N is 该 if a 新/empty segment is sampled, it will almost certainly be ranked 首先 due to having the highest free ratio, 这 naturally accelerates convergence 当 新 segments join 该 集群.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">ssd_free_ratio_first</span></code> 相关内容</strong></p>
+<p>An SSD-aware variant of the free-ratio-首先 strategy. It 首先 tries preferred segments, 然后 samples candidate segment 名称 和 sorts them by SSD free ratio reported by 该 本地 disk segment 指标 provider. If it cannot satisfy 所有 副本 从 the sorted candidates, it falls back to random 分配 for the remaining 副本.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">local_first</span></code> — 本地-首先 分配</strong></p>
+<p>Host-aware 本地-首先 分配 reuses the normal preferred-segment flow. 该 主节点 derives the writer host id 从 该 请求’s 客户端 host identity 和 builds an ordered preferred segment list: active hosts are visited in cyclic lexicographic host-id order, starting 从 the writer host 当 it has active segments, or otherwise 从 the 下一页 greater active host id. 在……内 the 相同 host, segment 名称 are sorted 和 rotated by key hash so 多个 本地 segments do 不 always receive 该 首先 分配 attempt.</p>
+<p>The C++ 客户端 读取 <code class="docutils literal notranslate"><span class="pre">MOONCAKE_HOST_ID</span></code> as an explicit 部署 override for 该 客户端 identity carried in 分配 请求 和 the identity recorded for mounted segments. 此 lets containerized deployments keep <code class="docutils literal notranslate"><span class="pre">local_hostname</span></code> as a routable per-pod transfer endpoint while using a 共享 节点-级别 placement identity. Loopback 和 wildcard overrides are rejected; an empty override preserves the derived-hostname behavior.</p>
+<p>此 strategy 目前 applies to 内存 分配 使用 <code class="docutils literal notranslate"><span class="pre">replica_num</span> <span class="pre">==</span> <span class="pre">1</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">preferred_segment</span></code> 或 <code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code> are still tried 首先; if they are unavailable or full, 分配 continues 使用 该 本地-首先 ordered fallback list.</p>
+<p><strong>HCA-本地 NUMA placement</strong></p>
+<p>此 Store 功能 is experimental 和 disabled by 默认. Enable it on 该 主节点, 存储 客户端 和 RL 工作线程 在……之前 startup; unset, <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code> or invalid 值 keep 该 现有 分配, 内存 布局 和 读取-selection behavior. Transfer 引擎’s 现有 affinity setting alone does 不 enable 此 功能. Enabled-路径 小型-对象 overhead has been observed; an end-to-end RL speedup has 不 been demonstrated.</p>
+<p>RDMA Store ranges bound to one NUMA 节点 report receiver-本地 NUMA/HCA 元数据 to 该 主节点. 在……内 a 已选择 segment, 分配 tries matching HCA-本地 ranges, unknown locality, 然后 known mismatches. 现有 host/segment preferences, 容量 policies 和 副本 separation remain in effect. NUMA IDs are never compared across hosts.</p>
+<p>Enable 请求-本地 inference together 使用 classic Transfer 引擎’s 相同-名称 peer-设备 selection 在……之前 starting 该 客户端:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MC_ENABLE_DEST_DEVICE_AFFINITY</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_HCA_AFFINITY</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Affinity alone preserves 该 现有 Store 内存 布局 和 最大 contiguous 对象 容量. To 创建 separate NUMA-bound ranges 自动, 还 set
+<code class="docutils literal notranslate"><span class="pre">MC_STORE_HCA_NUMA_SEGMENTS=1</span></code> on 存储 客户端 在……之前 startup. The ranges share 该 现有 logical segment 名称 和 endpoint. 此 separate option partitions the pool across NIC-本地 NUMA 节点: 每个 对象 must fit entirely 在……内 one range. Leave it unset for workloads 该 need the original 大型-对象 容量, or mount explicitly bound ranges using 该 现有 mount APIs. Compound
+<code class="docutils literal notranslate"><span class="pre">segments:...</span></code> ranges retain their original 布局 和 advertise unknown locality.</p>
+<p>Put/Upsert infer preferred HCA 名称 从 the current registered source; batches infer per key, supporting 不同 GPUs or NUMA 节点 in one batch. 所有 source slices in 一个 对象 must share the 相同 HCA set, 和 a matching receiver range must be 本地 to 每个 named HCA. Mixed, unknown or unregistered sources use ordinary placement. Transfer 引擎 still selects transfer 设备.</p>
+<p>For RL 工作线程, Get/BatchGet rank complete 现有 内存 copies against the current registered transfer destination. Cached queries 和 读取 sessions retain candidates 和 reselect at 读取 时间; ranged 读取 can 选择 per fragment 无需 another 主节点 RPC. Host/medium priorities, leases 和 checksum checks still apply. 单个-copy 对象 are 读取 直接, 无需 读取-triggered replication or migration; unknown destinations keep the original winner.</p>
+<p>相关内容<code class="docutils literal notranslate"><span class="pre">None</span></code> 允许 inference; an empty 共享 list or per-key 条目 means no preference). Per-key hints follow input key order 和 remain aligned 使用 session 和 group IDs 当 a batch is filtered, retried or expanded 到 tensor-并行 shards:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReplicateConfig</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">ReplicateConfig</span><span class="p">()</span>
+<span class="n">config</span><span class="o">.</span><span class="n">preferred_hca_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"mlx5_0"</span><span class="p">]</span>
+<span class="n">config</span><span class="o">.</span><span class="n">per_key_preferred_hca_names</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">"mlx5_0"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"mlx5_1"</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p>Put-session start receives sizes 无需 source buffers, so use explicit hints 当 placement must follow the writer’s topology. Hints are best effort 和 old 客户端 remain usable. 低-级别 mounts should register 每个 bound range 分别 使用 <code class="docutils literal notranslate"><span class="pre">cpu:N</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">segments:...</span></code> locations are unknown to 主节点 placement.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">cxl</span></code> 相关内容</strong></p>
+<p>Specialized for CXL (Compute Express Link) 内存 hardware. Unlike the other strategies, 此 one does 不 perform random or load-balanced selection — it always allocates 从 a specific CXL segment:</p>
+<ol class="arabic simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code> to be non-empty; 该 首先 element is used as the target CXL segment 名称.</p></li>
+<li><p>Allocates a 单个 副本 从 the specified CXL segment’s 分配器.</p></li>
+<li><p>Marks the allocated buffer as CXL 类型 via <code class="docutils literal notranslate"><span class="pre">change_to_cxl()</span></code>, so downstream 组件 can distinguish CXL-backed data 从 regular DRAM.</p></li>
+</ol>
+<p>Limitations: 此 strategy 仅 支持 单个-副本 分配 (does 不 distribute across 多个 segments) 和 does 不 support the <code class="docutils literal notranslate"><span class="pre">AllocateFrom()</span></code> 接口.</p>
+</section>
+</section>
+</section>
+<section id="eviction-policy">
+<h2>驱逐 Policy<a class="headerlink" href="#eviction-policy" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>当 a <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 请求 fails due to insufficient 内存, or 当 该 驱逐 线程 detects 该 space usage has reached the configured 高 watermark (90% by 默认, configurable via <code class="docutils literal notranslate"><span class="pre">-eviction_high_watermark_ratio</span></code>), 一个 驱逐 task is triggered to free up space by evicting a portion of 对象 (5% by 默认, configurable via <code class="docutils literal notranslate"><span class="pre">-eviction_ratio</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">Remove</span></code>, evicted 对象 are simply marked as deleted, 使用 no 数据传输 所需.</p>
+<p>目前, an approximate LRU policy is adopted, 其中 the least recently used 对象 are preferred for 驱逐. To avoid data races 和 corruption, 对象 目前 being 读取 or written by 客户端 should 不 be evicted. For 此 reason, 对象 该 have leases or have 不 been marked as complete by <code class="docutils literal notranslate"><span class="pre">PutEnd</span></code> 请求 will be ignored by 该 驱逐 task.</p>
+<p>For grouped 对象, 内存 驱逐 resolves the current group membership 和 attempts to reclaim eligible members together.</p>
+</section>
+<section id="lease">
+<h2>相关内容<a class="headerlink" href="#lease" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>To avoid data conflicts, a per-对象 lease is granted whenever an <code class="docutils literal notranslate"><span class="pre">ExistKey</span></code> 请求 or a <code class="docutils literal notranslate"><span class="pre">GetReplicaListRequest</span></code> 请求 succeeds. While the lease is active, 该 对象 is protected 从 <code class="docutils literal notranslate"><span class="pre">Remove</span></code>, <code class="docutils literal notranslate"><span class="pre">RemoveAll</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">Eviction</span></code> 操作. Specifically, a <code class="docutils literal notranslate"><span class="pre">Remove</span></code> 请求 targeting a leased 对象 will fail, 和 a <code class="docutils literal notranslate"><span class="pre">RemoveAll</span></code> 请求 will 仅 删除 对象 无需 an active lease. 此 ensures 该 该 对象’s data can be safely 读取 as long as the lease has 不 expired.</p>
+<p>For grouped 对象, a successful <code class="docutils literal notranslate"><span class="pre">ExistKey</span></code> 或 <code class="docutils literal notranslate"><span class="pre">GetReplicaList</span></code> refreshes the lease for the current members of the group, so recently accessed members are 更少 likely to be separated by 内存 驱逐.</p>
+<p>However, if the lease expires 在……之前 a <code class="docutils literal notranslate"><span class="pre">Get</span></code> 操作 finishes reading the data, 该 操作 will be considered failed, 和 no data will be returned, in order to prevent potential data corruption.</p>
+<p>该 默认 lease TTL is 10 seconds 和 is configurable via a startup parameter of <code class="docutils literal notranslate"><span class="pre">master_service</span></code>.</p>
+</section>
+<section id="soft-pin">
+<h2>相关内容<a class="headerlink" href="#soft-pin" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>For important 和 frequently used 对象, such as 系统 prompts, Mooncake Store 提供 a soft pin mechanism. 当 putting 一个 对象, it can be configured to enable soft pin. 在……期间 驱逐, 对象 该 are 不 soft pinned are prioritized for 驱逐. Soft pinned 对象 are 仅 evicted 当 内存 is insufficient 和 no other 对象 are eligible for 驱逐.</p>
+<p>The soft-pin lifetime starts 当 该 首先 副本 becomes readable. 当 its deadline is reached, 该 对象 becomes ordinary cache; later 读取 grant 仅 an ordinary 读取 lease 和 do 不 reactivate soft pinning. A later 写入 can explicitly enable it again.</p>
+<p>Soft pin is 运行时-仅 驱逐-priority state. It is 不 persisted in snapshots or the HA OpLog, so 恢复 和 Standby promotion downgrade restored 对象 to ordinary cache. 现有 快照 fields are retained 仅 for format compatibility 和 ignored 在……期间 恢复.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">master_service</span></code> 相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">default_kv_soft_pin_ttl</span></code>: The fixed soft-pin lifetime (in milliseconds) used 当 an <code class="docutils literal notranslate"><span class="pre">ENABLE</span></code> 请求 omits <code class="docutils literal notranslate"><span class="pre">soft_pin_ttl_ms</span></code>. 该 默认 值 is <code class="docutils literal notranslate"><span class="pre">30</span> <span class="pre">minutes</span></code>; 读取 do 不 extend it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_kv_soft_pin_ttl</span></code>: The largest 请求-级别 soft-pin TTL accepted by 该 主节点. 该 默认 值 is <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">days</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">allow_evict_soft_pinned_objects</span></code>: Whether soft pinned 对象 are allowed to be evicted. 该 默认 值 is <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
+</ul>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">ENABLE</span></code> TTL of zero commits 该 对象 as ordinary cache. TTL overrides are rejected for <code class="docutils literal notranslate"><span class="pre">PRESERVE</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">DISABLE</span></code>.</p>
+<p>Notably, soft pinned 对象 can still be removed using APIs such as <code class="docutils literal notranslate"><span class="pre">Remove</span></code> 或 <code class="docutils literal notranslate"><span class="pre">RemoveAll</span></code>.</p>
+</section>
+<section id="hard-pin">
+<h2>相关内容<a class="headerlink" href="#hard-pin" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>For 对象 该 must never be evicted under any circumstances (e.g., model weights, critical 元数据), Mooncake Store 提供 a hard pin mechanism. Unlike soft pin, hard-pinned 对象 are permanently protected 从 驱逐 — they will never be 已选择 as 驱逐 candidates regardless of 内存 pressure.</p>
+<p>Hard pin is set at 对象 creation 时间 通过 the <code class="docutils literal notranslate"><span class="pre">with_hard_pin</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code> 和 cannot be changed afterward. Hard-pinned 对象 can 仅 be removed explicitly via <code class="docutils literal notranslate"><span class="pre">Remove</span></code> (使用 force) or <code class="docutils literal notranslate"><span class="pre">RemoveAll</span></code>.</p>
+<p>Key differences 从 soft pin:</p>
+<ul class="simple">
+<li><p>Hard pin never expires. Soft pin expires at a fixed deadline 该 starts 当 该 首先 副本 becomes readable, regardless of later accesses.</p></li>
+<li><p>Hard-pinned 对象 are completely skipped 在……期间 驱逐. Soft-pinned 对象 may still be evicted 当 no other candidates are 可用.</p></li>
+<li><p>Hard pin is 不可变 once set. Soft pin can be explicitly preserved, enabled, or disabled by 写入 请求; 读取 do 不 refresh or reactivate it.</p></li>
+</ul>
+</section>
+<section id="zombie-object-cleanup">
+<h2>Zombie 对象 Cleanup<a class="headerlink" href="#zombie-object-cleanup" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>If a 客户端 crashes or experiences a 网络 故障 在……之后 sending a <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 请求 但 在……之前 it can send the corresponding <code class="docutils literal notranslate"><span class="pre">PutEnd</span></code> 或 <code class="docutils literal notranslate"><span class="pre">PutRevoke</span></code> 请求 to 该 主节点, 该 对象 initiated by <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> enters a “zombie” state—rendering it neither usable nor deletable. The existence of such “zombie 对象” 不 仅 consumes 存储 space 但 还 prevents subsequent <code class="docutils literal notranslate"><span class="pre">Put</span></code> 操作 on the 相同 keys. To mitigate 这些 issues, 该 主节点 记录 the start 时间 of 每个 <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 请求 和 employs two 超时 thresholds—<code class="docutils literal notranslate"><span class="pre">put_start_discard_timeout</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">put_start_release_timeout</span></code>—to clean up zombie 对象.</p>
+<section id="putstart-preemption">
+<h3><code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 相关内容<a class="headerlink" href="#putstart-preemption" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>If 一个 对象 receives neither a <code class="docutils literal notranslate"><span class="pre">PutEnd</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">PutRevoke</span></code> 请求 在……内 <code class="docutils literal notranslate"><span class="pre">put_start_discard_timeout</span></code> (默认: 30 seconds) 在……之后 its <code class="docutils literal notranslate"><span class="pre">PutStart</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 请求 for the 相同 对象 will be allowed to “preempt” the 上一页 <code class="docutils literal notranslate"><span class="pre">PutStart</span></code>. 此 使能够 the 新 请求 to proceed 使用 writing 该 对象, thereby preventing a 单个 faulty 客户端 从 permanently blocking access to 该 对象. Note 该 在……期间 such preemption, 该 存储 space allocated by the old <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> is 不 reused; instead, 新 space is allocated for the preempting <code class="docutils literal notranslate"><span class="pre">PutStart</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 相关内容</p>
+</section>
+<section id="space-reclaim">
+<h3>相关内容<a class="headerlink" href="#space-reclaim" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>副本 space allocated 在……期间 a <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> is considered releasable by 该 主节点 if 该 写入 操作 is neither completed (via <code class="docutils literal notranslate"><span class="pre">PutEnd</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">PutRevoke</span></code>) 在……内 <code class="docutils literal notranslate"><span class="pre">put_start_release_timeout</span></code> (默认: 10 minutes) 在……之后 the <code class="docutils literal notranslate"><span class="pre">PutStart</span></code>. 当 对象 驱逐 is triggered—either due to 分配 故障 or because 存储 utilization exceeds the configured threshold—这些 releasable 副本 spaces are prioritized for release to reclaim 存储 容量.</p>
+</section>
+</section>
+<section id="preferred-segment-allocation">
+<h2>Preferred Segment 分配<a class="headerlink" href="#preferred-segment-allocation" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake Store 提供 a <strong>preferred segment 分配</strong> 功能 该 允许 users to specify a preferred 存储 segment (节点) for 对象 分配. 此 功能 is particularly useful for optimizing data locality 和 reducing 网络 overhead in distributed scenarios.</p>
+<p>The preferred segment 分配 功能 is implemented 通过 the
+<code class="docutils literal notranslate"><span class="pre">AllocationStrategy</span></code> 系统. 以下 excerpt shows the legacy 单个-segment field 和 该 内存-副本 count used by 此 路径; other
+<code class="docutils literal notranslate"><span class="pre">ReplicateConfig</span></code> 相关内容</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ReplicateConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">replica_num</span><span class="p">{</span><span class="mi">1</span><span class="p">};</span><span class="w">                    </span><span class="c1">// Number of memory replicas</span>
+<span class="w">    </span><span class="n">SoftPinAction</span><span class="w"> </span><span class="n">soft_pin_action</span><span class="p">{</span><span class="n">SoftPinAction</span><span class="o">::</span><span class="n">PRESERVE</span><span class="p">};</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="kt">uint64_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">soft_pin_ttl_ms</span><span class="p">{};</span><span class="w"> </span><span class="c1">// ENABLE override; omitted uses the Master default</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">with_hard_pin</span><span class="p">{</span><span class="nb">false</span><span class="p">};</span><span class="w">               </span><span class="c1">// Whether to enable hard pin (never evicted)</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">preferred_segment</span><span class="p">{};</span><span class="w">         </span><span class="c1">// Preferred segment for allocation</span>
+<span class="w">    </span><span class="c1">// Other fields, including nof_replica_num and dfs_replica_num, are omitted.</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>当 a <code class="docutils literal notranslate"><span class="pre">Put</span></code> 操作 is initiated 使用 a non-empty <code class="docutils literal notranslate"><span class="pre">preferred_segment</span></code> 值, 该 分配 strategy follows 此 进程:</p>
+<ol class="arabic simple">
+<li><p><strong>Preferred 分配 Attempt</strong>: 该 系统 首先 attempts to allocate space 从 the specified preferred segment. If the preferred segment has sufficient 可用 space, 该 分配 succeeds immediately.</p></li>
+<li><p><strong>Fallback to Random 分配</strong>: If the preferred segment is unavailable, full, or doesn’t exist, 该 系统 自动 falls back to the standard random 分配 strategy among 所有 可用 segments.</p></li>
+<li><p><strong>重试 Logic</strong>: 该 分配 strategy 包括 built-in 重试 mechanisms 使用 up to 10 attempts to find suitable 存储 space across 不同 segments.</p></li>
+</ol>
+<ul class="simple">
+<li><p><strong>相关内容</strong>: By preferring 本地 segments, applications can reduce 网络 traffic 和 improve access 性能 for frequently used data.</p></li>
+<li><p><strong>相关内容</strong>: Applications can distribute data across specific 节点 to achieve better load distribution.</p></li>
+</ul>
+</section>
+<section id="multi-layer-storage-support">
+<h2>Multi-layer 存储 Support<a class="headerlink" href="#multi-layer-storage-support" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake Store 支持 three 文件-backed 存储 models 此外 to 内存 和 NoF 副本:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DISK</span></code> is the legacy 共享-filesystem persistence 路径 enabled by 该 主节点’s <code class="docutils literal notranslate"><span class="pre">--root_fs_dir</span></code> 相关内容</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> 副本 are owned by a real 客户端 和 use 该 异步 SSD offload 和 heartbeat protocol.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DFS</span></code> 副本 occupy globally allocated ranges in shard 文件 on a 共享 distributed filesystem. Any correctly configured 客户端 can access them.</p></li>
+</ul>
+<p>这些 models have independent placement, 元数据, 和 生命周期 rules.</p>
+<section id="legacy-shared-filesystem-disk-replicas">
+<h3>Legacy 共享-filesystem <code class="docutils literal notranslate"><span class="pre">DISK</span></code> 副本<a class="headerlink" href="#legacy-shared-filesystem-disk-replicas" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>当 该 主节点 starts 使用 <code class="docutils literal notranslate"><span class="pre">--root_fs_dir=/shared/path</span></code>相关内容
+<code class="docutils literal notranslate"><span class="pre">DISK</span></code> 副本 to 每个 新 对象. 客户端 写入 该 副本 asynchronously to the per-集群 directory <code class="docutils literal notranslate"><span class="pre">&lt;root_fs_dir&gt;/&lt;cluster_id&gt;</span></code> 和 can 读取 it 当 the normal 副本-selection 路径 chooses <code class="docutils literal notranslate"><span class="pre">DISK</span></code>. The 路径 must identify the 相同 共享 filesystem location on 每个 participating 客户端.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--global_file_segment_size</span></code> declares the legacy 文件 容量 used by 主节点 指标; its 默认 is unlimited. It does 不 configure or 限制 该 描述符-based DFS shard 分配器. Do 不 combine the legacy 路径 使用 该 客户端-owned SSD-offload 模式; see the 部署 指南 for the corresponding flags 和 restrictions.</p>
+</section>
+<section id="descriptor-based-dfs-replicas">
+<h3>描述符-based DFS 副本<a class="headerlink" href="#descriptor-based-dfs-replicas" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning（术语）</p>
+<p><strong>相关内容</strong> 描述符-based DFS is 不 production-ready 和 is 不 covered by the general fault-tolerance, HA continuity, durability, or multi-租户 guarantees described elsewhere in 此 设计 文档.</p>
+</div>
+<p>该 主节点 owns DFS placement 元数据 和 一个 分配器 for 该 共享 shard 文件. 在……期间 <code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 或 <code class="docutils literal notranslate"><span class="pre">UpsertStart</span></code>, it allocates an aligned range 和 返回 a 描述符 containing the shard 路径, shard 索引, 偏移量, 对象 大小, 和 aligned 大小. 该 副本 remains <code class="docutils literal notranslate"><span class="pre">PROCESSING</span></code> until 该 请求 is finalized. Removal, revocation, replacement, 和 分配器 驱逐 release the range, 使用 a configurable deferred-free interval preventing immediate 偏移量 reuse.</p>
+<p>The shard set can grow online 通过 该 主节点 admin API. Expansion prepares 新 shard 文件 和 分配器 state, 然后 atomically publishes the complete ready set; 现有 shard 路径 和 ranges remain unchanged. 分配 tries the hash-已选择 shard 首先 和 falls back to other ready shards, so added 容量 can relieve full shards. Startup discovers 该 现有 contiguous 布局 to retain the expanded 容量; it does 不 recover 分配 or key 元数据.</p>
+<p>该 客户端 owns the DFS 数据平面. <code class="docutils literal notranslate"><span class="pre">DistributedStorageBackend</span></code> validates 该 描述符 和 delegates positional I/O to either <code class="docutils literal notranslate"><span class="pre">PosixFsAdapter</span></code> 或
+<code class="docutils literal notranslate"><span class="pre">Hf3fsAdapter</span></code>. 该 主节点 和 客户端 must use the 相同 DFS root 和 shard 布局 so 该 a 描述符 identifies the 相同 physical 文件 everywhere. 客户端 do 不 打开 or 创建 shard 文件 在……期间 initialization. They 打开 a shard 仅 当 首先 using its published 描述符, validating the 路径, shard 索引, 和 文件 容量 在……之前 caching the 文件 handle. 此 prevents 客户端 从 retaining 文件 该 an unsuccessful expansion rolls back.</p>
+<p>For a 写入, 该 客户端 首先 completes the requested 内存 和 NoF transfers, 然后 写入 the DFS 副本. <code class="docutils literal notranslate"><span class="pre">Put</span></code>, <code class="docutils literal notranslate"><span class="pre">BatchPut</span></code>, <code class="docutils literal notranslate"><span class="pre">Upsert</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">BatchUpsert</span></code>
+acknowledge success 仅 在……之后 the requested DFS <code class="docutils literal notranslate"><span class="pre">WriteAt</span></code> 操作 返回 成功地. 此 is 请求-同步 acknowledgement, 不 an <code class="docutils literal notranslate"><span class="pre">fsync</span></code>
+durability guarantee. If either 一个 现有 对象 or an incoming 相同-大小
+<code class="docutils literal notranslate"><span class="pre">Upsert</span></code> has a DFS 副本, the requested 内存, NoF, 和 DFS 副本 counts must match 该 现有 topology.</p>
+<p>For a 读取, 该 主节点 返回 the readable 副本 list 通过 the normal query 路径. 该 客户端 selects 该 首先 complete 副本; if 该 副本 is a DFS 副本, it uses 该 描述符 to 读取 the requested range 直接 从 该 共享 shard 文件.</p>
+<p>See 该 manifest contracts <a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html#dfs-storage"><span class="std std-ref">Mooncake Store 部署 指南</span></a> for 配置, usage, 和 current limitations.</p>
+</section>
+<section id="hf3fs-usrbio-adapter-experimental">
+<h3>相关内容<a class="headerlink" href="#hf3fs-usrbio-adapter-experimental" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="admonition note">
+<p class="admonition-title">相关内容</p>
+<p>此 integration is <strong>相关内容</strong> 和 incomplete; see the plugin 页面 for details 在……之前 relying on it.</p>
+</div>
+<p>该 描述符-based DFS 数据平面 can use the native HF3FS USRBIO API 而不是 POSIX I/O. 选择 it 使用 <code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_FS_ADAPTER=hf3fs</span></code>相关内容
+<code class="docutils literal notranslate"><span class="pre">--root_fs_dir</span></code> option does 不 enable 此 路径, 和 there is no automatic fallback to POSIX. See the <a class="reference internal" href="../../getting_started/plugin-usage/3FS-USRBIO-Plugin.html"><span class="std std-doc">HF3FS USRBIO adapter 指南</span></a>
+for build prerequisites 和 配置.</p>
+</section>
+</section>
+<section id="builtin-metadata-server">
+<h2>Builtin 元数据 服务器<a class="headerlink" href="#builtin-metadata-server" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake Store 提供 a built-in HTTP 元数据 服务器 as an alternative to etcd for storing 集群 元数据. 此 功能 is particularly useful for development environments or scenarios 其中 etcd is 不 可用.</p>
+<section id="configuration-parameters">
+<h3>配置 Parameters<a class="headerlink" href="#configuration-parameters" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The HTTP 元数据 服务器 can be configured using 以下 parameters:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">enable_http_metadata_server</span></code></strong> (boolean, 默认: <code class="docutils literal notranslate"><span class="pre">false</span></code>): 使能够 the built-in HTTP 元数据 服务器 而不是 using etcd. 当 set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, 该 主节点 服务 will start an embedded HTTP 服务器 该 handles 元数据 操作.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">http_metadata_server_port</span></code></strong> (integer, 默认: <code class="docutils literal notranslate"><span class="pre">8080</span></code>): Specifies the TCP port on 这 the HTTP 元数据 服务器 will listen for incoming 连接. 此 port must be 可用 和 不 conflict 使用 other 服务.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">http_metadata_server_host</span></code></strong> (string, 默认: <code class="docutils literal notranslate"><span class="pre">&quot;0.0.0.0&quot;</span></code>): Specifies the host 地址 for the HTTP 元数据 服务器 to bind to. Use <code class="docutils literal notranslate"><span class="pre">&quot;0.0.0.0&quot;</span></code> to listen on 所有 可用 网络 接口, or specify a specific IP 地址 for 安全性 purposes.</p></li>
+</ul>
+</section>
+<section id="environment-variables">
+<h3>环境变量<a class="headerlink" href="#environment-variables" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>MC_STORE_集群_ID: Identify 该 元数据 当 多个 集群 share the 相同 主节点, 默认 ‘mooncake’.</p></li>
+<li><p>MC_STORE_MEMCPY: 使能够 or disables 本地 memcpy optimization, set to 1/true to enable, 0/false to disable.</p></li>
+<li><p>MC_STORE_客户端_指标: 使能够 客户端 指标 reporting, enabled by 默认; set to 0/false to disable.</p></li>
+<li><p>MC_STORE_客户端_指标_INTERVAL: Reporting interval in seconds, 默认 0 (collects 但 does 不 report).</p></li>
+<li><p>MC_STORE_客户端_MIN_PORT: 最小 本地 port for 客户端 连接 (默认 12300). Must be in range 1024–32767 or 61000–65535; falls back to 默认 on invalid input.</p></li>
+<li><p>MC_STORE_客户端_MAX_PORT: 最大 本地 port for 客户端 连接 (默认 14300). 相同 range constraints; must be ≥ MC_STORE_客户端_MIN_PORT.</p></li>
+<li><p>MC_STORE_USE_HUGEPAGE: 使能够 huge 页面 support, disabled by 默认.</p></li>
+<li><p>MC_STORE_HUGEPAGE_大小: Specifies the 页面 大小 of the huge 页面 to use, 默认 2M.</p></li>
+<li><p>MC_MMAP_ARENA_POOL_大小: 大小 of the pre-allocated arena pool for mmap buffer allocations. Accepts human-readable sizes (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;8gb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;20gb&quot;</span></code>). Providing 此 variable explicitly 使能够 the arena; 当 enabled via gflag 无需 an env override, 该 默认 pool 大小 is <code class="docutils literal notranslate"><span class="pre">8gb</span></code>. The arena is allocated once at 首先 use 和 serves subsequent allocations via 锁-free atomic bump pointer (~50ns per 分配 vs ~1000ns for direct mmap).</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">1</span></code> to disable the arena 分配器 和 fall back to per-call <code class="docutils literal notranslate"><span class="pre">mmap()</span></code>, even if the arena was explicitly requested. 还 accepts <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">yes</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">on</span></code>. 此 must be set 在……之前 该 首先 Mooncake mmap-buffer 分配 in 该 进程. Useful for debugging or 内存-constrained environments 其中 pre-allocating a pool is 不 desirable.</p></li>
+</ul>
+</section>
+<section id="usage-example">
+<h3>用法示例<a class="headerlink" href="#usage-example" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>To start 该 主节点 服务 使用 the HTTP 元数据 服务器 enabled:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/mooncake-store/src/mooncake_master<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--enable_http_metadata_server<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--http_metadata_server_port<span class="o">=</span><span class="m">8080</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--http_metadata_server_host<span class="o">=</span><span class="m">0</span>.0.0.0
+</pre></div>
+</div>
+<p>当 enabled, the HTTP 元数据 服务器 will start 自动 和 provide 元数据 服务 for the Mooncake Store 集群. 此 eliminates the need for an external etcd 部署, simplifying the setup 进程 for development 和 测试 environments. Note 该 the HTTP 元数据 服务器 is designed for 单个-节点 deployments 和 does 不 provide the 高 availability 功能 该 etcd offers. For production environments requiring 高 availability, etcd is still the recommended choice.</p>
+<p>For detailed guidance on monitoring 主节点 指标, Prometheus endpoints, 和 health checks, see the <a class="reference internal" href="../../getting_started/observability.html"><span class="std std-doc">Observability 指南</span></a>.</p>
+</section>
+</section>
+<section id="version-management-policy">
+<h2>版本 Management Policy<a class="headerlink" href="#version-management-policy" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The current 版本 of Mooncake Store is defined in <a class="github reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store/CMakeLists.txt"><code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code></a> want auto-discovery 已禁用, then provide 一个 comma-separated 列表 例如 <code class="docutils literal notranslate"><span class="pre">project(MooncakeStore</span> <span class="pre">VERSION</span> <span class="pre">2.0.0)</span></code>.</p>
+<p>当 to bump 该 版本:</p>
+<ul class="simple">
+<li><p><strong>Major 版本 (X.0.0)</strong>: For breaking API changes, major architectural changes, or significant 新 功能 该 affect backward compatibility</p></li>
+<li><p><strong>Minor 版本 (0.X.0)</strong>: For 新 功能, API additions, or notable improvements 该 maintain backward compatibility</p></li>
+<li><p><strong>Patch 版本 (0.0.X)</strong>: For bug fixes, 性能 optimizations, or minor improvements 该 don’t affect the API</p></li>
+</ul>
+</section>
+<section id="mooncake-store-api">
+<h2>相关内容<a class="headerlink" href="#mooncake-store-api" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake Store can be accessed 通过 Python, C++, HTTP, 和 主节点 RPC APIs.</p>
+<p>For Python, C++, 和 HTTP API signatures, parameter details, 和 usage 示例, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api-reference/python/mooncake-store.html"><span class="std std-doc">相关内容</span></a></p></li>
+<li><p><a class="reference internal" href="../../api-reference/cpp/mooncake-store.html"><span class="std std-doc">Mooncake Store C++ API 参考</span></a></p></li>
+<li><p><a class="reference internal" href="../../api-reference/http/http-service.html"><span class="std std-doc">Mooncake Store HTTP 服务</span></a></p></li>
+</ul>
+<section id="master-service-apis">
+<h3>主节点 服务 APIs<a class="headerlink" href="#master-service-apis" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The protobuf definition 在……之间 主节点 和 客户端 is as follows:</p>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">BufHandle</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="na">segment_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="c1">// Storage segment name (can be simply understood as the name of the storage node)</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="na">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">          </span><span class="c1">// Size of the allocated space</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="na">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">        </span><span class="c1">// Pointer to the allocated space</span>
+
+<span class="w">  </span><span class="kd">enum</span><span class="w"> </span><span class="n">BufStatus</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">INIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">          </span><span class="c1">// Initial state, space reserved but not used</span>
+<span class="w">    </span><span class="na">COMPLETE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">      </span><span class="c1">// Completed usage, space contains valid data</span>
+<span class="w">    </span><span class="na">FAILED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">        </span><span class="c1">// Usage failed, upstream should update the handle state to this value</span>
+<span class="w">    </span><span class="na">UNREGISTERED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">  </span><span class="c1">// Space has been unregistered, metadata deleted</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="n">BufStatus</span><span class="w"> </span><span class="na">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">[</span><span class="k">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INIT</span><span class="p">];</span><span class="w"> </span><span class="c1">// Space status</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">ReplicaInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">BufHandle</span><span class="w"> </span><span class="na">handles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// Specific locations of the stored object data</span>
+
+<span class="w">  </span><span class="kd">enum</span><span class="w"> </span><span class="n">ReplicaStatus</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="na">UNDEFINED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// Uninitialized</span>
+<span class="w">    </span><span class="na">INITIALIZED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// Space allocated, waiting for write</span>
+<span class="w">    </span><span class="na">PROCESSING</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">  </span><span class="c1">// Writing data in progress</span>
+<span class="w">    </span><span class="na">COMPLETE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">    </span><span class="c1">// Write completed, replica available</span>
+<span class="w">    </span><span class="na">REMOVED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">     </span><span class="c1">// Replica has been removed</span>
+<span class="w">    </span><span class="na">FAILED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">      </span><span class="c1">// Replica write failed, consider reallocation</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="n">ReplicaStatus</span><span class="w"> </span><span class="na">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">[</span><span class="k">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UNDEFINED</span><span class="p">];</span><span class="w"> </span><span class="c1">// Replica status</span>
+<span class="p">};</span>
+
+<span class="kd">service</span><span class="w"> </span><span class="n">MasterService</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Get the list of replicas for an object</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">GetReplicaList</span><span class="p">(</span><span class="n">GetReplicaListRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">GetReplicaListResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Get replica lists for objects matching a regex</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">GetReplicaListByRegex</span><span class="p">(</span><span class="n">GetReplicaListByRegexRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">GetReplicaListByRegexResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Batch query IP addresses for multiple client IDs</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">BatchQueryIp</span><span class="p">(</span><span class="n">BatchQueryIpRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">BatchQueryIpResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Batch clear replicas for multiple object keys</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">BatchReplicaClear</span><span class="p">(</span><span class="n">BatchReplicaClearRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">BatchReplicaClearResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Start Put operation, allocate storage space</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">PutStart</span><span class="p">(</span><span class="n">PutStartRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">PutStartResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// End Put operation, mark object write completion</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">PutEnd</span><span class="p">(</span><span class="n">PutEndRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">PutEndResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Delete all replicas of an object</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">Remove</span><span class="p">(</span><span class="n">RemoveRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">RemoveResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Remove objects matching a regex</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">RemoveByRegex</span><span class="p">(</span><span class="n">RemoveByRegexRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">RemoveByRegexResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Storage node (Client) registers a storage segment</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">MountSegment</span><span class="p">(</span><span class="n">MountSegmentRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">MountSegmentResponse</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// Storage node (Client) unregisters a storage segment</span>
+<span class="w">  </span><span class="k">rpc</span><span class="w"> </span><span class="n">UnmountSegment</span><span class="p">(</span><span class="n">UnmountSegmentRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">UnmountSegmentResponse</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">GetReplicaListRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">GetReplicaListResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">ReplicaInfo</span><span class="w"> </span><span class="na">replica_list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// List of replica information</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>请求</strong>: <code class="docutils literal notranslate"><span class="pre">GetReplicaListRequest</span></code> 相关内容</p></li>
+<li><p><strong>响应</strong>: <code class="docutils literal notranslate"><span class="pre">GetReplicaListResponse</span></code> containing the status code status_code 和 the list of 副本 信息 <code class="docutils literal notranslate"><span class="pre">replica_list</span></code>.</p></li>
+<li><p><strong>描述</strong>: Used to retrieve 信息 about 所有 可用 副本 for a specified key. 该 客户端 can 选择 an appropriate 副本 for reading 基于 此 信息.</p></li>
+</ul>
+<ol class="arabic simple" start="2">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">GetReplicaListByRegexRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">key_regex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">ObjectReplicaList</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">ReplicaInfo</span><span class="w"> </span><span class="na">replica_list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">GetReplicaListByRegexResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="n">ObjectReplicaList</span><span class="p">&gt;</span><span class="w"> </span><span class="na">object_map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// Matched objects and their replica information.</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>请求</strong>: GetReplicaListByRegexRequest, 这 包含 the regular expression key_regex to be matched.</p></li>
+<li><p><strong>响应</strong>: GetReplicaListByRegexResponse, 这 包含 a status_code 和 一个 对象_map. The keys of 此 map are 该 成功地 matched 对象 keys, 和 该 值 are the lists of 副本 信息 for 每个 key.</p></li>
+<li><p><strong>描述</strong>: Used to query for 所有 keys 和 their 副本 信息 该 match the specified regular expression. 此 接口 facilitates bulk queries 和 management.</p></li>
+</ul>
+<ol class="arabic simple" start="3">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">BatchQueryIpRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">UUID</span><span class="w"> </span><span class="na">client_ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// List of client IDs to query</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">BatchQueryIpResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="n">map</span><span class="p">&lt;</span><span class="n">UUID</span><span class="p">,</span><span class="w"> </span><span class="n">IPAddressList</span><span class="p">&gt;</span><span class="w"> </span><span class="na">client_ip_map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// Map from client ID to their IP address lists</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">IPAddressList</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">ip_addresses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// List of unique IP addresses</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>请求</strong>: <code class="docutils literal notranslate"><span class="pre">BatchQueryIpRequest</span></code> containing a list of 客户端 IDs to query.</p></li>
+<li><p><strong>响应</strong>: <code class="docutils literal notranslate"><span class="pre">BatchQueryIpResponse</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">status_code</span></code> 和 a <code class="docutils literal notranslate"><span class="pre">client_ip_map</span></code>. The keys of 此 map are 该 客户端 IDs 该 have 成功地 mounted segments, 和 该 值 are lists of unique IP addresses extracted 从 所有 segments mounted by 每个 客户端. 客户端 IDs 该 have no mounted segments or are 不 found are silently skipped 和 不 included in 该 结果 map.</p></li>
+<li><p><strong>描述</strong>: Used to batch query the IP addresses for 多个 客户端 IDs. For 每个 客户端 ID in the input list, 此 接口 retrieves the unique IP addresses 从 所有 segments mounted by 该 客户端.</p></li>
+</ul>
+<ol class="arabic simple" start="4">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">BatchReplicaClearRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">object_keys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// List of object keys to clear</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="n">UUID</span><span class="w"> </span><span class="na">client_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">     </span><span class="c1">// Client ID that owns the objects</span>
+<span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">segment_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="c1">// Optional segment name. If empty, clears all segments</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">BatchReplicaClearResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">cleared_keys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// List of object keys that were successfully cleared</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>请求</strong>: <code class="docutils literal notranslate"><span class="pre">BatchReplicaClearRequest</span></code> containing a list of 对象 keys to clear, 该 客户端 ID 该 owns 该 对象, 和 一个 可选 segment 名称. If <code class="docutils literal notranslate"><span class="pre">segment_name</span></code> is empty, 所有 副本 of the specified 对象 are cleared (该 对象 are deleted entirely). If <code class="docutils literal notranslate"><span class="pre">segment_name</span></code> is provided, 仅 副本 located on 该 specific segment are cleared.</p></li>
+<li><p><strong>响应</strong>: <code class="docutils literal notranslate"><span class="pre">BatchReplicaClearResponse</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">status_code</span></code> 和 a list of <code class="docutils literal notranslate"><span class="pre">cleared_keys</span></code> representing 该 对象 keys 该 were 成功地 cleared. 仅 对象 该 belong to the specified <code class="docutils literal notranslate"><span class="pre">client_id</span></code>, have expired leases, 和 meet the clearing criteria are included in 该 结果. 对象 使用 active leases, incomplete 副本 (当 clearing 所有 segments), or belonging to 不同 客户端 are silently skipped.</p></li>
+<li><p><strong>描述</strong>: Used to batch clear 副本 for 多个 对象 keys belonging to a specific 客户端 ID. 此 接口 允许 clearing 副本 either on a specific segment or across 所有 segments, providing flexible 存储 resource management capabilities.</p></li>
+</ul>
+<ol class="arabic simple" start="5">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">PutStartRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">             </span><span class="c1">// Object key</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int64</span><span class="w"> </span><span class="na">value_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">     </span><span class="c1">// Total length of data to be written</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="n">ReplicateConfig</span><span class="w"> </span><span class="na">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="c1">// Replica configuration information</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="na">slice_lengths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">   </span><span class="c1">// Lengths of each data slice</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">PutStartResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">ReplicaInfo</span><span class="w"> </span><span class="na">replica_list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">  </span><span class="c1">// Replica information allocated by the Master Service</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>请求</strong>: <code class="docutils literal notranslate"><span class="pre">PutStartRequest</span></code> containing the key, data 长度, 和 副本 配置 config.</p></li>
+<li><p><strong>响应</strong>: <code class="docutils literal notranslate"><span class="pre">PutStartResponse</span></code> containing the status code status_code 和 the allocated 副本 信息 副本_list.</p></li>
+<li><p><strong>描述</strong>: 在……之前 writing 一个 对象, 该 客户端 must call PutStart to 请求 存储 space 从 该 主节点 服务. 该 主节点 服务 allocates space 基于 the config 和 返回 该 分配 结果 (<code class="docutils literal notranslate"><span class="pre">replica_list</span></code>) to 该 客户端. 该 分配 strategy ensures 该 每个 slice of 该 对象 is placed in 不同 segments, while operating on a best-effort basis - if insufficient space is 可用 for 所有 requested 副本, as many 副本 as possible will be allocated. 该 客户端 然后 写入 data to 该 存储 节点 其中 the allocated 副本 are located. The need for both start 和 end steps ensures 该 other 客户端 do 不 读取 partially written 值, preventing dirty 读取.</p></li>
+</ul>
+<ol class="arabic simple" start="6">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">PutEndRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">PutEndResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>请求</strong>: <code class="docutils literal notranslate"><span class="pre">PutEndRequest</span></code> 相关内容</p></li>
+<li><p><strong>响应</strong>: <code class="docutils literal notranslate"><span class="pre">PutEndResponse</span></code> 相关内容</p></li>
+<li><p><strong>描述</strong>: 在……之后 该 客户端 completes data writing, it calls <code class="docutils literal notranslate"><span class="pre">PutEnd</span></code> to notify 该 主节点 服务. 该 主节点 服务 updates 该 对象’s 元数据, marking 该 副本 status as <code class="docutils literal notranslate"><span class="pre">COMPLETE</span></code>, indicating 该 该 对象 is readable.</p></li>
+</ul>
+<ol class="arabic simple" start="7">
+<li><p>Remove（术语）--check_consistency=true; it writes and reads every block back.</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">RemoveRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">RemoveResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>请求</strong>: <code class="docutils literal notranslate"><span class="pre">RemoveRequest</span></code> containing the key of 该 对象 to be deleted.</p></li>
+<li><p><strong>响应</strong>: <code class="docutils literal notranslate"><span class="pre">RemoveResponse</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">status_code</span></code>.</p></li>
+<li><p><strong>描述</strong>: Used to 删除 该 对象 和 所有 its 副本 corresponding to the specified key. 该 主节点 服务 marks 所有 副本 of the corresponding 对象 as deleted.</p></li>
+</ul>
+<ol class="arabic simple" start="8">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">RemoveByRegexRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">key_regex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">RemoveByRegexResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">int64</span><span class="w"> </span><span class="na">removed_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="c1">// The number of objects removed.</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>请求</strong>: RemoveByRegexRequest, 这 包含 the regular expression key_regex to be matched.</p></li>
+<li><p><strong>响应</strong>: RemoveByRegexResponse, 这 包含 a status_code 和 该 数量 of 对象 该 were removed, removed_count.</p></li>
+<li><p><strong>描述</strong>: Used to 删除 所有 对象 和 their corresponding 副本 for keys 该 match the specified regular expression. Similar to 该 移除 接口, 此 is a 元数据 操作 其中 该 主节点 服务 marks the status of 所有 matched 对象 副本 as removed.</p></li>
+</ul>
+<ol class="arabic simple" start="9">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">MountSegmentRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="na">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="c1">// Starting address of the space</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">uint64</span><span class="w"> </span><span class="na">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">         </span><span class="c1">// Size of the space</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">segment_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="c1">// Storage segment name</span>
+<span class="p">}</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">MountSegmentResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>该 存储 节点 (客户端) allocates a segment of 内存 和, 在……之后 calling <code class="docutils literal notranslate"><span class="pre">TransferEngine::registerLocalMemory</span></code> to complete 本地 mounting, calls 此 接口 to mount the allocated continuous 地址 space to 该 主节点 服务 for 分配.</p>
+<ol class="arabic simple" start="10">
+<li><p>相关内容</p></li>
+</ol>
+<div class="highlight-protobuf notranslate"><div class="highlight"><pre><span></span><span class="kd">message</span><span class="w"> </span><span class="nc">UnmountSegmentRequest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">segment_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="c1">// Storage segment name used during mounting</span>
+<span class="p">}</span>
+
+<span class="kd">message</span><span class="w"> </span><span class="nc">UnMountSegmentResponse</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">required</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">status_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>当 the space needs to be released, 此 接口 用于 移除 the previously mounted resources 从 该 主节点 服务.</p>
+<hr class="docutils" />
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Related 设计 Docs</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="metadata-management.html">元数据管理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssd-offload.html">SSD 卸载设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="immutable-dfs-bucket-allocator.html">不可变 DFS 桶分配器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssd-free-ratio-first-allocation.html">SSD 空闲率优先分配设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nvme-kv-backend.html">NVMe KV 后端设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="oss-backend.html">OSS 后端设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="engram.html">EngramStore 后端</a></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../tent/testing.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">TENT 测试</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="metadata-management.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">元数据管理</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">简介</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-service">主节点 服务</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#snapshot-restore">快照 & 恢复</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-quota">租户 配额</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#object-information-maintenance">对象 信息 Maintenance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-object-groups">可选 对象 Groups</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buffer-allocator">Buffer 分配器</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#client-local-buffer-and-python-bufferpool">客户端 本地 Buffer 和 Python BufferPool</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#allocationstrategy">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apis">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#allocation-strategies">分配 Strategies</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-choose">相关内容</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#strategy-details">相关内容</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eviction-policy">驱逐 Policy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lease">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#soft-pin">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hard-pin">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zombie-object-cleanup">Zombie 对象 Cleanup</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#putstart-preemption"><code class="docutils literal notranslate"><span class="pre">PutStart</span></code> 相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#space-reclaim">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preferred-segment-allocation">Preferred Segment 分配</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-layer-storage-support">Multi-layer 存储 Support</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-shared-filesystem-disk-replicas">Legacy 共享-filesystem <code class="docutils literal notranslate"><span class="pre">DISK</span></code> 副本</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#descriptor-based-dfs-replicas">描述符-based DFS 副本</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hf3fs-usrbio-adapter-experimental">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#builtin-metadata-server">Builtin 元数据 服务器</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-parameters">配置 Parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">环境变量</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-example">用法示例</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-management-policy">版本 Management Policy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mooncake-store-api">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#master-service-apis">主节点 服务 APIs</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

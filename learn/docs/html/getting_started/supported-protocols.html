@@ -1,0 +1,1497 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Supported Communication Protocols &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/supported-protocols';</script>
+    <script src="../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../_static/moonshot.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="AWS EFA Transport for Mooncake" href="../design/transfer-engine/transport/efa_transport.html" />
+    <link rel="prev" title="Transfer Engine" href="../design/transfer-engine/index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home"/>
+    <script>document.write(`<img src="../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build.html">Build Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/store-rs/index.html">Store-RS Deployment and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-ep-jit.html">JIT Kernel Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/mooncake/index.html">Mooncake Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/sglang/index.html">SGLang Integration Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/vllm/index.html">vLLM Integration Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../design/architecture.html">Mooncake Architecture</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../design/transfer-engine/index.html">Transfer Engine</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">Supported Communication Protocols</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/efa_transport.html">AWS EFA Transport for Mooncake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/ascend_direct_transport.html">Ascend Direct Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/ascend_transport.html">Ascend Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/heterogeneous_ascend.html">Heterogeneous Ascend Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/kunpeng_ub_transport.html">Kunpeng UB Transport for Mooncake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/sunrise_link_transport.html">Sunrise Link Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/flagcx_transport.html">FlagOS FlagCX Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/mpcomm_transport.html">MPComm Transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/transfer-engine/transport/memfabric_transport.html">MemFabric Transport</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../design/transfer-engine/transfer-engine-bench-tuning.html">Transfer Engine Benchmarking &amp; Tuning Guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/tent/overview.html">TENT: Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/store-rs/index.html">Store-RS Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-backend-pg.html">Mooncake PG Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-ep.html">Mooncake EP Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/hicache-design.html">Mooncake x SGLang HiCache System Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/cpp/index.html">C/C++ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/error-code.html">Error Code Explanation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../community/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/ecosystem-prs.html">Ecosystem PR Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/pypi-downloads.html">PyPI downloads</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/getting_started/supported-protocols.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../_sources/getting_started/supported-protocols.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Supported Communication Protocols</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-reference">Quick Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#commonly-used-protocols-python-api">Commonly Used Protocols (Python API)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tcp-default">TCP (Default)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-recommended-for-production">RDMA (Recommended for Production)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#efa-aws-elastic-fabric-adapter">EFA (AWS Elastic Fabric Adapter)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-protocols-c-transfer-engine">Advanced Protocols (C++ Transfer Engine)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nvme-over-fabric-nvmeof">NVMe over Fabric (nvmeof)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nvlink-nvlink">NVLink (nvlink)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#musa-transport-musa">MUSA Transport (musa)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intra-node-nvlink-nvlink-intra">Intra-Node NVLink (nvlink_intra)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hip-transport-hip">HIP Transport (hip)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#barex-transport-barex">Barex Transport (barex)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cxl-transport-cxl">CXL Transport (cxl)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shm-transport-shm">SHM Transport (shm)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-transport-ascend">Ascend Transport (ascend)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hylink-transport-hylink">Hylink Transport (hylink)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tpu-transport-tpu-experimental">TPU Transport (tpu) — Experimental</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intel-xpu-transport-xpu">Intel XPU Transport (xpu)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mpcomm-transport-mpcomm">MPComm Transport (mpcomm)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-flagcx-transport-flagcx">FlagOS FlagCX Transport (flagcx)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-examples">Configuration Examples</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-file-json">Configuration File (JSON)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment Variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-right-protocol">Choosing the Right Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-connection-issues">RDMA Connection Issues</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#protocol-selection">Protocol Selection</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="supported-communication-protocols">
+<h1>Supported Communication Protocols<a class="headerlink" href="#supported-communication-protocols" title="Link to this heading">#</a></h1>
+<p>Mooncake Transfer Engine supports multiple communication protocols for data transfer between nodes in a cluster. The protocol selection depends on your hardware capabilities and performance requirements.</p>
+<section id="quick-reference">
+<h2>Quick Reference<a class="headerlink" href="#quick-reference" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Protocol</p></th>
+<th class="head"><p>Hardware Required</p></th>
+<th class="head"><p>Use Case</p></th>
+<th class="head"><p>Python API Support</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>tcp</strong></p></td>
+<td><p>Standard network</p></td>
+<td><p>General purpose, works everywhere</p></td>
+<td><p>✅ Primary</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>rdma</strong></p></td>
+<td><p>RDMA-capable NIC</p></td>
+<td><p>High-performance, low-latency</p></td>
+<td><p>✅ Primary</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>efa</strong></p></td>
+<td><p>AWS EFA-capable instance</p></td>
+<td><p>High-performance on AWS (libfabric SRD)</p></td>
+<td><p>✅ Primary</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>nvmeof</strong></p></td>
+<td><p>NVMe-oF capable storage</p></td>
+<td><p>Direct NVMe storage access</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>nvlink</strong></p></td>
+<td><p>NVIDIA MNNVL</p></td>
+<td><p>Inter-node GPU communication</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>musa</strong></p></td>
+<td><p>Moore Threads GPU + MTLink</p></td>
+<td><p>Intra-node GPU IPC/P2P</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>nvlink_intra</strong></p></td>
+<td><p>NVIDIA NVLink</p></td>
+<td><p>Intra-node GPU communication</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>hip</strong></p></td>
+<td><p>AMD ROCm/HIP</p></td>
+<td><p>AMD GPU communication</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>barex</strong></p></td>
+<td><p>RDMA-capable NIC</p></td>
+<td><p>Bare-metal RDMA extension</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>cxl</strong></p></td>
+<td><p>CXL-capable hardware</p></td>
+<td><p>Memory pooling and sharing</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>shm</strong></p></td>
+<td><p>None (POSIX shm, same host)</p></td>
+<td><p>Same-host DRAM copies without NIC loopback</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ascend</strong></p></td>
+<td><p>Huawei Ascend NPU</p></td>
+<td><p>Ascend NPU communication</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>hylink</strong></p></td>
+<td><p>Hygon DCU + DTK</p></td>
+<td><p>Hygon DCU HSL fabric communication</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>tpu</strong></p></td>
+<td><p>Google TPU (PJRT)</p></td>
+<td><p>TPU KV-cache transfer via host-DRAM staging</p></td>
+<td><p>🧪 Experimental (TENT)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>xpu</strong></p></td>
+<td><p>Intel GPU + oneAPI SYCL</p></td>
+<td><p>Host staging and same-node XPU P2P/IPC; TCP/RDMA between nodes</p></td>
+<td><p>⚠️ Advanced (TENT)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>mpcomm</strong></p></td>
+<td><p>RDMA-capable NIC(s)</p></td>
+<td><p>Multi-NIC memory pooling with NIC/QP load balancing</p></td>
+<td><p>⚠️ Advanced (TENT)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>flagcx</strong></p></td>
+<td><p>RDMA-capable NIC(s)</p></td>
+<td><p>Unified P2P transfer through FlagOS FlagCX</p></td>
+<td><p>⚠️ Advanced</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="commonly-used-protocols-python-api">
+<h2>Commonly Used Protocols (Python API)<a class="headerlink" href="#commonly-used-protocols-python-api" title="Link to this heading">#</a></h2>
+<section id="tcp-default">
+<h3>TCP (Default)<a class="headerlink" href="#tcp-default" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Standard TCP/IP network protocol.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>No special hardware is available</p></li>
+<li><p>Testing or development environments</p></li>
+<li><p>Compatibility is more important than performance</p></li>
+</ul>
+<p><strong>Configuration:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Python API</span>
+<span class="n">engine</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span>
+    <span class="n">hostname</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span>
+    <span class="n">metadata_server</span><span class="o">=</span><span class="s2">"P2PHANDSHAKE"</span><span class="p">,</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="s2">"tcp"</span><span class="p">,</span>  <span class="c1"># No device_name needed</span>
+    <span class="n">device_name</span><span class="o">=</span><span class="s2">""</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Environment variables</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span><span class="s2">"tcp"</span>
+</pre></div>
+</div>
+<p><strong>Advantages:</strong></p>
+<ul class="simple">
+<li><p>Works in all environments</p></li>
+<li><p>No special hardware required</p></li>
+<li><p>Simple setup</p></li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul class="simple">
+<li><p>Lower throughput compared to RDMA</p></li>
+<li><p>Higher CPU overhead</p></li>
+<li><p>Higher latency</p></li>
+</ul>
+</section>
+<section id="rdma-recommended-for-production">
+<h3>RDMA (Recommended for Production)<a class="headerlink" href="#rdma-recommended-for-production" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Remote Direct Memory Access protocol providing high-performance, low-latency data transfer with minimal CPU overhead. Supports accelerator-aware memory registration, including NVIDIA GPUDirect RDMA for CUDA buffers and Cambricon MLU buffers when built with Neuware.</p>
+<p><strong>Hardware Support:</strong></p>
+<ul class="simple">
+<li><p>InfiniBand</p></li>
+<li><p>RoCE (RDMA over Converged Ethernet)</p></li>
+<li><p>eRDMA (Elastic RDMA)</p></li>
+<li><p>NVIDIA GPUDirect RDMA</p></li>
+<li><p>Non-NVIDAI GPUDirect RDMA (e.g., Intel E810 RDMA NIC)</p></li>
+<li><p>Cambricon MLU memory via Neuware (<code class="docutils literal notranslate"><span class="pre">-DUSE_MLU=ON</span></code>)</p></li>
+<li><p>Biren GPU memory via SUPA (<code class="docutils literal notranslate"><span class="pre">-DUSE_SUPA=ON</span></code>)</p></li>
+<li><p>Intel XPU memory via dma-buf (<code class="docutils literal notranslate"><span class="pre">-DUSE_XPU=ON</span> <span class="pre">-DUSE_TENT=ON</span></code>)</p></li>
+</ul>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>High-performance networking is required</p></li>
+<li><p>RDMA-capable NICs are available</p></li>
+<li><p>Low latency is critical (e.g., distributed inference, KV cache transfer)</p></li>
+</ul>
+<p><strong>Note:</strong> If no RDMA HCA (Host Channel Adapter) is detected on the system, the Transfer Engine will automatically fall back to TCP protocol for compatibility.</p>
+<p><strong>MLU Note:</strong> Cambricon MLU support uses the standard <code class="docutils literal notranslate"><span class="pre">rdma</span></code> data path. There is no separate <code class="docutils literal notranslate"><span class="pre">mlu</span></code> protocol string. To enable MLU memory detection, topology discovery, and DMA-BUF based registration, build Transfer Engine with <code class="docutils literal notranslate"><span class="pre">-DUSE_MLU=ON</span></code> and make Neuware available through <code class="docutils literal notranslate"><span class="pre">NEUWARE_HOME</span></code> or <code class="docutils literal notranslate"><span class="pre">NEUWARE_ROOT</span></code>.</p>
+<p><strong>Intel XPU Note:</strong> Intel XPU support lives in TENT (<code class="docutils literal notranslate"><span class="pre">-DUSE_XPU=ON</span> <span class="pre">-DUSE_TENT=ON</span></code>, run with <code class="docutils literal notranslate"><span class="pre">MC_USE_TENT=1</span></code>). On registration, VRAM is exported through Level Zero as a dma-buf and registered with <code class="docutils literal notranslate"><span class="pre">ibv_reg_dmabuf_mr</span></code>, so RDMA reads and writes go to VRAM directly. The direct path is per buffer, not guaranteed: when the NIC or rdma-core lacks dma-buf support, when the export fails for an allocation (for example small foreign USM allocations pooled by the Intel compute runtime, see the build guide), or when <code class="docutils literal notranslate"><span class="pre">transports/rdma/disable_gpu_direct_rdma</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code>, the engine transparently stages that VRAM through pinned host memory over the same RDMA or TCP transport. A request hinted to another transport (e.g. <code class="docutils literal notranslate"><span class="pre">tcp</span></code>), or one whose selector policy only admits a DRAM-only transport (e.g. <code class="docutils literal notranslate"><span class="pre">hp_tcp</span></code>), is staged as well. Within one process, VRAM-to-VRAM copies between two XPUs on the same node go directly over PCIe (or Xe Link) when the devices have peer access, and are bounced through host memory otherwise. Across processes on the same node (for example a prefill and a decode worker), registered VRAM is also published with a Level Zero IPC handle; the peer maps it into its own context and the copy runs as a local XPU copy instead of going through the network transport. Opening a peer’s handle fetches its dma-buf descriptor with <code class="docutils literal notranslate"><span class="pre">pidfd_getfd(2)</span></code>, which needs ptrace permission over the exporting process: the Level Zero runtime marks its processes <code class="docutils literal notranslate"><span class="pre">PR_SET_PTRACER_ANY</span></code>, so the same user in the same PID namespace suffices under Yama <code class="docutils literal notranslate"><span class="pre">ptrace_scope</span></code> 0 or 1, while <code class="docutils literal notranslate"><span class="pre">ptrace_scope</span></code> 2 needs <code class="docutils literal notranslate"><span class="pre">CAP_SYS_PTRACE</span></code>; when that is refused, or when <code class="docutils literal notranslate"><span class="pre">transports/xpu/disable_ipc</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code>, the engine falls back to the network path.</p>
+<p><strong>XPU initiator requirement:</strong> Both direct RDMA and host-staged transfers involving XPU memory currently require an XPU-platform initiator. Staging additionally requires its <code class="docutils literal notranslate"><span class="pre">XpuTransport</span></code> to be enabled; without it, XPU memory is not staged and is routed only over a transport that copies device memory itself, such as TCP. A CPU-platform initiator is not supported even when its local buffer is DRAM and only the remote buffer is XPU memory; it cannot transparently fall back to staging. A <code class="docutils literal notranslate"><span class="pre">cpu:0</span></code> buffer in an XPU-platform process does not exercise this CPU-platform case. Foreign/fallback USM whose dma-buf size exceeds its allocation size is conservatively staged, including ambiguous padding; see the <a class="reference internal" href="build.html"><span class="std std-doc">build guide</span></a>.</p>
+<p><strong>Configuration:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Python API - With specific device</span>
+<span class="n">engine</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span>
+    <span class="n">hostname</span><span class="o">=</span><span class="s2">"node1"</span><span class="p">,</span>
+    <span class="n">metadata_server</span><span class="o">=</span><span class="s2">"etcd://10.0.0.1:2379"</span><span class="p">,</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="s2">"rdma"</span><span class="p">,</span>
+    <span class="n">device_name</span><span class="o">=</span><span class="s2">"mlx5_0"</span>  <span class="c1"># Specify your RDMA device</span>
+<span class="p">)</span>
+
+<span class="c1"># Python API - With auto-discovery</span>
+<span class="n">engine</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span>
+    <span class="n">hostname</span><span class="o">=</span><span class="s2">"node1"</span><span class="p">,</span>
+    <span class="n">metadata_server</span><span class="o">=</span><span class="s2">"P2PHANDSHAKE"</span><span class="p">,</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="s2">"rdma"</span><span class="p">,</span>
+    <span class="n">device_name</span><span class="o">=</span><span class="s2">"auto-discovery"</span>  <span class="c1"># Automatically detect optimal device</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Environment variables</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span><span class="s2">"rdma"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DEVICE</span><span class="o">=</span><span class="s2">"mlx5_0"</span><span class="w">  </span><span class="c1"># or "auto-discovery"</span>
+</pre></div>
+</div>
+<p><strong>Device Discovery:</strong>
+To find available RDMA devices on your system:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ibv_devices<span class="w">  </span><span class="c1"># List InfiniBand/RDMA devices</span>
+<span class="c1"># Example output: mlx5_0, mlx5_1, erdma_0, etc.</span>
+</pre></div>
+</div>
+<p><strong>Advantages:</strong></p>
+<ul class="simple">
+<li><p>Very high throughput (up to 200 Gbps per NIC)</p></li>
+<li><p>Ultra-low latency (sub-microsecond)</p></li>
+<li><p>Minimal CPU overhead</p></li>
+<li><p>Supports GPUDirect RDMA for zero-copy GPU transfers</p></li>
+<li><p>Multi-NIC bandwidth aggregation</p></li>
+<li><p>Topology-aware path selection</p></li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul class="simple">
+<li><p>Requires RDMA-capable hardware</p></li>
+<li><p>May require elevated permissions (sudo)</p></li>
+<li><p>More complex network configuration</p></li>
+</ul>
+<p><strong>Performance Tips:</strong></p>
+<ul class="simple">
+<li><p>Use multiple RDMA NICs for bandwidth aggregation</p></li>
+<li><p>Enable GPUDirect RDMA for GPU memory transfers</p></li>
+<li><p>Configure proper NUMA affinity for optimal performance</p></li>
+<li><p>See <a class="reference internal" href="../design/transfer-engine/transfer-engine-bench-tuning.html"><span class="std std-doc">Transfer Engine Benchmark Tuning</span></a> for detailed optimization</p></li>
+</ul>
+</section>
+<section id="efa-aws-elastic-fabric-adapter">
+<h3>EFA (AWS Elastic Fabric Adapter)<a class="headerlink" href="#efa-aws-elastic-fabric-adapter" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> AWS EFA transport using libfabric’s Scalable Reliable Datagram (SRD) protocol, providing high-bandwidth RDMA-like performance on AWS instances without traditional RDMA support.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Running on AWS EFA-enabled instances (e.g., p5e.48xlarge, p6-b200.48xlarge, p4d.24xlarge)</p></li>
+<li><p>High-performance networking is required on AWS</p></li>
+<li><p>Traditional RDMA (ibverbs QP) is not supported by the hardware</p></li>
+</ul>
+<p><strong>Configuration:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Python API</span>
+<span class="n">engine</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span>
+    <span class="n">hostname</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span>
+    <span class="n">metadata_server</span><span class="o">=</span><span class="s2">"P2PHANDSHAKE"</span><span class="p">,</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="s2">"efa"</span><span class="p">,</span>
+    <span class="n">device_name</span><span class="o">=</span><span class="s2">""</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Build Requirements:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>..<span class="w"> </span>-DUSE_EFA<span class="o">=</span>ON<span class="w"> </span>-DUSE_CUDA<span class="o">=</span>ON
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>Note:</strong> <code class="docutils literal notranslate"><span class="pre">-DUSE_CUDA=ON</span></code> is required when transferring GPU memory. Without it, fallback to TCP protocol will fail with “Bad address” errors on GPU buffers.</p>
+</div></blockquote>
+<p><strong>Advantages:</strong></p>
+<ul class="simple">
+<li><p>High throughput (~170 GB/s with 8 EFA devices, tuned)</p></li>
+<li><p>Bypasses kernel network stack</p></li>
+<li><p>Available on all AWS EFA-enabled instances</p></li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul class="simple">
+<li><p>AWS-only</p></li>
+<li><p>Software-emulated RDMA writes (higher CPU overhead than true RDMA)</p></li>
+<li><p>~88% of RoCE RDMA throughput</p></li>
+</ul>
+<p><strong>Documentation:</strong> See <a class="reference internal" href="../design/transfer-engine/transport/efa_transport.html"><span class="std std-doc">EFA Transport</span></a> for build instructions, benchmarks, and tuning.</p>
+</section>
+</section>
+<section id="advanced-protocols-c-transfer-engine">
+<h2>Advanced Protocols (C++ Transfer Engine)<a class="headerlink" href="#advanced-protocols-c-transfer-engine" title="Link to this heading">#</a></h2>
+<p>The following protocols are available at the C++ Transfer Engine level for specialized use cases. They are not commonly used through the Python API.</p>
+<section id="nvme-over-fabric-nvmeof">
+<h3>NVMe over Fabric (nvmeof)<a class="headerlink" href="#nvme-over-fabric-nvmeof" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Direct data transfer between NVMe storage and DRAM/VRAM using GPUDirect Storage, bypassing the CPU for zero-copy operations.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Direct NVMe storage access is needed</p></li>
+<li><p>Implementing multi-tier storage (DRAM/VRAM/NVMe)</p></li>
+<li><p>Working with large datasets that don’t fit in memory</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>NVMe-oF capable storage</p></li>
+<li><p>Properly mounted remote storage nodes</p></li>
+</ul>
+</section>
+<section id="nvlink-nvlink">
+<h3>NVLink (nvlink)<a class="headerlink" href="#nvlink-nvlink" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> NVIDIA MNNVL (Multi-Node NVLink) protocol for high-bandwidth, low-latency GPU-to-GPU communication across nodes.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Inter-node GPU communication is required</p></li>
+<li><p>Using NVIDIA MNNVL (Multi-Node NVLink)</p></li>
+<li><p>Maximum GPU bandwidth is needed</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>NVIDIA MNNVL hardware</p></li>
+<li><p>Compiled with <code class="docutils literal notranslate"><span class="pre">USE_MNNVL=ON</span></code></p></li>
+</ul>
+<p>Mooncake Store providers can use this transport for a default-off,
+EGM-backed DRAM tier. Configure the Python <code class="docutils literal notranslate"><span class="pre">setup(config)</span></code> overload with
+<code class="docutils literal notranslate"><span class="pre">enable_egm_store_pool=true</span></code>, <code class="docutils literal notranslate"><span class="pre">protocol=&quot;nvlink&quot;</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">global_segment_size&gt;0</span></code>. <code class="docutils literal notranslate"><span class="pre">egm_numa_nodes</span></code> accepts
+<code class="docutils literal notranslate"><span class="pre">auto</span></code> (the default, using each visible GPU’s CUDA
+<code class="docutils literal notranslate"><span class="pre">CU_DEVICE_ATTRIBUTE_HOST_NUMA_ID</span></code>) or a comma-separated node list. Consumers
+do not enable the pool; they use the ordinary <code class="docutils literal notranslate"><span class="pre">nvlink</span></code> protocol to access the
+provider’s mounted segments. Use <code class="docutils literal notranslate"><span class="pre">MC_MS_AUTO_DISC=0</span></code> for the manual selection
+shown below, for both Providers and Consumers. <code class="docutils literal notranslate"><span class="pre">MC_FORCE_MNNVL</span></code> is not needed
+in this mode. EGM requires a non-TENT Transfer Engine with the <code class="docutils literal notranslate"><span class="pre">nvlink</span></code>
+transport installed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">local_buffer_size</span></code> controls a separate client staging pool and can be zero
+or nonzero. Nonzero buffers use the existing client-buffer allocator, not
+the EGM pool allocator. A storage-only Provider can leave it at zero; a
+Provider that also uses staging APIs such as <code class="docutils literal notranslate"><span class="pre">put()</span></code> or <code class="docutils literal notranslate"><span class="pre">get_buffer()</span></code> needs
+a nonzero buffer.</p>
+<p>The requested EGM capacity is rounded down to a multiple of the common
+alignment: the maximum of the Store slab alignment and the selected nodes’
+CUDA allocation granularities. It is distributed across nodes, then split
+into balanced, aligned chunks no larger than <code class="docutils literal notranslate"><span class="pre">max_mr_size</span></code>. This planning
+applies only to EGM pools.</p>
+<p><strong>Configuration:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Provider and Consumer: install the requested nvlink transport explicitly.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_MS_AUTO_DISC</span><span class="o">=</span><span class="m">0</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">consumer</span><span class="o">.</span><span class="n">setup</span><span class="p">({</span>
+    <span class="s2">"local_hostname"</span><span class="p">:</span> <span class="s2">"10.192.8.58:12400"</span><span class="p">,</span>
+    <span class="s2">"metadata_server"</span><span class="p">:</span> <span class="s2">"http://10.192.8.81:8079/metadata"</span><span class="p">,</span>
+    <span class="s2">"master_server_addr"</span><span class="p">:</span> <span class="s2">"10.192.8.81:50051"</span><span class="p">,</span>
+    <span class="s2">"protocol"</span><span class="p">:</span> <span class="s2">"nvlink"</span><span class="p">,</span>
+    <span class="s2">"global_segment_size"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span>
+    <span class="s2">"local_buffer_size"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span>
+    <span class="s2">"rdma_devices"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"enable_egm_store_pool"</span><span class="p">:</span> <span class="s2">"false"</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+<p><strong>Note:</strong> Manual <code class="docutils literal notranslate"><span class="pre">protocol=&quot;nvlink&quot;</span></code> selection is supported for both Providers
+and Consumers. If you use <code class="docutils literal notranslate"><span class="pre">MC_MS_AUTO_DISC=1</span></code> instead, set <code class="docutils literal notranslate"><span class="pre">MC_FORCE_MNNVL=1</span></code>
+on hosts with RDMA HCAs so discovery selects MNNVL. EGM setup checks the
+actual engine and fails before allocation unless it is non-TENT and has
+<code class="docutils literal notranslate"><span class="pre">nvlink</span></code> installed.</p>
+<p>Drain all application and offload calls before closing a Store. Close is
+terminal, even on error. EGM cleanup is attempted, and resources whose cleanup
+cannot be confirmed are retained until process exit rather than retried by a
+later close. See
+<code class="docutils literal notranslate"><span class="pre">close()</span></code> in the <a class="reference internal" href="../api-reference/python/mooncake-store.html"><span class="std std-doc">Python Store API</span></a>
+for cleanup and failure handling.</p>
+<p><strong>Host memory over NVLink (TENT, EGM):</strong> on Grace-Blackwell systems the GPUs of
+an NVLink domain can also address each other’s host DRAM (Extended GPU Memory).
+The TENT <code class="docutils literal notranslate"><span class="pre">mnnvl</span></code> transport exports host buffers this way when
+<code class="docutils literal notranslate"><span class="pre">transports/mnnvl/egm</span></code> is enabled (<code class="docutils literal notranslate"><span class="pre">MC_MNNVL_EGM=1</span></code>, off by default), adding the
+<code class="docutils literal notranslate"><span class="pre">dram_to_dram</span></code> and <code class="docutils literal notranslate"><span class="pre">gpu_to_dram</span></code> capabilities so CPU-resident data (weight or
+KV caches) moves over NVLink instead of the NIC:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MC_ENABLE_MNNVL</span><span class="o">=</span><span class="m">1</span><span class="w">   </span><span class="c1"># select the TENT mnnvl transport</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_MNNVL_EGM</span><span class="o">=</span><span class="m">1</span><span class="w">      </span><span class="c1"># transports/mnnvl/egm</span>
+</pre></div>
+</div>
+<p>Only buffers allocated with <code class="docutils literal notranslate"><span class="pre">allocateLocalMemory(&quot;cpu:&lt;numa&gt;&quot;)</span></code> (or any
+<code class="docutils literal notranslate"><span class="pre">cuMemCreate</span></code> allocation with a <code class="docutils literal notranslate"><span class="pre">HOST_NUMA</span></code> location and a fabric handle) are
+exported; other host memory keeps the previous <code class="docutils literal notranslate"><span class="pre">cudaHostRegister</span></code> behaviour and
+is reachable through RDMA/TCP as before. Requires an IMEX domain spanning the
+peers and EGM enabled in the driver.</p>
+</section>
+<section id="musa-transport-musa">
+<h3>MUSA Transport (musa)<a class="headerlink" href="#musa-transport-musa" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Moore Threads GPU IPC transport for P2P copies over the
+intra-node MTLink path. It reuses the NVLink transport’s transfer bookkeeping,
+but opens imported IPC memory and submits copies using MUSA-specific device
+context rules.</p>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>Moore Threads GPUs with peer access (validated on S5000)</p></li>
+<li><p>MUSA SDK/runtime; MUSA 5.2 or newer enables the low-CPU transfer-batch API</p></li>
+<li><p>Compiled with <code class="docutils literal notranslate"><span class="pre">USE_MUSA=ON</span></code></p></li>
+</ul>
+<p><strong>Configuration:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use the same runtime-visible logical-device mapping in every peer process.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MUSA_VISIBLE_DEVICES</span><span class="o">=</span><span class="m">0</span>,1
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_FORCE_MUSA</span><span class="o">=</span><span class="m">1</span>
+
+<span class="c1"># Safe defaults shown explicitly. Opt in to metadata after checking the</span>
+<span class="c1"># visibility contract below; "default" rolls back to per-slice copies.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_MUSA_IPC_OPEN_DEVICE</span><span class="o">=</span>current
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_MUSA_COPY_API</span><span class="o">=</span>auto
+
+<span class="c1"># Performance path after both peers use the same logical device mapping.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_MUSA_IPC_OPEN_DEVICE</span><span class="o">=</span>metadata
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MTHREADS_VISIBLE_DEVICES</span></code> is consumed by mt-container-toolkit when the
+container is created; Mooncake does not use it to infer the MUSA runtime’s
+logical device mapping. Buffer metadata uses runtime-visible logical ordinals
+such as <code class="docutils literal notranslate"><span class="pre">musa:0</span></code>. With <code class="docutils literal notranslate"><span class="pre">metadata</span></code>, every peer must map each logical ordinal to
+the same physical GPU. Mooncake validates that the advertised ordinal exists
+locally, but it cannot prove cross-peer identity from environment variables.
+Both peers must run a version that recognizes the <code class="docutils literal notranslate"><span class="pre">musa</span></code> protocol; rolling
+interoperability with an older peer advertising only <code class="docutils literal notranslate"><span class="pre">nvlink</span></code> is not supported.
+<code class="docutils literal notranslate"><span class="pre">MC_MUSA_IPC_OPEN_DEVICE=current</span></code> is the safe default; select <code class="docutils literal notranslate"><span class="pre">metadata</span></code> only
+when peers satisfy the logical mapping contract above. Python bindings that
+register the default wildcard location (<code class="docutils literal notranslate"><span class="pre">*</span></code>) resolve the owning MUSA device
+during registration; an older peer that still advertises <code class="docutils literal notranslate"><span class="pre">*</span></code> falls back to the
+current-device open path.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">auto</span></code> mode, batches whose copies are at least 1 MiB use
+<code class="docutils literal notranslate"><span class="pre">muMemoryTransferBatchAsync</span></code>; set <code class="docutils literal notranslate"><span class="pre">MC_MUSA_TRANSFER_BATCH_MIN_BYTES</span></code> to tune the
+threshold, <code class="docutils literal notranslate"><span class="pre">MC_MUSA_COPY_API=transfer_batch</span></code> to force the API, or
+<code class="docutils literal notranslate"><span class="pre">MC_MUSA_COPY_API=default</span></code> to use the CUDA-compatible per-slice path.</p>
+</section>
+<section id="intra-node-nvlink-nvlink-intra">
+<h3>Intra-Node NVLink (nvlink_intra)<a class="headerlink" href="#intra-node-nvlink-nvlink-intra" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> NVIDIA NVLink for GPU-to-GPU communication within a single node.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Local GPU-to-GPU transfers are needed</p></li>
+<li><p>Maximizing intra-node GPU bandwidth</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>NVIDIA NVLink hardware</p></li>
+<li><p>Compiled with <code class="docutils literal notranslate"><span class="pre">USE_INTRA_NVLINK=ON</span></code> (enabled in the prebuilt <code class="docutils literal notranslate"><span class="pre">x86_64</span></code> CUDA wheels; other variants must be built from source)</p></li>
+<li><p>Registered buffers must be legacy device allocations (<code class="docutils literal notranslate"><span class="pre">cudaMalloc</span></code> / <code class="docutils literal notranslate"><span class="pre">cuMemAlloc</span></code>), because the transport shares them with <code class="docutils literal notranslate"><span class="pre">cudaIpcGetMemHandle</span></code>. Virtual-memory allocations (<code class="docutils literal notranslate"><span class="pre">cuMemCreate</span></code>) have no such handle. In particular, PyTorch tensors allocated with <code class="docutils literal notranslate"><span class="pre">PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True</span></code> cannot be registered: allocate the transfer buffers separately, or disable <code class="docutils literal notranslate"><span class="pre">expandable_segments</span></code> for them.</p></li>
+<li><p>Peers in containers must share the IPC <strong>and</strong> PID namespaces, e.g. <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span> <span class="pre">--ipc=host</span> <span class="pre">--pid=host</span></code> (Kubernetes: <code class="docutils literal notranslate"><span class="pre">hostIPC</span></code> plus <code class="docutils literal notranslate"><span class="pre">hostPID</span></code> or <code class="docutils literal notranslate"><span class="pre">shareProcessNamespace</span></code>). A CUDA IPC handle carries the exporting process’s PID. Two containers with separate PID namespaces can hand out the same PID, and the importer then rejects the peer’s handle as its own: <code class="docutils literal notranslate"><span class="pre">cudaIpcOpenMemHandle</span> <span class="pre">failed:</span> <span class="pre">invalid</span> <span class="pre">device</span> <span class="pre">context</span></code>. A typical symptom is that only the peer pairs with the same worker index fail.</p></li>
+</ul>
+<p><strong>Configuration:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Select the intra-node NVLink transport. Cannot be combined with MC_FORCE_MNNVL.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_INTRANODE_NVLINK</span><span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p><strong>Note:</strong> On a build without <code class="docutils literal notranslate"><span class="pre">USE_MNNVL=ON</span></code>, leaving <code class="docutils literal notranslate"><span class="pre">MC_INTRANODE_NVLINK</span></code> unset keeps the usual RDMA (or TCP, when no HCA is detected) selection.</p>
+</section>
+<section id="hip-transport-hip">
+<h3>HIP Transport (hip)<a class="headerlink" href="#hip-transport-hip" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> AMD ROCm/HIP transport for GPU communication using IPC handles or Shareable handles.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Working with AMD GPUs</p></li>
+<li><p>Need intra-node GPU communication on AMD hardware</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>AMD ROCm/HIP runtime</p></li>
+<li><p>AMD GPUs</p></li>
+</ul>
+</section>
+<section id="barex-transport-barex">
+<h3>Barex Transport (barex)<a class="headerlink" href="#barex-transport-barex" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Bare-metal RDMA extension protocol for specialized RDMA configurations.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Advanced RDMA features are required</p></li>
+<li><p>Custom RDMA configurations</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>RDMA-capable hardware</p></li>
+<li><p>Specialized configuration</p></li>
+</ul>
+</section>
+<section id="cxl-transport-cxl">
+<h3>CXL Transport (cxl)<a class="headerlink" href="#cxl-transport-cxl" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Compute Express Link for memory pooling and sharing across devices.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>CXL memory pooling is available</p></li>
+<li><p>Memory disaggregation is needed</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>CXL-capable hardware</p></li>
+</ul>
+</section>
+<section id="shm-transport-shm">
+<h3>SHM Transport (shm)<a class="headerlink" href="#shm-transport-shm" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Same-host DRAM copies over POSIX shared memory. Classic Transfer Engine maps the peer’s named shm object, relocates the peer virtual address into the local mapping, and <code class="docutils literal notranslate"><span class="pre">memcpy</span></code>s. This is a first-class transport like HIP, not a replacement for <code class="docutils literal notranslate"><span class="pre">CxlTransport</span></code> (DAX offset addressing).</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Two processes on the same machine exchange DRAM buffers</p></li>
+<li><p>You want to avoid RDMA/TCP loopback for that path</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>Linux POSIX shm (<code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code>), or a writable hugetlbfs mount when allocating with <code class="docutils literal notranslate"><span class="pre">SharedMemoryOptions.use_hugepage</span></code> (2MB / 512MB / 1GB)</p></li>
+<li><p>Buffers allocated with <code class="docutils literal notranslate"><span class="pre">TransferEngine::allocateSharedMemory</span></code> (ordinary <code class="docutils literal notranslate"><span class="pre">malloc</span></code> cannot be exported)</p></li>
+<li><p>Runtime opt-in: <code class="docutils literal notranslate"><span class="pre">MC_FORCE_SHM=1</span></code>, or <code class="docutils literal notranslate"><span class="pre">installTransport(&quot;shm&quot;)</span></code>. With <code class="docutils literal notranslate"><span class="pre">-DENABLE_MULTI_PROTOCOL=ON</span></code> this adds SHM next to RDMA/TCP (<code class="docutils literal notranslate"><span class="pre">rdma,shm</span></code> / <code class="docutils literal notranslate"><span class="pre">tcp,shm</span></code>); without it, SHM is the only transport.</p></li>
+<li><p>Same-host SHM <strong>and</strong> cross-host RDMA/TCP in one engine: build with <code class="docutils literal notranslate"><span class="pre">-DENABLE_MULTI_PROTOCOL=ON</span></code> (segment protocol becomes <code class="docutils literal notranslate"><span class="pre">rdma,shm</span></code> or <code class="docutils literal notranslate"><span class="pre">tcp,shm</span></code>)</p></li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul class="simple">
+<li><p>Same host only. Without <code class="docutils literal notranslate"><span class="pre">ENABLE_MULTI_PROTOCOL</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_FORCE_SHM=1</span></code> (or <code class="docutils literal notranslate"><span class="pre">installTransport(&quot;shm&quot;)</span></code> after another transport) sets <code class="docutils literal notranslate"><span class="pre">segment.protocol</span></code> to <code class="docutils literal notranslate"><span class="pre">shm</span></code> and replaces RDMA/TCP routing; <code class="docutils literal notranslate"><span class="pre">installTransport(&quot;shm&quot;)</span></code> logs a WARNING when it overwrites a non-empty protocol. Coexistence needs <code class="docutils literal notranslate"><span class="pre">-DENABLE_MULTI_PROTOCOL=ON</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">registerLocalMemory</span></code> must use the pointer from <code class="docutils literal notranslate"><span class="pre">allocateSharedMemory</span></code> (a shorter prefix is allowed). A sub-range or overflowing range returns an error instead of silently skipping. Ordinary <code class="docutils literal notranslate"><span class="pre">malloc</span></code> is still skipped so TCP/RDMA can register it.</p></li>
+<li><p>Same-UID only: objects are created <code class="docutils literal notranslate"><span class="pre">0600</span></code>. POSIX names are <code class="docutils literal notranslate"><span class="pre">/mooncake_&lt;pid&gt;_xxxxxxxx</span></code>; hugepage files are <code class="docutils literal notranslate"><span class="pre">&lt;hugetlbfs-mount&gt;/mooncake_&lt;pid&gt;_xxxxxxxx</span></code>. Creator and consumer must share a user; a hostname match does not imply a shared <code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code> or hugetlbfs mount (for example Kubernetes <code class="docutils literal notranslate"><span class="pre">hostNetwork</span></code> pods).</p></li>
+<li><p>Crash or <code class="docutils literal notranslate"><span class="pre">SIGKILL</span></code> can leave POSIX objects in <code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code> and hugetlbfs files on the mount. There is no automatic reaper (wiping <code class="docutils literal notranslate"><span class="pre">mooncake_*</span></code> on start would hit live peers on the same mount). POSIX leftovers waste tmpfs until reboot; <strong>hugetlbfs leftovers keep hugepages reserved</strong> until the file is unlinked or the node reboots. After a crash, delete only <code class="docutils literal notranslate"><span class="pre">mooncake_&lt;pid&gt;_*</span></code> whose pid no longer exists, e.g. <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">/dev/hugepages/mooncake_&lt;dead-pid&gt;_*</span></code>.</p></li>
+<li><p>Hugepage allocations do not fall back to tmpfs. <code class="docutils literal notranslate"><span class="pre">length</span></code> must be a multiple of the hugepage size; TE does not round up.</p></li>
+<li><p>After <code class="docutils literal notranslate"><span class="pre">freeSharedMemory</span></code> + <code class="docutils literal notranslate"><span class="pre">allocateSharedMemory</span></code>, a peer that still has a cached mapping probes the object name before memcpy. An unlinked object is dropped and the segment descriptor is refetched once; a changed virtual address still requires the initiator to read the new <code class="docutils literal notranslate"><span class="pre">BufferDesc.addr</span></code> (relocate cannot guess a new offset). Background refresh remains optional via <code class="docutils literal notranslate"><span class="pre">MC_TE_METADATA_REFRESH_INTERVAL_SECONDS</span></code>.</p></li>
+<li><p>Relocate caches at most 32 mmap’d peer objects per target. An in-flight copy pins its mapping so prune/cap cannot <code class="docutils literal notranslate"><span class="pre">munmap</span></code> it until memcpy returns; the cache may briefly exceed 32 while pins are held.</p></li>
+<li><p>Default off because the path is not NUMA-aware</p></li>
+<li><p>Mooncake Store segments are not shm-backed until a follow-up allocator change</p></li>
+</ul>
+</section>
+<section id="ascend-transport-ascend">
+<h3>Ascend Transport (ascend)<a class="headerlink" href="#ascend-transport-ascend" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Huawei Ascend NPU communication using HCCL (Huawei Collective Communication Library) or direct transport.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Working with Huawei Ascend NPUs</p></li>
+<li><p>Distributed inference on Ascend hardware</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>Huawei Ascend NPU hardware</p></li>
+<li><p>HCCL runtime</p></li>
+</ul>
+<p><strong>Documentation:</strong></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../design/transfer-engine/transport/heterogeneous_ascend.html"><span class="std std-doc">Heterogeneous Ascend</span></a></p></li>
+<li><p><a class="reference internal" href="../design/transfer-engine/transport/ascend_transport.html"><span class="std std-doc">Ascend Transport</span></a></p></li>
+</ul>
+</section>
+<section id="hylink-transport-hylink">
+<h3>Hylink Transport (hylink)<a class="headerlink" href="#hylink-transport-hylink" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Transfer Engine transport for Hygon DCU memory over HSL
+(Hygon Scale-up Link). HSL connects DCUs directly, including across machines,
+and does not use an IB/RoCE NIC. Peers exchange a DTK VMM fabric handle
+(<code class="docutils literal notranslate"><span class="pre">hipMemAllocationHandleType</span></code> <code class="docutils literal notranslate"><span class="pre">0x8</span></code>, 512 bytes). The same handle works on one
+machine and across machines. An imported fabric address can be granted access
+only once, and only to one device, so each local GPU imports and maps the
+handle, then grants access on its own device. The TENT transport uses the same
+HSL fabric path by default, and remains selectable across machines. Set
+<code class="docutils literal notranslate"><span class="pre">MC_HYLINK_USE_VMM=0</span></code> on both sides of a TENT run to use HIP IPC in
+environments that do not support VMM. IPC cannot cross machines.</p>
+<p><strong>Status:</strong> Select it with <code class="docutils literal notranslate"><span class="pre">transfer_engine_bench</span> <span class="pre">--protocol=hylink</span></code>.
+TENT selects it with <code class="docutils literal notranslate"><span class="pre">transports.hylink.enable=true</span></code> or
+<code class="docutils literal notranslate"><span class="pre">transfer_engine_bench</span> <span class="pre">--backend=tent</span> <span class="pre">--protocol=hylink</span></code>. It is off unless
+that switch is set, so a DTK build keeps using RDMA/TCP by default.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>DCU copies on one machine or across machines should use HSL instead of a
+NIC path. The exporter must register VMM memory (<code class="docutils literal notranslate"><span class="pre">hipMemCreate</span></code>)</p></li>
+<li><p>TENT only: set <code class="docutils literal notranslate"><span class="pre">MC_HYLINK_USE_VMM=0</span></code> in environments that do not support
+VMM. That path uses same-machine <code class="docutils literal notranslate"><span class="pre">hipMalloc</span></code> buffers and a HIP IPC
+handle, and cannot cross machines</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>Built with <code class="docutils literal notranslate"><span class="pre">-DUSE_HYLINK=ON</span></code> (implies <code class="docutils literal notranslate"><span class="pre">USE_HIP</span></code>)</p></li>
+<li><p>TENT builds also pass <code class="docutils literal notranslate"><span class="pre">-DUSE_TENT=ON</span></code></p></li>
+<li><p>Hygon DTK runtime</p></li>
+<li><p>Both sides must support DTK VMM fabric</p></li>
+<li><p>TENT IPC does not require VMM and stays on one machine</p></li>
+</ul>
+</section>
+<section id="tpu-transport-tpu-experimental">
+<h3>TPU Transport (tpu) — Experimental<a class="headerlink" href="#tpu-transport-tpu-experimental" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Google TPU support in the TENT runtime. Because TPU HBM is not
+directly addressable by the NIC, transfers touching TPU memory are staged
+through host DRAM: the HBM ↔ host-DRAM hop is performed by a PJRT device-copy
+adapter, and the host ↔ host hop is carried by an existing transport (RDMA/TCP).
+The two stages are chained automatically by the TENT staging pipeline
+(<code class="docutils literal notranslate"><span class="pre">ProxyManager</span></code>), so no separate networked TPU transport is required.</p>
+<p><strong>Status:</strong> Experimental. The C++/TENT data path is gated behind <code class="docutils literal notranslate"><span class="pre">-DUSE_TPU=ON</span></code>
+(OFF by default). A serving-framework (JAX / PyTorch-XLA) integration layer is
+planned as a follow-up.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Disaggregated prefill/decode serving on TPU hosts</p></li>
+<li><p>KV-cache transfer between TPU nodes over RDMA/TCP</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>Built with <code class="docutils literal notranslate"><span class="pre">-DUSE_TPU=ON</span> <span class="pre">-DUSE_TENT=ON</span></code></p></li>
+<li><p>A PJRT device-copy adapter shared library exposing the <code class="docutils literal notranslate"><span class="pre">mc_tpu_pjrt_*</span></code> C ABI
+(see <code class="docutils literal notranslate"><span class="pre">tpu_pjrt_abi.h</span></code>). The adapter is resolved at runtime via <code class="docutils literal notranslate"><span class="pre">dlopen</span></code>; its
+path defaults to <code class="docutils literal notranslate"><span class="pre">libmooncake_tpu_pjrt.so</span></code> and can be overridden with the
+<code class="docutils literal notranslate"><span class="pre">MC_TPU_PJRT_LIB</span></code> environment variable. No PJRT/TPU SDK is required at build
+time.</p></li>
+<li><p>An RDMA (or TCP) transport enabled for the host ↔ host hop.</p></li>
+</ul>
+<p><strong>Design notes:</strong></p>
+<ul class="simple">
+<li><p>TPU memory is reported as a distinct memory type (<code class="docutils literal notranslate"><span class="pre">tpu:N</span></code> locations); the
+staging policy routes the local HBM ↔ host copy to the TPU device-copy
+transport and the cross-node hop to RDMA/TCP.</p></li>
+<li><p>DMA-mapped (pinned) staging buffers for true async device DMA are a planned
+performance follow-up.</p></li>
+</ul>
+</section>
+<section id="intel-xpu-transport-xpu">
+<span id="intel-xpu-transport"></span><h3>Intel XPU Transport (xpu)<a class="headerlink" href="#intel-xpu-transport-xpu" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> Intel GPU support in TENT through oneAPI SYCL. On the same
+node, the XPU transport copies between XPUs. Within a process, the copy runs
+directly over PCIe (or Xe Link) when the two devices have peer access, and is
+bounced through host memory otherwise. Between processes, it maps the peer’s
+buffer through a Level Zero IPC handle when the IPC requirements below are met.
+With <code class="docutils literal notranslate"><span class="pre">rdma</span></code>, registered XPU memory is accessed directly through dma-buf when
+available. Otherwise, the XPU transport performs the local device-to-host and
+host-to-device copies, and an existing TCP/RDMA transport carries the staged
+data between peers. See the Intel XPU notes in the RDMA section above.</p>
+<p><strong>Status:</strong> TENT only. <code class="docutils literal notranslate"><span class="pre">xpu</span></code> is a local transport (host staging and same-node
+XPU copies), not a network protocol to pass to Store setup. Select <code class="docutils literal notranslate"><span class="pre">tcp</span></code> or
+<code class="docutils literal notranslate"><span class="pre">rdma</span></code> for the network hop.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Moving Intel GPU device buffers through TENT</p></li>
+<li><p>Copying between Intel GPUs on one node, including between processes such as
+prefill and decode workers</p></li>
+<li><p>Reading and writing PyTorch XPU tensors with the C++ Mooncake Store backend</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>Built with <code class="docutils literal notranslate"><span class="pre">-DUSE_XPU=ON</span> <span class="pre">-DUSE_TENT=ON</span></code> using the Intel oneAPI compilers
+(<code class="docutils literal notranslate"><span class="pre">icpx</span></code> for C++ is required; the build examples also use <code class="docutils literal notranslate"><span class="pre">icx</span></code> for C)</p></li>
+<li><p>Compatible SYCL and Level Zero runtimes and access to the Intel GPU</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_USE_TENT=1</span></code> before constructing the Store client or compatibility API engine</p></li>
+<li><p>A TCP or RDMA transport for transfers between nodes, or when same-node IPC
+is unavailable</p></li>
+</ul>
+<p><strong>Configuration:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ONEAPI_DEVICE_SELECTOR</span><span class="o">=</span>level_zero:gpu
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_USE_TENT</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p><strong>Design notes:</strong></p>
+<ul class="simple">
+<li><p>Device memory uses <code class="docutils literal notranslate"><span class="pre">xpu:N</span></code> locations. Host/shared USM is treated as host memory.</p></li>
+<li><p>PyTorch XPU device pointers are recognized through the platform default SYCL
+context. Synchronize producing work before passing a buffer to Mooncake, and
+keep registered allocations alive until transfers complete.</p></li>
+<li><p>Same-node IPC is used only when the selector policy allows <code class="docutils literal notranslate"><span class="pre">xpu</span></code>; a policy
+with a non-empty <code class="docutils literal notranslate"><span class="pre">transports</span></code> list must name <code class="docutils literal notranslate"><span class="pre">&quot;xpu&quot;</span></code> ahead of <code class="docutils literal notranslate"><span class="pre">&quot;rdma&quot;</span></code> (see
+<a class="reference internal" href="../design/tent/transport-selector.html"><span class="std std-doc">Transport Selector</span></a>). Set
+<code class="docutils literal notranslate"><span class="pre">transports/xpu/disable_ipc</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> to turn IPC off.</p></li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul class="simple">
+<li><p>No XPU support in the classic Transfer Engine</p></li>
+<li><p>Transfers involving XPU memory require an XPU-platform initiator (see the
+RDMA section above)</p></li>
+<li><p>Same-node IPC between processes requires both processes in the same PID
+namespace, peer access from the copying device to the device that holds the
+buffer, and ptrace permission over the exporting process: Yama
+<code class="docutils literal notranslate"><span class="pre">ptrace_scope</span></code> 0 or 1, or <code class="docutils literal notranslate"><span class="pre">CAP_SYS_PTRACE</span></code> for scope 2; scope 3 rejects the
+import even with that capability. Otherwise the transfer takes the network
+path (RDMA dma-buf or host staging); see the GPU-Direct note in the
+<a class="reference internal" href="build.html"><span class="std std-doc">build guide</span></a>.</p></li>
+</ul>
+<p><strong>Build instructions:</strong> See <a class="reference internal" href="build.html#build-with-intel-xpu"><span class="std std-ref">Build with Intel XPU</span></a>.</p>
+</section>
+<section id="mpcomm-transport-mpcomm">
+<h3>MPComm Transport (mpcomm)<a class="headerlink" href="#mpcomm-transport-mpcomm" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> UCL-MPComm (Unified Communication Library - Memory Pool Communication) is an RDMA
+library for heterogeneous memory pooling, integrated as a TENT transport. It drives multiple RDMA
+NICs concurrently with two-level load balancing (across NICs, and across QPs within a NIC) and
+NUMA-aware worker placement, exposing one-sided put/get primitives. It is shortened to MPComm
+below.</p>
+<p><strong>Status:</strong> TENT only. There is no MPComm backend on the legacy Transfer Engine transport path,
+so it cannot be selected through <code class="docutils literal notranslate"><span class="pre">MOONCAKE_PROTOCOL</span></code> or <code class="docutils literal notranslate"><span class="pre">transfer_engine_bench</span> <span class="pre">--protocol=</span></code>.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>The host has several RDMA NICs and you want them saturated by a single transfer stream</p></li>
+<li><p>Multi-NUMA hosts where NIC-to-NUMA affinity matters</p></li>
+</ul>
+<p><strong>Requirements:</strong></p>
+<ul class="simple">
+<li><p>Built with <code class="docutils literal notranslate"><span class="pre">-DUSE_TENT=ON</span> <span class="pre">-DUSE_MPCOMM=ON</span> <span class="pre">-DMPCOMM_ROOT=&lt;prefix&gt;</span></code></p></li>
+<li><p>MPComm installed, providing <code class="docutils literal notranslate"><span class="pre">include/mpcomm.h</span></code> and <code class="docutils literal notranslate"><span class="pre">lib/libmpcomm.so</span></code>
+(<a class="github reference external" href="https://github.com/Tencent/UCL-MPComm">Tencent/UCL-MPComm</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libmpcomm.so</span></code> reachable by the dynamic linker at run time</p></li>
+</ul>
+<p><strong>Enable:</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"mpcomm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../design/transfer-engine/transport/mpcomm_transport.html"><span class="std std-doc">MPComm Transport</span></a> for the full guide,
+including selection via transport policy, tuning environment variables, and troubleshooting.</p>
+</section>
+<section id="flagos-flagcx-transport-flagcx">
+<h3>FlagOS FlagCX Transport (flagcx)<a class="headerlink" href="#flagos-flagcx-transport-flagcx" title="Link to this heading">#</a></h3>
+<p><strong>Description:</strong> <a class="reference external" href="https://github.com/flagos-ai/FlagCX">FlagCX</a> is the unified communication library
+in the FlagOS ecosystem for multi-vendor and cross-vendor deployments. Mooncake integrates the
+FlagCX P2P Engine as a classic Transfer Engine transport, allowing the existing Mooncake transfer
+workflow to use the accelerator and network backends provided by the local FlagCX build.</p>
+<p><strong>Use When:</strong></p>
+<ul class="simple">
+<li><p>Deploying Mooncake on a platform supported by FlagCX</p></li>
+<li><p>Using FlagCX’s P2P Engine for accelerator memory transfers</p></li>
+<li><p>Building a cross-vendor deployment around the FlagOS communication stack</p></li>
+</ul>
+<p><strong>Build Requirements:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DUSE_FLAGCX<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DFLAGCX_HOME<span class="o">=</span>/path/to/FlagCX/build
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">FLAGCX_HOME</span></code> must contain <code class="docutils literal notranslate"><span class="pre">include/flagcx_p2p.h</span></code> and either <code class="docutils literal notranslate"><span class="pre">lib/libflagcx.so</span></code> or
+<code class="docutils literal notranslate"><span class="pre">lib64/libflagcx.so</span></code>. If it is omitted, Mooncake checks <code class="docutils literal notranslate"><span class="pre">$FLAGCX_HOME</span></code> and then
+<code class="docutils literal notranslate"><span class="pre">$HOME/FlagCX/build</span></code>.</p>
+<p><strong>Configuration:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">engine</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span>
+    <span class="n">hostname</span><span class="o">=</span><span class="s2">"node1"</span><span class="p">,</span>
+    <span class="n">metadata_server</span><span class="o">=</span><span class="s2">"P2PHANDSHAKE"</span><span class="p">,</span>
+    <span class="n">protocol</span><span class="o">=</span><span class="s2">"flagcx"</span><span class="p">,</span>
+    <span class="n">device_name</span><span class="o">=</span><span class="s2">""</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Select the interface used for FlagCX bootstrap and endpoint advertisement.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">FLAGCX_SOCKET_IFNAME</span><span class="o">=</span><span class="s2">"eth0"</span>
+</pre></div>
+</div>
+<p><strong>Current Scope:</strong></p>
+<ul class="simple">
+<li><p>Available through the classic Transfer Engine; it is not a TENT transport</p></li>
+<li><p>Must be built from source with <code class="docutils literal notranslate"><span class="pre">USE_FLAGCX=ON</span></code></p></li>
+<li><p>Should be selected as the standalone <code class="docutils literal notranslate"><span class="pre">flagcx</span></code> protocol, not as part of a multi-protocol string</p></li>
+<li><p>Buffers should be registered before the first transfer to a peer and remain registered while
+that peer connection is active</p></li>
+</ul>
+<p>See <a class="reference internal" href="../design/transfer-engine/transport/flagcx_transport.html"><span class="std std-doc">FlagOS FlagCX Transport</span></a> for dependency,
+build, benchmark, runtime configuration, and troubleshooting details.</p>
+</section>
+</section>
+<section id="configuration-examples">
+<h2>Configuration Examples<a class="headerlink" href="#configuration-examples" title="Link to this heading">#</a></h2>
+<section id="configuration-file-json">
+<h3>Configuration File (JSON)<a class="headerlink" href="#configuration-file-json" title="Link to this heading">#</a></h3>
+<p><strong>TCP Configuration:</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"local_hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"localhost"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"metadata_server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"localhost:8080"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tcp"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"device_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"master_server_address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"localhost:8081"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>RDMA Configuration:</strong></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"local_hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"metadata_server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"etcd://10.0.0.1:2379"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"global_segment_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3GB"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"local_buffer_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1GB"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rdma"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"device_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mlx5_0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"master_server_address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.0.0.1:8081"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="environment-variables">
+<h3>Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># TCP (Default)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span><span class="s2">"tcp"</span>
+
+<span class="c1"># RDMA with specific device</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span><span class="s2">"rdma"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DEVICE</span><span class="o">=</span><span class="s2">"mlx5_0"</span>
+
+<span class="c1"># RDMA with auto-discovery</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span><span class="s2">"rdma"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DEVICE</span><span class="o">=</span><span class="s2">"auto-discovery"</span>
+
+<span class="c1"># Other configuration</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_MASTER</span><span class="o">=</span><span class="s2">"10.0.0.1:50051"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_TE_META_DATA_SERVER</span><span class="o">=</span><span class="s2">"P2PHANDSHAKE"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_LOCAL_HOSTNAME</span><span class="o">=</span><span class="s2">"node1"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="choosing-the-right-protocol">
+<h2>Choosing the Right Protocol<a class="headerlink" href="#choosing-the-right-protocol" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scenario</p></th>
+<th class="head"><p>Recommended Protocol</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Development/Testing</p></td>
+<td><p>tcp</p></td>
+<td><p>Simple setup, no special hardware</p></td>
+</tr>
+<tr class="row-odd"><td><p>Production Inference</p></td>
+<td><p>rdma</p></td>
+<td><p>Best performance and latency</p></td>
+</tr>
+<tr class="row-even"><td><p>AWS Cloud (EFA instances)</p></td>
+<td><p>efa</p></td>
+<td><p>High performance on p5e, p6-b200, p4d, etc.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cloud Environments</p></td>
+<td><p>tcp or rdma (if available)</p></td>
+<td><p>Check cloud provider support</p></td>
+</tr>
+<tr class="row-even"><td><p>Multi-tier Storage</p></td>
+<td><p>rdma + nvmeof</p></td>
+<td><p>Combine protocols for different layers</p></td>
+</tr>
+<tr class="row-odd"><td><p>AMD GPU Clusters</p></td>
+<td><p>rdma + hip</p></td>
+<td><p>Use HIP for local GPU communication</p></td>
+</tr>
+<tr class="row-even"><td><p>Cambricon MLU Clusters</p></td>
+<td><p>rdma</p></td>
+<td><p>Build with <code class="docutils literal notranslate"><span class="pre">-DUSE_MLU=ON</span></code>; MLU uses the normal RDMA protocol</p></td>
+</tr>
+<tr class="row-odd"><td><p>Intel XPU Clusters</p></td>
+<td><p>tcp or rdma (TENT)</p></td>
+<td><p>Build with <code class="docutils literal notranslate"><span class="pre">-DUSE_XPU=ON</span> <span class="pre">-DUSE_TENT=ON</span></code> and set <code class="docutils literal notranslate"><span class="pre">MC_USE_TENT=1</span></code>; RDMA uses dma-buf when available, otherwise host staging; same-node XPUs copy over P2P/IPC</p></td>
+</tr>
+<tr class="row-even"><td><p>Ascend NPU Clusters</p></td>
+<td><p>rdma + ascend</p></td>
+<td><p>Use Ascend for NPU-specific operations</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hygon DCU Clusters</p></td>
+<td><p>rdma + hylink</p></td>
+<td><p>Build with <code class="docutils literal notranslate"><span class="pre">-DUSE_HYLINK=ON</span></code>; use hylink for HSL fabric communication</p></td>
+</tr>
+<tr class="row-even"><td><p>Multi-vendor or cross-vendor clusters</p></td>
+<td><p>flagcx</p></td>
+<td><p>Build with <code class="docutils literal notranslate"><span class="pre">-DUSE_FLAGCX=ON</span></code>; transfers use the FlagCX P2P Engine over RDMA-capable NICs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<section id="rdma-connection-issues">
+<h3>RDMA Connection Issues<a class="headerlink" href="#rdma-connection-issues" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Check RDMA devices:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ibv_devices
+ibv_devinfo
+</pre></div>
+</div>
+</li>
+<li><p><strong>Verify network connectivity:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Test RDMA connectivity (requires rdma-core tools)</span>
+rping<span class="w"> </span>-s<span class="w">  </span><span class="c1"># On server</span>
+rping<span class="w"> </span>-c<span class="w"> </span>-a<span class="w"> </span>&lt;server_ip&gt;<span class="w"> </span>-v<span class="w">  </span><span class="c1"># On client</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Check permissions:</strong></p>
+<ul class="simple">
+<li><p>RDMA may require elevated permissions</p></li>
+<li><p>Run with <code class="docutils literal notranslate"><span class="pre">sudo</span></code> if necessary</p></li>
+<li><p>Configure proper udev rules for non-root access</p></li>
+</ul>
+</li>
+<li><p><strong>Firewall configuration:</strong></p>
+<ul class="simple">
+<li><p>Ensure RDMA ports are not blocked</p></li>
+<li><p>Check InfiniBand subnet manager is running</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="protocol-selection">
+<h3>Protocol Selection<a class="headerlink" href="#protocol-selection" title="Link to this heading">#</a></h3>
+<p>If a protocol fails to initialize:</p>
+<ol class="arabic simple">
+<li><p>Verify hardware support</p></li>
+<li><p>Check that required drivers are installed</p></li>
+<li><p>Ensure compile-time flags are set correctly (for C++ protocols)</p></li>
+<li><p>Fall back to TCP for basic functionality</p></li>
+</ol>
+</section>
+</section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="quick-start.html"><span class="std std-doc">Quick Start</span></a> - Start with Mooncake integrations for serving frameworks</p></li>
+<li><p><a class="reference internal" href="../design/transfer-engine/index.html"><span class="std std-doc">Transfer Engine Design</span></a> - Detailed architecture</p></li>
+<li><p><a class="reference internal" href="../design/transfer-engine/transfer-engine-bench-tuning.html"><span class="std std-doc">Transfer Engine Benchmark</span></a> - Performance tuning</p></li>
+<li><p><a class="reference internal" href="../api-reference/python/transfer-engine.html"><span class="std std-doc">Python API Reference</span></a> - API documentation</p></li>
+<li><p><a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html"><span class="std std-doc">Deployment Guide</span></a> - Production deployment</p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../design/transfer-engine/index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Transfer Engine</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../design/transfer-engine/transport/efa_transport.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">AWS EFA Transport for Mooncake</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-reference">Quick Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#commonly-used-protocols-python-api">Commonly Used Protocols (Python API)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tcp-default">TCP (Default)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-recommended-for-production">RDMA (Recommended for Production)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#efa-aws-elastic-fabric-adapter">EFA (AWS Elastic Fabric Adapter)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-protocols-c-transfer-engine">Advanced Protocols (C++ Transfer Engine)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nvme-over-fabric-nvmeof">NVMe over Fabric (nvmeof)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nvlink-nvlink">NVLink (nvlink)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#musa-transport-musa">MUSA Transport (musa)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intra-node-nvlink-nvlink-intra">Intra-Node NVLink (nvlink_intra)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hip-transport-hip">HIP Transport (hip)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#barex-transport-barex">Barex Transport (barex)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cxl-transport-cxl">CXL Transport (cxl)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shm-transport-shm">SHM Transport (shm)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ascend-transport-ascend">Ascend Transport (ascend)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hylink-transport-hylink">Hylink Transport (hylink)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tpu-transport-tpu-experimental">TPU Transport (tpu) — Experimental</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intel-xpu-transport-xpu">Intel XPU Transport (xpu)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mpcomm-transport-mpcomm">MPComm Transport (mpcomm)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flagos-flagcx-transport-flagcx">FlagOS FlagCX Transport (flagcx)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-examples">Configuration Examples</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-file-json">Configuration File (JSON)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment Variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-right-protocol">Choosing the Right Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-connection-issues">RDMA Connection Issues</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#protocol-selection">Protocol Selection</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

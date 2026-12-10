@@ -1,0 +1,2324 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake Store HTTP Service &#8212; Mooncake
+Mooncake Store HTTP 服务 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/http/http-service';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Mooncake Conductor Indexer API｜Mooncake Conductor 索引器 API" href="conductor-indexer.html" />
+    <link rel="prev" title="HTTP｜" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">HTTP</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Mooncake Store HTTP Service<br />
+Mooncake Store HTTP 服务</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conductor-indexer.html">Mooncake Conductor Indexer API<br />
+Mooncake Conductor 索引器 API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="store-rs-admin.html">Store-RS Admin HTTP API<br />
+Store-RS 管理 HTTP API</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/http/http-service.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/http/http-service.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake Store HTTP Service<br />
+Mooncake Store HTTP 服务</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-behavior">Common Behavior<br />
+or</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#service-plane-gating">Service-plane gating<br />
+服务平面门控</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-responses">Error responses<br />
+错误响应</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-endpoints">HTTP Endpoints<br />
+HTTP 端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics-endpoints">Metrics Endpoints<br />
+指标端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics"><code class="docutils literal notranslate"><span class="pre">/metrics</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics-summary"><code class="docutils literal notranslate"><span class="pre">/metrics/summary</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#health-ha-endpoints">Health &amp; HA Endpoints<br />
+Health &amp; HA 端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#health"><code class="docutils literal notranslate"><span class="pre">/health</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#version"><code class="docutils literal notranslate"><span class="pre">/version</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#role"><code class="docutils literal notranslate"><span class="pre">/role</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ha-status"><code class="docutils literal notranslate"><span class="pre">/ha_status</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#leader"><code class="docutils literal notranslate"><span class="pre">/leader</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kv-events-status"><code class="docutils literal notranslate"><span class="pre">/kv_events/status</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-management-endpoints">Data Management Endpoints<br />
+数据管理端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#query-key"><code class="docutils literal notranslate"><span class="pre">/query_key</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-query-keys"><code class="docutils literal notranslate"><span class="pre">/batch_query_keys</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-all-keys"><code class="docutils literal notranslate"><span class="pre">/get_all_keys</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-management-endpoints">Segment Management Endpoints<br />
+段管理端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-all-segments"><code class="docutils literal notranslate"><span class="pre">/get_all_segments</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#query-segment"><code class="docutils literal notranslate"><span class="pre">/query_segment</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-segments-detail"><code class="docutils literal notranslate"><span class="pre">/get_segments_detail</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#api-v1-segments-status"><code class="docutils literal notranslate"><span class="pre">/api/v1/segments/status</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#put-api-v1-segments-status"><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/segments/status</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dfs-storage-endpoints">DFS Storage Endpoints<br />
+DFS 存储端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-api-v1-dfs-shard-count"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/dfs/shard_count</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#put-api-v1-dfs-shard-count"><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/dfs/shard_count</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drain-job-endpoints">Drain Job Endpoints<br />
+排空任务端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#post-api-v1-drain-jobs"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/drain_jobs</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-api-v1-drain-jobs-query"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/drain_jobs/query</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#post-api-v1-drain-jobs-cancel"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/drain_jobs/cancel</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-quota-endpoints">Tenant Quota Endpoints<br />
+租户配额端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-api-v1-tenant-quotas"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/tenant_quotas</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#put-api-v1-tenant-quotas"><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/tenant_quotas</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#delete-api-v1-tenant-quotas"><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/v1/tenant_quotas</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#soft-pin-control-endpoints">Soft-Pin Control Endpoints<br />
+软固定控制端点</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-deletion-endpoints">Data Deletion Endpoints<br />
+数据删除端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#post-api-v1-remove-all"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/remove_all</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#store-rest-api-endpoints">Store REST API Endpoints<br />
+Store REST API 端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-mount-shm"><code class="docutils literal notranslate"><span class="pre">/api/mount_shm</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-unmount-shm"><code class="docutils literal notranslate"><span class="pre">/api/unmount_shm</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-mount"><code class="docutils literal notranslate"><span class="pre">/api/mount</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-unmount"><code class="docutils literal notranslate"><span class="pre">/api/unmount</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-unmount-local-disk"><code class="docutils literal notranslate"><span class="pre">/api/unmount_local_disk</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-store-http-service">
+<h1>Mooncake Store HTTP Service<br />
+Mooncake Store HTTP 服务<a class="headerlink" href="#mooncake-store-http-service" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<p>The Mooncake Store HTTP Service provides RESTful endpoints for cluster management, monitoring, and data operations. This service is embedded within the<br />
+该 Mooncake Store HTTP 服务 provides RESTful 端点 用于 集群 management, monitoring, 和 数据 操作. 此 服务 是 embedded within 该 <code class="docutils literal notranslate"><span class="pre">mooncake_master</span></code> process and can be enabled alongside the primary RPC services.<br />
+进程 和 可以 是 已启用 alongside 该 primary RPC 服务.</p>
+<section id="overview">
+<h2>Overview<br />
+Overview<a class="headerlink" href="#overview" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The HTTP service serves multiple purposes:<br />
+该 HTTP 服务 serves 多个 purposes：</p>
+<ul class="simple">
+<li><p><strong>Metrics &amp; Monitoring<br />
+Monitoring</strong>: Prometheus-compatible metrics endpoints<br />
+： Prometheus-compatible metrics 端点</p></li>
+<li><p><strong>Health &amp; HA Inspection<br />
+健康检查与 HA 检查</strong>: Service availability, HA role/state, and leader information<br />
+： 服务 availability, HA role/状态, 和 leader 信息</p></li>
+<li><p><strong>Cluster Management<br />
+集群 Management</strong>: Query and manage distributed storage segments<br />
+： 查询 和 manage distributed 存储 段</p></li>
+<li><p><strong>Data Inspection<br />
+数据 Inspection</strong>: Examine stored objects and their replicas<br />
+： Examine stored 对象 和 其 副本</p></li>
+<li><p><strong>Maintenance Operations<br />
+Maintenance 操作</strong>: Drain jobs, tenant quota policies, and bulk deletion<br />
+： Drain jobs, tenant quota policies, 和 bulk deletion</p></li>
+</ul>
+<p>The service listens on the master metrics port, configured with<br />
+with<code class="docutils literal notranslate"><span class="pre">--metrics_port</span></code>
+(default<br />
+(默认<code class="docutils literal notranslate"><span class="pre">9003</span></code>) and<br />
+and<code class="docutils literal notranslate"><span class="pre">--metrics_host</span></code> (default<br />
+(默认<code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>). All examples below use
+port<br />
+). 所有 examples below 使用
+端口 <code class="docutils literal notranslate"><span class="pre">9003</span></code>.</p>
+<p>The Python<br />
+Python<code class="docutils literal notranslate"><span class="pre">mooncake.mooncake_store_service</span></code> module also provides a lightweight
+Store REST API for data operations and standalone segment mount/unmount
+workflows. Unless configured otherwise, it listens on port<br />
+module also provides 一个 lightweight
+Store REST API 用于 数据 操作 和 standalone 段 mount/unmount
+workflows. Unless configured 否则, it listens 在 端口 <code class="docutils literal notranslate"><span class="pre">8080</span></code>. See<br />
+. See
+<a class="reference internal" href="#store-rest-api-endpoints">Store REST API Endpoints<br />
+Store REST API 端点</a>.</p>
+</section>
+<section id="common-behavior">
+<h2>Common Behavior<br />
+or<a class="headerlink" href="#common-behavior" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="service-plane-gating">
+<h3>Service-plane gating<br />
+服务平面门控<a class="headerlink" href="#service-plane-gating" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Endpoints that access stored metadata are only served when the master holds the
+active service plane. In HA mode, standby masters and masters that are still
+starting up reject these requests with HTTP<br />
+HTTP
+active 服务 plane. 在 HA mode, standby masters 和 masters 该 是 still
+starting up reject 这些 请求 与 HTTP <code class="docutils literal notranslate"><span class="pre">503</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_code"</span><span class="p">:</span><span class="w"> </span><span class="mi">-1011</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"service plane is not active"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The gating does not apply to<br />
+该 gating 不 apply 到 <code class="docutils literal notranslate"><span class="pre">/metrics</span></code>, <code class="docutils literal notranslate"><span class="pre">/metrics/summary</span></code>, <code class="docutils literal notranslate"><span class="pre">/health</span></code>,
+<code class="docutils literal notranslate"><span class="pre">/version</span></code>, <code class="docutils literal notranslate"><span class="pre">/role</span></code>, <code class="docutils literal notranslate"><span class="pre">/ha_status</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">/leader</span></code>, which remain available in
+every HA role.<br />
+, which remain 可用 在
+每个 HA role.</p>
+</section>
+<section id="error-responses">
+<h3>Error responses<br />
+错误响应<a class="headerlink" href="#error-responses" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Most JSON endpoints report failures with a common structure:<br />
+Most JSON 端点 report failures 与 一个 common structure：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_code"</span><span class="p">:</span><span class="w"> </span><span class="mi">-704</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OBJECT_NOT_FOUND"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The HTTP status code is derived from the error code:<br />
+该 HTTP 状态 code 是 derived 从 该 错误 code：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>HTTP status<br />
+HTTP 状态</p></th>
+<th class="head"><p>Error codes<br />
+错误 codes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">INVALID_PARAMS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JOB_NOT_FOUND</span></code>, <code class="docutils literal notranslate"><span class="pre">SEGMENT_NOT_FOUND</span></code>, <code class="docutils literal notranslate"><span class="pre">OBJECT_NOT_FOUND</span></code>, <code class="docutils literal notranslate"><span class="pre">TENANT_NOT_REGISTERED</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">409</span> <span class="pre">Conflict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UNAVAILABLE_IN_CURRENT_MODE</span></code>, <code class="docutils literal notranslate"><span class="pre">UNAVAILABLE_IN_CURRENT_STATUS</span></code>, <code class="docutils literal notranslate"><span class="pre">TENANT_NOT_EMPTY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">500</span> <span class="pre">Internal</span> <span class="pre">Server</span> <span class="pre">Error</span></code></p></td>
+<td><p>all other error codes<br />
+所有 其他 错误 codes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">503</span> <span class="pre">Service</span> <span class="pre">Unavailable</span></code></p></td>
+<td><p>service plane is not active (see above)<br />
+服务 plane 是 不 active (see above)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="http-endpoints">
+<h2>HTTP Endpoints<br />
+HTTP 端点<a class="headerlink" href="#http-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="metrics-endpoints">
+<h3>Metrics Endpoints<br />
+指标端点<a class="headerlink" href="#metrics-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="metrics">
+<h4><code class="docutils literal notranslate"><span class="pre">/metrics</span></code><a class="headerlink" href="#metrics" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Prometheus-compatible metrics endpoint providing detailed system metrics in text format. When tenant quota is enabled, per-tenant quota gauges and counters are included as well.<br />
+Prometheus-compatible metrics 端点 providing detailed 系统 metrics 在 text 格式. 当 tenant quota 是 已启用, per-tenant quota gauges 和 counters 是 included 作为 well.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">text/plain;</span> <span class="pre">version=0.0.4</span></code>
+<strong>Response<br />
+Response</strong>: Comprehensive metrics including request counts, error rates, latency statistics, and resource utilization<br />
+： Comprehensive metrics 包括 请求 counts, 错误 rates, latency statistics, 和 resource utilization</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/metrics
+</pre></div>
+</div>
+</section>
+<section id="metrics-summary">
+<h4><code class="docutils literal notranslate"><span class="pre">/metrics/summary</span></code><a class="headerlink" href="#metrics-summary" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Human-readable metrics summary with key performance indicators.<br />
+Human-可读 metrics summary 与 键 performance indicators.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">text/plain;</span> <span class="pre">version=0.0.4</span></code>
+<strong>Response<br />
+Response</strong>: Single-line summary with HA role/state, service readiness, master and HA metric counters, and (in HA mode) the observed leader address and view version<br />
+： 单个-line summary 与 HA role/状态, 服务 readiness, Master 和 HA metric counters, 和 (在 HA mode) 该 observed leader 地址 和 view 版本</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/metrics/summary
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>role=primary, state=serving, service_ready=true, master={...}, ha={...}, leader=192.168.1.10:50051, view_version=7
+</pre></div>
+</div>
+</section>
+</section>
+<section id="health-ha-endpoints">
+<h3>Health &amp; HA Endpoints<br />
+Health &amp; HA 端点<a class="headerlink" href="#health-ha-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>These endpoints reflect the local process state and are available in every HA
+role, including standby.<br />
+这些 端点 reflect 该 本地 进程 状态 和 是 可用 在 每个 HA
+role, 包括 standby.</p>
+<section id="health">
+<h4><code class="docutils literal notranslate"><span class="pre">/health</span></code><a class="headerlink" href="#health" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Health check endpoint with role and readiness information.<br />
+Health check 端点 与 role 和 readiness 信息.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON object describing process health<br />
+： JSON 对象 describing 进程 health</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/health
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"primary"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ha_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"serving"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"service_ready"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"leader_address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.1.10:50051"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"view_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code> (string): Always<br />
+(字符串)： Always <code class="docutils literal notranslate"><span class="pre">&quot;ok&quot;</span></code> when the HTTP server is up<br />
+当 该 HTTP 服务器 是 up</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">role</span></code> (string): HA runtime role of this process (e.g.<br />
+(字符串)： HA 运行时 role 的 此 进程 (例如 <code class="docutils literal notranslate"><span class="pre">primary</span></code>, <code class="docutils literal notranslate"><span class="pre">standby</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ha_state</span></code> (string): HA runtime state (e.g.<br />
+(字符串)： HA 运行时 状态 (例如 <code class="docutils literal notranslate"><span class="pre">starting</span></code>, <code class="docutils literal notranslate"><span class="pre">serving</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">service_ready</span></code> (boolean): Whether the metadata service plane is active on this process<br />
+(boolean)： Whether 该 元数据 服务 plane 是 active 在 此 进程</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">leader_address</span></code> (string, optional): Observed leader address; only present in HA mode<br />
+(字符串, 可选)： Observed leader 地址; only present 在 HA mode</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">view_version</span></code> (integer, optional): Leader view version; only present in HA mode<br />
+(整数, 可选)： Leader view 版本; only present 在 HA mode</p></li>
+</ul>
+</section>
+<section id="version">
+<h4><code class="docutils literal notranslate"><span class="pre">/version</span></code><a class="headerlink" href="#version" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Report the master version. Always available, including while the master is in
+standby.<br />
+Report 该 Master 版本. Always 可用, 包括 while 该 Master 是 在
+standby.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON object with:<br />
+： JSON 对象 与：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">version</span></code> (string): Store version used for RPC handshake compatibility<br />
+(字符串)： Store 版本 用于 RPC handshake compatibility</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">display_version</span></code> (string): Human-readable release plus short git hash<br />
+(字符串)： Human-可读 release plus short git hash</p></li>
+</ul>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/version
+</pre></div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"version"</span><span class="p">:</span><span class="s2">"2.0.0"</span><span class="p">,</span><span class="nt">"display_version"</span><span class="p">:</span><span class="s2">"0.3.12.post1 (git: f9e8311f)"</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Real clients expose the same<br />
+Real clients expose 该 相同 <code class="docutils literal notranslate"><span class="pre">/version</span></code> payload on their own client HTTP port
+when<br />
+payload 在 其 own 客户端 HTTP 端口
+当 <code class="docutils literal notranslate"><span class="pre">enable_client_http_server</span></code> is on. See<br />
+是 在. See
+<a class="reference internal" href="../../getting_started/observability.html#client-metrics-endpoint"><span class="std std-ref">Client Metrics Endpoint<br />
+客户端 Metrics 端点</span></a>.</p>
+</section>
+<section id="role">
+<h4><code class="docutils literal notranslate"><span class="pre">/role</span></code><a class="headerlink" href="#role" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Return the HA runtime role of this process.<br />
+Return 该 HA 运行时 role 的 此 进程.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">text/plain;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: Role string, e.g.<br />
+： Role 字符串, 例如 <code class="docutils literal notranslate"><span class="pre">primary</span></code> or <code class="docutils literal notranslate"><span class="pre">standby</span></code></p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/role
+</pre></div>
+</div>
+</section>
+<section id="ha-status">
+<h4><code class="docutils literal notranslate"><span class="pre">/ha_status</span></code><a class="headerlink" href="#ha-status" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Return the HA runtime state of this process.<br />
+Return 该 HA 运行时 状态 的 此 进程.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">text/plain;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: State string, e.g.<br />
+： 状态 字符串, 例如 <code class="docutils literal notranslate"><span class="pre">starting</span></code> or <code class="docutils literal notranslate"><span class="pre">serving</span></code></p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/ha_status
+</pre></div>
+</div>
+</section>
+<section id="leader">
+<h4><code class="docutils literal notranslate"><span class="pre">/leader</span></code><a class="headerlink" href="#leader" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Return the leader currently observed by this process.<br />
+Return 该 leader currently observed 由 此 进程.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON object with leader information<br />
+： JSON 对象 与 leader 信息</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/leader
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"present"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"leader_address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.1.10:50051"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"view_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">present</span></code> (boolean): Whether a leader view exists (always<br />
+(boolean)： Whether 一个 leader view exists (always <code class="docutils literal notranslate"><span class="pre">false</span></code> in non-HA mode)<br />
+在 non-HA mode)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">leader_address</span></code> (string, optional): Leader address when<br />
+(字符串, 可选)： Leader 地址 当 <code class="docutils literal notranslate"><span class="pre">present</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">view_version</span></code> (integer, optional): Leader view version when<br />
+(整数, 可选)： Leader view 版本 当 <code class="docutils literal notranslate"><span class="pre">present</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code></p></li>
+</ul>
+</section>
+<section id="kv-events-status">
+<h4><code class="docutils literal notranslate"><span class="pre">/kv_events/status</span></code><a class="headerlink" href="#kv-events-status" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Return publish statistics of the master’s KV event publisher (ZeroMQ based event
+stream for cache consumers such as vLLM).<br />
+Return publish statistics 的 该 Master’s KV event publisher (ZeroMQ based event
+stream 用于 cache consumers 例如 vLLM).</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON object with publisher statistics<br />
+： JSON 对象 与 publisher statistics</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/kv_events/status
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"published_batches"</span><span class="p">:</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"published_events"</span><span class="p">:</span><span class="w"> </span><span class="mi">65536</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"dropped_events"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"skipped_unparsed_keys"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code> (boolean): Whether KV event publishing is enabled (<br />
+(boolean)： Whether KV event publishing 是 已启用 (<code class="docutils literal notranslate"><span class="pre">--enable_kv_events</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">published_batches</span></code> (integer): Total published event batches<br />
+(整数)： Total published event batches</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">published_events</span></code> (integer): Total published events<br />
+(整数)： Total published events</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dropped_events</span></code> (integer): Events dropped due to queue pressure<br />
+(整数)： Events dropped due 到 队列 pressure</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">skipped_unparsed_keys</span></code> (integer): Events skipped because the key could not be parsed<br />
+(整数)： Events skipped because 该 键 could 不 是 parsed</p></li>
+</ul>
+</section>
+</section>
+<section id="data-management-endpoints">
+<h3>Data Management Endpoints<br />
+数据管理端点<a class="headerlink" href="#data-management-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="query-key">
+<h4><code class="docutils literal notranslate"><span class="pre">/query_key</span></code><a class="headerlink" href="#query-key" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Retrieve replica information for a specific key, including memory locations and transport endpoints.<br />
+Retrieve 副本 信息 用于 一个 specific 键, 包括 内存 locations 和 传输 端点.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">key</span></code> (query parameter) - The object key to query<br />
+(查询 parameter) - 该 对象 键 到 查询
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON object with success status and replica data array. Only memory replicas are included; use<br />
+： JSON 对象 与 成功 状态 和 副本 数据 数组. Only 内存 副本 是 included; 使用 <code class="docutils literal notranslate"><span class="pre">/batch_query_keys</span></code> to inspect disk and NoF replicas.<br />
+到 inspect 磁盘 和 NoF 副本.</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="s2">"http://localhost:9003/query_key?key=my_object"</span>
+</pre></div>
+</div>
+<p><strong>Success Response<br />
+Response</strong> (HTTP 200):<br />
+(HTTP 200)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"size_"</span><span class="p">:</span><span class="w"> </span><span class="mi">1073741824</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"buffer_address_"</span><span class="p">:</span><span class="w"> </span><span class="mi">140732000000000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"protocol_"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rdma"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transport_endpoint_"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.1.100:12345"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Error Response<br />
+Response</strong> (key not found, HTTP 404):<br />
+(键 不 found, HTTP 404)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_code"</span><span class="p">:</span><span class="w"> </span><span class="mi">-704</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OBJECT_NOT_FOUND"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Error Response<br />
+Response</strong> (service unavailable, HTTP 503):<br />
+(服务 unavailable, HTTP 503)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_code"</span><span class="p">:</span><span class="w"> </span><span class="mi">-1011</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"service plane is not active"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note<br />
+Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">/query_key</span></code> queries the<br />
+查询 该 <code class="docutils literal notranslate"><span class="pre">default</span></code> tenant and goes through the regular
+read path: it grants a read lease on the object, may trigger promotion, and
+updates cache-hit metrics. Use<br />
+tenant 和 goes 通过 该 regular
+读取 path： it grants 一个 读取 lease 在 该 对象, 可能 trigger promotion, 和
+updates cache-hit metrics. 使用 <code class="docutils literal notranslate"><span class="pre">/batch_query_keys</span></code> for a purely read-only
+inspection.<br />
+用于 一个 purely 读取-only
+inspection.</p>
+</div>
+</section>
+<section id="batch-query-keys">
+<h4><code class="docutils literal notranslate"><span class="pre">/batch_query_keys</span></code><a class="headerlink" href="#batch-query-keys" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Retrieve replica information for multiple keys in a single request, including memory locations and transport endpoints for each key. The endpoint performs a read-only metadata lookup and does not grant leases, trigger promotion, or update cache-hit metrics.<br />
+Retrieve 副本 信息 用于 多个 键 在 一个 单个 请求, 包括 内存 locations 和 传输 端点 用于 每个 键. 该 端点 performs 一个 读取-only 元数据 lookup 和 不 grant leases, trigger promotion, 或 update cache-hit metrics.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">keys</span></code> (query parameter) - Comma-separated list of object keys to query (format: key1,key2,key3). Keys are looked up in the<br />
+(查询 parameter) - Comma-separated 列表 的 对象 键 到 查询 (格式： 键1,键2,键3). 键 是 looked up 在 该 <code class="docutils literal notranslate"><span class="pre">default</span></code> tenant.
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON-formatted mapping of keys to their respective replica descriptors<br />
+： JSON-formatted mapping 的 键 到 其 respective 副本 descriptors</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="s2">"http://localhost:9003/batch_query_keys?keys=key1,key2,key3"</span>
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
+  "success": true,
+  "data": {
+    "key1": {
+      "ok": true,
+      "values": [
+        {
+          "size_": 1073741824,
+          "buffer_address_": 140732000000000,
+          "protocol_": "rdma",
+          "transport_endpoint_": "hostname:port"
+        }
+      ],
+      "disk_values": [
+        {
+          "file_path": "/path/to/object",
+          "object_size": 4096
+        }
+      ],
+      "local_disk_values": [
+        {
+          "client_id": "12345-67890",
+          "object_size": 4096,
+          "transport_endpoint": "hostname:port"
+        }
+      ],
+      "nof_values": [
+        {
+          "size_": 1073741824,
+          "buffer_address_": 140732000000000,
+          "protocol_": "rdma",
+          "transport_endpoint_": "hostname:port"
+        }
+      ]
+    },
+    "key2": {
+      "ok": false,
+      "error": "error message"
+    }
+  }
+}
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">values</span></code> field is always present (empty array when no memory replica exists). The<br />
+The<code class="docutils literal notranslate"><span class="pre">disk_values</span></code>, <code class="docutils literal notranslate"><span class="pre">local_disk_values</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">nof_values</span></code> fields are optional and only appear when the corresponding replica type is present for the key.<br />
+字段 是 可选 和 only appear 当 该 corresponding 副本 类型 是 present 用于 该 键.</p>
+<p><strong>Error Response<br />
+Response</strong> (missing keys parameter, HTTP 400):<br />
+(missing 键 parameter, HTTP 400)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"No keys provided. Use ?keys=key1,key2,..."</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="get-all-keys">
+<h4><code class="docutils literal notranslate"><span class="pre">/get_all_keys</span></code><a class="headerlink" href="#get-all-keys" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>List all keys currently stored in the distributed system.<br />
+列出所有 键 currently stored 在 该 distributed 系统.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">text/plain;</span> <span class="pre">version=0.0.4</span></code>
+<strong>Response<br />
+Response</strong>: Newline-separated list of all stored keys<br />
+： Newline-separated 列表 的 所有 stored 键</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/get_all_keys
+</pre></div>
+</div>
+</section>
+</section>
+<section id="segment-management-endpoints">
+<h3>Segment Management Endpoints<br />
+段管理端点<a class="headerlink" href="#segment-management-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="get-all-segments">
+<h4><code class="docutils literal notranslate"><span class="pre">/get_all_segments</span></code><a class="headerlink" href="#get-all-segments" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>List all mounted segments in the cluster.<br />
+列出所有 mounted 段 在 该 集群.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">text/plain;</span> <span class="pre">version=0.0.4</span></code>
+<strong>Response<br />
+Response</strong>: Newline-separated list of segment names<br />
+： Newline-separated 列表 的 段 names</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/get_all_segments
+</pre></div>
+</div>
+</section>
+<section id="query-segment">
+<h4><code class="docutils literal notranslate"><span class="pre">/query_segment</span></code><a class="headerlink" href="#query-segment" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Query detailed information about a specific segment, including used and available capacity.<br />
+查询 detailed 信息 about 一个 specific 段, 包括 used 和 可用 容量.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">segment</span></code> (query parameter) - Segment name to query<br />
+(查询 parameter) - 段 名称 到 查询
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">text/plain;</span> <span class="pre">version=0.0.4</span></code>
+<strong>Response<br />
+Response</strong>: Multi-line text with segment details<br />
+： Multi-line text 与 段 详细信息</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="s2">"http://localhost:9003/query_segment?segment=segment_name"</span>
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">segment_name</span>
+<span class="n">Used</span><span class="p">(</span><span class="nb">bytes</span><span class="p">):</span> <span class="mi">1073741824</span>
+<span class="n">Capacity</span><span class="p">(</span><span class="nb">bytes</span><span class="p">):</span> <span class="mi">4294967296</span>
+</pre></div>
+</div>
+</section>
+<section id="get-segments-detail">
+<h4><code class="docutils literal notranslate"><span class="pre">/get_segments_detail</span></code><a class="headerlink" href="#get-segments-detail" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Get detailed information of all segments in JSON format, including segment metadata, allocator usage, and status.<br />
+Get detailed 信息 的 所有 段 在 JSON 格式, 包括 段 元数据, allocator usage, 和 状态.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON object containing an array of segment details<br />
+： JSON 对象 containing 一个 数组 的 段 详细信息</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/get_segments_detail
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"total_segments"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"segments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"segment_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"segment_0"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00000000-0000-0000-0000-000000000001"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"client_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00000000-0000-0000-0000-000000000002"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"base_address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x300000000"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"size_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">17179869184</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"size_human"</span><span class="p">:</span><span class="w"> </span><span class="s2">"16 GiB"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"te_endpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.1.1:12345"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rdma"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MOUNTED"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"allocator_used_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">1073741824</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"allocator_capacity_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">17179869184</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"allocator_usage_percent"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.25</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">total_segments</span></code> (integer): Total number of segments in the cluster<br />
+(整数)： Total 数量 的 段 在 该 集群</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">segments</span></code> (array): Array of segment detail objects<br />
+(数组)： 数组 的 段 detail 对象</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">segment_name</span></code> (string): Name of the segment<br />
+(字符串)： 名称 的 该 段</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">segment_id</span></code> (string): UUID of the segment<br />
+(字符串)： UUID 的 该 段</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">client_id</span></code> (string): UUID of the client that owns the segment<br />
+(字符串)： UUID 的 该 客户端 该 owns 该 段</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_address</span></code> (string): Base memory address in hex<br />
+(字符串)： Base 内存 地址 在 hex</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size_bytes</span></code> (integer): Segment size in bytes<br />
+(整数)： 段 大小 在 字节</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size_human</span></code> (string): Human-readable segment size<br />
+(字符串)： Human-可读 段 大小</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">te_endpoint</span></code> (string): Transport endpoint address<br />
+(字符串)： 传输 端点 地址</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code> (string): Transfer protocol (e.g., rdma, tcp)<br />
+(字符串)： 传输 协议 (例如, rdma, tcp)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code> (string): Current segment status<br />
+(字符串)： 当前 段 状态</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">allocator_used_bytes</span></code> (integer): Bytes currently allocated<br />
+(整数)： 字节 currently allocated</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">allocator_capacity_bytes</span></code> (integer): Total allocator capacity in bytes<br />
+(整数)： Total allocator 容量 在 字节</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">allocator_usage_percent</span></code> (number): Percentage of allocator capacity used<br />
+(数量)： Percentage 的 allocator 容量 used</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="api-v1-segments-status">
+<h4><code class="docutils literal notranslate"><span class="pre">/api/v1/segments/status</span></code><a class="headerlink" href="#api-v1-segments-status" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Query the lifecycle status of a single segment.<br />
+查询 该 lifecycle 状态 的 一个 单个 段.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">segment</span></code> (query parameter) - Segment name to query<br />
+(查询 parameter) - 段 名称 到 查询
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON object with the segment status<br />
+： JSON 对象 与 该 段 状态</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="s2">"http://localhost:9003/api/v1/segments/status?segment=segment_name"</span>
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"segment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"segment_name"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OK"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">success</span></code> (boolean): Whether the query succeeded<br />
+(boolean)： Whether 该 查询 succeeded</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">segment</span></code> (string): Segment name echoed back<br />
+(字符串)： 段 名称 echoed back</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code> (integer): Numeric segment status<br />
+(整数)： Numeric 段 状态</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status_name</span></code> (string): Segment status name. One of<br />
+(字符串)： 段 状态 名称. 一个 的 <code class="docutils literal notranslate"><span class="pre">UNDEFINED</span></code> (0), <code class="docutils literal notranslate"><span class="pre">OK</span></code> (1), <code class="docutils literal notranslate"><span class="pre">DRAINING</span></code> (2), <code class="docutils literal notranslate"><span class="pre">DRAINED</span></code> (3), <code class="docutils literal notranslate"><span class="pre">GRACEFULLY_UNMOUNTING</span></code> (4), <code class="docutils literal notranslate"><span class="pre">UNMOUNTING</span></code> (5)</p></li>
+</ul>
+</section>
+<section id="put-api-v1-segments-status">
+<h4><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/segments/status</span></code><a class="headerlink" href="#put-api-v1-segments-status" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Switch a segment between<br />
+Switch 一个 段 between <code class="docutils literal notranslate"><span class="pre">OK</span></code> and <code class="docutils literal notranslate"><span class="pre">DRAINING</span></code> without creating a drain job.
+While a segment is<br />
+is
+While 一个 段 是 <code class="docutils literal notranslate"><span class="pre">DRAINING</span></code>, new allocations skip it, and replicas already on
+it stay in place and remain readable. Setting<br />
+, 新 allocations skip it, 和 副本 already 在
+it stay 在 place 和 remain 可读. Setting <code class="docutils literal notranslate"><span class="pre">OK</span></code> makes it available for new
+allocations again.<br />
+makes it 可用 用于 新
+allocations again.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">PUT</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">segment</span></code> (query parameter) - Segment name<br />
+(查询 parameter) - 段 名称
+<strong>Request Body<br />
+请求 正文</strong>: JSON object with<br />
+with<code class="docutils literal notranslate"><span class="pre">status</span></code> set to<br />
+set 到 <code class="docutils literal notranslate"><span class="pre">&quot;OK&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;DRAINING&quot;</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code>
+<strong>Response<br />
+Response</strong>: JSON object with<br />
+with<code class="docutils literal notranslate"><span class="pre">success</span></code>, <code class="docutils literal notranslate"><span class="pre">segment</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>, and<br />
+and
+<code class="docutils literal notranslate"><span class="pre">status_name</span></code></p>
+<p><strong>Status Codes<br />
+状态 Codes</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code>: The segment is now in the requested status, including when it
+already was<br />
+： 该 段 是 now 在 该 requested 状态, 包括 当 it
+already 是</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code>: Missing<br />
+： Missing <code class="docutils literal notranslate"><span class="pre">segment</span></code>, malformed body, or a<br />
+, malformed 正文, 或 一个 <code class="docutils literal notranslate"><span class="pre">status</span></code> other
+than<br />
+其他
+比 <code class="docutils literal notranslate"><span class="pre">OK</span></code> or <code class="docutils literal notranslate"><span class="pre">DRAINING</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code>: No mounted segment has this name<br />
+： No mounted 段 具有 此 名称</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">409</span> <span class="pre">Conflict</span></code>: An unfinished drain job lists this segment as a source, or
+the segment is in a status other than<br />
+： 一个 unfinished drain job lists 此 段 作为 一个 源, 或
+该 段 是 在 一个 状态 其他 比 <code class="docutils literal notranslate"><span class="pre">OK</span></code> or <code class="docutils literal notranslate"><span class="pre">DRAINING</span></code></p></li>
+</ul>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"http://localhost:9003/api/v1/segments/status?segment=segment_0"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"status": "DRAINING"}'</span>
+</pre></div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"success"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"segment"</span><span class="p">:</span><span class="s2">"segment_0"</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nt">"status_name"</span><span class="p">:</span><span class="s2">"DRAINING"</span><span class="p">,</span><span class="nt">"error_code"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">"error_message"</span><span class="p">:</span><span class="s2">""</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>The change is not written to the HA operation log, so it is not guaranteed to
+survive a master failover.<br />
+该 change 是 不 written 到 该 HA 操作 log, so it 是 不 guaranteed 到
+survive 一个 Master failover.</p>
+</section>
+</section>
+<section id="dfs-storage-endpoints">
+<h3>DFS Storage Endpoints<br />
+DFS 存储端点<a class="headerlink" href="#dfs-storage-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>These endpoints manage the shard layout of the descriptor-based DFS (shared
+filesystem) storage tier. They return HTTP<br />
+HTTP
+filesystem) 存储 层. They return HTTP <code class="docutils literal notranslate"><span class="pre">409</span></code> with
+<code class="docutils literal notranslate"><span class="pre">UNAVAILABLE_IN_CURRENT_MODE</span></code> when DFS storage is not enabled on the master.<br />
+当 DFS 存储 是 不 已启用 在 该 Master.</p>
+<section id="get-api-v1-dfs-shard-count">
+<h4><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/dfs/shard_count</span></code><a class="headerlink" href="#get-api-v1-dfs-shard-count" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Query the current number of DFS shards.<br />
+查询 该 当前 数量 的 DFS shards.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/api/v1/dfs/shard_count
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"shard_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="put-api-v1-dfs-shard-count">
+<h4><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/dfs/shard_count</span></code><a class="headerlink" href="#put-api-v1-dfs-shard-count" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Expand the DFS storage to a new shard count. Shard counts can only grow.<br />
+Expand 该 DFS 存储 到 一个 新 shard 计数. Shard counts 可以 only grow.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">PUT</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Request Body<br />
+请求 正文</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"shard_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">shard_count</span></code> must be an integer in<br />
+必须 是 一个 整数 在 <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">INT_MAX]</span></code>. Only one expansion can run
+at a time; a concurrent request is rejected with HTTP<br />
+HTTP
+在 一个 时间; 一个 concurrent 请求 是 rejected 与 HTTP <code class="docutils literal notranslate"><span class="pre">409</span></code>
+(<code class="docutils literal notranslate"><span class="pre">UNAVAILABLE_IN_CURRENT_STATUS</span></code>).</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>http://localhost:9003/api/v1/dfs/shard_count<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"shard_count": 32}'</span>
+</pre></div>
+</div>
+<p><strong>Success Response<br />
+Response</strong> (HTTP 200): the resulting shard count in<br />
+(HTTP 200)： 该 resulting shard 计数 在 <code class="docutils literal notranslate"><span class="pre">shard_count</span></code>.</p>
+</section>
+</section>
+<section id="drain-job-endpoints">
+<h3>Drain Job Endpoints<br />
+排空任务端点<a class="headerlink" href="#drain-job-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Drain jobs migrate all objects away from one or more segments so they can be
+unmounted safely. Job states follow<br />
+Drain jobs migrate 所有 对象 away 从 一个 或 more 段 so they 可以 是
+unmounted safely. Job states follow <code class="docutils literal notranslate"><span class="pre">CREATED</span> <span class="pre">-&gt;</span> <span class="pre">PLANNING</span> <span class="pre">-&gt;</span> <span class="pre">RUNNING</span> <span class="pre">-&gt;</span> <span class="pre">SUCCEEDED</span> <span class="pre">|</span> <span class="pre">FAILED</span> <span class="pre">|</span> <span class="pre">CANCELED</span></code>.</p>
+<section id="post-api-v1-drain-jobs">
+<h4><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/drain_jobs</span></code><a class="headerlink" href="#post-api-v1-drain-jobs" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Create a drain job for the given segments.<br />
+Create 一个 drain job 用于 该 given 段.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">POST</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Request Body<br />
+请求 正文</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"segments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"segment_0"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"target_segments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"segment_1"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"max_concurrency"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">segments</span></code> (array of string, required): Segments to drain<br />
+(数组 的 字符串, 必需)： 段 到 drain</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_segments</span></code> (array of string, optional): Preferred target segments for migrated objects<br />
+(数组 的 字符串, 可选)： Preferred 目标 段 用于 migrated 对象</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_concurrency</span></code> (integer, optional): Maximum number of concurrently migrating objects. Defaults to<br />
+(整数, 可选)： Maximum 数量 的 concurrently migrating 对象. Defaults 到 <code class="docutils literal notranslate"><span class="pre">4</span></code></p></li>
+</ul>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:9003/api/v1/drain_jobs<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"segments": ["segment_0"], "target_segments": ["segment_1"], "max_concurrency": 4}'</span>
+</pre></div>
+</div>
+<p><strong>Success Response<br />
+Response</strong> (HTTP 200):<br />
+(HTTP 200)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"job_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00000000-0000-0000-0000-000000000003"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CREATED"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="get-api-v1-drain-jobs-query">
+<h4><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/drain_jobs/query</span></code><a class="headerlink" href="#get-api-v1-drain-jobs-query" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Query the status and progress of a drain job.<br />
+查询 该 状态 和 进度 的 一个 drain job.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">job_id</span></code> (query parameter) - UUID returned by the create call<br />
+(查询 parameter) - UUID returned 由 该 create call
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="s2">"http://localhost:9003/api/v1/drain_jobs/query?job_id=00000000-0000-0000-0000-000000000003"</span>
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"job_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00000000-0000-0000-0000-000000000003"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"type_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DRAIN"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RUNNING"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"created_at_ms_epoch"</span><span class="p">:</span><span class="w"> </span><span class="mi">1767225600000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"last_updated_at_ms_epoch"</span><span class="p">:</span><span class="w"> </span><span class="mi">1767225605000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"segments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"segment_0"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"succeeded_units"</span><span class="p">:</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"failed_units"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blocked_units"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"active_units"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"migrated_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">137438953472</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code> / <code class="docutils literal notranslate"><span class="pre">type_name</span></code> (integer / string): Job type; currently always<br />
+(整数 / 字符串)： Job 类型; currently always <code class="docutils literal notranslate"><span class="pre">DRAIN</span></code> (0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code> / <code class="docutils literal notranslate"><span class="pre">status_name</span></code> (integer / string): Job status. One of<br />
+(整数 / 字符串)： Job 状态. 一个 的 <code class="docutils literal notranslate"><span class="pre">CREATED</span></code> (0), <code class="docutils literal notranslate"><span class="pre">PLANNING</span></code> (1), <code class="docutils literal notranslate"><span class="pre">RUNNING</span></code> (2), <code class="docutils literal notranslate"><span class="pre">SUCCEEDED</span></code> (3), <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> (4), <code class="docutils literal notranslate"><span class="pre">CANCELED</span></code> (5)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">succeeded_units</span></code> / <code class="docutils literal notranslate"><span class="pre">failed_units</span></code> / <code class="docutils literal notranslate"><span class="pre">blocked_units</span></code> / <code class="docutils literal notranslate"><span class="pre">active_units</span></code> (integer): Per-object migration counters<br />
+(整数)： Per-对象 migration counters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">migrated_bytes</span></code> (integer): Total bytes migrated so far<br />
+(整数)： Total 字节 migrated so far</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">message</span></code> (string): Additional status or error message<br />
+(字符串)： Additional 状态 或 错误 message</p></li>
+</ul>
+<p><strong>Error Response<br />
+Response</strong> (unknown job, HTTP 404):<br />
+(unknown job, HTTP 404)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_code"</span><span class="p">:</span><span class="w"> </span><span class="mi">-1402</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"JOB_NOT_FOUND"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="post-api-v1-drain-jobs-cancel">
+<h4><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/drain_jobs/cancel</span></code><a class="headerlink" href="#post-api-v1-drain-jobs-cancel" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Cancel a running drain job. Objects already migrated stay migrated; objects not
+yet migrated remain on the source segments.<br />
+Cancel 一个 running drain job. 对象 already migrated stay migrated; 对象 不
+yet migrated remain 在 该 源 段.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">POST</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">job_id</span></code> (query parameter) - UUID returned by the create call<br />
+(查询 parameter) - UUID returned 由 该 create call
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"http://localhost:9003/api/v1/drain_jobs/cancel?job_id=00000000-0000-0000-0000-000000000003"</span>
+</pre></div>
+</div>
+<p><strong>Success Response<br />
+Response</strong> (HTTP 200):<br />
+(HTTP 200)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"job_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00000000-0000-0000-0000-000000000003"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CANCELED"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="tenant-quota-endpoints">
+<h3>Tenant Quota Endpoints<br />
+租户配额端点<a class="headerlink" href="#tenant-quota-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Tenant quota policies limit how much memory each tenant may cache. These
+endpoints require tenant quota to be enabled on the master; otherwise they
+return HTTP<br />
+HTTP
+端点 需要 tenant quota 到 是 已启用 在 该 Master; 否则 they
+return HTTP <code class="docutils literal notranslate"><span class="pre">409</span></code> with <code class="docutils literal notranslate"><span class="pre">UNAVAILABLE_IN_CURRENT_MODE</span></code>.</p>
+<p>A quota snapshot has the following structure:<br />
+一个 quota snapshot 具有 该 following structure：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-a"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requested_quota_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">107374182400</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"effective_quota_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">85899345920</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"charged_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">21474836480</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"admission_closed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"over_quota"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"has_explicit_policy"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> (string): Tenant identifier<br />
+(字符串)： Tenant identifier</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">requested_quota_bytes</span></code> (integer): Quota configured by the policy<br />
+(整数)： Quota configured 由 该 policy</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">effective_quota_bytes</span></code> (integer): Quota actually enforced, after fair-share recomputation across tenants<br />
+(整数)： Quota actually enforced, 之后 fair-share recomputation across tenants</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">charged_bytes</span></code> (integer): Bytes currently charged to the tenant<br />
+(整数)： 字节 currently charged 到 该 tenant</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">admission_closed</span></code> (boolean): Whether new allocations are currently rejected for the tenant<br />
+(boolean)： Whether 新 allocations 是 currently rejected 用于 该 tenant</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">over_quota</span></code> (boolean): Whether the tenant is currently over its effective quota<br />
+(boolean)： Whether 该 tenant 是 currently over 其 effective quota</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">has_explicit_policy</span></code> (boolean): Whether an explicit policy exists for the tenant<br />
+(boolean)： Whether 一个 explicit policy exists 用于 该 tenant</p></li>
+</ul>
+<section id="get-api-v1-tenant-quotas">
+<h4><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/tenant_quotas</span></code><a class="headerlink" href="#get-api-v1-tenant-quotas" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>List quota snapshots for all tenants, or query a single tenant.<br />
+列表 quota snapshots 用于 所有 tenants, 或 查询 一个 单个 tenant.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">GET</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> (query parameter, optional) - When provided, return only the snapshot of this tenant<br />
+(查询 parameter, 可选) - 当 provided, return only 该 snapshot 的 此 tenant
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Example<br />
+Example</strong> (list all):<br />
+(列表 所有)：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:9003/api/v1/tenant_quotas
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong> (list):<br />
+(列表)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-a"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"requested_quota_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">107374182400</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"effective_quota_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">85899345920</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"charged_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">21474836480</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"admission_closed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"over_quota"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"has_explicit_policy"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Example<br />
+Example</strong> (single tenant):<br />
+(单个 tenant)：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="s2">"http://localhost:9003/api/v1/tenant_quotas?tenant_id=tenant-a"</span>
+</pre></div>
+</div>
+<p><strong>Response Format<br />
+响应格式</strong> (single tenant): same JSON object, with<br />
+with<code class="docutils literal notranslate"><span class="pre">data</span></code> holding one
+snapshot instead of an array.<br />
+holding 一个
+snapshot 而不是 一个 数组.</p>
+</section>
+<section id="put-api-v1-tenant-quotas">
+<h4><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/tenant_quotas</span></code><a class="headerlink" href="#put-api-v1-tenant-quotas" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Create or update the quota policy of a tenant.<br />
+Create 或 update 该 quota policy 的 一个 tenant.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">PUT</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> (query parameter, required) - Tenant the policy applies to<br />
+(查询 parameter, 必需) - Tenant 该 policy applies 到
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Request Body<br />
+请求 正文</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"requested_quota_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">107374182400</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">requested_quota_bytes</span></code> must be in the range<br />
+必须 是 在 该 range <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2^63</span> <span class="pre">-</span> <span class="pre">1]</span></code>.</p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"http://localhost:9003/api/v1/tenant_quotas?tenant_id=tenant-a"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"requested_quota_bytes": 107374182400}'</span>
+</pre></div>
+</div>
+<p><strong>Success Response<br />
+Response</strong> (HTTP 200): the resulting quota snapshot in<br />
+(HTTP 200)： 该 resulting quota snapshot 在 <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p>
+</section>
+<section id="delete-api-v1-tenant-quotas">
+<h4><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/v1/tenant_quotas</span></code><a class="headerlink" href="#delete-api-v1-tenant-quotas" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Delete the quota policy of a tenant.<br />
+Delete 该 quota policy 的 一个 tenant.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">DELETE</span></code>
+<strong>Parameters<br />
+Parameters</strong>: <code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> (query parameter, required) - Tenant whose policy is deleted<br />
+(查询 parameter, 必需) - Tenant whose policy 是 deleted
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span><span class="s2">"http://localhost:9003/api/v1/tenant_quotas?tenant_id=tenant-a"</span>
+</pre></div>
+</div>
+<p><strong>Success Response<br />
+Response</strong> (HTTP 200): the removed quota snapshot in<br />
+(HTTP 200)： 该 removed quota snapshot 在 <code class="docutils literal notranslate"><span class="pre">data</span></code>, or<br />
+or
+<code class="docutils literal notranslate"><span class="pre">null</span></code> when the tenant had no explicit policy.<br />
+当 该 tenant had no explicit policy.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="soft-pin-control-endpoints">
+<h3>Soft-Pin Control Endpoints<br />
+软固定控制端点<a class="headerlink" href="#soft-pin-control-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/soft_pin</span></code> and <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/soft_unpin</span></code> update existing
+objects without another Put or Upsert. They are served on the master’s admin
+HTTP port, not the Store RPC or Transfer Engine metadata port.<br />
+update 现有
+对象 不使用 another Put 或 Upsert. They 是 served 在 该 Master’s admin
+HTTP 端口, 不 该 Store RPC 或 Transfer Engine 元数据 端口.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:9003/api/v1/soft_pin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"tenant_id":"default","keys":["object-a","object-b"],"ttl_ms":60000}'</span>
+
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:9003/api/v1/soft_unpin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"tenant_id":"default","keys":["object-a","object-b"]}'</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">keys</span></code> contains 1–4096 exact object keys. Logical KV pages split into multiple
+component objects require every relevant key to be supplied.<br />
+包含 1–4096 exact 对象 键. Logical KV pages split 到 多个
+component 对象 需要 每个 relevant 键 到 是 supplied.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> defaults to<br />
+defaults 到 <code class="docutils literal notranslate"><span class="pre">default</span></code>, with the same tenant resolution as Store
+operations. When multi-tenancy is disabled, operations use the default tenant.<br />
+, 与 该 相同 tenant resolution 作为 Store
+操作. 当 multi-tenancy 是 已禁用, 操作 使用 该 default tenant.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ttl_ms</span></code> is required for<br />
+or<code class="docutils literal notranslate"><span class="pre">soft_pin</span></code> and must be absent for<br />
+or<code class="docutils literal notranslate"><span class="pre">soft_unpin</span></code>.
+Each successful pin replaces the deadline with the master’s current time plus
+this TTL, so a repeated command can extend or shorten protection. The master’s<br />
+.
+每个 successful pin replaces 该 deadline 与 该 Master’s 当前 时间 plus
+此 TTL, so 一个 repeated command 可以 extend 或 shorten protection. 该 Master’s
+<code class="docutils literal notranslate"><span class="pre">max_kv_soft_pin_ttl</span></code> limit applies. Zero TTL clears the soft pin.<br />
+limit applies. Zero TTL clears 该 soft pin.</p></li>
+<li><p>Unpin clears the object’s soft pin regardless of which sessions use it. The
+caller owns sharing policy and command ordering. Neither operation changes
+hard pins, read leases, session tags, or object data.<br />
+Unpin clears 该 对象’s soft pin regardless 的 which sessions 使用 it. 该
+caller owns sharing policy 和 command ordering. Neither 操作 changes
+hard pins, 读取 leases, session tags, 或 对象 数据.</p></li>
+<li><p>TTL expiration makes the object eligible for normal eviction; it does not
+delete the object. Eviction checks the deadline directly; the soft-pin count
+metric can lag until the existing periodic cleanup runs. Pressure eviction
+still follows<br />
+TTL expiration makes 该 对象 eligible 用于 normal eviction; it 不
+delete 该 对象. Eviction checks 该 deadline directly; 该 soft-pin 计数
+metric 可以 lag until 该 现有 periodic cleanup runs. Pressure eviction
+still follows <code class="docutils literal notranslate"><span class="pre">allow_evict_soft_pinned_objects</span></code>. These soft pins are volatile master state,
+following existing write-time soft-pin behavior; they are not persisted in
+the metadata OpLog for failover.<br />
+. 这些 soft pins 是 volatile Master 状态,
+following 现有 写入-时间 soft-pin behavior; they 是 不 persisted 在
+该 元数据 OpLog 用于 failover.</p></li>
+</ul>
+<p>HTTP 200 contains one result per input key, in input order. A batch is not
+atomic and HTTP 200 does not mean that every key succeeded:<br />
+HTTP 200 包含 一个 结果 per input 键, 在 input order. 一个 batch 是 不
+atomic 和 HTTP 200 不 mean 该 每个 键 succeeded：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="nt">"results"</span><span class="p">:[{</span><span class="nt">"key"</span><span class="p">:</span><span class="s2">"object-a"</span><span class="p">,</span><span class="nt">"error_code"</span><span class="p">:</span><span class="mi">0</span><span class="p">},{</span><span class="nt">"key"</span><span class="p">:</span><span class="s2">"object-b"</span><span class="p">,</span><span class="nt">"error_code"</span><span class="p">:</span><span class="mi">-704</span><span class="p">}]}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">0</span></code> means success,<br />
+means 成功, <code class="docutils literal notranslate"><span class="pre">-704</span></code> means the object was not found,<br />
+means 该 对象 是 不 found, <code class="docutils literal notranslate"><span class="pre">-703</span></code> means a write
+is in progress or there is no completed replica, and<br />
+and
+是 在 进度 或 there 是 no completed 副本, 和 <code class="docutils literal notranslate"><span class="pre">-600</span></code> means invalid
+parameters (including TTL above the configured limit). Missing objects are
+not created. Repeated unpin succeeds while the object still exists.
+Malformed requests return HTTP 400. An inactive service plane returns HTTP
+503. A transport timeout leaves the result unknown; callers must coordinate
+retries with newer commands because replaying a pin resets its deadline.<br />
+means invalid
+parameters (包括 TTL above 该 configured limit). Missing 对象 是
+不 created. Repeated unpin succeeds while 该 对象 still exists.
+Malformed 请求 return HTTP 400. 一个 inactive 服务 plane returns HTTP
+503. 一个 传输 timeout leaves 该 结果 unknown; callers 必须 coordinate
+retries 与 newer commands because replaying 一个 pin resets 其 deadline.</p>
+</section>
+<section id="data-deletion-endpoints">
+<h3>Data Deletion Endpoints<br />
+数据删除端点<a class="headerlink" href="#data-deletion-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="post-api-v1-remove-all">
+<h4><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/remove_all</span></code><a class="headerlink" href="#post-api-v1-remove-all" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>Remove all stored objects. This is a destructive, cluster-wide operation.<br />
+Remove 所有 stored 对象. 此 是 一个 destructive, 集群-wide 操作.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">POST</span></code>
+<strong>Parameters<br />
+Parameters</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">force</span></code> (query parameter, optional) - Set to<br />
+(查询 parameter, 可选) - Set 到 <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code> to force removal of objects that still have active leases<br />
+到 force removal 的 对象 该 still 具有 active leases</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> (query parameter, optional) - Restrict removal to one tenant. When omitted, objects of all tenants are removed and connected clients are notified to drop their local data<br />
+(查询 parameter, 可选) - Restrict removal 到 一个 tenant. 当 omitted, 对象 的 所有 tenants 是 removed 和 connected clients 是 notified 到 drop 其 本地 数据</p></li>
+</ul>
+<p><strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json;</span> <span class="pre">charset=utf-8</span></code></p>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"http://localhost:9003/api/v1/remove_all?force=true"</span>
+</pre></div>
+</div>
+<p><strong>Success Response<br />
+Response</strong> (HTTP 200):<br />
+(HTTP 200)：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"removed_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">12345</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">removed_count</span></code> (integer): Number of objects removed<br />
+(整数)： 数量 的 对象 removed</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="store-rest-api-endpoints">
+<h2>Store REST API Endpoints<br />
+Store REST API 端点<a class="headerlink" href="#store-rest-api-endpoints" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The following endpoints are served by the Python store REST service, which wraps<br />
+该 following 端点 是 served 由 该 Python store REST 服务, which wraps
+<code class="docutils literal notranslate"><span class="pre">MooncakeDistributedStore</span></code> with an aiohttp service. The HTTP handlers live in
+Python, while mount and unmount operations are delegated to the underlying store
+binding. Start the service with:<br />
+与 一个 aiohttp 服务. 该 HTTP handlers live 在
+Python, while mount 和 unmount 操作 是 delegated 到 该 underlying store
+binding. Start 该 服务 与：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>mooncake.mooncake_store_service<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config<span class="w"> </span>/path/to/mooncake_config.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">8080</span>
+</pre></div>
+</div>
+<p>If the wheel console scripts are installed, the equivalent command is:<br />
+如果 该 wheel console scripts 是 installed, 该 equivalent command 是：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mc_store_rest_server<span class="w"> </span>--config<span class="w"> </span>/path/to/mooncake_config.json<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+</pre></div>
+</div>
+<section id="api-mount-shm">
+<h3><code class="docutils literal notranslate"><span class="pre">/api/mount_shm</span></code><a class="headerlink" href="#api-mount-shm" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Mount a named shared memory object as one or more Mooncake store segments.
+Protocols with a registration-size limit split oversized regions and return
+multiple segment ids. Protocols without such a Store-level limit, such as TCP
+and RDMA, use a single segment regardless of<br />
+Mount 一个 named shared 内存 对象 作为 一个 或 more Mooncake store 段.
+Protocols 与 一个 registration-大小 limit split oversized regions 和 return
+多个 段 ids. Protocols 不使用 such 一个 Store-level limit, 例如 TCP
+和 RDMA, 使用 一个 单个 段 regardless 的 <code class="docutils literal notranslate"><span class="pre">max_mr_size</span></code>.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">POST</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Request Body<br />
+请求 正文</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mooncake_segment"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16777216</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tcp"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (string, required): Named shared memory object name. A leading<br />
+(字符串, 必需)： Named shared 内存 对象 名称. 一个 leading <code class="docutils literal notranslate"><span class="pre">/</span></code> is
+accepted, but path separators are not.<br />
+是
+accepted, but path separators 是 不.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> (integer, required): Number of bytes to mount.<br />
+(整数, 必需)： 数量 的 字节 到 mount.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offset</span></code> (integer, optional): File offset in bytes. Defaults to<br />
+(整数, 可选)： 文件 offset 在 字节. Defaults 到 <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code> (string, optional): Transfer protocol. Defaults to the service
+configuration protocol.<br />
+(字符串, 可选)： 传输 协议. Defaults 到 该 服务
+配置 协议.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">location</span></code> (string, optional): Device or locality hint. Defaults to an empty
+string.<br />
+(字符串, 可选)： 设备 或 locality hint. Defaults 到 一个 空
+字符串.</p></li>
+</ul>
+<p><strong>Success Response<br />
+Response</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"segment_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"00000000-0000-0000-0000-000000000001"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/mount_shm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">        "name": "mooncake_segment",</span>
+<span class="s1">        "size": 16777216,</span>
+<span class="s1">        "offset": 0,</span>
+<span class="s1">        "protocol": "tcp",</span>
+<span class="s1">        "location": ""</span>
+<span class="s1">      }'</span>
+</pre></div>
+</div>
+</section>
+<section id="api-unmount-shm">
+<h3><code class="docutils literal notranslate"><span class="pre">/api/unmount_shm</span></code><a class="headerlink" href="#api-unmount-shm" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Unmount one or more segment ids previously returned by<br />
+Unmount 一个 或 more 段 ids previously returned 由 <code class="docutils literal notranslate"><span class="pre">/api/mount_shm</span></code>.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">POST</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Request Body<br />
+请求 正文</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"segment_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"00000000-0000-0000-0000-000000000001"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"grace_period_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">segment_ids</span></code> may also be provided as a single string for one segment.<br />
+可能 also 是 provided 作为 一个 单个 字符串 用于 一个 段.
+<code class="docutils literal notranslate"><span class="pre">grace_period_seconds</span></code> is optional and defaults to<br />
+是 可选 和 defaults 到 <code class="docutils literal notranslate"><span class="pre">0</span></code>, which keeps the
+existing immediate unmount behavior. When set to a positive value, the master
+keeps the segment readable for that grace period while preventing new
+allocations, then completes the unmount.<br />
+, which keeps 该
+现有 immediate unmount behavior. 当 set 到 一个 positive 值, 该 Master
+keeps 该 段 可读 用于 该 grace period while preventing 新
+allocations, then completes 该 unmount.</p>
+<p><strong>Success Response<br />
+Response</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/unmount_shm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"segment_ids": ["00000000-0000-0000-0000-000000000001"],</span>
+<span class="s1">       "grace_period_seconds": 30}'</span>
+</pre></div>
+</div>
+</section>
+<section id="api-mount">
+<h3><code class="docutils literal notranslate"><span class="pre">/api/mount</span></code><a class="headerlink" href="#api-mount" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Allocate memory inside the store process and mount it as one or more Mooncake
+store segments. Protocols with a registration-size limit split oversized
+requests and return multiple segment ids. Protocols without such a Store-level
+limit, such as TCP and RDMA, use a single segment regardless of<br />
+Allocate 内存 inside 该 store 进程 和 mount it 作为 一个 或 more Mooncake
+store 段. Protocols 与 一个 registration-大小 limit split oversized
+请求 和 return 多个 段 ids. Protocols 不使用 such 一个 Store-level
+limit, 例如 TCP 和 RDMA, 使用 一个 单个 段 regardless 的 <code class="docutils literal notranslate"><span class="pre">max_mr_size</span></code>.
+The response includes the actual allocated size after alignment.<br />
+.
+该 响应 包括 该 actual allocated 大小 之后 alignment.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">POST</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Request Body<br />
+请求 正文</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16777216</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"protocol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tcp"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Fields<br />
+Fields</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">size</span></code> (integer, required): Number of bytes requested. Must be positive.<br />
+(整数, 必需)： 数量 的 字节 requested. 必须 是 positive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code> (string, optional): Transfer protocol. Defaults to the service
+configuration protocol.<br />
+(字符串, 可选)： 传输 协议. Defaults 到 该 服务
+配置 协议.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">location</span></code> (string, optional): Device or locality hint. Defaults to an empty
+string.<br />
+(字符串, 可选)： 设备 或 locality hint. Defaults 到 一个 空
+字符串.</p></li>
+</ul>
+<p><strong>Success Response<br />
+Response</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"segment_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"00000000-0000-0000-0000-000000000002"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"allocated_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16777216</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/mount<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"size": 16777216, "protocol": "tcp", "location": ""}'</span>
+</pre></div>
+</div>
+</section>
+<section id="api-unmount">
+<h3><code class="docutils literal notranslate"><span class="pre">/api/unmount</span></code><a class="headerlink" href="#api-unmount" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Unmount one or more segment ids previously returned by<br />
+Unmount 一个 或 more 段 ids previously returned 由 <code class="docutils literal notranslate"><span class="pre">/api/mount</span></code> and free
+the memory allocated by the store process.<br />
+和 free
+该 内存 allocated 由 该 store 进程.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">POST</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Request Body<br />
+请求 正文</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"segment_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"00000000-0000-0000-0000-000000000002"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"grace_period_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">segment_ids</span></code> may also be provided as a single string for one segment.<br />
+可能 also 是 provided 作为 一个 单个 字符串 用于 一个 段.
+<code class="docutils literal notranslate"><span class="pre">grace_period_seconds</span></code> is optional and defaults to<br />
+是 可选 和 defaults 到 <code class="docutils literal notranslate"><span class="pre">0</span></code>, which keeps the
+existing immediate unmount-and-free behavior. When set to a positive value, the
+master keeps the segment readable for that grace period while preventing new
+allocations, then the store releases the local allocated memory after cleanup.<br />
+, which keeps 该
+现有 immediate unmount-和-free behavior. 当 set 到 一个 positive 值, 该
+Master keeps 该 段 可读 用于 该 grace period while preventing 新
+allocations, then 该 store releases 该 本地 allocated 内存 之后 cleanup.</p>
+<p><strong>Success Response<br />
+Response</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Example<br />
+Example</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/unmount<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"segment_ids": ["00000000-0000-0000-0000-000000000002"],</span>
+<span class="s1">       "grace_period_seconds": 30}'</span>
+</pre></div>
+</div>
+</section>
+<section id="api-unmount-local-disk">
+<h3><code class="docutils literal notranslate"><span class="pre">/api/unmount_local_disk</span></code><a class="headerlink" href="#api-unmount-local-disk" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Deregister this store’s SSD offload tier from the master before the process
+goes away. Intended for a shutdown hook.<br />
+Deregister 此 store’s SSD offload 层 从 该 Master 之前 该 进程
+goes away. Intended 用于 一个 shutdown hook.</p>
+<p>The master stops naming this store as the owner of the keys it offloaded, so a
+reader gets a clean miss instead of a peer that is about to disappear. Without
+this, a<br />
+该 Master stops naming 此 store 作为 该 owner 的 该 键 it offloaded, so 一个
+reader gets 一个 clean miss 而不是 一个 peer 该 是 about 到 disappear. 不使用
+此, 一个 <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> segment leaves the master only when the client expires —
+one<br />
+段 leaves 该 Master only 当 该 客户端 expires —
+一个 <code class="docutils literal notranslate"><span class="pre">client_ttl</span></code> after the store stops pinging — and reads that pick up the
+stale owner in that window block on the connect retries (see<br />
+之后 该 store stops pinging — 和 reads 该 pick up 该
+stale owner 在 该 window block 在 该 connect retries (see
+<code class="docutils literal notranslate"><span class="pre">MC_RPC_CONNECT_TIMEOUT_MS</span></code>) before missing.<br />
+) 之前 missing.</p>
+<p>The call then holds for<br />
+or<code class="docutils literal notranslate"><span class="pre">grace_period_seconds</span></code> before returning. Unlike a memory
+replica, which the NIC serves without help from the store process, a disk
+replica is read and pushed by that process, so it has to stay alive for the
+reads the master handed out before the deregistration. Offloading is stopped for
+good when this is called; the store is expected to exit afterwards.<br />
+之前 returning. Unlike 一个 内存
+副本, which 该 NIC serves 不使用 help 从 该 store 进程, 一个 磁盘
+副本 是 读取 和 pushed 由 该 进程, so it 具有 到 stay alive 用于 该
+reads 该 Master handed out 之前 该 deregistration. Offloading 是 stopped 用于
+good 当 此 是 called; 该 store 是 expected 到 exit afterwards.</p>
+<p>Returns success and does nothing when SSD offload is not enabled on this store.
+Safe to call more than once.<br />
+Returns 成功 和 does nothing 当 SSD offload 是 不 已启用 在 此 store.
+Safe 到 call more 比 once.</p>
+<p><strong>Method<br />
+Method</strong>: <code class="docutils literal notranslate"><span class="pre">POST</span></code>
+<strong>Content-Type<br />
+内容类型</strong>: <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Request Body<br />
+请求 正文</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"grace_period_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">grace_period_seconds</span></code> is optional and defaults to<br />
+是 可选 和 defaults 到 <code class="docutils literal notranslate"><span class="pre">0</span></code>, which returns as soon as
+the master has dropped the segment. Must be a non-negative integer no greater
+than 3600 (1 hour); a malformed body or an out-of-range value gets a<br />
+, which returns 作为 soon 作为
+该 Master 具有 dropped 该 段. 必须 是 一个 non-negative 整数 no greater
+比 3600 (1 hour); 一个 malformed 正文 或 一个 out-的-range 值 gets 一个 <code class="docutils literal notranslate"><span class="pre">400</span></code>
+without touching the store, so a mistake here (seconds where milliseconds were
+meant, say) cannot block a preStop hook for hours.<br />
+不使用 touching 该 store, so 一个 mistake here (seconds 其中 milliseconds 是
+meant, say) 无法 block 一个 preStop hook 用于 hours.</p>
+<p><strong>Success Response<br />
+Response</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"success"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Example<br />
+Example</strong> — as a Kubernetes preStop hook, with a<br />
+— 作为 一个 Kubernetes preStop hook, 与 一个
+<code class="docutils literal notranslate"><span class="pre">terminationGracePeriodSeconds</span></code> longer than the grace period:<br />
+longer 比 该 grace period：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/unmount_local_disk<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"grace_period_seconds": 30}'</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">HTTP</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="conductor-indexer.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">Mooncake Conductor Indexer API<br />
+Mooncake Conductor 索引器 API</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-behavior">Common Behavior<br />
+or</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#service-plane-gating">Service-plane gating<br />
+服务平面门控</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-responses">Error responses<br />
+错误响应</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-endpoints">HTTP Endpoints<br />
+HTTP 端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics-endpoints">Metrics Endpoints<br />
+指标端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics"><code class="docutils literal notranslate"><span class="pre">/metrics</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics-summary"><code class="docutils literal notranslate"><span class="pre">/metrics/summary</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#health-ha-endpoints">Health &amp; HA Endpoints<br />
+Health &amp; HA 端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#health"><code class="docutils literal notranslate"><span class="pre">/health</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#version"><code class="docutils literal notranslate"><span class="pre">/version</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#role"><code class="docutils literal notranslate"><span class="pre">/role</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ha-status"><code class="docutils literal notranslate"><span class="pre">/ha_status</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#leader"><code class="docutils literal notranslate"><span class="pre">/leader</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kv-events-status"><code class="docutils literal notranslate"><span class="pre">/kv_events/status</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-management-endpoints">Data Management Endpoints<br />
+数据管理端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#query-key"><code class="docutils literal notranslate"><span class="pre">/query_key</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-query-keys"><code class="docutils literal notranslate"><span class="pre">/batch_query_keys</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-all-keys"><code class="docutils literal notranslate"><span class="pre">/get_all_keys</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-management-endpoints">Segment Management Endpoints<br />
+段管理端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-all-segments"><code class="docutils literal notranslate"><span class="pre">/get_all_segments</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#query-segment"><code class="docutils literal notranslate"><span class="pre">/query_segment</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-segments-detail"><code class="docutils literal notranslate"><span class="pre">/get_segments_detail</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#api-v1-segments-status"><code class="docutils literal notranslate"><span class="pre">/api/v1/segments/status</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#put-api-v1-segments-status"><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/segments/status</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dfs-storage-endpoints">DFS Storage Endpoints<br />
+DFS 存储端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-api-v1-dfs-shard-count"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/dfs/shard_count</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#put-api-v1-dfs-shard-count"><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/dfs/shard_count</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drain-job-endpoints">Drain Job Endpoints<br />
+排空任务端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#post-api-v1-drain-jobs"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/drain_jobs</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-api-v1-drain-jobs-query"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/drain_jobs/query</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#post-api-v1-drain-jobs-cancel"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/drain_jobs/cancel</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-quota-endpoints">Tenant Quota Endpoints<br />
+租户配额端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-api-v1-tenant-quotas"><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/v1/tenant_quotas</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#put-api-v1-tenant-quotas"><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/api/v1/tenant_quotas</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#delete-api-v1-tenant-quotas"><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/api/v1/tenant_quotas</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#soft-pin-control-endpoints">Soft-Pin Control Endpoints<br />
+软固定控制端点</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-deletion-endpoints">Data Deletion Endpoints<br />
+数据删除端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#post-api-v1-remove-all"><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/v1/remove_all</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#store-rest-api-endpoints">Store REST API Endpoints<br />
+Store REST API 端点</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-mount-shm"><code class="docutils literal notranslate"><span class="pre">/api/mount_shm</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-unmount-shm"><code class="docutils literal notranslate"><span class="pre">/api/unmount_shm</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-mount"><code class="docutils literal notranslate"><span class="pre">/api/mount</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-unmount"><code class="docutils literal notranslate"><span class="pre">/api/unmount</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-unmount-local-disk"><code class="docutils literal notranslate"><span class="pre">/api/unmount_local_disk</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

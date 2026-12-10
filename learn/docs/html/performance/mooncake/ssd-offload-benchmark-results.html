@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake SSD Offload Benchmark &#8212; Mooncake
+Mooncake SSD 卸载基准测试 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'performance/mooncake/ssd-offload-benchmark-results';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="mooncake-store-rs-bench｜mooncake-store-rs-bench" href="store-rs-benchmark.html" />
+    <link rel="prev" title="AllocationStrategy Performance｜AllocationStrategy 性能" href="allocation-strategy-benchmark-result.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span>
+入门指南</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span>
+部署</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span>
+性能</p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Mooncake Performance
+Mooncake 性能</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="storage-benchmark.html">Mooncake KVCache Storage Benchmark
+Mooncake KVCache 存储基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="allocator-benchmark-result.html">Allocator Performance
+分配器性能</a></li>
+<li class="toctree-l2"><a class="reference internal" href="allocation-strategy-benchmark-result.html">AllocationStrategy Performance
+AllocationStrategy 性能</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Mooncake SSD Offload Benchmark
+Mooncake SSD 卸载基准测试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="store-rs-benchmark.html">mooncake-store-rs-bench
+mooncake-store-rs-bench</a></li>
+<li class="toctree-l2"><a class="reference internal" href="store-rs-cold-tier-performance.html">Store-RS Cold-Tier Performance Design
+Store-RS 冷层性能设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tebench.html">Mooncake Transfer Engine Benchmark Tool (<code class="docutils literal notranslate"><span class="pre">tebench</span></code>) Guide
+Mooncake 传输 Engine 基准测试 Tool ( tebench ) 指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../sglang/index.html">SGLang Integration Performance
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vllm/index.html">vLLM Integration Performance
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span>
+设计文档</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine
+Transfer Engine
+传输 Engine 传输 Engine</a>
+传输 Engine 传输 Engine</li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT
+TENT：Transfer Engine NEXT
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</a>
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span>
+API 参考</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python
+Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP
+HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust
+Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span>
+故障排除</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation
+错误代码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting
+故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排除</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span>
+社区</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态系统 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+
+代码仓库</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/performance/mooncake/ssd-offload-benchmark-results.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+
+建议编辑</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/performance/mooncake/ssd-offload-benchmark-results.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+
+.md</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+
+.pdf</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake SSD Offload Benchmark
+Mooncake SSD 卸载基准测试</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-result">Benchmark Result
+基准测试结果</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-setup">Benchmark Setup
+基准测试设置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dgx-server">DGX Server
+DGX 服务器</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-ssd-offload-benchmark">
+<h1>Mooncake SSD Offload Benchmark<br />
+Mooncake SSD 卸载 基准测试<a class="headerlink" href="#mooncake-ssd-offload-benchmark" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>This benchmark measures the performance benefit of Mooncake’s SSD offload feature in multi-turn conversation scenarios. In the test, multiple clients send requests concurrently, each simulating a multi-round dialogue where every new round appends the previous context.
+此 基准测试 measures the 性能 benefit 的 Mooncake’s SSD 卸载 feature 在 multi-turn conversation scenarios. 在 the test, 多个 clients send 请求 concurrently, 每个 simulating a multi-round dialogue 其中 每个 new round appends the previous context.</p>
+<p>We compare four storage configurations for the KV cache:
+We compare four 存储 配置 用于 the KV cache:</p>
+<ul class="simple">
+<li><p><strong>GPU only</strong>: KV cache resides entirely in GPU memory.
+GPU 仅 : KV 缓存 resides entirely 在 GPU memory.</p></li>
+<li><p><strong>(HiCache L1) + L2</strong>: KV cache spans GPU and host memory via HiCache’s two-level hierarchy.
+(HiCache L1) + L2 : KV 缓存 spans GPU 和 主机 内存 通过 HiCache’s two-level hierarchy.</p></li>
+<li><p><strong>(HiCache L1 + L2) + Mooncake</strong>: KV cache is further extended into an 80GB Mooncake distributed memory pool.
+(HiCache L1 + L2) + Mooncake : KV 缓存 is further extended 到 an 80GB Mooncake distributed 内存 pool.</p></li>
+<li><p><strong>(HiCache L1 + L2) + Mooncake + SSD</strong>: On top of the above, SSD offload is enabled so that evicted cache entries are written to local NVMe storage rather than discarded.
+(HiCache L1 + L2) + Mooncake + SSD : 在 top 的 the above, SSD 卸载 is 已启用 so that evicted 缓存 entries are written 到 本地 NVMe 存储 rather than discarded.</p></li>
+</ul>
+<p>The benchmark targets the prefill stage and reports two primary metrics: Time-To-First-Token (TTFT) and input token throughput.
+该基准测试 targets the prefill stage 和 reports two primary metrics: Time-To-First-Token (TTFT) 和 input token throughput.</p>
+<section id="benchmark-result">
+<h2>Benchmark Result<a class="headerlink" href="#benchmark-result" title="Link to this heading｜链接到此标题">#</a>
+基准测试 结果 #</h2>
+<p><img alt="overall performance｜overall 性能" src="../../_images/ssd_offload_overall.png" /></p>
+<p>The figure above summarizes the end-to-end results on a single DGX node (8 × A100-SXM4-40GB, dual RDMA NICs). Enabling SSD offload cuts average TTFT by <strong>57%</strong> relative to GPU only and by <strong>34%</strong> relative to Mooncake without SSD, while delivering a <strong>2.4×</strong> improvement in input token throughput.
+该 figure above summarizes the end-to-end 结果 在 a 单个 DGX node (8 × A100-SXM4-40GB, dual RDMA NICs). Enabling SSD 卸载 cuts 平均 TTFT 通过 57% relative 到 GPU 仅 和 通过 34% relative 到 Mooncake 不使用 SSD, while delivering a 2.4× improvement 在 input token throughput.</p>
+<p><img alt="per-turn performance｜per-turn 性能" src="../../_images/ssd_offload_per_turn.png" /></p>
+<p>To better understand where the gains come from, we break down TTFT and cache hit rate by conversation round. The output length is fixed to 1 token so that decode overhead does not obscure prefill differences.
+到 better understand 其中 the gains come 从, we break down TTFT 和 缓存 hit 速率 通过 conversation round. 该 output length is fixed 到 1 token so that decode 开销 does not obscure prefill differences.</p>
+<p>During the first six rounds the 80GB memory pool is large enough, so <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">Mooncake</span></code> and <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">Mooncake</span> <span class="pre">+</span> <span class="pre">SSD</span></code> behave identically — both sustain hit rates above 80%.
+期间 the 第一 six rounds the 80GB 内存 pool is large enough, so + Mooncake 和 + Mooncake + SSD behave identically — both sustain hit rates above 80%.</p>
+<p>The divergence appears in round 7. Once the accumulated KV cache exceeds memory capacity, <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">Mooncake</span></code> must evict entries and its hit rate plunges from 83% to 36%, pushing TTFT from 6s to 16s. With SSD offload, those evicted entries survive on disk and remain retrievable; the hit rate stays above 84% through round 8, and TTFT remains at 9.4s — roughly half the latency of Mooncake without SSD.
+该 divergence appears 在 round 7. Once the accumulated KV 缓存 exceeds 内存 容量, + Mooncake 必须 evict entries 和 its hit 速率 plunges 从 83% 到 36%, pushing TTFT 从 6s 到 16s. 使用 SSD 卸载, those evicted entries survive 在 disk 和 remain retrievable; the hit 速率 stays above 84% through round 8, 和 TTFT remains at 9.4s — roughly half the latency of Mooncake without SSD.</p>
+<p>Note that a slight increase in TTFT is visible in round 8 with SSD offload (9.4s vs 7.4s in round 7), reflecting the additional latency of reading evicted entries from NVMe storage rather than RDMA memory. This overhead is modest compared to the alternative of re-computing evicted KV cache from scratch.
+Note that a slight increase 在 TTFT is visible 在 round 8 使用 SSD 卸载 (9.4s vs 7.4s 在 round 7), reflecting the 额外 延迟 的 reading evicted entries 从 NVMe 存储 rather than RDMA memory. 此 开销 is modest compared 到 the alternative 的 re-computing evicted KV 缓存 从 scratch.</p>
+<p>This demonstrates that SSD offload turns local NVMe drives into a cost-effective extension of the cache hierarchy. In production, where long conversations and high concurrency are common, this prevents the sharp performance cliff that occurs when DRAM-based caching alone is exhausted.
+这表明 SSD 卸载 turns 本地 NVMe drives 到 a cost-effective extension 的 the 缓存 hierarchy. 在 production, 其中 long conversations 和 high concurrency are 常见, this prevents the sharp 性能 cliff that occurs 当 DRAM-based caching alone is exhausted.</p>
+</section>
+<section id="benchmark-setup">
+<h2>Benchmark Setup<a class="headerlink" href="#benchmark-setup" title="Link to this heading｜链接到此标题">#</a>
+基准测试 设置 #</h2>
+<section id="dgx-server">
+<h3>DGX Server<a class="headerlink" href="#dgx-server" title="Link to this heading｜链接到此标题">#</a>
+DGX 服务器 #</h3>
+<p><strong>Experimental Environment</strong>
+实验环境</p>
+<ul class="simple">
+<li><p>GPU: 8 × NVIDIA A100-SXM4-40GB</p></li>
+<li><p>Network: Dual RDMA NICs (ibp12s0, ibp75s0), InfiniBand 4X HDR 200 Gb/s each
+Network: Dual RDMA NICs (ibp12s0, ibp75s0), InfiniBand 4X HDR 200 Gb/s 每个</p></li>
+<li><p>Storage: 5 × Samsung NVMe SSDs in RAID0 — 3 × PM1733 3.84TB (PCIe Gen4, 7,000 MB/s seq read each) + 2 × PM983 1.92TB (PCIe Gen3, 3,000 MB/s seq read each). Aggregate theoretical sequential read bandwidth: ~27 GB/s. Mounted at /mnt/data (~14TB usable), used as the SSD offload target.
+Storage: 5 × Samsung NVMe SSDs 在 RAID0 — 3 × PM1733 3.84TB (PCIe Gen4, 7,000 MB/s seq read each) + 2 × PM983 1.92TB (PCIe Gen3, 3,000 MB/s seq read each). Aggregate theoretical sequential read bandwidth: ~27 GB/s. Mounted at /mnt/data (~14TB usable), used as the SSD offload target.</p></li>
+<li><p>Model: Qwen3-8B</p></li>
+</ul>
+<p><strong>Benchmark Script:</strong>
+基准测试 Script:</p>
+<p>We used SGLang’s <a class="reference external" href="https://github.com/sgl-project/sglang/blob/main/benchmark/hicache/bench_multiturn.py">multiturn benchmark
+multiturn 基准测试</a> for the evaluation.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>benchmark/hicache/bench_multiturn.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model-path<span class="w"> </span><span class="nv">$MODEL_PATH</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--port<span class="w"> </span><span class="m">8189</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--disable-random-sample<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-length<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--request-length<span class="w"> </span><span class="m">4096</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num-clients<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num-rounds<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--max-parallel<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--request-rate<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ready-queue-policy<span class="w"> </span>random<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--disable-auto-run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--enable-round-barrier
+</pre></div>
+</div>
+<p><strong>GPU Only:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model-path<span class="w"> </span><span class="nv">$MODEL_PATH</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tp<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--page-size<span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--attention-backend<span class="w"> </span>triton
+</pre></div>
+</div>
+<p><strong>HiCache L1 + L2:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model-path<span class="w"> </span><span class="nv">$MODEL_PATH</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tp<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--page-size<span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--attention-backend<span class="w"> </span>triton<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--enable-hierarchical-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--hicache-ratio<span class="w"> </span><span class="m">2</span>
+</pre></div>
+</div>
+<p><strong>L1 + L2 + Mooncake:</strong></p>
+<p>Mooncake master and client must be started before launching the SGLang server.
+Mooncake master 和 客户端 必须 be started 之前 launching the SGLang server.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start Mooncake master</span>
+mooncake_master<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-http_metadata_server_port<span class="o">=</span><span class="m">8081</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-metrics_port<span class="o">=</span><span class="m">9004</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-logtostderr
+
+<span class="c1"># Start Mooncake client (requires root)</span>
+<span class="c1"># Total Distributed Memory Pool: 80GB</span>
+mooncake_client<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--host<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--global_segment_size<span class="o">=</span>80GB<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--master_server_address<span class="o">=</span>localhost:50051<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--metadata_server<span class="o">=</span>P2PHANDSHAKE<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--protocol<span class="o">=</span>rdma<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--device_names<span class="o">=</span>ibp12s0,ibp75s0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--port<span class="o">=</span><span class="m">50052</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--logtostderr
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_MASTER</span><span class="o">=</span><span class="s2">"127.0.0.1:50051"</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_GLOBAL_SEGMENT_SIZE</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span><span class="s2">"rdma"</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_DEVICE</span><span class="o">=</span><span class="s2">"ibp12s0,ibp75s0"</span><span class="w"> </span><span class="se">\</span>
+python3<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model-path<span class="w"> </span><span class="nv">$MODEL_PATH</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tp<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--page-size<span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--attention-backend<span class="w"> </span>triton<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--enable-hierarchical-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--hicache-ratio<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--hicache-storage-prefetch-policy<span class="w"> </span>wait_complete<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--hicache-mem-layout<span class="w"> </span>page_first_direct<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--hicache-storage-backend<span class="w"> </span>mooncake
+</pre></div>
+</div>
+<p><strong>L1 + L2 + Mooncake + SSD:</strong></p>
+<p>Compared to the previous configuration, the only change is enabling SSD offload on both master and client. A 20GB local buffer absorbs write bursts before flushing to SSD.
+Compared 到 the previous 配置, the 仅 change is enabling SSD 卸载 在 两者 master 和 client. A 20GB 本地 buffer absorbs 写入 bursts 之前 flushing 到 SSD.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start Mooncake master with offload enabled</span>
+mooncake_master<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-enable_offload<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-http_metadata_server_port<span class="o">=</span><span class="m">8081</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-metrics_port<span class="o">=</span><span class="m">9004</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-logtostderr
+
+<span class="c1"># Start Mooncake client with offload enabled (requires root)</span>
+<span class="c1"># Total Distributed Memory Pool: 80GB</span>
+<span class="c1"># SSD Offload Buffer: 20GB</span>
+<span class="nv">MOONCAKE_OFFLOAD_FILE_STORAGE_PATH</span><span class="o">=</span><span class="s2">"/mnt/data/file_storage"</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_OFFLOAD_LOCAL_BUFFER_SIZE_BYTES</span><span class="o">=</span><span class="m">21474836480</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_OFFLOAD_USE_URING</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+mooncake_client<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--host<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--global_segment_size<span class="o">=</span>80GB<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--master_server_address<span class="o">=</span>localhost:50051<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--metadata_server<span class="o">=</span>P2PHANDSHAKE<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--protocol<span class="o">=</span>rdma<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--device_names<span class="o">=</span>ibp12s0,ibp75s0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--enable_offload<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--port<span class="o">=</span><span class="m">50052</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--logtostderr
+</pre></div>
+</div>
+<p>The SGLang server launch command is identical to <code class="docutils literal notranslate"><span class="pre">L1</span> <span class="pre">+</span> <span class="pre">L2</span> <span class="pre">+</span> <span class="pre">Mooncake</span></code>.
+该 SGLang 服务器 launch command is identical 到 L1 + L2 + Mooncake .</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="allocation-strategy-benchmark-result.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">AllocationStrategy Performance
+AllocationStrategy 性能</p>
+      </div>
+
+previous AllocationStrategy 性能</a>
+    <a class="right-next"
+       href="store-rs-benchmark.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">mooncake-store-rs-bench
+mooncake-store-rs-bench</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-result">Benchmark Result
+基准测试结果</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-setup">Benchmark Setup
+基准测试设置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dgx-server">DGX Server
+DGX 服务器</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+
+Mooncake 团队</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+
+© 版权所有 2026，Mooncake 团队。</p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

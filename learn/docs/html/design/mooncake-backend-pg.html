@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake PG Design &#8212; Mooncake
+Mooncake PG 设计 — Mooncake
+</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/mooncake-backend-pg';</script>
+    <script src="../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../search.html" />
+    <link rel="next" title="Mooncake EP Design｜Mooncake EP 设计" href="mooncake-ep.html" />
+    <link rel="prev" title="SSD Prefetch-on-Exist｜SSD 存在时预取" href="store/ssd-prefetch.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容
+</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部
+</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd>
+</span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 主页"/>
+    <script>document.write(`<img src="../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started
+开始使用
+</span>
+开始使用
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick-start.html">Quick Start
+快速开始
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/build.html">Build Guide
+构建指南
+</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment
+部署
+</span>
+部署
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake Store 部署与调优指南
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS 部署与运维
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes 部署指南
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake x SGLang 集成
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake x vLLM 集成
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT 内核编译
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake x LMCache 集成
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake x LMDeploy 集成
+</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance
+性能
+</span>
+性能
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/sglang/index.html">SGLang Integration Performance
+SGLang 集成性能
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/vllm/index.html">vLLM Integration Performance
+vLLM 集成性能
+</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents
+设计文档
+</span>
+设计文档
+</p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Mooncake Architecture
+Mooncake 架构
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transfer-engine/index.html">Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tent/overview.html">TENT: Transfer Engine NEXT
+TENT：下一代 Transfer Engine
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/store-rs/index.html">Store-RS Design
+Store-RS 设计
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 存在时预取
+</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Mooncake PG Design
+Mooncake PG 设计
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake x SGLang HiCache 系统设计
+</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference
+API 参考
+</span>
+API 参考
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting
+故障排除
+</span>
+故障排除
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/error-code.html">Error Code Explanation
+错误码说明
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting
+故障排除
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排除
+</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community
+社区
+</span>
+社区
+</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../community/governance.html">Governance
+治理
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态系统 PR 看板
+</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/pypi-downloads.html">PyPI downloads
+PyPI 下载
+</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository
+代码仓库
+</span>
+
+代码仓库
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/mooncake-backend-pg.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit
+建议编辑
+</span>
+
+建议编辑
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../_sources/design/mooncake-backend-pg.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake PG Design
+Mooncake PG 设计
+</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录
+</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-membership-at-a-glance">Dynamic Membership at a Glance
+动态成员关系概览
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-the-dinner-table-to-mooncake-pg">From the dinner table to Mooncake PG
+从餐桌类比到 Mooncake PG
+</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-concepts">Core Concepts
+核心概念
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#capacity-and-size">Capacity and size
+容量与大小
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rank-namespaces">Rank namespaces
+Rank 命名空间
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rank-state">Rank state
+Rank 状态
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#group-membership">Group membership
+组成员关系
+</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture
+架构
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#process-context-and-communicators">Process context and communicators
+进程上下文与通信器
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coordinator-and-agents">Coordinator and Agents
+协调器与 Agent
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collectives">Collectives
+集合通信
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#p2p">P2P</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#planned-scaling">Planned scaling
+计划内扩缩容
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scale-up">Scale-up
+扩容
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scale-down">Scale-down
+缩容
+</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-tolerance">Fault tolerance
+容错
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-handling">Failure handling
+故障处理
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reconciliation-and-sync-after-failure">Reconciliation and <code class="docutils literal notranslate"><span class="pre">sync_after_failure
+</span></code>
+协调与 sync_after_failure
+</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-handling-modes">Failure-handling modes
+故障处理模式
+</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#pg-managed-synchronized-default">PG-managed, synchronized (default)
+PG 管理、同步处理（默认）
+</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#pg-managed-deferred-synchronization">PG-managed, deferred synchronization
+PG 管理、延迟同步
+</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#framework-managed">Framework-managed
+框架管理
+</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#invalid-combination">Invalid combination
+无效组合
+</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recovery">Recovery
+恢复
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#replacement-process">Replacement process
+替换进程
+</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#in-place-rejoin">In-place rejoin
+进程内重新加入
+</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration">Integration
+集成
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-an-integration-model">Choosing an integration model
+选择集成模型
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interfaces">Interfaces
+接口
+</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributing">Contributing
+贡献
+</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-documentation">Related documentation
+相关文档
+</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-pg-design">
+<h1>Mooncake PG Design<a class="headerlink" href="#mooncake-pg-design" title="Link to this heading｜链接到此标题">#</a>
+Mooncake PG 设计#
+</h1>
+<p>Mooncake PG is a communication library built on Mooncake Transfer Engine. It
+provides collective and P2P operations together with dynamic membership, fault
+tolerance, and recovery.
+Mooncake PG 是构建在 Mooncake Transfer Engine 之上的通信库，提供集合通信和 P2P 操作，以及动态成员关系、容错和恢复能力。
+</p>
+<section id="dynamic-membership-at-a-glance">
+<h2>Dynamic Membership at a Glance<a class="headerlink" href="#dynamic-membership-at-a-glance" title="Link to this heading｜链接到此标题">#</a>
+动态 成员关系 at 一个 Glance#
+</h2>
+<p>If you are used to a fixed-membership process group, a natural mental model is
+that a group is simply <em>the set of ranks that were there when the group was
+created</em>. If the set changes, you create another group.
+如果你熟悉固定成员关系的进程组，可以自然地把一个组理解为创建时所包含的 rank 集合。如果集合发生变化，就创建另一个组。
+</p>
+<p>Mooncake PG uses a slightly different model. Think of a group as a <strong>dinner
+table with numbered seats</strong>.
+Mooncake PG 使用略有不同的模型。可以把一个组想象成一张带编号座位的餐桌。
+</p>
+<p>The table has a fixed number of seats, decided before dinner starts. During the
+meal, however, not every seat has to be occupied.
+餐桌的座位数在用餐开始前确定，但用餐过程中不要求每个座位都有人。
+</p>
+<p>A diner may leave, but the seat does not disappear. The other diners do not
+shuffle around to fill the gap; nobody gets a new seat number just because
+someone stepped away. Later, that diner may return to the same seat, or someone
+else may occupy it. New diners may also occupy seats that were reserved but
+never used.
+有人可以离席，但座位不会消失。其他人不会为了填补空位而重新排列，也不会因为某人离开就获得新的座位号。之后离席者可以回到原座位，也可以由其他人占用。预留但从未使用的座位也可以由新加入者占用。
+</p>
+<p>So there are really two separate questions:
+因此实际上有两个独立的问题：
+</p>
+<ul class="simple">
+<li><p><strong>How many seats does the table have?</strong>
+餐桌有多少个座位？
+</p></li>
+<li><p><strong>Which seats are currently occupied and participating in the dinner?</strong>
+当前哪些座位有人并参与用餐？
+</p></li>
+</ul>
+<p>The first stays fixed. The second may change over time.
+第一个问题的答案保持不变，第二个问题的答案可以随时间变化。
+</p>
+<p>That is the basic intuition behind Mooncake PG’s dynamic membership.
+这就是 Mooncake PG 动态成员关系的基本直觉。
+</p>
+<section id="from-the-dinner-table-to-mooncake-pg">
+<h3>From the dinner table to Mooncake PG<a class="headerlink" href="#from-the-dinner-table-to-mooncake-pg" title="Link to this heading｜链接到此标题">#</a>
+从 该 dinner table 到 Mooncake PG#
+</h3>
+<p>In Mooncake PG, the numbered seats correspond to <strong>rank slots</strong>. A group
+reserves a fixed number of rank slots when it is created, bounded by
+<code class="docutils literal notranslate"><span class="pre">max_group_size
+</span></code>. Which of those ranks currently participate in group
+operations is tracked separately by <code class="docutils literal notranslate"><span class="pre">active_ranks
+</span></code>.
+在 Mooncake PG 中，编号座位对应 rank 槽位。组创建时会预留固定数量的 rank 槽位，数量上限由 max_group_size 决定。当前哪些 rank 参与组操作，则由 active_ranks 单独跟踪。
+</p>
+<p>For example, a group can reserve eight rank slots while initially activating
+only four – four diners at an eight-seat table:
+例如，一个组可以预留 8 个 rank 槽位，但初始只激活 4 个，相当于 8 个座位的餐桌上只有 4 位用餐者：
+</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">max_group_size</span> <span class="o">=</span> <span class="mi">8</span>
+<span class="n">active_ranks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>If rank 2 is later deactivated – one diner leaves the table:
+如果之后停用 rank 2，相当于一位用餐者离席：
+</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">active_ranks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>its rank slot remains reserved, and the other ranks are not renumbered – the
+empty seat simply remains empty.
+它的 rank 槽位仍被保留，其他 rank 也不会重新编号，空座位就保持为空。
+</p>
+<p>Rank 4 may also subsequently become active without filling that hole:
+之后 rank 4 也可以被激活，而无需填补这个空位：
+</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">active_ranks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The group keeps the same rank structure throughout these changes; only the set
+of active participants changes.
+在这些变化过程中，组始终保持相同的 rank 结构，只有活跃参与者集合发生变化。
+</p>
+<p>This design also extends naturally to fault tolerance and recovery. A failed
+rank can be removed from the active membership without reshaping the group,
+while a recovered rank can later rejoin through the same membership mechanism.
+这种设计也自然适用于容错和恢复。发生故障的 rank 可以从活跃成员关系中移除而无需重塑组，恢复后的 rank 之后可以通过同一成员关系机制重新加入。
+</p>
+</section>
+</section>
+<section id="core-concepts">
+<h2>Core Concepts<a class="headerlink" href="#core-concepts" title="Link to this heading｜链接到此标题">#</a>
+核心概念
+</h2>
+<section id="capacity-and-size">
+<h3>Capacity and size<a class="headerlink" href="#capacity-and-size" title="Link to this heading｜链接到此标题">#</a>
+容量 和 大小#
+</h3>
+<p>Mooncake PG has capacity at two scopes:
+Mooncake PG 在两个范围内定义容量：
+</p>
+<ul class="simple">
+<li><p>Process-level <code class="docutils literal notranslate"><span class="pre">max_world_size
+</span></code> bounds the number of ranks in the whole world.
+进程级 max_world_size 限制整个 world 中的 rank 数量。
+</p></li>
+<li><p>Group-level <code class="docutils literal notranslate"><span class="pre">max_group_size
+</span></code> bounds the number of ranks in a group.
+组级 max_group_size 限制一个组中的 rank 数量。
+</p></li>
+</ul>
+<p>Despite the name, a group’s <code class="docutils literal notranslate"><span class="pre">size
+</span></code> is not the number of active members. It is
+one past the highest active in-group rank and therefore acts as a rank-index
+upper bound. For example:
+尽管名称如此，组的 size 并不是活跃成员数量。它等于组内最高活跃 rank 加一，因此充当 rank 索引上界。例如：
+</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>active_ranks   = [1, 0, 1, 0]
+size           = 3
+max_group_size = 4
+</pre></div>
+</div>
+<p>User code that allocates rank-indexed buffers must cover at least <code class="docutils literal notranslate"><span class="pre">size
+</span></code>
+entries, including inactive holes below that bound. Per-group masks such as
+<code class="docutils literal notranslate"><span class="pre">active_ranks
+</span></code> and <code class="docutils literal notranslate"><span class="pre">failed_ranks_hint
+</span></code> span <code class="docutils literal notranslate"><span class="pre">max_group_size
+</span></code>.
+分配按 rank 索引的缓冲区时，用户代码至少要覆盖 size 个条目，包括该上界以下的不活跃空位。active_ranks 和 failed_ranks_hint 等组级掩码覆盖 max_group_size。
+</p>
+<p>An extension rank before <code class="docutils literal notranslate"><span class="pre">joinGroup
+</span></code> (<code class="docutils literal notranslate"><span class="pre">Isolated
+</span></code> or <code class="docutils literal notranslate"><span class="pre">Quiescing
+</span></code>) is the
+exception: <code class="docutils literal notranslate"><span class="pre">getSize()
+</span></code> continues to report the group’s declared size for
+PyTorch rank validation, even though its effective membership is temporarily
+<code class="docutils literal notranslate"><span class="pre">{self}
+</span></code>.
+在 joinGroup 之前处于扩展状态的 rank（Isolated 或 Quiescing）是例外：getSize() 仍会为 PyTorch rank 验证返回组声明的大小，即使其有效成员关系暂时为 {self}。
+</p>
+<p>Holes preserve rank numbers. So user code that needs the number of participants
+must count <code class="docutils literal notranslate"><span class="pre">active_ranks
+</span></code> rather than use <code class="docutils literal notranslate"><span class="pre">getSize()
+</span></code> or
+<code class="docutils literal notranslate"><span class="pre">dist.get_world_size()
+</span></code>.
+空位会保留 rank 编号。因此，需要参与者数量的用户代码必须统计 active_ranks，而不能使用 getSize() 或 dist.get_world_size()。
+</p>
+</section>
+<section id="rank-namespaces">
+<h3>Rank namespaces<a class="headerlink" href="#rank-namespaces" title="Link to this heading｜链接到此标题">#</a>
+rank namespaces#
+</h3>
+<p>A process has one <code class="docutils literal notranslate"><span class="pre">GlobalRank
+</span></code> in the world and may have a different
+<code class="docutils literal notranslate"><span class="pre">InGroupRank
+</span></code> in each group:
+一个进程在 world 中有一个 GlobalRank，在每个组中可能有不同的 InGroupRank：
+</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GlobalRank
+</span></code> indexes the world-capacity namespace <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">max_world_size)
+</span></code>.
+GlobalRank 索引 world 容量命名空间 [0, max_world_size)。
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InGroupRank
+</span></code> indexes the group-capacity namespace <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">max_group_size)
+</span></code>.
+InGroupRank 索引组容量命名空间 [0, max_group_size)。
+</p></li>
+</ul>
+<p>The distinction matters whenever a group contains only part of the world or
+orders its ranks differently. Group-level operations, including
+<code class="docutils literal notranslate"><span class="pre">activate_ranks
+</span></code> and <code class="docutils literal notranslate"><span class="pre">deactivate_ranks
+</span></code>, use in-group ranks unless stated
+otherwise.
+当组只包含 world 的一部分或以不同顺序排列 rank 时，这一区分很重要。组级操作（包括 activate_ranks 和 deactivate_ranks）使用组内 rank，除非另有说明。
+</p>
+</section>
+<section id="rank-state">
+<h3>Rank state<a class="headerlink" href="#rank-state" title="Link to this heading｜链接到此标题">#</a>
+rank 状态#
+</h3>
+<p>The Coordinator tracks a process-level <code class="docutils literal notranslate"><span class="pre">RankState
+</span></code>:
+协调器跟踪进程级 RankState：
+</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>State
+状态
+</p>
+状态
+</th>
+<th class="head"><p>Meaning
+含义
+</p>
+含义
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Offline
+</span></code>
+离线
+</p>
+离线
+</td>
+<td><p>No usable Agent session exists for this global rank.
+该 global rank 不存在可用的 Agent 会话。
+</p>
+该 global rank 不存在可用的 Agent 会话。
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Synced
+</span></code>
+已同步
+</p>
+已同步
+</td>
+<td><p>The Agent session is synchronized, but the rank is not in the current healthy set.
+Agent 会话已同步，但该 rank 不在当前健康集合中。
+</p>
+Agent 会话已同步，但该 rank 不在当前健康集合中。
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Healthy
+</span></code>
+健康
+</p>
+健康
+</td>
+<td><p>The Agent session is synchronized and current link evidence places the rank in the healthy set.
+Agent 会话已同步，当前链路证据表明该 rank 属于健康集合。
+</p>
+Agent 会话已同步，当前链路证据表明该 rank 属于健康集合。
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A new Agent session moves a rank from <code class="docutils literal notranslate"><span class="pre">Offline
+</span></code> to <code class="docutils literal notranslate"><span class="pre">Synced
+已同步
+</span></code>. Link evidence can
+promote it to <code class="docutils literal notranslate"><span class="pre">Healthy
+</span></code> or demote it back to <code class="docutils literal notranslate"><span class="pre">Synced
+已同步
+</span></code>; losing the Agent session
+makes it <code class="docutils literal notranslate"><span class="pre">Offline
+</span></code>.
+一个 新 Agent session moves 一个 rank 从 Offline 到 Synced. Link evidence 可以 promote it 到 健康 或 demote it 回 到 Synced; losing 该 Agent session makes it Offline.
+</p>
+<p>The Coordinator combines link reports from all ranks to determine which ranks
+are <code class="docutils literal notranslate"><span class="pre">Healthy
+</span></code>. The healthy ranks must be connected to one another in both
+directions. A registered rank that does not meet these conditions remains
+<code class="docutils literal notranslate"><span class="pre">Synced
+</span></code>.
+该 Coordinator combines link reports 从 所有 rank 到 determine 其 rank 是 健康. 该 健康 rank 必须 be connected 到 一个 another 在 两者 directions. 一个 registered rank that 会 不 meet 这些 conditions remains Synced.
+</p>
+<p><code class="docutils literal notranslate"><span class="pre">RankState
+</span></code> is independent of any group. It describes whether a process is
+ready for data-plane communication; participation in a particular group is
+described separately by group membership.
+RankState 独立于任何组。它描述进程是否已准备好进行数据面通信，进程是否参与某个特定组则由组成员关系单独描述。
+</p>
+</section>
+<section id="group-membership">
+<h3>Group membership<a class="headerlink" href="#group-membership" title="Link to this heading｜链接到此标题">#</a>
+组 成员关系#
+</h3>
+<p><code class="docutils literal notranslate"><span class="pre">rank_order
+</span></code> connects the two namespaces: it records the <code class="docutils literal notranslate"><span class="pre">GlobalRank
+</span></code> assigned
+to each <code class="docutils literal notranslate"><span class="pre">InGroupRank
+</span></code>. This is a stable slot assignment, not a list of current
+participants. Whether an assigned rank participates is recorded separately by
+its <code class="docutils literal notranslate"><span class="pre">GroupMemberState
+</span></code> and reflected in <code class="docutils literal notranslate"><span class="pre">active_ranks
+</span></code>.
+rank_order connects 该 两个 namespaces: it records 该 GlobalRank assigned 到 每个 InGroupRank. 此 是 一个 stable slot assignment, 不 一个 list 的 当前 participants. Whether 一个 assigned rank participates 是 recorded separately 通过 its GroupMemberState 和 reflected 在 active_ranks.
+</p>
+<p>For example, suppose global ranks 2, 5, and 7 form a group with
+<code class="docutils literal notranslate"><span class="pre">max_group_size
+</span> <span class="pre">=</span> <span class="pre">5</span></code>. Inside that group they are in-group ranks 0, 1, and 2, so
+<code class="docutils literal notranslate"><span class="pre">rank_order
+</span> <span class="pre">=</span> <span class="pre">[2,</span> <span class="pre">5,</span> <span class="pre">7]</span></code>. Calling <code class="docutils literal notranslate"><span class="pre">deactivate_ranks([1])
+</span></code> targets global rank 5:
+its member state becomes <code class="docutils literal notranslate"><span class="pre">Inactive
+</span></code>, <code class="docutils literal notranslate"><span class="pre">active_ranks
+</span></code> becomes
+<code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>, and the rank order does not change.
+用于 示例, suppose 全局 rank 2, 5, 和 7 form 一个 组 与 max_group_size = 5. Inside that 组 they 是 在-组 rank 0, 1, 和 2, so rank_order = [2, 5, 7]. Calling deactivate_ranks([1]) 目标 全局 rank 5: its 成员 状态 becomes 不活跃, active_ranks becomes [1, 0, 1, 0, 0], 和 该 rank order 会 不 变化.
+</p>
+<p>If global rank 9 is later added, it is assigned in-group rank 3 and the rank
+order becomes <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">5,</span> <span class="pre">7,</span> <span class="pre">9]</span></code>. Existing in-group ranks are never renumbered;
+new ranks extend the order, while unused group capacity remains unassigned.
+如果 全局 rank 9 是 之后 added, it 是 assigned 在-组 rank 3 和 该 rank order becomes [2, 5, 7, 9]. Existing 在-组 rank 是 never renumbered; 新 rank extend 该 order, while unused 组 容量 remains unassigned.
+</p>
+<p><code class="docutils literal notranslate"><span class="pre">GroupMemberState
+</span></code> has the following values:
+GroupMemberState 有以下取值：
+</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>State
+状态
+</p>
+状态
+</th>
+<th class="head"><p>Meaning
+含义
+</p>
+含义
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">None
+</span></code>
+无
+</p>
+无
+</td>
+<td><p>The rank has not registered with this group.
+该 rank 尚未向此组注册。
+</p>
+该 rank 尚未向此组注册。
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Inactive
+</span></code>
+不活跃
+</p>
+不活跃
+</td>
+<td><p>The rank is registered but has not declared itself ready for activation.
+该 rank 已注册，但尚未声明已准备好激活。
+</p>
+该 rank 已注册，但尚未声明已准备好激活。
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AwaitingActivation
+</span></code>
+</p>
+</td>
+<td><p>The rank calls <code class="docutils literal notranslate"><span class="pre">join_group
+</span></code> and declares itself ready for activation.
+该 rank 调用 join_group 并声明已准备好激活。
+</p>
+该 rank 调用 join_group 并声明已准备好激活。
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Active
+</span></code>
+活跃
+</p>
+活跃
+</td>
+<td><p>The rank participates in collective operations.
+该 rank 参与集合通信操作。
+</p>
+该 rank 参与集合通信操作。
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Left
+</span></code>
+</p>
+</td>
+<td><p>The rank unregistered from this group.
+该 rank 已从此组注销。
+</p>
+该 rank 已从此组注销。
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Founding members become <code class="docutils literal notranslate"><span class="pre">Active
+</span></code> directly during group bootstrap. A joining
+member’s activation follows <code class="docutils literal notranslate"><span class="pre">Inactive
+</span></code> → <code class="docutils literal notranslate"><span class="pre">AwaitingActivation
+</span></code> → <code class="docutils literal notranslate"><span class="pre">Active
+活跃
+</span></code>.
+Deactivation returns an active member to <code class="docutils literal notranslate"><span class="pre">Inactive
+</span></code>.
+创建组时，初始成员会直接变为 Active。加入成员的激活路径为 Inactive → AwaitingActivation → Active。停用会将活跃成员返回到 Inactive。
+</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Healthy
+</span></code> rank is ready for data-plane communication, but it participates in
+a group only when its group member state is <code class="docutils literal notranslate"><span class="pre">Active
+</span></code>.
+Healthy rank 已准备好进行数据面通信，但只有当其组成员状态为 Active 时才参与该组。
+</p>
+<p>Membership changes are checked against both kinds of state. To activate ranks,
+the group must be ready, every newly activated target must be
+<code class="docutils literal notranslate"><span class="pre">AwaitingActivation
+</span></code>, <code class="docutils literal notranslate"><span class="pre">Healthy
+健康
+</span></code>, and have a published endpoint, and every rank
+in the resulting active set must be mutually connected with every other rank in
+that set. An early activation request remains pending until these conditions
+hold or its admission timeout expires.
+成员关系 变化 是 checked against 两者 kinds 的 状态. 到 activate rank, 该 组 必须 be ready, 每个 newly activated 目标 必须 be AwaitingActivation, 健康, 和 have 一个 published endpoint, 和 每个 rank 在 该 resulting 活跃 set 必须 be mutually connected 与 每个 其他 rank 在 that set. 一个 early activation request remains pending until 这些 conditions hold 或 its admission 超时 expires.
+</p>
+</section>
+</section>
+<section id="architecture">
+<h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a>
+架构#
+</h2>
+<p>The data plane executes transfers directly through Mooncake Transfer Engine,
+while the control plane tracks processes, connectivity, endpoints, and
+committed membership.
+数据面直接通过 Mooncake Transfer Engine 执行传输，控制面跟踪进程、连接性、端点和已提交的成员关系。
+</p>
+<pre  class="mermaid">
+        flowchart LR
+    Framework[Framework] --&gt; Torch[torch.distributed]
+
+    subgraph PG[Mooncake PG]
+        Comm[Communicator]
+        Agent[Agent]
+        Coordinator[Coordinator on rank 0]
+        Workers[Collective worker and P2P proxy]
+        Comm &lt;--&gt; Agent
+        Agent &lt;--&gt; Coordinator
+        Comm --&gt; Workers
+    end
+
+    Torch --&gt; Comm
+    Workers --&gt; TE[Transfer Engine]
+    </pre><section id="process-context-and-communicators">
+<h3>Process context and communicators<a class="headerlink" href="#process-context-and-communicators" title="Link to this heading｜链接到此标题">#</a>
+进程 context 和 communicators#
+</h3>
+<p>Each process has one Mooncake PG context. It owns or references the Transfer
+Engine and hosts an Agent and the process-wide worker managers; global rank 0
+also hosts the Coordinator.
+每个进程拥有一个 Mooncake PG 上下文。它持有或引用 Transfer Engine，并承载一个 Agent 和进程级 worker 管理器；global rank 0 还承载协调器。
+</p>
+</section>
+<section id="coordinator-and-agents">
+<h3>Coordinator and Agents<a class="headerlink" href="#coordinator-and-agents" title="Link to this heading｜链接到此标题">#</a>
+Coordinator 和 Agents#
+</h3>
+<p>The Coordinator owns process <code class="docutils literal notranslate"><span class="pre">RankState
+</span></code> and each group’s member states.
+It serializes membership changes and publishes them as <code class="docutils literal notranslate"><span class="pre">GroupView
+</span></code>s. Agents
+mirror those views and apply them to local communicators. Collective and P2P
+workers report link evidence; the Coordinator derives the mutually connected
+healthy set and decides the resulting state changes.
+该 Coordinator owns 进程 RankState 和 每个 组’s 成员 states. It serializes 成员关系 变化 和 publishes them as GroupViews. Agents mirror those views 和 apply them 到 本地 communicators. Collective 和 P2P workers report link evidence; 该 Coordinator derives 该 mutually connected 健康 set 和 decides 该 resulting 状态 变化.
+</p>
+<p>The Coordinator currently runs on global rank 0 and is not highly available.
+协调器当前运行在 global rank 0 上，并不具备高可用性。
+</p>
+</section>
+<section id="collectives">
+<h3>Collectives<a class="headerlink" href="#collectives" title="Link to this heading｜链接到此标题">#</a>
+集合通信
+</h3>
+<p>Collectives use a direct-write design over Transfer Engine. Each communicator
+registers their send, receive, and synchronization buffers.
+The worker records transfer failures in <code class="docutils literal notranslate"><span class="pre">failed_ranks_hint
+</span></code> and reports to the
+Agent; membership is not changed on the collective worker side.
+Collectives 使用 一个 直接-write 设计 通过 Transfer Engine. 每个 communicator registers their send, receive, 和 synchronization 缓冲区. 该 worker records transfer failures 在 failed_ranks_hint 和 reports 到 该 Agent; 成员关系 是 不 变化 在 该 collective worker side.
+</p>
+</section>
+<section id="p2p">
+<h3>P2P<a class="headerlink" href="#p2p" title="Link to this heading｜链接到此标题">#</a>
+P2P
+</h3>
+<p>P2P send and receive use a receiver-driven, credit-based protocol. A receive
+operation reserves chunks from a receive pool and writes <code class="docutils literal notranslate"><span class="pre">CreditSlot
+</span></code>s to the
+sender. Each credit identifies the destination chunk and length. The sender
+then stages the corresponding data in a send-pool chunk, performs a TE write to
+that destination, and writes an <code class="docutils literal notranslate"><span class="pre">AckSlot
+</span></code> back. The receiver copies the
+acknowledged chunk into the user buffer and returns the chunk to the pool.
+P2P send 和 receive 使用 一个 receiver-driven, credit-based protocol. 一个 receive 操作 reserves chunks 从 一个 receive pool 和 writes CreditSlots 到 该 sender. 每个 credit identifies 该 destination chunk 和 length. 该 sender 然后 stages 该 corresponding 数据 在 一个 send-pool chunk, performs 一个 TE write 到 that destination, 和 writes 一个 AckSlot 回. 该 receiver copies 该 acknowledged chunk 到 该 user 缓冲区 和 返回 该 chunk 到 该 pool.
+</p>
+<p>Each communicator has per-peer operation queues and separate credit and
+acknowledgement rings. The control slots carry a group epoch and sequence
+number, and a matching header/footer token prevents a partially written slot
+from being consumed. Epoch checks discard control traffic left over from an
+older group view.
+每个 communicator has per-peer 操作 queues 和 单独 credit 和 acknowledgement rings. 该 control slots carry 一个 组 epoch 和 sequence 数量, 和 一个 matching header/footer token prevents 一个 partially written slot 从 being consumed. Epoch checks discard control traffic left 通过 从 一个 older 组 view.
+</p>
+<p>The send and receive polling threads and their fixed-size chunk pools are
+shared by all communicators on the same device. Chunk allocation never blocks
+a polling thread. When a pool has no free chunk, the operation remains pending
+and the poller retries it later.
+A transfer error or timeout resets the affected peer lane and reports failure
+evidence through the same control-plane path as a collective failure.
+该 send 和 receive polling threads 和 their 固定-大小 chunk pools 是 shared 通过 所有 communicators 在 该 相同 设备. Chunk allocation never blocks 一个 polling thread. 当 一个 pool has 无 free chunk, 该 操作 remains pending 和 该 poller retries it 之后. 一个 transfer 错误 或 超时 resets 该 affected peer lane 和 reports 故障 evidence 通过 该 相同 control-plane 路径 as 一个 collective 故障.
+</p>
+</section>
+</section>
+<section id="planned-scaling">
+<h2>Planned scaling<a class="headerlink" href="#planned-scaling" title="Link to this heading｜链接到此标题">#</a>
+计划内扩缩容
+</h2>
+<p>This section describes planned scaling through Mooncake PG dynamic membership.
+本节介绍通过 Mooncake PG 动态成员关系实现计划内扩缩容。
+</p>
+<section id="scale-up">
+<h3>Scale-up<a class="headerlink" href="#scale-up" title="Link to this heading｜链接到此标题">#</a>
+Scale-上#
+</h3>
+<p>The group must have enough unused <code class="docutils literal notranslate"><span class="pre">max_group_size
+</span></code> capacity. A joining process
+declares an extended rank order (also <code class="docutils literal notranslate"><span class="pre">is_extension=True
+is_extension=true
+</span></code> in the PyTorch
+integration). The existing group adopts the appended slots as inactive; this
+step alone never activates them.
+该 组 必须 have enough unused max_group_size 容量. 一个 joining 进程 declares 一个 extended rank order (也 is_extension=true 在 该 PyTorch integration). 该 existing 组 adopts 该 appended slots as 不活跃; 此 step alone never activates them.
+</p>
+<p>The later join and activation steps are:
+之后的加入和激活步骤如下：
+</p>
+<ol class="arabic simple">
+<li><p>The joining rank starts in <code class="docutils literal notranslate"><span class="pre">Isolated
+</span></code> with an effective <code class="docutils literal notranslate"><span class="pre">{self}
+</span></code>
+membership. This gives the upper layer framework a local-only window for
+initialization and warmup before the rank can affect existing members.
+Collectives in this state must not be interpreted as results from the
+eventual group.
+该 joining rank starts 在 Isolated 与 一个 effective {self} 成员关系. 此 gives 该 upper layer framework 一个 本地-仅 window 用于 initialization 和 warmup 之前 该 rank 可以 affect existing members. Collectives 在 此 状态 必须 不 be interpreted as 结果 从 该 eventual 组.
+</p></li>
+<li><p>When local preparation is complete, the joining rank calls <code class="docutils literal notranslate"><span class="pre">join_group
+</span></code>.
+The call enters <code class="docutils literal notranslate"><span class="pre">Quiescing
+</span></code>, drains previously issued collective and P2P
+work, marks the member <code class="docutils literal notranslate"><span class="pre">AwaitingActivation
+</span></code>, and waits.
+当 本地 preparation 是 完整, 该 joining rank 调用 join_group. 该 调用 enters Quiescing, drains previously issued collective 和 P2P work, marks 该 成员 AwaitingActivation, 和 waits.
+</p></li>
+<li><p>Any online rank calls <code class="docutils literal notranslate"><span class="pre">activate_ranks
+</span></code>. The Coordinator admits the request
+only after the activation conditions described above hold for the complete
+future active set. It distributes the new membership and waits for the
+required ranks to apply it; both <code class="docutils literal notranslate"><span class="pre">join_group
+</span></code> and <code class="docutils literal notranslate"><span class="pre">activate_ranks
+</span></code> then
+return.
+Any online rank 调用 activate_ranks. 该 Coordinator admits 该 request 仅 之后 该 activation conditions described above hold 用于 该 完整 未来 活跃 set. It distributes 该 新 成员关系 和 waits 用于 该 所需的 rank 到 apply it; 两者 join_group 和 activate_ranks 然后 return.
+</p></li>
+</ol>
+<p>An activation request may arrive before <code class="docutils literal notranslate"><span class="pre">join_group
+</span></code>; it waits for the joining
+rank to become ready rather than bypassing the checks.
+一个 activation request 可能 arrive 之前 join_group; it waits 用于 该 joining rank 到 become ready rather 比 bypassing 该 checks.
+</p>
+</section>
+<section id="scale-down">
+<h3>Scale-down<a class="headerlink" href="#scale-down" title="Link to this heading｜链接到此标题">#</a>
+Scale-下#
+</h3>
+<p>After the upper layer framework stops issuing operations that use the old
+membership, any online rank can call <code class="docutils literal notranslate"><span class="pre">deactivate_ranks
+</span></code> for one or more in-group
+ranks. The Coordinator changes those members from <code class="docutils literal notranslate"><span class="pre">Active
+</span></code> to <code class="docutils literal notranslate"><span class="pre">Inactive
+不活跃
+</span></code>,
+distributes the new membership, and waits for acknowledgements from online
+ranks in the old or new active set before returning.
+之后 该 upper layer framework stops issuing 操作 that 使用 该 旧 成员关系, any online rank 可以 调用 deactivate_ranks 用于 一个 或 更多 在-组 rank. 该 Coordinator 变化 those members 从 活跃 到 不活跃, distributes 该 新 成员关系, 和 waits 用于 acknowledgements 从 online rank 在 该 旧 或 新 活跃 set 之前 returning.
+</p>
+<p>Deactivation does not renumber slots or mark the target process
+unhealthy. Its Agent session and data-plane links remain available; to
+participate again, that process calls <code class="docutils literal notranslate"><span class="pre">join_group
+</span></code> and follows the normal
+activation path.
+Deactivation 会 不 renumber slots 或 mark 该 目标 进程 unhealthy. Its Agent session 和 数据-plane links remain 可用; 到 participate again, that 进程 调用 join_group 和 follows 该 正常 activation 路径.
+</p>
+</section>
+</section>
+<section id="fault-tolerance">
+<h2>Fault tolerance<a class="headerlink" href="#fault-tolerance" title="Link to this heading｜链接到此标题">#</a>
+容错
+</h2>
+<section id="failure-handling">
+<h3>Failure handling<a class="headerlink" href="#failure-handling" title="Link to this heading｜链接到此标题">#</a>
+故障 处理#
+</h3>
+<p>A failed operation reports the caller’s data-plane observations to the
+Coordinator; the worker itself does not make a membership decision. The two
+caller-visible results are:
+一个 失败 操作 reports 该 caller’s 数据-plane observations 到 该 Coordinator; 该 worker itself 会 不 使 一个 成员关系 decision. 该 两个 caller-visible 结果 是:
+</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">local_success
+</span></code>: whether all transfers required by this operation completed
+at the caller. A successful local result is valid for that caller, but says
+nothing about whether the operation completed at every other rank.
+local_success: whether 所有 transfers 所需的 通过 此 操作 completed at 该 caller. 一个 successful 本地 result 是 valid 用于 that caller, but says nothing about whether 该 操作 completed at 每个 其他 rank.
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">failed_ranks_hint
+</span></code>: a per-operation bitmap of length <code class="docutils literal notranslate"><span class="pre">max_group_size
+</span></code>,
+indexed by in-group rank. It records the ranks for which the caller observed
+a transfer failure; a set bit is evidence, not a global conclusion that the
+peer is faulty.
+failed_ranks_hint: 一个 per-操作 bitmap 的 length max_group_size, indexed 通过 在-组 rank. It records 该 rank 用于 其 该 caller observed 一个 transfer 故障; 一个 set bit 是 evidence, 不 一个 全局 conclusion that 该 peer 是 faulty.
+</p></li>
+</ul>
+<p>Failure hints can differ across ranks. Workers submit such observations to the
+Coordinator instead of changing membership locally.
+故障 hints 可以 differ 跨越 rank. Workers submit 此类 observations 到 该 Coordinator instead 的 changing 成员关系 locally.
+</p>
+<section id="reconciliation-and-sync-after-failure">
+<h4>Reconciliation and <code class="docutils literal notranslate"><span class="pre">sync_after_failure</span></code><a class="headerlink" href="#reconciliation-and-sync-after-failure" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>Negative evidence opens a reconciliation window in the Coordinator, allowing
+reports from different ranks to arrive before a single decision is made. The
+window is 30 seconds by default and must be configured to exceed the default
+collective timeout. When the window closes, the Coordinator derives the
+mutually connected healthy set, updates <code class="docutils literal notranslate"><span class="pre">RankState
+</span></code>, and distributes the
+result. For groups with auto-deactivation enabled, it also changes unhealthy
+active members to <code class="docutils literal notranslate"><span class="pre">Inactive
+</span></code>.
+Negative evidence opens 一个 reconciliation window 在 该 Coordinator, allowing reports 从 不同 rank 到 arrive 之前 一个 single decision 是 使. 该 window 是 30 seconds 通过 默认 和 必须 be configured 到 exceed 该 默认 collective 超时. 当 该 window closes, 该 Coordinator derives 该 mutually connected 健康 set, updates RankState, 和 distributes 该 result. 用于 groups 与 auto-deactivation enabled, it 也 变化 unhealthy 活跃 members 到 不活跃.
+</p>
+<p><code class="docutils literal notranslate"><span class="pre">sync_after_failure
+</span></code> is both a reporting path and a synchronization point. Its
+request piggybacks the Agent’s current, unacknowledged link observations. If the
+caller has just observed <code class="docutils literal notranslate"><span class="pre">local_success=false
+</span></code>, those observations can open or
+join the Coordinator’s reconciliation window. The call then waits for any
+pending reconciliation and applies the group view returned by
+the Coordinator.
+sync_after_failure 是 两者 一个 reporting 路径 和 一个 synchronization point. Its request piggybacks 该 Agent’s 当前, unacknowledged link observations. 如果 该 caller has just observed local_success=false, those observations 可以 open 或 join 该 Coordinator’s reconciliation window. 该 调用 然后 waits 用于 any pending reconciliation 和 applies 该 组 view returned 通过 该 Coordinator.
+</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">auto_deactivate_on_failure=true
+</span></code>, a successful return means that the
+caller has applied the membership produced by reconciliation. Its local
+<code class="docutils literal notranslate"><span class="pre">active_ranks
+</span></code> therefore reflects the Coordinator’s deactivation decision, and
+locally cached readiness queries such as <code class="docutils literal notranslate"><span class="pre">get_peer_state
+</span></code> are based on the
+reconciled state.
+与 auto_deactivate_on_failure=true, 一个 successful return means that 该 caller has applied 该 成员关系 produced 通过 reconciliation. Its 本地 active_ranks therefore reflects 该 Coordinator’s deactivation decision, 和 locally cached readiness queries 此类 as get_peer_state 是 based 在 该 reconciled 状态.
+</p>
+<p>With auto-deactivation disabled, reconciliation does not remove members, so
+the membership in the returned view may be unchanged.
+与 auto-deactivation disabled, reconciliation 会 不 remove members, so 该 成员关系 在 该 returned view 可能 be unchanged.
+</p>
+</section>
+<section id="failure-handling-modes">
+<h4>Failure-handling modes<a class="headerlink" href="#failure-handling-modes" title="Link to this heading｜链接到此标题">#</a>
+故障-处理 modes#
+</h4>
+<p>The two options control different parts of the failure path:
+该 两个 options control 不同 parts 的 该 故障 路径:
+</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">auto_deactivate_on_failure
+</span></code> selects who owns failure-driven membership
+changes: Mooncake PG or the upper layer framework.
+auto_deactivate_on_failure selects who owns 故障-driven 成员关系 变化: Mooncake PG 或 该 upper layer framework.
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">auto_sync_on_failure
+</span></code> selects whether a failed collective or P2P operation
+calls <code class="docutils literal notranslate"><span class="pre">sync_after_failure
+</span></code> automatically before it completes. It does not
+control whether the Coordinator reconciles observations or automatically
+changes membership.
+auto_sync_on_failure selects whether 一个 失败 collective 或 P2P 操作 调用 sync_after_failure automatically 之前 it completes. It 会 不 control whether 该 Coordinator reconciles observations 或 automatically 变化 成员关系.
+</p></li>
+</ul>
+<p>With auto-deactivation disabled, an unhealthy rank may remain active. An
+<code class="docutils literal notranslate"><span class="pre">Offline
+</span></code> rank rejects new operations locally, whereas a <code class="docutils literal notranslate"><span class="pre">Synced
+已同步
+</span></code> but unhealthy
+rank may still issue them. Successful transfers provide positive link evidence
+and can return a <code class="docutils literal notranslate"><span class="pre">Synced
+</span></code> rank to <code class="docutils literal notranslate"><span class="pre">Healthy
+健康
+</span></code>.
+与 auto-deactivation disabled, 一个 unhealthy rank 可能 remain 活跃. 一个 Offline rank rejects 新 操作 locally, whereas 一个 Synced but unhealthy rank 可能 still issue them. Successful transfers 提供 positive link evidence 和 可以 return 一个 Synced rank 到 健康.
+</p>
+<p>There are three valid configurations.
+存在三种有效配置。
+</p>
+<section id="pg-managed-synchronized-default">
+<h5>PG-managed, synchronized (default)<a class="headerlink" href="#pg-managed-synchronized-default" title="Link to this heading｜链接到此标题">#</a>
+PG-managed, synchronized (默认)#
+</h5>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>auto_deactivate_on_failure = true
+auto_sync_on_failure       = true
+</pre></div>
+</div>
+<p>After a local transfer failure, the operation reports its observations and
+automatically enters <code class="docutils literal notranslate"><span class="pre">sync_after_failure
+</span></code>. The Coordinator reconciles rank
+state, deactivates unhealthy members, and returns the resulting view; the
+caller applies that view before the failed operation completes. The framework
+does not need a separate synchronization or deactivation step.
+之后 一个 本地 transfer 故障, 该 操作 reports its observations 和 automatically enters sync_after_failure. 该 Coordinator reconciles rank 状态, deactivates unhealthy members, 和 返回 该 resulting view; 该 caller applies that view 之前 该 失败 操作 completes. 该 framework 会 不 need 一个 单独 synchronization 或 deactivation step.
+</p>
+<p>This is the safest and simplest mode, but it deliberately puts control-plane
+latency on the failure-completion path. A negative observation opens a
+reconciliation window, so the failed operation may remain pending for tens of
+seconds while the Coordinator reconciles reports from different ranks.
+此 是 该 safest 和 simplest 模式, but it deliberately puts control-plane latency 在 该 故障-completion 路径. 一个 negative observation opens 一个 reconciliation window, so 该 失败 操作 可能 remain pending 用于 tens 的 seconds while 该 Coordinator reconciles reports 从 不同 rank.
+</p>
+</section>
+<section id="pg-managed-deferred-synchronization">
+<h5>PG-managed, deferred synchronization<a class="headerlink" href="#pg-managed-deferred-synchronization" title="Link to this heading｜链接到此标题">#</a>
+PG 管理、延迟同步
+</h5>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>auto_deactivate_on_failure = true
+auto_sync_on_failure       = false
+</pre></div>
+</div>
+<p>Mooncake PG still reconciles observations and owns the failure-driven
+deactivation decision. The difference is that the operation returns after its
+data-plane work finishes and exposes <code class="docutils literal notranslate"><span class="pre">local_success
+</span></code> and <code class="docutils literal notranslate"><span class="pre">failed_ranks_hint
+</span></code>
+without waiting for the reconciliation window. The framework may perform
+other work first and call <code class="docutils literal notranslate"><span class="pre">sync_after_failure
+</span></code> later, before relying on the new
+membership or resuming communication on the group.
+Mooncake PG still reconciles observations 和 owns 该 故障-driven deactivation decision. 该 difference 是 that 该 操作 返回 之后 its 数据-plane work finishes 和 exposes local_success 和 failed_ranks_hint 无需 waiting 用于 该 reconciliation window. 该 framework 可能 perform 其他 work 首先 和 调用 sync_after_failure 之后, 之前 relying 在 该 新 成员关系 或 resuming communication 在 该 组.
+</p>
+<p>This mode is useful because <code class="docutils literal notranslate"><span class="pre">local_success
+</span></code> and <code class="docutils literal notranslate"><span class="pre">failed_ranks_hint
+</span></code> are
+data-plane results, whereas reconciliation is a much slower control-plane
+operation. It separates failure notification from membership synchronization
+without transferring the membership decision back to the framework.
+此 模式 是 useful because local_success 和 failed_ranks_hint 是 数据-plane 结果, whereas reconciliation 是 一个 much slower control-plane 操作. It separates 故障 notification 从 成员关系 synchronization 无需 transferring 该 成员关系 decision 回 到 该 framework.
+</p>
+</section>
+<section id="framework-managed">
+<h5>Framework-managed<a class="headerlink" href="#framework-managed" title="Link to this heading｜链接到此标题">#</a>
+框架管理
+</h5>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>auto_deactivate_on_failure = false
+auto_sync_on_failure       = false
+</pre></div>
+</div>
+<p>The failed operation returns its local evidence without changing membership.
+The framework observes failures through <code class="docutils literal notranslate"><span class="pre">local_success
+</span></code> and
+<code class="docutils literal notranslate"><span class="pre">failed_ranks_hint
+</span></code>, chooses the ranks to remove, and then calls
+<code class="docutils literal notranslate"><span class="pre">deactivate_ranks
+</span></code>.
+该 失败 操作 返回 its 本地 evidence 无需 changing 成员关系. 该 framework observes failures 通过 local_success 和 failed_ranks_hint, chooses 该 rank 到 remove, 和 然后 调用 deactivate_ranks.
+</p>
+</section>
+<section id="invalid-combination">
+<h5>Invalid combination<a class="headerlink" href="#invalid-combination" title="Link to this heading｜链接到此标题">#</a>
+无效组合
+</h5>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>auto_deactivate_on_failure = false
+auto_sync_on_failure       = true
+</pre></div>
+</div>
+<p>This combination is rejected at construction. Automatic synchronization is
+meaningful only when Mooncake PG also owns failure-driven deactivation;
+otherwise synchronization cannot produce an automatically updated membership
+for the failed operation.
+此 combination 是 rejected at construction. Automatic synchronization 是 meaningful 仅 当 Mooncake PG 也 owns 故障-driven deactivation; otherwise synchronization cannot produce 一个 automatically updated 成员关系 用于 该 失败 操作.
+</p>
+<p>This restriction applies only to automatic synchronization.
+<code class="docutils literal notranslate"><span class="pre">sync_after_failure
+</span></code> may still be called manually in any mode, including when
+<code class="docutils literal notranslate"><span class="pre">auto_deactivate_on_failure=false
+</span></code>. The call also acts as an explicit pull of
+the Coordinator’s latest group view, rather than relying only on pushed view
+updates. The framework can therefore obtain a current view while retaining its
+own deactivation policy.
+此 restriction applies 仅 到 automatic synchronization. sync_after_failure 可能 still be called manually 在 any 模式, 包括 当 auto_deactivate_on_failure=false. 该 调用 也 acts as 一个 显式的 pull 的 该 Coordinator’s latest 组 view, rather 比 relying 仅 在 pushed view updates. 该 framework 可以 therefore obtain 一个 当前 view while retaining its own deactivation policy.
+</p>
+</section>
+</section>
+</section>
+<section id="recovery">
+<h3>Recovery<a class="headerlink" href="#recovery" title="Link to this heading｜链接到此标题">#</a>
+恢复#
+</h3>
+<p>A replacement process and a same-process in-place rejoin are separate ways to
+bring an inactive slot back. Both reuse the scale-up flow: restored
+connectivity can make a rank <code class="docutils literal notranslate"><span class="pre">Healthy
+</span></code>, but rejoining membership still requires
+<code class="docutils literal notranslate"><span class="pre">join_group
+</span></code> and activation.
+一个 replacement 进程 和 一个 相同-进程 在-place rejoin 是 单独 ways 到 bring 一个 不活跃 slot 回. 两者 reuse 该 scale-上 flow: restored connectivity 可以 使 一个 rank 健康, but rejoining 成员关系 still 需要 join_group 和 activation.
+</p>
+<section id="replacement-process">
+<h4>Replacement process<a class="headerlink" href="#replacement-process" title="Link to this heading｜链接到此标题">#</a>
+Replacement 进程#
+</h4>
+<p>A replacement registers a new Agent session for the same global rank. The
+Coordinator increments the rank epoch and invalidates the old process’s link
+evidence and endpoints. The replacement recreates its local communicators in
+extension mode, starts at <code class="docutils literal notranslate"><span class="pre">Synced
+</span></code>, may perform local warmup while isolated,
+and then follows the normal join and activation flow.
+一个 replacement registers 一个 新 Agent session 用于 该 相同 全局 rank. 该 Coordinator increments 该 rank epoch 和 invalidates 该 旧 进程’s link evidence 和 endpoints. 该 replacement recreates its 本地 communicators 在 extension 模式, starts at Synced, 可能 perform 本地 warmup while isolated, 和 然后 follows 该 正常 join 和 activation flow.
+</p>
+</section>
+<section id="in-place-rejoin">
+<h4>In-place rejoin<a class="headerlink" href="#in-place-rejoin" title="Link to this heading｜链接到此标题">#</a>
+在-place rejoin#
+</h4>
+<p>In-place rejoin applies when the process and its control-plane session remain
+alive but the rank has become inactive, commonly after a transient data-plane
+failure. Once connectivity recovers, the Coordinator can mark the rank
+<code class="docutils literal notranslate"><span class="pre">Healthy
+</span></code> again. The same process calls <code class="docutils literal notranslate"><span class="pre">join_group
+</span></code>, drains old
+work, republishes the endpoint under a fresh epoch, and
+waits for activation. No process restart is required.
+在-place rejoin applies 当 该 进程 和 its control-plane session remain alive but 该 rank has become 不活跃, commonly 之后 一个 transient 数据-plane 故障. Once connectivity recovers, 该 Coordinator 可以 mark 该 rank 健康 again. 该 相同 进程 调用 join_group, drains 旧 work, republishes 该 endpoint 在...下 一个 fresh epoch, 和 waits 用于 activation. 无 进程 restart 是 所需的.
+</p>
+</section>
+</section>
+</section>
+<section id="integration">
+<h2>Integration<a class="headerlink" href="#integration" title="Link to this heading｜链接到此标题">#</a>
+集成
+</h2>
+<section id="choosing-an-integration-model">
+<h3>Choosing an integration model<a class="headerlink" href="#choosing-an-integration-model" title="Link to this heading｜链接到此标题">#</a>
+Choosing 一个 integration 模型#
+</h3>
+<p>An integration combines two independent choices: how planned scaling changes
+the communication group, and who owns failure-driven deactivation.
+一个 integration combines 两个 independent choices: how planned scaling 变化 该 communication 组, 和 who owns 故障-driven deactivation.
+</p>
+<p>For planned scaling, framework-level group replacement creates another group
+and switches to it, so it works with a fixed-membership CCL. Mooncake PG dynamic
+membership instead keeps the same group and changes its active ranks.
+用于 planned scaling, framework-级别 组 replacement creates another 组 和 switches 到 it, so it works 与 一个 固定-成员关系 CCL. Mooncake PG 动态 成员关系 instead 保持 该 相同 组 和 变化 its 活跃 rank.
+</p>
+<p>For failure handling, <code class="docutils literal notranslate"><span class="pre">auto_deactivate_on_failure
+</span></code> determines ownership. When
+it is <code class="docutils literal notranslate"><span class="pre">true
+</span></code>, Mooncake PG owns deactivation; when it is <code class="docutils literal notranslate"><span class="pre">false
+</span></code>, the framework
+does. <code class="docutils literal notranslate"><span class="pre">auto_sync_on_failure
+</span></code> is separate from ownership: it only controls
+whether a failed operation invokes <code class="docutils literal notranslate"><span class="pre">sync_after_failure
+</span></code> automatically and waits
+for any pending reconciliation before completing.
+用于 故障 处理, auto_deactivate_on_failure determines ownership. 当 it 是 true, Mooncake PG owns deactivation; 当 it 是 false, 该 framework 会. auto_sync_on_failure 是 单独 从 ownership: it 仅 controls whether 一个 失败 操作 invokes sync_after_failure automatically 和 waits 用于 any pending reconciliation 之前 completing.
+</p>
+<p>The table below summarizes the four supported combinations:
+下表总结了四种支持的组合：
+</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scaling × Failure mode
+Scaling × 故障 模式
+</p>
+Scaling × 故障 模式
+</th>
+<th class="head"><p><strong>PG-managed membership</strong><br><span style="font-weight: normal;">PG reconciles and deactivates
+PG reconciles 和 deactivates
+</span>
+PG-managed membershipPG reconciles 和 deactivates
+</p>
+PG-managed membershipPG reconciles 和 deactivates
+</th>
+<th class="head"><p><strong>Framework-managed membership</strong><br><span style="font-weight: normal;">Framework synchronizes and decides
+Framework synchronizes 和 decides
+</span>
+Framework-managed membershipFramework synchronizes 和 decides
+</p>
+Framework-managed membershipFramework synchronizes 和 decides
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Mooncake PG dynamic membership</strong><br>Keep the current group and change its active ranks
+Mooncake PG 动态 membershipKeep 该 当前 组 和 变化 its 活跃 rank
+</p>
+Mooncake PG 动态 membershipKeep 该 当前 组 和 变化 its 活跃 rank
+</td>
+<td><p>Mooncake PG commits requested scaling changes and handles failure-driven deactivation in the existing group. This fits a lean integration with minimal membership orchestration and no group rebuilds.
+Mooncake PG commits requested scaling 变化 和 handles 故障-driven deactivation 在 该 existing 组. 此 fits 一个 lean integration 与 minimal 成员关系 orchestration 和 无 组 rebuilds.
+</p>
+Mooncake PG commits requested scaling 变化 和 handles 故障-driven deactivation 在 该 existing 组. 此 fits 一个 lean integration 与 minimal 成员关系 orchestration 和 无 组 rebuilds.
+</td>
+<td><p>The group stays in place, while the framework synchronizes after failures and submits its own deactivation decisions. This fits applications that need direct control over group membership; it uses dynamic membership without group rebuilds, but requires an explicit failure-control path.
+该 组 stays 在 place, while 该 framework synchronizes 之后 failures 和 submits its own deactivation decisions. 此 fits applications that need 直接 control 通过 组 成员关系; it 使用 动态 成员关系 无需 组 rebuilds, but 需要 一个 显式的 故障-control 路径.
+</p>
+该 组 stays 在 place, while 该 framework synchronizes 之后 failures 和 submits its own deactivation decisions. 此 fits applications that need 直接 control 通过 组 成员关系; it 使用 动态 成员关系 无需 组 rebuilds, but 需要 一个 显式的 故障-control 路径.
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Framework-level group replacement</strong><br>Create a standby/new group and switch to it
+Framework-级别 组 replacementCreate 一个 standby/新 组 和 switch 到 it
+</p>
+Framework-级别 组 replacementCreate 一个 standby/新 组 和 switch 到 it
+</td>
+<td><p>The framework switches groups for planned scaling, while Mooncake PG handles failure-driven deactivation in the current group. This fits an existing standby-group design with minimal failure orchestration; planned scaling still incurs the cost of group creation and switching.
+该 framework switches groups 用于 planned scaling, while Mooncake PG handles 故障-driven deactivation 在 该 当前 组. 此 fits 一个 existing standby-组 设计 与 minimal 故障 orchestration; planned scaling still incurs 该 cost 的 组 creation 和 switching.
+</p>
+该 framework switches groups 用于 planned scaling, while Mooncake PG handles 故障-driven deactivation 在 该 当前 组. 此 fits 一个 existing standby-组 设计 与 minimal 故障 orchestration; planned scaling still incurs 该 cost 的 组 creation 和 switching.
+</td>
+<td><p>The framework’s control plane manages both replacement groups and failure policy. This fits frameworks that already manage group lifecycle and failure policy centrally; it offers the most flexibility but requires the most orchestration.
+该 framework’s control plane manages 两者 replacement groups 和 故障 policy. 此 fits frameworks that already manage 组 lifecycle 和 故障 policy centrally; it offers 该 most flexibility but 需要 该 most orchestration.
+</p>
+该 framework’s control plane manages 两者 replacement groups 和 故障 policy. 此 fits frameworks that already manage 组 lifecycle 和 故障 policy centrally; it offers 该 most flexibility but 需要 该 most orchestration.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="interfaces">
+<h3>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading｜链接到此标题">#</a>
+接口#
+</h3>
+<p>Mooncake PG exposes a PyTorch integration and an experimental C API.
+Mooncake PG 提供 PyTorch 集成和实验性的 C API。
+</p>
+<p>Importing <code class="docutils literal notranslate"><span class="pre">mooncake.pg
+</span></code> registers two <code class="docutils literal notranslate"><span class="pre">torch.distributed
+</span></code> backends:
+Importing mooncake.pg registers 两个 torch.distributed backends:
+</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-cpu
+</span></code> for CPU devices;
+mooncake-cpu 用于 CPU 设备;
+</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake
+</span></code> for the accelerator supported by the build.
+mooncake 用于 该 accelerator 受支持的 通过 该 构建.
+</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">MooncakeBackend
+</span></code> derives from <code class="docutils literal notranslate"><span class="pre">c10d::ProcessGroup
+</span></code>, so applications use the
+usual PyTorch entry points, including <code class="docutils literal notranslate"><span class="pre">dist.init_process_group()
+</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dist.new_group()
+</span></code>, <code class="docutils literal notranslate"><span class="pre">dist.all_reduce()
+</span></code>, and <code class="docutils literal notranslate"><span class="pre">dist.batch_isend_irecv()
+</span></code>.
+Mooncake-specific capacity, extension, and failure-handling options are passed
+through <code class="docutils literal notranslate"><span class="pre">MooncakeBackendOptions
+</span></code>.
+MooncakeBackend derives 从 c10d::ProcessGroup, so applications 使用 该 通常的 PyTorch entry points, 包括 dist.init_process_group(), dist.new_group(), dist.all_reduce(), 和 dist.batch_isend_irecv(). Mooncake-特定 容量, extension, 和 故障-处理 options 是 passed 通过 MooncakeBackendOptions.
+</p>
+<p>PyTorch dispatches P2P operations and some collective entry points through a
+<code class="docutils literal notranslate"><span class="pre">c10d::Backend
+</span></code> object. Each <code class="docutils literal notranslate"><span class="pre">MooncakeBackend
+</span></code> therefore registers a lightweight
+<code class="docutils literal notranslate"><span class="pre">MooncakeBackendShim
+</span></code> that forwards supported operations back to its owning
+<code class="docutils literal notranslate"><span class="pre">MooncakeBackend
+</span></code>.
+See the <a class="reference internal" href="../api-reference/python/ep-backend.html"><span class="std std-doc">Python API
+Python API 参考
+</span>
+Python API 参考
+</a> for
+initialization examples and API details.
+PyTorch dispatches P2P 操作 和 some collective entry points 通过 一个 c10d::Backend object. 每个 MooncakeBackend therefore registers 一个 lightweight MooncakeBackendShim that forwards 受支持的 操作 回 到 its owning MooncakeBackend. See 该 Python API 用于 initialization 示例 和 API 详情.
+</p>
+<p>Non-PyTorch integrations can use the experimental C API declared in
+<a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-pg/include/mooncake_pg.h"><code class="docutils literal notranslate"><span class="pre">mooncake_pg.h
+</span></code>
+</a>.
+Non-PyTorch integrations 可以 使用 该 实验性的 C API declared 在 mooncake_pg.h.
+</p>
+</section>
+</section>
+<section id="contributing">
+<h2>Contributing<a class="headerlink" href="#contributing" title="Link to this heading｜链接到此标题">#</a>
+贡献#
+</h2>
+<p>The PG tests are the executable contracts for current behavior:
+PG 测试是当前行为的可执行契约：
+</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Test file
+测试文件
+</p>
+测试文件
+</th>
+<th class="head"><p>Contract covered
+覆盖的契约
+</p>
+覆盖的契约
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_pg_init_functional.py
+</span></code>
+</p>
+</td>
+<td><p>Initialization, single rank, subgroup creation, destruction, and reinitialization
+Initialization, single rank, subgroup creation, destruction, 和 reinitialization
+</p>
+Initialization, single rank, subgroup creation, destruction, 和 reinitialization
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_pg_collectives.py
+</span></code>
+</p>
+</td>
+<td><p>Collective coverage
+集合通信覆盖范围
+</p>
+集合通信覆盖范围
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_pg_p2p.py
+</span></code>
+</p>
+</td>
+<td><p>Direct and batched P2P, ordering, multiple senders, and failure detection
+直接 和 batched P2P, ordering, multiple senders, 和 故障 detection
+</p>
+直接 和 batched P2P, ordering, multiple senders, 和 故障 detection
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_pg_elastic.py
+</span></code>
+</p>
+</td>
+<td><p>Automatic and manual failure handling, scale-up, process replacement, graceful leave, subgroup extension, holes, and in-place rejoin
+Automatic 和 manual 故障 处理, scale-上, 进程 replacement, graceful leave, subgroup extension, holes, 和 在-place rejoin
+</p>
+Automatic 和 manual 故障 处理, scale-上, 进程 replacement, graceful leave, subgroup extension, holes, 和 在-place rejoin
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_pg_inference_topologies.py
+</span></code>
+</p>
+</td>
+<td><p>TP, PP, DP, EP, and prefill/decode group layouts
+TP, PP, DP, EP, 和 prefill/decode 组 布局
+</p>
+TP, PP, DP, EP, 和 prefill/decode 组 布局
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_pg_inference_collectives.py
+</span></code>
+</p>
+</td>
+<td><p>Traffic across inference-style groups
+Traffic 跨越 inference-style groups
+</p>
+Traffic 跨越 inference-style groups
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run tests from the repository root:
+从仓库根目录运行测试：
+</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run all PG tests</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>mooncake-pg/tests<span class="w"> </span>-v
+
+<span class="c1"># Run CPU-only PG tests</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>mooncake-pg/tests<span class="w"> </span>-k<span class="w"> </span>CPU<span class="w"> </span>-v
+
+<span class="c1"># Run CUDA PG tests</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>mooncake-pg/tests<span class="w"> </span>-k<span class="w"> </span>CUDA<span class="w"> </span>-v
+
+<span class="c1"># Collective benchmark smoke test</span>
+<span class="nv">PYTHONPATH</span><span class="o">=</span>mooncake-pg<span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>mooncake-pg/benchmark/pgbench.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--collective<span class="w"> </span>all_reduce<span class="w"> </span>--backend<span class="w"> </span>mooncake<span class="w"> </span>--device<span class="w"> </span>cuda<span class="w"> </span>-g<span class="w"> </span><span class="m">2</span><span class="w"> </span>-b<span class="w"> </span><span class="m">8</span><span class="w"> </span>-e<span class="w"> </span>1M<span class="w"> </span>-f<span class="w"> </span><span class="m">2</span>
+</pre></div>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">MOONCAKE_PGTEST_DEVICE_FILTERS
+</span></code> to a comma-separated NIC/HCA list when the
+test environment needs explicit device selection.
+Set MOONCAKE_PGTEST_DEVICE_FILTERS 到 一个 comma-separated NIC/HCA list 当 该 测试 environment needs 显式的 设备 选择.
+</p>
+</section>
+<section id="related-documentation">
+<h2>Related documentation<a class="headerlink" href="#related-documentation" title="Link to this heading｜链接到此标题">#</a>
+相关 文档#
+</h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="mooncake-ep.html"><span class="std std-doc">Mooncake EP design
+Mooncake EP 设计
+</span>
+Mooncake EP 设计
+</a>
+Mooncake EP 设计
+</p></li>
+<li><p><a class="reference internal" href="../api-reference/python/ep-backend.html"><span class="std std-doc">Python API reference
+Python API 参考
+</span>
+Python API 参考
+</a>
+Python API 参考
+</p></li>
+<li><p><a class="reference internal" href="../troubleshooting/pg-ep-troubleshooting.html"><span class="std std-doc">PG/EP troubleshooting
+PG/EP 故障排除
+</span>
+PG/EP 故障排除
+</a>
+PG/EP 故障排除
+</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="store/ssd-prefetch.html"
+       title="previous page｜上一页 页面">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页
+</p>
+        <p class="prev-next-title">SSD Prefetch-on-Exist
+SSD 存在时预取
+</p>
+      </div>
+
+上一页 SSD Prefetch-在-Exist
+</a>
+    <a class="right-next"
+       href="mooncake-ep.html"
+       title="next page｜下一页 页面">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页
+</p>
+        <p class="prev-next-title">Mooncake EP Design
+Mooncake EP 设计
+</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+
+下一页 Mooncake EP 设计
+</a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-membership-at-a-glance">Dynamic Membership at a Glance
+动态成员关系概览
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-the-dinner-table-to-mooncake-pg">From the dinner table to Mooncake PG
+从餐桌类比到 Mooncake PG
+</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-concepts">Core Concepts
+核心概念
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#capacity-and-size">Capacity and size
+容量与大小
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rank-namespaces">Rank namespaces
+Rank 命名空间
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rank-state">Rank state
+Rank 状态
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#group-membership">Group membership
+组成员关系
+</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture
+架构
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#process-context-and-communicators">Process context and communicators
+进程上下文与通信器
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coordinator-and-agents">Coordinator and Agents
+协调器与 Agent
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collectives">Collectives
+集合通信
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#p2p">P2P</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#planned-scaling">Planned scaling
+计划内扩缩容
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scale-up">Scale-up
+扩容
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scale-down">Scale-down
+缩容
+</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-tolerance">Fault tolerance
+容错
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-handling">Failure handling
+故障处理
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reconciliation-and-sync-after-failure">Reconciliation and <code class="docutils literal notranslate"><span class="pre">sync_after_failure
+</span></code>
+协调与 sync_after_failure
+</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-handling-modes">Failure-handling modes
+故障处理模式
+</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#pg-managed-synchronized-default">PG-managed, synchronized (default)
+PG 管理、同步处理（默认）
+</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#pg-managed-deferred-synchronization">PG-managed, deferred synchronization
+PG 管理、延迟同步
+</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#framework-managed">Framework-managed
+框架管理
+</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#invalid-combination">Invalid combination
+无效组合
+</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recovery">Recovery
+恢复
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#replacement-process">Replacement process
+替换进程
+</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#in-place-rejoin">In-place rejoin
+进程内重新加入
+</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration">Integration
+集成
+</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-an-integration-model">Choosing an integration model
+选择集成模型
+</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interfaces">Interfaces
+接口
+</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributing">Contributing
+贡献
+</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-documentation">Related documentation
+相关文档
+</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+
+© 版权所有 2026，Mooncake 团队。
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

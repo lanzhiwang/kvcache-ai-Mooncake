@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Transfer Engine Benchmarking &amp; Tuning Guide &#8212; Mooncake
+传输引擎 基准测试 &amp; 调优 指南 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/transfer-engine/transfer-engine-bench-tuning';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="TENT: Transfer Engine NEXT｜TENT：下一代传输引擎" href="../tent/overview.html" />
+    <link rel="prev" title="MemFabric Transport｜MemFabric 传输" href="transport/memfabric_transport.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl<br />
+Ctrl（术语）</kbd>+<kbd>K<br />
+K（术语）</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署 &amp; 调优 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake x SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake x vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake x LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake x LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Transfer Engine<br />
+传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started/supported-protocols.html">Supported Communication Protocols<br />
+支持的通信协议</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store<br />
+P2P Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python<br />
+Python（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP<br />
+HTTP（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust<br />
+Rust（术语）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态系统 PR 仪表板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/transfer-engine/transfer-engine-bench-tuning.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/transfer-engine/transfer-engine-bench-tuning.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md<br />
+.md（术语）</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf<br />
+.pdf（术语）</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Transfer Engine Benchmarking & Tuning Guide<br />
+传输引擎基准测试与调优指南</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents <br />
+ 目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background<br />
+背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage<br />
+用法</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example<br />
+示例</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow">Workflow<br />
+工作流</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-parameters">Advanced Parameters<br />
+高级的 Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-considerations">Performance Considerations<br />
+性能注意事项</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-benchmarking">Alternative Benchmarking<br />
+替代基准测试</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="transfer-engine-benchmarking-tuning-guide">
+<h1>Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南<a class="headerlink" href="#transfer-engine-benchmarking-tuning-guide" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="background">
+<h2>Background<br />
+背景<a class="headerlink" href="#background" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake’s data transfer backbone is the <br />
+Mooncake’s 数据传输 backbone 是 该<strong>Transfer Engine (Mooncake TE)<br />
+传输引擎 (Mooncake TE)</strong>. Through the adoption of <br />
+. 通过 该 adoption 的<strong>SGLang<br />
+SGLang（术语）</strong>, Mooncake TE is being widely applied across different scenarios and vendors, and user feedback has been increasing.<br />
+, Mooncake TE 是 being widely applied 跨越 不同的 scenarios 和 vendors, 和 user 反馈 has 已 increasing.</p>
+<p>To support validation and quick prototyping, we provide a <br />
+到 支持 validation 和 quick prototyping, we 提供 一个<strong>benchmark program<br />
+benchmark program（术语）</strong> under <br />
+ 在……下<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/example</span></code>. This benchmark is intended to:<br />
+. 此 benchmark 是 intended to:</p>
+<ol class="arabic simple">
+<li><p>Demonstrate basic usage of the Mooncake TE API.<br />
+演示 基本的 用法 的 该 Mooncake TE API.</p></li>
+<li><p>Verify whether Mooncake TE can run in a given environment.<br />
+验证 whether Mooncake TE 可以 运行 在 一个 given environment.</p></li>
+<li><p>Evaluate the performance impact of new patches.<br />
+评估 该 性能 impact 的 新的 patches.</p></li>
+</ol>
+<p>⚠️ <strong>Note:<br />
+Note:（术语）</strong> This benchmark is closer to a <br />
+ 此 benchmark 是 closer 到 一个<em>prototype micro-benchmark<br />
+prototype micro-benchmark（术语）</em> than a production-grade tool. Compared with standardized benchmarking frameworks, it has limited functionality and rigor. Results should be interpreted accordingly.<br />
+ 比 一个 production-grade tool. Compared 与 standardized 基准测试 frameworks, it has limited functionality 和 rigor. 结果 应 为 interpreted accordingly.</p>
+</section>
+<section id="usage">
+<h2>Usage<br />
+用法<a class="headerlink" href="#usage" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The benchmark requires <br />
+该 benchmark 需要<strong>two processes<br />
+两个 进程</strong>:</p>
+<ul class="simple">
+<li><p><strong>Target<br />
+目标端</strong> (must start first)<br />
+ (必须 启动 首先)</p></li>
+<li><p><strong>Initiator<br />
+发起端</strong> (must start after target)<br />
+ (必须 启动 在……之后 目标端)</p></li>
+</ul>
+<section id="example">
+<h3>Example<br />
+示例<a class="headerlink" href="#example" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>Target:<br />
+目标端:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./transfer_engine_bench<span class="w"> </span>--mode<span class="o">=</span>target<span class="w"> </span>--auto_discovery<span class="w"> </span>--metadata_server<span class="o">=</span>P2PHANDSHAKE
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Initiator (<br />
+发起端 (<code class="docutils literal notranslate"><span class="pre">segment_id</span></code> is <br />
+ 是<code class="docutils literal notranslate"><span class="pre">target_ip:RPC_port</span></code>; RPC port is printed by target, range 15000–20000):<br />
+; RPC 端口 是 printed 由 目标端, 范围 15000–20000):</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Transfer</span> <span class="n">Engine</span> <span class="n">RPC</span> <span class="n">using</span> <span class="n">XXX</span><span class="p">,</span> <span class="n">listening</span> <span class="n">on</span> <span class="n">YYY</span><span class="p">:</span><span class="n">ZZZ</span>
+                                                <span class="o">~~~</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./transfer_engine_bench<span class="w"> </span>--mode<span class="o">=</span>initiator<span class="w"> </span>--auto_discovery<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--metadata_server<span class="o">=</span>P2PHANDSHAKE<span class="w"> </span>--segment_id<span class="o">=</span>node050:15428
+</pre></div>
+</div>
+<p>The initiator will report bandwidth in GB/s.
+By default, all NICs are used. To test a single NIC, replace <br />
+该 发起端 将 报告 bandwidth 在 GB/s.
+由 默认值, 所有 NICs 是 used. 到 测试 一个 单个 NIC, replace<code class="docutils literal notranslate"><span class="pre">--auto_discovery</span></code> with <br />
+ 与<code class="docutils literal notranslate"><span class="pre">--device_name=mlx_XXXX</span></code>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="workflow">
+<h2>Workflow<br />
+工作流<a class="headerlink" href="#workflow" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Target<br />
+目标端</strong> allocates 1GB DRAM per NUMA node (configurable via <br />
+ allocates 1GB DRAM 每个 NUMA 节点 (configurable 通过<code class="docutils literal notranslate"><span class="pre">--buffer_size</span></code>) and registers buffers. Then it waits indefinitely.<br />
+) 和 registers buffers. 然后 it 等待 indefinitely.</p></li>
+<li><p><strong>Initiator<br />
+发起端</strong> allocates and registers buffers similarly. Data transfers are performed via <br />
+ allocates 和 registers 缓冲区 similarly. 数据 transfers 是 performed 通过<code class="docutils literal notranslate"><span class="pre">submitTransfer</span></code>.</p></li>
+<li><p><strong>Threads<br />
+线程</strong>: The initiator spawns multiple threads (default 12, configurable with <br />
+: 该 发起端 spawns 多个 线程 (默认值 12, configurable 与<code class="docutils literal notranslate"><span class="pre">--threads</span></code>). Each thread:<br />
+). 每个 thread:</p>
+<ul class="simple">
+<li><p>Allocates a batch (<br />
+Allocates 一个 批次 (<code class="docutils literal notranslate"><span class="pre">--batch_size</span></code>, default 128).<br />
+, 默认值 128).</p></li>
+<li><p>Issues read/write requests (<br />
+Issues 读取/写入 请求 (<code class="docutils literal notranslate"><span class="pre">--block_size=65536</span></code>).</p></li>
+<li><p>Submits requests with <br />
+Submits 请求 与<code class="docutils literal notranslate"><span class="pre">submitTransfer</span></code>.</p></li>
+<li><p>Polls <br />
+Polls（术语）<code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code> until all complete.<br />
+ until 所有 complete.</p></li>
+<li><p>Releases batch and repeats.<br />
+释放 批次 和 repeats.</p></li>
+</ul>
+</li>
+<li><p>After the specified duration (<br />
+在……之后 该 specified duration (<code class="docutils literal notranslate"><span class="pre">--duration=10</span></code>), results are collected and printed.<br />
+), 结果 是 collected 和 printed.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="advanced-parameters">
+<h2>Advanced Parameters<br />
+高级的 Parameters<a class="headerlink" href="#advanced-parameters" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Some advanced tuning parameters are passed via environment variables:<br />
+一些 高级的 调优 parameters 是 passed 通过 环境变量:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">MC_SLICE_SIZE</span></code></strong>: Request slicing granularity (default 65536).
+Larger values reduce CPU overhead but may limit multi-NIC aggregation. Smaller values increase parallelism but add software overhead.<br />
+: 请求 slicing granularity (默认值 65536).
+Larger 值 reduce CPU overhead 但 可能 limit multi-NIC aggregation. Smaller 值 increase parallelism 但 add software overhead.</p></li>
+</ul>
+<p>Refer to the Mooncake TE API documentation for additional parameters.<br />
+参考 到 该 Mooncake TE API documentation 用于 额外的 parameters.</p>
+</section>
+<hr class="docutils" />
+<section id="performance-considerations">
+<h2>Performance Considerations<br />
+性能注意事项<a class="headerlink" href="#performance-considerations" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>Multiple frontend threads are required to fully utilize bandwidth due to CPU overhead in request preparation.<br />
+多个 frontend 线程 是 必需的 到 fully utilize bandwidth due 到 CPU overhead 在 请求 preparation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--batch_size</span></code>: Large values may cause higher latency if batch completion is gated by slow requests.<br />
+: 大型 值 可能 cause 更高 latency 如果 批次 完成 是 gated 由 slow requests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_SLICE_SIZE</span></code>: Requires workload-specific tuning for optimal performance.<br />
+: 需要 workload-specific 调优 用于 optimal 性能.</p></li>
+</ul>
+<p>The next-generation Mooncake TE reduces CPU overhead and achieves near full utilization with fewer threads.<br />
+该 下一页-generation Mooncake TE reduces CPU overhead 和 实现 near 完整的 utilization 与 fewer threads.</p>
+</section>
+<hr class="docutils" />
+<section id="alternative-benchmarking">
+<h2>Alternative Benchmarking<br />
+替代基准测试<a class="headerlink" href="#alternative-benchmarking" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake TE is also supported in <br />
+Mooncake TE 是 还 支持的 在<strong>NIXL<br />
+NIXL（术语）</strong> as a backend plugin. <br />
+ 作为 一个 backend plugin.<strong>NIXL Bench<br />
+NIXL Bench（术语）</strong> is recommended for standardized performance testing and comparisons.<br />
+ 是 recommended 用于 standardized 性能 testing 和 comparisons.</p>
+<p>Steps:<br />
+Steps:（术语）</p>
+<ol class="arabic simple">
+<li><p>Build <br />
+构建<code class="docutils literal notranslate"><span class="pre">libtransfer_engine.so</span></code> with <br />
+ 与<code class="docutils literal notranslate"><span class="pre">-DBUILD_SHARED_LIBS=ON</span></code> and install.<br />
+ 和 install.</p></li>
+<li><p>Build and install NIXL &amp; NIXL Bench.<br />
+构建 和 安装 NIXL &amp; NIXL Bench.</p></li>
+<li><p>Verify <br />
+验证<code class="docutils literal notranslate"><span class="pre">Mooncake.so</span></code> is available under <br />
+ 是 可用的 在……下<code class="docutils literal notranslate"><span class="pre">plugins/</span></code>.</p></li>
+<li><p>Run benchmark:<br />
+运行 benchmark:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>numactl<span class="w"> </span>-m0<span class="w"> </span>-N0<span class="w"> </span>./nixlbench<span class="w"> </span>--etcd-endpoints<span class="w"> </span>http://node050:2838<span class="w"> </span>--backend<span class="w"> </span>UCX<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span><span class="o">[</span>--start_batch_size<span class="o">=</span>XXX<span class="o">]</span><span class="w"> </span><span class="o">[</span>--num_threads<span class="o">=</span>YYY<span class="o">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="transport/memfabric_transport.html"
+       title="previous page｜上一页 页面">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+上一页</p>
+        <p class="prev-next-title">MemFabric Transport<br />
+MemFabric 传输</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../tent/overview.html"
+       title="next page｜下一页 页面">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+下一页</p>
+        <p class="prev-next-title">TENT: Transfer Engine NEXT<br />
+TENT：下一代传输引擎</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  <br />
+ 目录</div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background<br />
+背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage<br />
+用法</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example<br />
+示例</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow">Workflow<br />
+工作流</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-parameters">Advanced Parameters<br />
+高级的 Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-considerations">Performance Considerations<br />
+性能注意事项</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-benchmarking">Alternative Benchmarking<br />
+替代基准测试</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+<br />
+
+由 该 Mooncake Team</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br />
+
+
+      © Copyright 2026, Mooncake Team.（术语）<br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

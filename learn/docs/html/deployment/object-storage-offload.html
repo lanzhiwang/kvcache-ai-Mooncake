@@ -1,0 +1,1368 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Object Storage Offload &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deployment/object-storage-offload';</script>
+    <script src="../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../_static/moonshot.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Mooncake HF3FS USRBIO Adapter (Experimental)" href="../getting_started/plugin-usage/3FS-USRBIO-Plugin.html" />
+    <link rel="prev" title="Mooncake NVMe-oF SSD Pool Deployment Guide" href="ssd/nvmf-ssd-deployment-guide.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home"/>
+    <script>document.write(`<img src="../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/build.html">Build Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="multi-tenancy.html">Multi-Tenant Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kv-cache-sharing-and-isolation.html">KV Cache Sharing and Isolation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd/index.html">SSD Storage</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Object Storage Offload</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/plugin-usage/3FS-USRBIO-Plugin.html">HF3FS USRBIO Adapter (Experimental)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/observability.html">Observability</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="store-rs/index.html">Store-RS Deployment and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integrations/sglang/index.html">Mooncake x SGLang Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integrations/vllm/index.html">Mooncake x vLLM Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-ep-jit.html">JIT Kernel Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integrations/lmcache/index.html">Mooncake x LMCache Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="integrations/lmdeploy.html">Mooncake x LMDeploy Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/mooncake/index.html">Mooncake Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/sglang/index.html">SGLang Integration Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/vllm/index.html">vLLM Integration Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../design/architecture.html">Mooncake Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/transfer-engine/index.html">Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/tent/overview.html">TENT: Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/store-rs/index.html">Store-RS Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-backend-pg.html">Mooncake PG Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-ep.html">Mooncake EP Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/hicache-design.html">Mooncake x SGLang HiCache System Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/cpp/index.html">C/C++ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/error-code.html">Error Code Explanation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../community/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/ecosystem-prs.html">Ecosystem PR Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/pypi-downloads.html">PyPI downloads</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/deployment/object-storage-offload.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../_sources/deployment/object-storage-offload.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Object Storage Offload</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-support">Build Support</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#topology">Topology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-and-namespace">Backend and namespace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#oss-configuration">OSS configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#s3-compatible-configuration">S3-compatible configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concurrency-and-buffers">Concurrency and buffers</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-mooncake">Start Mooncake</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-adapter-cannot-initialize">The adapter cannot initialize</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#requests-fail-with-authentication-or-permission-errors">Requests fail with authentication or permission errors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-object-is-in-the-bucket-but-cannot-be-read-through-store">An object is in the bucket but cannot be read through Store</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ssd-capacity-metrics-do-not-match-bucket-usage">SSD capacity metrics do not match bucket usage</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="object-storage-offload">
+<h1>Object Storage Offload<a class="headerlink" href="#object-storage-offload" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>Object storage services, such as OSS and S3, provide key-based storage.
+Mooncake Store integrates object storage through <code class="docutils literal notranslate"><span class="pre">ObjectStorageAdapter</span></code> in the
+existing <code class="docutils literal notranslate"><span class="pre">FileStorage</span></code> offload path. As with local SSD and NVMe KV backends,
+the master records <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> replicas owned by a real client; readers still
+access the payload through that owner.</p>
+<p>Two adapters are available:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Adapter</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DISTRIBUTED_FS_TYPE</span></code></p></th>
+<th class="head"><p>Services</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OSS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">oss</span></code></p></td>
+<td><p>Alibaba Cloud OSS</p></td>
+</tr>
+<tr class="row-odd"><td><p>S3-compatible</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">s3</span></code></p></td>
+<td><p>AWS S3, SeaweedFS, MinIO, Ceph RGW and other services that accept AWS Signature V4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two adapters are independent and are configured with separate variables,
+described in the “OSS configuration” and “S3-compatible configuration” sections
+below.</p>
+<p>For implementation details, see <a class="reference internal" href="../design/store/oss-backend.html"><span class="std std-doc">OSS Backend Design</span></a>.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>An existing bucket and an endpoint reachable from each offload owner. No
+filesystem mount of the object store is required.</p></li>
+<li><p>Credentials with permission to PUT, GET, HEAD, LIST, and DELETE within the
+chosen namespace. Temporary credentials (an OSS STS token or an S3 session
+token) are supported.</p></li>
+<li><p>A dedicated object-key prefix for each offload owner.</p></li>
+<li><p>An existing absolute, writable, non-symlink directory for
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_FILE_STORAGE_PATH</span></code>, required by common <code class="docutils literal notranslate"><span class="pre">FileStorage</span></code>
+initialization. This does not enable a local SSD cache for object storage.</p></li>
+<li><p>libcurl and OpenSSL development libraries and headers.</p></li>
+</ul>
+</section>
+<section id="build-support">
+<h2>Build Support<a class="headerlink" href="#build-support" title="Link to this heading">#</a></h2>
+<p>The build enables both adapters when libcurl and OpenSSL are available. No
+service SDK or additional build flag is required. CMake reports each adapter
+on its own line (<code class="docutils literal notranslate"><span class="pre">Alibaba</span> <span class="pre">Cloud</span> <span class="pre">OSS</span> <span class="pre">adapter:</span> <span class="pre">Enabled</span></code>,
+<code class="docutils literal notranslate"><span class="pre">S3-compatible</span> <span class="pre">adapter:</span> <span class="pre">Enabled</span></code>). Follow the
+<a class="reference internal" href="../getting_started/build.html"><span class="std std-doc">build guide</span></a> to build and install Mooncake.</p>
+<p>Batch I/O uses <code class="docutils literal notranslate"><span class="pre">curl_multi_wait</span></code>; libcurl 7.66.0 is not required. Upload-buffer
+tuning is optional: with headers older than 7.62.0, the library default is used.</p>
+</section>
+<section id="topology">
+<h2>Topology<a class="headerlink" href="#topology" title="Link to this heading">#</a></h2>
+<pre  class="mermaid">
+        flowchart TD
+    App[&quot;Application or requesting Mooncake client&quot;]
+    Master[&quot;Mooncake master&quot;]
+    Owner[&quot;Offload-owning real client&quot;]
+    FileStorage[&quot;FileStorage&quot;]
+    Backend[&quot;DistributedStorageBackend&quot;]
+    Adapter[&quot;ObjectStorageAdapter (OSS or S3)&quot;]
+    Store[&quot;Bucket and owner prefix&quot;]
+
+    App &lt;--&gt;|&quot;metadata query&quot;| Master
+    App &lt;--&gt;|&quot;offload RPC and Transfer Engine&quot;| Owner
+    Owner &lt;--&gt;|&quot;offload heartbeat and LOCAL_DISK updates&quot;| Master
+    Owner --&gt; FileStorage --&gt; Backend --&gt; Adapter
+    Adapter &lt;--&gt;|&quot;HTTP requests&quot;| Store
+    </pre><p>Only the offload owner needs object-storage credentials. The master and
+requesting clients do not directly read or write objects in the bucket.</p>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h2>
+<p>Set the backend variables and the variables of one adapter in each offload
+owner’s environment. Each <code class="docutils literal notranslate"><span class="pre">FileStorage</span></code> instance selects one backend: object
+storage does not run alongside the local-file or NVMe KV backend within that
+instance.</p>
+<section id="backend-and-namespace">
+<h3>Backend and namespace<a class="headerlink" href="#backend-and-namespace" title="Link to this heading">#</a></h3>
+<p>These settings are the same for both adapters.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_OFFLOAD_STORAGE_BACKEND_DESCRIPTOR</span><span class="o">=</span>distributed_storage_backend
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_OFFLOAD_FILE_STORAGE_PATH</span><span class="o">=</span>/data/file_storage
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DISTRIBUTED_FS_TYPE</span><span class="o">=</span>oss<span class="w">   </span><span class="c1"># or s3</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DISTRIBUTED_ROOT_DIR</span><span class="o">=</span>/mooncake/my-cluster/owner-1
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Environment variable</p></th>
+<th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_STORAGE_BACKEND_DESCRIPTOR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">distributed_storage_backend</span></code></p></td>
+<td><p>Select the backend that hosts the object-storage adapters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_FILE_STORAGE_PATH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/data/file_storage</span></code> by default</p></td>
+<td><p>Existing local directory required by common initialization; object payloads go to the bucket.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DISTRIBUTED_FS_TYPE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">oss</span></code> or <code class="docutils literal notranslate"><span class="pre">s3</span></code></p></td>
+<td><p>Select object-storage mode, and which adapter, rather than a filesystem adapter.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DISTRIBUTED_ROOT_DIR</span></code></p></td>
+<td><p>An owner-specific prefix</p></td>
+<td><p>Use an absolute-style path; the adapter strips leading and trailing slashes. This is not a mount point.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DISTRIBUTED_HEALTH_CHECK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Write and read back a probe object during initialization, then best-effort delete it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Object-storage offload does not require Master DFS configuration and does not
+require disabling a separately configured DFS tier. In the offload owner’s
+environment, <code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_FS_ADAPTER</span></code> and <code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_ROOT_DIR</span></code> override the
+corresponding <code class="docutils literal notranslate"><span class="pre">MOONCAKE_DISTRIBUTED_*</span></code> values because they share a configuration
+parser. Leave these overrides unset when using the example above.</p>
+<p>Configuration is read at initialization; changing environment variables does
+not reconfigure an active adapter or refresh its credentials.</p>
+</section>
+<section id="oss-configuration">
+<h3>OSS configuration<a class="headerlink" href="#oss-configuration" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DISTRIBUTED_FS_TYPE</span><span class="o">=</span>oss
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_OSS_ENDPOINT</span><span class="o">=</span>https://oss-cn-hangzhou.aliyuncs.com
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_OSS_BUCKET</span><span class="o">=</span>my-mooncake-bucket
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_OSS_REGION</span><span class="o">=</span>cn-hangzhou
+<span class="c1"># Supply MOONCAKE_OSS_ACCESS_KEY_ID and MOONCAKE_OSS_ACCESS_KEY_SECRET</span>
+<span class="c1"># through your credential-management mechanism, not checked-in scripts.</span>
+</pre></div>
+</div>
+<p>Replace the example endpoint, bucket, region, and owner prefix for your
+deployment.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Environment variable</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_ENDPOINT</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Endpoint including <code class="docutils literal notranslate"><span class="pre">http://</span></code> or <code class="docutils literal notranslate"><span class="pre">https://</span></code>. Alias: <code class="docutils literal notranslate"><span class="pre">OSS_ENDPOINT</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_BUCKET</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Existing bucket. Alias: <code class="docutils literal notranslate"><span class="pre">OSS_BUCKET</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_REGION</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>OSS signing region. Alias: <code class="docutils literal notranslate"><span class="pre">OSS_REGION</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_ACCESS_KEY_ID</span></code></p></td>
+<td><p>Required unless anonymous</p></td>
+<td><p>Access key ID. Alias: <code class="docutils literal notranslate"><span class="pre">OSS_ACCESS_KEY_ID</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_ACCESS_KEY_SECRET</span></code></p></td>
+<td><p>Required unless anonymous</p></td>
+<td><p>Access key secret. Alias: <code class="docutils literal notranslate"><span class="pre">OSS_ACCESS_KEY_SECRET</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_SECURITY_TOKEN</span></code></p></td>
+<td><p>Empty</p></td>
+<td><p>Optional STS token. Alias: <code class="docutils literal notranslate"><span class="pre">OSS_SESSION_TOKEN</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_PATH_STYLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">endpoint/bucket/key</span></code> instead of virtual-hosted bucket addressing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_ANONYMOUS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Disable signing; only for test endpoints or suitably configured public access.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Primary names take precedence over aliases, including explicitly empty values.</p>
+</section>
+<section id="s3-compatible-configuration">
+<h3>S3-compatible configuration<a class="headerlink" href="#s3-compatible-configuration" title="Link to this heading">#</a></h3>
+<p>The S3 adapter signs requests with AWS Signature V4.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DISTRIBUTED_FS_TYPE</span><span class="o">=</span>s3
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_S3_ENDPOINT</span><span class="o">=</span>http://seaweedfs-s3:8333
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_S3_BUCKET</span><span class="o">=</span>my-mooncake-bucket
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_S3_PATH_STYLE</span><span class="o">=</span><span class="nb">true</span>
+<span class="c1"># Supply MOONCAKE_S3_ACCESS_KEY_ID and MOONCAKE_S3_SECRET_ACCESS_KEY</span>
+<span class="c1"># through your credential-management mechanism, not checked-in scripts.</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Environment variable</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_ENDPOINT</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Endpoint starting with <code class="docutils literal notranslate"><span class="pre">http://</span></code> or <code class="docutils literal notranslate"><span class="pre">https://</span></code>, without a path. Alias: <code class="docutils literal notranslate"><span class="pre">AWS_ENDPOINT_URL</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_BUCKET</span></code></p></td>
+<td><p>Required</p></td>
+<td><p>Existing bucket.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_REGION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">us-east-1</span></code></p></td>
+<td><p>Signing region. Falls back to <code class="docutils literal notranslate"><span class="pre">AWS_REGION</span></code>, then <code class="docutils literal notranslate"><span class="pre">AWS_DEFAULT_REGION</span></code>; a warning is logged when none is set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_ACCESS_KEY_ID</span></code></p></td>
+<td><p>Required unless anonymous</p></td>
+<td><p>Access key ID. Alias: <code class="docutils literal notranslate"><span class="pre">AWS_ACCESS_KEY_ID</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_SECRET_ACCESS_KEY</span></code></p></td>
+<td><p>Required unless anonymous</p></td>
+<td><p>Secret access key. Alias: <code class="docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_SESSION_TOKEN</span></code></p></td>
+<td><p>Empty</p></td>
+<td><p>Optional session token. Alias: <code class="docutils literal notranslate"><span class="pre">AWS_SESSION_TOKEN</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_PATH_STYLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">endpoint/bucket/key</span></code>. Most self-hosted services (SeaweedFS, MinIO) need <code class="docutils literal notranslate"><span class="pre">true</span></code>; it is forced on for IP-address and <code class="docutils literal notranslate"><span class="pre">localhost</span></code> endpoints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_ANONYMOUS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Disable signing; only for test endpoints or suitably configured public access.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Credentials are read as one set: if <code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_ACCESS_KEY_ID</span></code> or
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_SECRET_ACCESS_KEY</span></code> is set, the key ID, secret and session token
+all come from <code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_*</span></code>; otherwise all three come from <code class="docutils literal notranslate"><span class="pre">AWS_*</span></code>. An
+<code class="docutils literal notranslate"><span class="pre">AWS_SESSION_TOKEN</span></code> left in the environment is therefore never sent with
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_*</span></code> keys. Other primary names take precedence over their <code class="docutils literal notranslate"><span class="pre">AWS_*</span></code>
+aliases. The adapter does not create buckets. The payload is sent as
+<code class="docutils literal notranslate"><span class="pre">UNSIGNED-PAYLOAD</span></code>; use <code class="docutils literal notranslate"><span class="pre">https://</span></code> endpoints outside trusted networks.</p>
+<p>The S3 adapter retries transient failures (connection set-up errors, resets,
+HTTP 429 and 5xx) up to three attempts with backoff. A request that was sent
+and then timed out is not retried, and client errors such as 403 and 404 are
+not retried.</p>
+</section>
+<section id="concurrency-and-buffers">
+<h3>Concurrency and buffers<a class="headerlink" href="#concurrency-and-buffers" title="Link to this heading">#</a></h3>
+<p>Each adapter has its own tuning variables with the same meaning and bounds.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>OSS variable</p></th>
+<th class="head"><p>S3 variable</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_MAX_CONNECTIONS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_MAX_CONNECTIONS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+<td><p>Maximum admitted requests and total/per-host connections per batch; minimum <code class="docutils literal notranslate"><span class="pre">1</span></code>. Not a process-wide limit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_RECEIVE_BUFFER_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_RECEIVE_BUFFER_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1048576</span></code> (1 MiB)</p></td>
+<td><p>libcurl receive-buffer suggestion for batch requests, clamped to 16 KiB–10 MiB. Single-request GETs keep the library default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OSS_UPLOAD_BUFFER_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_UPLOAD_BUFFER_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1048576</span></code> (1 MiB)</p></td>
+<td><p>Upload-buffer suggestion for <code class="docutils literal notranslate"><span class="pre">PutV</span></code> / <code class="docutils literal notranslate"><span class="pre">PutBatch</span></code>, clamped to 16 KiB–2 MiB. Applied only with libcurl headers 7.62.0 or newer; otherwise the library default is used.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Numeric tuning values are decimal integers. Invalid or out-of-range integers
+use the default; the bounds above then apply. Buffer sizes are libcurl
+suggestions, not TCP socket-buffer sizes or guaranteed throughput settings.</p>
+<p>The common offload heartbeat defaults to 10 seconds and is configured through
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_HEARTBEAT_INTERVAL_SECONDS</span></code>. Other common client settings are
+described in <a class="reference internal" href="ssd/ssd-offload.html"><span class="std std-doc">SSD Offload</span></a>.</p>
+</section>
+</section>
+<section id="start-mooncake">
+<h2>Start Mooncake<a class="headerlink" href="#start-mooncake" title="Link to this heading">#</a></h2>
+<p>Start the master with offload enabled:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake_master<span class="w"> </span>--rpc_port<span class="o">=</span><span class="m">50051</span><span class="w"> </span>--enable_offload<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>After applying the backend settings above, create the required local directory
+and start a real client. This example uses a local master and TCP transfers:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>/data/file_storage
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_MASTER</span><span class="o">=</span><span class="m">127</span>.0.0.1:50051
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_LOCAL_HOSTNAME</span><span class="o">=</span><span class="m">127</span>.0.0.1
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_PROTOCOL</span><span class="o">=</span>tcp
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_TE_META_DATA_SERVER</span><span class="o">=</span>P2PHANDSHAKE
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_OFFLOAD_ENABLED</span><span class="o">=</span><span class="nb">true</span>
+
+python<span class="w"> </span>-m<span class="w"> </span>mooncake.mooncake_store_service
+</pre></div>
+</div>
+<p>Use routable addresses for a multi-node deployment. This launcher example
+assumes <code class="docutils literal notranslate"><span class="pre">MOONCAKE_CONFIG_PATH</span></code> is unset; a service configuration file otherwise
+takes precedence.</p>
+<p>Embedded real-client mode uses the same backend and adapter variables. Pass
+<code class="docutils literal notranslate"><span class="pre">enable_ssd_offload=True</span></code> and <code class="docutils literal notranslate"><span class="pre">ssd_offload_path</span></code> to
+<code class="docutils literal notranslate"><span class="pre">MooncakeDistributedStore.setup()</span></code> alongside the normal connection and memory
+arguments. The <a class="reference internal" href="ssd/ssd-offload.html"><span class="std std-doc">SSD Offload guide</span></a> describes embedded and
+standalone real-client deployment modes.</p>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<section id="the-adapter-cannot-initialize">
+<h3>The adapter cannot initialize<a class="headerlink" href="#the-adapter-cannot-initialize" title="Link to this heading">#</a></h3>
+<p>Check build dependencies, required endpoint/region/credential settings, and the
+local directory. Check for stale <code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_*</span></code> overrides. The optional health
+check exercises access to the bucket; it does not test the complete Store read
+path.</p>
+</section>
+<section id="requests-fail-with-authentication-or-permission-errors">
+<h3>Requests fail with authentication or permission errors<a class="headerlink" href="#requests-fail-with-authentication-or-permission-errors" title="Link to this heading">#</a></h3>
+<p>Verify the endpoint, signing region, bucket permissions, and the lifetime of
+any temporary credentials. The adapters do not refresh credentials
+automatically. For S3-compatible services, also check <code class="docutils literal notranslate"><span class="pre">MOONCAKE_S3_PATH_STYLE</span></code>:
+most self-hosted services need path-style addressing.</p>
+</section>
+<section id="an-object-is-in-the-bucket-but-cannot-be-read-through-store">
+<h3>An object is in the bucket but cannot be read through Store<a class="headerlink" href="#an-object-is-in-the-bucket-but-cannot-be-read-through-store" title="Link to this heading">#</a></h3>
+<p>A bucket object alone is not a readable Store replica. The master must have
+the key’s metadata and a reachable owner. Keep prefixes owner-specific; a shared
+bucket does not make owners interchangeable.</p>
+</section>
+<section id="ssd-capacity-metrics-do-not-match-bucket-usage">
+<h3>SSD capacity metrics do not match bucket usage<a class="headerlink" href="#ssd-capacity-metrics-do-not-match-bucket-usage" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_TOTAL_SIZE_LIMIT_BYTES</span></code> supplies a configured capacity value
+(default: 2 TiB), not a queried bucket capacity. Master usage tracks registered
+<code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> replicas. There is no backend quota enforcement or automatic object
+GC here, so these metrics are not physical bucket usage or a cloud-cost limit.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ssd/nvmf-ssd-deployment-guide.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Mooncake NVMe-oF SSD Pool Deployment Guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../getting_started/plugin-usage/3FS-USRBIO-Plugin.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Mooncake HF3FS USRBIO Adapter (Experimental)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-support">Build Support</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#topology">Topology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-and-namespace">Backend and namespace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#oss-configuration">OSS configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#s3-compatible-configuration">S3-compatible configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concurrency-and-buffers">Concurrency and buffers</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-mooncake">Start Mooncake</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-adapter-cannot-initialize">The adapter cannot initialize</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#requests-fail-with-authentication-or-permission-errors">Requests fail with authentication or permission errors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-object-is-in-the-bucket-but-cannot-be-read-through-store">An object is in the bucket but cannot be read through Store</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ssd-capacity-metrics-do-not-match-bucket-usage">SSD capacity metrics do not match bucket usage</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

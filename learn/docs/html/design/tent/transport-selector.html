@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TENT 传输 Selector — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/tent/transport-selector';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="TENT High-Performance TCP｜TENT 高性能 TCP" href="hp-tcp.html" />
+    <link rel="prev" title="TENT Metrics System｜TENT 指标系统" href="metrics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="overview.html">TENT：下一代传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">TENT 指标系统</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">TENT 传输选择器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hp-tcp.html">TENT 高性能 TCP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qos.html">TENT 服务质量（QoS）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slice-spraying.html">TENT 切片分发</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deadline-scheduling.html">TENT 截止时间调度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="failover.html">TENT 故障转移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">TENT 测试</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/tent/transport-selector.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/tent/transport-selector.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>TENT 传输选择器</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#request-priority">请求 Priority</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-based-transport-selection">配置-Based 传输 Selection</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-example">配置 示例</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-fields">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intent-based-policy-binding">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-type-filters">内存 类型 Filters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#size-filters">大小 Filters</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#device-mask">设备 Mask</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transport-fallback">传输 Fallback</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fallback-with-transport-index">Fallback 使用 <code class="docutils literal notranslate"><span class="pre">transport_index</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#per-request-override-transport-hint">Per-请求 override (<code class="docutils literal notranslate"><span class="pre">transport_hint</span></code>)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#semantics">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-behavior">默认 Behavior</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ub-as-a-selectable-transport">UB as a selectable 传输</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complete-example">Complete 示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unified-priority-system">Unified Priority 系统</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-flow">相关内容</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="tent-transport-selector">
+<h1>TENT 传输选择器<a class="headerlink" href="#tent-transport-selector" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="overview">
+<h2>概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 传输 Selector 负责 choosing the optimal 传输 和 设备 for 每个 transfer 请求 基于 配置 policies.</p>
+</section>
+<section id="request-priority">
+<h2>请求 Priority<a class="headerlink" href="#request-priority" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>TENT uses a unified priority 系统 across 所有 组件. See <a class="reference internal" href="qos.html"><span class="std std-doc">相关内容</span></a> for detailed description of priority 级别 和 their usage throughout 该 系统.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">0</span></code> - 高-priority 请求 (元数据, control, 延迟-sensitive)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;medium&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">1</span></code> - Medium-priority 请求 (interactive queries, serving)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;low&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">2</span></code> - 低-priority 请求 (bulk transfer, background jobs)</p></li>
+</ul>
+</section>
+<section id="configuration-based-transport-selection">
+<h2>配置-Based 传输 Selection<a class="headerlink" href="#configuration-based-transport-selection" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>传输 selection is driven by 配置 使用 pattern-based rules.</p>
+<section id="configuration-example">
+<h3>配置 示例<a class="headerlink" href="#configuration-example" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"policy"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foreground_get"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"intent_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foreground_get"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"devices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mlx5_0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mlx5_1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mlx5_2"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"nvlink"</span><span class="p">,</span><span class="w"> </span><span class="s2">"xpu"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rdma"</span><span class="p">,</span><span class="w"> </span><span class="s2">"shm"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low_prio_slow"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"devices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mlx5_0"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rdma"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tcp"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"file_storage"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"file"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gds"</span><span class="p">,</span><span class="w"> </span><span class="s2">"io_uring"</span><span class="p">,</span><span class="w"> </span><span class="s2">"rdma"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="policy-fields">
+<h3>相关内容<a class="headerlink" href="#policy-fields" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>必需的</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>字符串</p></td>
+<td><p>Yes（术语）</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">segment_type</span></code></p></td>
+<td><p>字符串</p></td>
+<td><p>Yes（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;memory&quot;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;file&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">priority</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p>No（术语）</p></td>
+<td><p>Match 仅 请求 使用 此 priority: <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code> (0), <code class="docutils literal notranslate"><span class="pre">&quot;medium&quot;</span></code> (1), <code class="docutils literal notranslate"><span class="pre">&quot;low&quot;</span></code> (2)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intent_type</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p>No（术语）</p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">&quot;foreground_get&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;background_prefetch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;migration&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;checkpoint&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;weight_loading&quot;</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">&quot;staging_internal&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">devices</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p>No（术语）</p></td>
+<td><p>List of allowed 设备 名称 (empty = 所有 设备)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transports</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p>No（术语）</p></td>
+<td><p>传输 preference list (evaluated in order)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">transports</span></code> list replaces the transports registered on the buffer, so it must 名称 每个 传输 the policy should use. 特别是, 相同-host Intel XPU peer-to-peer copies (级别 Zero IPC 在……之间 进程) are 仅 used 当 the list 包含 <code class="docutils literal notranslate"><span class="pre">&quot;xpu&quot;</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">&quot;rdma&quot;</span></code>, as in 该 示例 above. A policy 该 omits it keeps such 请求 on 该 网络 路径 (RDMA dma-buf or host staging).</p>
+</section>
+<section id="intent-based-policy-binding">
+<h3>相关内容<a class="headerlink" href="#intent-based-policy-binding" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Request::intent_type</span></code> can 选择 an intent-specific policy 在……之前 传输, 设备, QP-pool, 和 SL/TC resolution:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"policy"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foreground-kv"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"intent_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foreground_get"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"qp_pool"</span><span class="p">:</span><span class="w"> </span><span class="s2">"foreground"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"service_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"traffic_class"</span><span class="p">:</span><span class="w"> </span><span class="mi">96</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rdma"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory-fallback"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rdma"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tcp"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Policies are evaluated in JSON order, so intent-specific 条目 should appear 在……之前 a catch-所有 条目. A policy 无需 <code class="docutils literal notranslate"><span class="pre">intent_type</span></code> retains the historical behavior 和 matches any intent. <code class="docutils literal notranslate"><span class="pre">INTENT_UNSPEC</span></code> therefore behaves exactly as 在……之前 使用 现有 配置.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">Request::policy_name</span></code> remains the strongest per-请求 override: it selects the named policy by segment 类型 和 bypasses the policy’s other match filters, including <code class="docutils literal notranslate"><span class="pre">intent_type</span></code>. Invalid intent 值 cause 该 policy 条目 to be skipped rather than silently converted 到 a catch-所有 rule.</p>
+</section>
+<section id="memory-type-filters">
+<h3>内存 类型 Filters<a class="headerlink" href="#memory-type-filters" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>用于--seg_type=DRAM, tebench allocates one buffer of <code class="docutils literal notranslate"><span class="pre">memory</span></code> segments, you can filter by source/destination 内存 类型:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;cuda&quot;</span></code></p></td>
+<td><p>CUDA GPU 内存</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code></p></td>
+<td><p>CPU/host 内存</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;hip&quot;</span></code></p></td>
+<td><p>ROCm/HIP GPU 内存</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;npu&quot;</span></code></p></td>
+<td><p>Ascend NPU 内存</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;xpu&quot;</span></code></p></td>
+<td><p>Intel GPU 设备 内存 (host/共享 USM matches <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code></p></td>
+<td><p>Any 内存 类型</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, 该 本地 内存 类型 always describes the initiating 进程’s buffer, for both 读取 和 写入. A CPU-仅 build can transfer 在……之间 its host buffer 和 a peer’s registered GPU buffer 当 the peer exports 该 buffer over TCP. The peer’s 设备-enabled RPC handler performs the GPU copy 通过 host staging; the initiator does 不 need a 本地 GPU 运行时. 本地 GPU buffers still require a 设备-enabled build. 此 applies to standard <code class="docutils literal notranslate"><span class="pre">tcp</span></code>;
+<code class="docutils literal notranslate"><span class="pre">hp_tcp</span></code> 目前 支持 host 内存 仅.</p>
+</section>
+<section id="size-filters">
+<h3>大小 Filters<a class="headerlink" href="#size-filters" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"small_transfers"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"min_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"max_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">1048576</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"shm"</span><span class="p">,</span><span class="w"> </span><span class="s2">"nvlink"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="device-mask">
+<h2>设备 Mask<a class="headerlink" href="#device-mask" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 Master Service <code class="docutils literal notranslate"><span class="pre">devices</span></code> field in a policy creates a bitmask 该 restricts 这 NICs can be used:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"use_nic_0_only"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"devices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mlx5_0"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rdma"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>此 is translated internally to a 64-bit bitmask 其中 每个 bit represents one 设备:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">devices:</span> <span class="pre">[&quot;mlx5_0&quot;]</span></code> → <code class="docutils literal notranslate"><span class="pre">device_mask</span> <span class="pre">=</span> <span class="pre">0x0001</span></code> 相关内容</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">devices:</span> <span class="pre">[&quot;mlx5_1&quot;,</span> <span class="pre">&quot;mlx5_2&quot;]</span></code> → <code class="docutils literal notranslate"><span class="pre">device_mask</span> <span class="pre">=</span> <span class="pre">0x0006</span></code> (bits 1 和 2 set)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">devices:</span> <span class="pre">[]</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">device_mask</span> <span class="pre">=</span> <span class="pre">~0ULL</span></code> (所有 设备)</p></li>
+</ul>
+</section>
+<section id="transport-fallback">
+<h2>传输 Fallback<a class="headerlink" href="#transport-fallback" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>当 多个 transports are listed in the <code class="docutils literal notranslate"><span class="pre">transports</span></code> 相关内容</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rdma"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tcp"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>此 means：</p>
+<ol class="arabic simple">
+<li><p>Try RDMA 首先</p></li>
+<li><p>相关内容</p></li>
+</ol>
+<section id="fallback-with-transport-index">
+<h3>Fallback 使用 <code class="docutils literal notranslate"><span class="pre">transport_index</span></code><a class="headerlink" href="#fallback-with-transport-index" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">transport_index</span></code> parameter selects 这 传输 to use:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// transport_index = 0 → First transport (rdma)</span>
+<span class="c1">// transport_index = 1 → Second transport (tcp)</span>
+<span class="c1">// transport_index = 2 → Third transport (if exists)</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selector</span><span class="p">.</span><span class="n">select</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">transports</span><span class="p">,</span><span class="w"> </span><span class="n">transport_index</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="per-request-override-transport-hint">
+<h2>Per-请求 override (<code class="docutils literal notranslate"><span class="pre">transport_hint</span></code>)<a class="headerlink" href="#per-request-override-transport-hint" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Request::transport_hint</span></code> lets a caller bypass the policy lookup for one 请求 at a 时间. It’s the per-请求 analogue of <code class="docutils literal notranslate"><span class="pre">transport_index</span></code> 和 sits on top of the configured policies, so callers can keep 该 全局 policy config as 该 默认 while still pinning specific 请求.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Request</span><span class="w"> </span><span class="n">r</span><span class="p">{};</span>
+<span class="n">r</span><span class="p">.</span><span class="n">opcode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="o">::</span><span class="n">WRITE</span><span class="p">;</span>
+<span class="n">r</span><span class="p">.</span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">local_ptr</span><span class="p">;</span>
+<span class="n">r</span><span class="p">.</span><span class="n">target_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seg</span><span class="p">;</span>
+<span class="n">r</span><span class="p">.</span><span class="n">target_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">r</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="n">r</span><span class="p">.</span><span class="n">transport_hint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TransportType</span><span class="o">::</span><span class="n">TCP</span><span class="p">;</span><span class="w">   </span><span class="c1">// UNSPEC (default) defers to policy</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">submitTransfer</span><span class="p">(</span><span class="n">batch_id</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">r</span><span class="p">});</span>
+</pre></div>
+</div>
+<section id="semantics">
+<h3>相关内容<a class="headerlink" href="#semantics" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">UNSPEC</span></code> (默认)</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">TransportSelector::select(...)</span></code> 相关内容</p></li>
+<li><p><strong>相关内容</strong>: 该 请求’s 首先 attempt uses the hinted 传输. On 故障转移 (当 enabled), 该 引擎 asks the selector for the 下一页 candidate <strong>使用 the hint excluded</strong>, so 故障转移 never loops back onto 该 传输 该 already failed.</p></li>
+</ul>
+</section>
+</section>
+<section id="default-behavior">
+<h2>默认 Behavior<a class="headerlink" href="#default-behavior" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">policy</span></code> 相关内容</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Segment 类型</p></th>
+<th class="head"><p>默认 传输 Order</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>文件</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p>内存</p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">buffer_transports</span></code> order 从 buffer registration</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="ub-as-a-selectable-transport">
+<h3>UB as a selectable 传输<a class="headerlink" href="#ub-as-a-selectable-transport" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容<code class="docutils literal notranslate"><span class="pre">TransportType::UB</span></code>) takes part in the 相同 policy machinery as 每个 other 传输: it can be listed in a policy’s <code class="docutils literal notranslate"><span class="pre">transports</span></code> array, pinned 使用
+<code class="docutils literal notranslate"><span class="pre">transport_hint</span></code>, or reached 通过 <code class="docutils literal notranslate"><span class="pre">transport_index</span></code>. Two places 名称 it explicitly instead:</p>
+<ul class="simple">
+<li><p><strong>本地 内存 分配.</strong> 当 the requested 传输 is <code class="docutils literal notranslate"><span class="pre">UNSPEC</span></code>, 分配 walks <code class="docutils literal notranslate"><span class="pre">MNNVL</span> <span class="pre">→</span> <span class="pre">RDMA</span> <span class="pre">→</span> <span class="pre">UB</span> <span class="pre">→</span> <span class="pre">FABRIC</span> <span class="pre">→</span> <span class="pre">TCP</span> <span class="pre">→</span> <span class="pre">HP_TCP</span></code> (使用 <code class="docutils literal notranslate"><span class="pre">SHM</span></code> taking the host-内存 slot ahead of RDMA for CPU 和 wildcard locations), so an installed UB 传输 is preferred over the generic TCP 路径.</p></li>
+<li><p><strong>相关内容</strong> The TPU staging policy needs a host-DRAM 网络 传输 for the host↔host hop 和 gates on <code class="docutils literal notranslate"><span class="pre">RDMA</span></code>, <code class="docutils literal notranslate"><span class="pre">UB</span></code>, <code class="docutils literal notranslate"><span class="pre">FABRIC</span></code>, <code class="docutils literal notranslate"><span class="pre">TCP</span></code> 或 <code class="docutils literal notranslate"><span class="pre">HP_TCP</span></code>.</p></li>
+</ul>
+<p>Once UB is 该 已选择 传输, the rail for 每个 slice is chosen inside
+<code class="docutils literal notranslate"><span class="pre">UbTransport</span></code> rather than by 此 selector; see <a class="reference internal" href="failover.html#tent-failover"><span class="std std-ref">TENT 故障转移</span></a> for UB rail health, 路径 ranking 和 endpoint rebuild behaviour.</p>
+</section>
+</section>
+<section id="complete-example">
+<h2>Complete 示例<a class="headerlink" href="#complete-example" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"policy"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high_priority_local"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"same_machine"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"nvlink"</span><span class="p">,</span><span class="w"> </span><span class="s2">"shm"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high_priority_remote"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"same_machine"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"local_memory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cuda"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"remote_memory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cuda"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"devices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mlx5_0"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mlx5_1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mlx5_2"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rdma"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium_priority"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"medium"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rdma"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bulk_transfer"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"min_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">104857600</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rdma"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tcp"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"file_ops"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"file"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gds"</span><span class="p">,</span><span class="w"> </span><span class="s2">"io_uring"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="unified-priority-system">
+<h2>Unified Priority 系统<a class="headerlink" href="#unified-priority-system" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The priority 值 propagates 通过 多个 layers:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Request.priority (application layer)
+    ↓
+TransportSelector policy matching
+    ↓
+DeviceSelector allocation (QoS filtering)
+    ↓
+Worker thread scheduling queues
+</pre></div>
+</div>
+<p><strong>相关内容</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">priority</span></code> field filters 这 请求 match</p></li>
+<li><p><strong>相关内容</strong>: <code class="docutils literal notranslate"><span class="pre">priority</span></code> parameter controls 设备 eligibility (QoS 模式)</p></li>
+<li><p><strong>工作线程</strong>: Separate 队列 per priority 级别 使用 strict draining order</p></li>
+</ol>
+<p>参见 Indexer API <a class="reference internal" href="qos.html"><span class="std std-doc">相关内容</span></a> for details on 工作线程 scheduling 和 全局 slot coordination.</p>
+</section>
+<section id="data-flow">
+<h2>相关内容<a class="headerlink" href="#data-flow" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Request with priority
+    ↓
+TransportSelector.select(context, transports, transport_index)
+    ↓
+Match policy by:
+  - segment_type (file/memory)
+  - intent_type (exact match if specified in policy)
+  - priority (exact match if specified in policy)
+  - location constraints
+  - size constraints
+    ↓
+Build device_mask from policy.devices
+    ↓
+Select transport from policy.transports[transport_index]
+    ↓
+Return SelectionResult { transport, device_mask }
+    ↓
+RdmaTransport.submitTransferTasks(batch, requests)
+    ↓
+DeviceSelector.allocate(..., request.priority, batch.device_mask)
+    ↓
+Worker scheduling (separate queues per priority)
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="metrics.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">TENT 指标系统</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="hp-tcp.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">TENT 高性能 TCP</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#request-priority">请求 Priority</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-based-transport-selection">配置-Based 传输 Selection</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-example">配置 示例</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-fields">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intent-based-policy-binding">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-type-filters">内存 类型 Filters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#size-filters">大小 Filters</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#device-mask">设备 Mask</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transport-fallback">传输 Fallback</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fallback-with-transport-index">Fallback 使用 <code class="docutils literal notranslate"><span class="pre">transport_index</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#per-request-override-transport-hint">Per-请求 override (<code class="docutils literal notranslate"><span class="pre">transport_hint</span></code>)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#semantics">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-behavior">默认 Behavior</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ub-as-a-selectable-transport">UB as a selectable 传输</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complete-example">Complete 示例</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unified-priority-system">Unified Priority 系统</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-flow">相关内容</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

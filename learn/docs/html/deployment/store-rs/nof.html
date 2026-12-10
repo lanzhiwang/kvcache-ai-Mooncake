@@ -1,0 +1,1090 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Store-RS NoF Operations &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deployment/store-rs/nof';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Store-RS Cold-Tier Validation" href="cold-tier.html" />
+    <link rel="prev" title="Mooncake Store Rolling Upgrade Guide" href="rolling-upgrade.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS Deployment and Operations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Store-RS Deployment Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">Store-RS Python Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant.html">Multi-Tenant Isolation User Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="route-migration.html">Route Migration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quota-validation.html">Strict Tenant Quota E2E Test Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rolling-upgrade.html">Mooncake Store Rolling Upgrade Guide</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Store-RS NoF Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier.html">Store-RS Cold-Tier Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Store-RS Test and Validation Guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/sglang/index.html">Mooncake x SGLang Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/vllm/index.html">Mooncake x vLLM Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep-jit.html">JIT Kernel Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmcache/index.html">Mooncake x LMCache Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmdeploy.html">Mooncake x LMDeploy Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/deployment/store-rs/nof.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/deployment/store-rs/nof.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Store-RS NoF Operations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#source-layout">Source layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-kvcs-sdk-and-efc">Install KVCS SDK and EFC</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-dependencies">Build dependencies</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spdk-build-dependency">SPDK build dependency</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-configuration">Runtime configuration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#static-target-registration">Static target registration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-node-managed-nof-validation">Four-node managed NoF validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation">Validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility">Compatibility</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="store-rs-nof-operations">
+<h1>Store-RS NoF Operations<a class="headerlink" href="#store-rs-nof-operations" title="Link to this heading">#</a></h1>
+<p>This page covers NoF build prerequisites, runtime configuration, and multi-node
+validation. For design and request-path behavior, see the
+<a class="reference internal" href="../../design/store/store-rs/nof.html"><span class="std std-doc">NoF design</span></a>.</p>
+<section id="source-layout">
+<h2>Source layout<a class="headerlink" href="#source-layout" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>client/cold_tier/
+  layout/
+    physical_key.rs
+    value_chunk.rs
+  owner.rs
+  replica_policy.rs
+  nof/
+    backing.rs
+    backend.rs
+    object.rs
+    physical.rs
+    physical_backend.rs
+    managed.rs
+    managed_backend.rs
+    runtime.rs
+    extent_store/
+      executor.rs
+      nof_spdk_shim.c
+    kvcs/
+      capi.rs
+      executor.rs
+      physical_layout.rs
+</pre></div>
+</div>
+<p>KVCS configuration, C API calls, and its private Low-Level layout live under <code class="docutils literal notranslate"><span class="pre">nof/kvcs/</span></code>.
+<code class="docutils literal notranslate"><span class="pre">physical_backend.rs</span></code> passes complete objects to a key-addressed provider and never publishes a
+route. <code class="docutils literal notranslate"><span class="pre">managed_backend.rs</span></code> is the thin bridge between the existing Cold Tier state machine and a
+locator-returning executor. It owns locator encoding, batch bounds, flush-before-publication, and
+rollback; ExtentStore alone owns extent alignment and record layout.</p>
+</section>
+<section id="install-kvcs-sdk-and-efc">
+<h2>Install KVCS SDK and EFC<a class="headerlink" href="#install-kvcs-sdk-and-efc" title="Link to this heading">#</a></h2>
+<p>The supported SDK version is <strong>0.4.0</strong>. Official entry points:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.alibabacloud.com/help/en/kvcachestore/quick-start">KVCacheStore quick start</a></p></li>
+<li><p><a class="reference external" href="https://kvcachestore.oss-accelerate.aliyuncs.com/scripts/install-kvcs.sh">KVCS installation script</a></p></li>
+</ul>
+<p>The complete-node installer installs EFC and the SDK under <code class="docutils literal notranslate"><span class="pre">/opt/kvcs-sdk/latest</span></code>:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://kvcachestore.oss-accelerate.aliyuncs.com/scripts/install-kvcs.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>install-kvcs.sh
+less<span class="w"> </span>install-kvcs.sh
+sudo<span class="w"> </span>bash<span class="w"> </span>install-kvcs.sh
+<span class="nb">test</span><span class="w"> </span>-S<span class="w"> </span>/var/run/kvcs/efc-grpc.sock
+</pre></div>
+</div>
+<p>The application and EFC must run as the same operating-system user.</p>
+<p>SDK-only archives:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Architecture</p></th>
+<th class="head"><p>Download</p></th>
+<th class="head"><p>SHA-256</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>x86_64</p></td>
+<td><p><a class="reference external" href="https://kvcachestore.oss-accelerate.aliyuncs.com/sdk/kvcs-sdk-0.4.0-x86_64.tar.gz">kvcs-sdk-0.4.0-x86_64.tar.gz</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">61b1cee7c0e87975d8e3d723c1e3335cabc46a6af2efeced233918f688f2b3c9</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>aarch64</p></td>
+<td><p><a class="reference external" href="https://kvcachestore.oss-accelerate.aliyuncs.com/sdk/kvcs-sdk-0.4.0-aarch64.tar.gz">kvcs-sdk-0.4.0-aarch64.tar.gz</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22159a8fa911799857db6c8d084220efc4d6ac9adc79302a7e35371a71d1fd6c</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">KVCS_VERSION</span><span class="o">=</span><span class="m">0</span>.4.0
+<span class="nv">KVCS_ARCH</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>uname<span class="w"> </span>-m<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="c1"># x86_64 or aarch64</span>
+curl<span class="w"> </span>-fL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://kvcachestore.oss-accelerate.aliyuncs.com/sdk/kvcs-sdk-</span><span class="si">${</span><span class="nv">KVCS_VERSION</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">KVCS_ARCH</span><span class="si">}</span><span class="s2">.tar.gz"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="s2">"kvcs-sdk-</span><span class="si">${</span><span class="nv">KVCS_VERSION</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">KVCS_ARCH</span><span class="si">}</span><span class="s2">.tar.gz"</span>
+tar<span class="w"> </span>xzf<span class="w"> </span><span class="s2">"kvcs-sdk-</span><span class="si">${</span><span class="nv">KVCS_VERSION</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">KVCS_ARCH</span><span class="si">}</span><span class="s2">.tar.gz"</span>
+sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/opt/kvcs-sdk
+sudo<span class="w"> </span>mv<span class="w"> </span><span class="s2">"kvcs-sdk-</span><span class="si">${</span><span class="nv">KVCS_VERSION</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"/opt/kvcs-sdk/</span><span class="si">${</span><span class="nv">KVCS_VERSION</span><span class="si">}</span><span class="s2">"</span>
+sudo<span class="w"> </span>ln<span class="w"> </span>-sfnT<span class="w"> </span><span class="s2">"/opt/kvcs-sdk/</span><span class="si">${</span><span class="nv">KVCS_VERSION</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>/opt/kvcs-sdk/latest
+</pre></div>
+</div>
+<p>EFC packages for manual provisioning:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Format</p></th>
+<th class="head"><p>x86_64 / amd64</p></th>
+<th class="head"><p>aarch64 / arm64</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RPM</p></td>
+<td><p><a class="reference external" href="https://kvcachestore.oss-accelerate.aliyuncs.com/packages/kvcs-efc-0.4.0-1.x86_64.rpm">x86_64</a></p></td>
+<td><p><a class="reference external" href="https://kvcachestore.oss-accelerate.aliyuncs.com/packages/kvcs-efc-0.4.0-1.aarch64.rpm">aarch64</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>DEB</p></td>
+<td><p><a class="reference external" href="https://kvcachestore.oss-accelerate.aliyuncs.com/packages/kvcs-efc_0.4.0_amd64.deb">amd64</a></p></td>
+<td><p><a class="reference external" href="https://kvcachestore.oss-accelerate.aliyuncs.com/packages/kvcs-efc_0.4.0_arm64.deb">arm64</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The installer also supports a deploy-tarball package type, but a direct public 0.4.0 deploy-tarball
+URL is not currently published. Use the installer or the RPM/DEB links above instead of guessing a
+tarball path.</p>
+</section>
+<section id="build-dependencies">
+<h2>Build dependencies<a class="headerlink" href="#build-dependencies" title="Link to this heading">#</a></h2>
+<p>The default feature set has no KVCS dependency. <code class="docutils literal notranslate"><span class="pre">kvcs-capi</span></code> links the public shared C API and uses
+the installed SDK’s generated <code class="docutils literal notranslate"><span class="pre">rust/src/ffi.rs</span></code>; Mooncake does not build the vendor C++ sources,
+run bindgen, or add the vendor Rust wrapper to the Cargo graph. SDK 0.4.0 omits
+<code class="docutils literal notranslate"><span class="pre">kvcs_ll_client_destroy</span></code> from that generated Rust file, so Mooncake declares that one function
+from the installed public C header until the SDK binding includes it.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">kvcs-capi</span></code> feature supports Linux GNU targets on x86_64 and aarch64 only.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Build</p></th>
+<th class="head"><p>Linked library</p></th>
+<th class="head"><p>Runtime directory</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>production</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libkvcs.so.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$KVCS_SDK_ROOT/lib</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>official mock</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libkvcsmock.so.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$KVCS_SDK_ROOT/mock/lib</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">KVCS_SDK_ROOT</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">/opt/kvcs-sdk/latest</span></code>. The build checks the package version and target
+architecture, requires the C header and generated Rust file, checks their expected package shape,
+and requires the selected shared library. It does not perform an independent ABI conformance
+check. No RPATH is embedded, so the loader must resolve the complete shared-library SONAME chain.</p>
+<p>Production build:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">KVCS_SDK_ROOT</span><span class="o">=</span>/opt/kvcs-sdk/latest
+<span class="nb">export</span><span class="w"> </span><span class="nv">KVCS_SDK_USE_MOCK</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span>build<span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span>--offline
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$KVCS_SDK_ROOT</span><span class="s2">/lib</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="p">:+:</span><span class="nv">$LD_LIBRARY_PATH</span><span class="si">}</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>Mock build:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">KVCS_SDK_ROOT</span><span class="o">=</span>/opt/kvcs-sdk/latest
+<span class="nb">export</span><span class="w"> </span><span class="nv">KVCS_SDK_USE_MOCK</span><span class="o">=</span><span class="m">1</span>
+<span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span>build<span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span>--offline
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$KVCS_SDK_ROOT</span><span class="s2">/mock/lib</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="p">:+:</span><span class="nv">$LD_LIBRARY_PATH</span><span class="si">}</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">KVCS_SDK_USE_MOCK</span></code> is a build-time switch; changing only <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> cannot turn a
+production-linked binary into a mock build.</p>
+<section id="spdk-build-dependency">
+<h3>SPDK build dependency<a class="headerlink" href="#spdk-build-dependency" title="Link to this heading">#</a></h3>
+<p>The managed ExtentStore executor itself is pure Rust. Enable <code class="docutils literal notranslate"><span class="pre">nof-spdk</span></code> only when the NVMe-oF SPDK
+transport is required. Install <a class="reference external" href="https://spdk.io/doc/getting_started.html">SPDK</a> with the
+<code class="docutils literal notranslate"><span class="pre">spdk_nvme</span></code>, <code class="docutils literal notranslate"><span class="pre">spdk_env_dpdk</span></code>, and <code class="docutils literal notranslate"><span class="pre">spdk_syslibs</span></code> pkg-config files, then point the build at either
+an installed prefix or an SPDK build tree:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_SPDK_PREFIX</span><span class="o">=</span>&lt;spdk-prefix&gt;
+<span class="nb">export</span><span class="w"> </span><span class="nv">PKG_CONFIG_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MOONCAKE_SPDK_PREFIX</span><span class="s2">/lib/pkgconfig</span><span class="si">${</span><span class="nv">PKG_CONFIG_PATH</span><span class="p">:+:</span><span class="nv">$PKG_CONFIG_PATH</span><span class="si">}</span><span class="s2">"</span>
+cargo<span class="w"> </span>build<span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>nof-spdk<span class="w"> </span>--offline
+</pre></div>
+</div>
+<p>Use the actual directory containing <code class="docutils literal notranslate"><span class="pre">spdk_nvme.pc</span></code> if the installation places pkg-config files
+under <code class="docutils literal notranslate"><span class="pre">install/lib/pkgconfig</span></code>, <code class="docutils literal notranslate"><span class="pre">build/lib/pkgconfig</span></code>, or <code class="docutils literal notranslate"><span class="pre">build/lib64/pkgconfig</span></code>. Without
+<code class="docutils literal notranslate"><span class="pre">nof-spdk</span></code>, <code class="docutils literal notranslate"><span class="pre">mooncake-store-client</span></code> does not compile or link <code class="docutils literal notranslate"><span class="pre">nof_spdk_shim.c</span></code>. The transport shim
+is the only C layer; allocation, record codec, checksum, buffer pooling, replica policy, and route
+lifecycle reuse existing Rust components.</p>
+</section>
+</section>
+<section id="runtime-configuration">
+<h2>Runtime configuration<a class="headerlink" href="#runtime-configuration" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Mode</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ENABLE_COLD_TIER</span></code></p></td>
+<td><p>both</p></td>
+<td><p>set to <code class="docutils literal notranslate"><span class="pre">1</span></code> to enable the shared Cold Tier lifecycle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_KVCS_MODE</span></code></p></td>
+<td><p>both</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">standard</span></code> or <code class="docutils literal notranslate"><span class="pre">low-level</span></code>; unset defaults to <code class="docutils literal notranslate"><span class="pre">low-level</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_KVCS_EFC_SOCKET</span></code></p></td>
+<td><p>both</p></td>
+<td><p>EFC Unix socket; Low-Level defaults to <code class="docutils literal notranslate"><span class="pre">/var/run/kvcs/efc-grpc.sock</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_KVCS_REDIS_ENDPOINTS</span></code></p></td>
+<td><p>Standard</p></td>
+<td><p>comma-separated Redis endpoints, for example <code class="docutils literal notranslate"><span class="pre">tcp://host:6379</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_KVCS_REDIS_PASSWORD</span></code></p></td>
+<td><p>Standard</p></td>
+<td><p>optional Redis password</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_KVCS_MOUNTPOINT_INDEX</span></code></p></td>
+<td><p>Low-Level</p></td>
+<td><p>KVCS mountpoint index; defaults to 0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_KVCS_MAX_VALUE_SIZE</span></code></p></td>
+<td><p>both</p></td>
+<td><p>SDK single-value limit; defaults to 4 MiB, maximum 4 GiB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Standard</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_RS_ENABLE_COLD_TIER</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_MODE</span><span class="o">=</span>standard
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_EFC_SOCKET</span><span class="o">=</span>/var/run/kvcs/efc-grpc.sock
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_REDIS_ENDPOINTS</span><span class="o">=</span>tcp://redis.example:6379
+
+<span class="c1"># Low-Level</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_MODE</span><span class="o">=</span>low-level
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_MOUNTPOINT_INDEX</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_MAX_VALUE_SIZE</span><span class="o">=</span><span class="m">3221225472</span>
+</pre></div>
+</div>
+<section id="static-target-registration">
+<h3>Static target registration<a class="headerlink" href="#static-target-registration" title="Link to this heading">#</a></h3>
+<p>KVCS 0.4.0 does not enumerate Low-Level mountpoints or expose a mountpoint change stream. The
+deployment inventory is therefore the target-list authority. The same inventory must generate the
+server-side EFC mountpoints and the Mooncake application configuration. It supplies a stable
+<code class="docutils literal notranslate"><span class="pre">target_id</span></code> and the corresponding local <code class="docutils literal notranslate"><span class="pre">mountpoint_index</span></code>; an index is not a stable target ID.</p>
+<p>The application bootstrap that constructs each <code class="docutils literal notranslate"><span class="pre">StoreClient</span></code> reads that static inventory and calls
+<code class="docutils literal notranslate"><span class="pre">nof_targets</span></code> once. Every client sharing a route namespace registers the same target IDs and data
+plane so that every client can query and read every target directly. Registration is followed by
+the common target-owner assignment: local disks keep the registering node as owner, while NoF
+targets are assigned to one eligible active runtime. The owner manages target control-plane
+operations and health; it does not proxy I/O or authorize ordinary reads.</p>
+<p>Create one shared SDK client per EFC socket and bind its configured mountpoints:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::</span><span class="n">Arc</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">mooncake_store_client</span><span class="p">::{</span>
+<span class="w">    </span><span class="n">KvcsLowLevelClient</span><span class="p">,</span><span class="w"> </span><span class="n">NofBackend</span><span class="p">,</span><span class="w"> </span><span class="n">NofTargetConfig</span><span class="p">,</span><span class="w"> </span><span class="n">StoreClientBuilder</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="c1">// Supplied by the deployment configuration that also generates EFC mountpoints.</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">configured_targets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="s">"nof-disk-a"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"nof-disk-b"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)];</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">kvcs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KvcsLowLevelClient</span><span class="p">::</span><span class="n">new</span><span class="p">(</span>
+<span class="w">    </span><span class="s">"/var/run/kvcs/efc-grpc.sock"</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span>
+<span class="w">    </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
+<span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">targets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">with_capacity</span><span class="p">(</span><span class="n">configured_targets</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">target_id</span><span class="p">,</span><span class="w"> </span><span class="n">mountpoint_index</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">configured_targets</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">executor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">kvcs</span><span class="p">.</span><span class="n">executor</span><span class="p">(</span><span class="n">mountpoint_index</span><span class="p">));</span>
+<span class="w">    </span><span class="n">targets</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">NofTargetConfig</span><span class="p">::</span><span class="n">new</span><span class="p">(</span>
+<span class="w">        </span><span class="n">target_id</span><span class="p">,</span>
+<span class="w">        </span><span class="n">NofBackend</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">executor</span><span class="p">)</span><span class="o">?</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span><span class="o">?</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StoreClientBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span><span class="w"> </span><span class="s">"storage-0"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">nof_targets</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">nof_replica_count</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">build</span><span class="p">(</span><span class="n">expires_at_ms</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Register a managed ExtentStore target by wrapping an exclusive region of an SPDK NVMe-oF
+namespace:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="n">executor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">ExtentStoreExecutor</span><span class="p">::</span><span class="n">new</span><span class="p">(</span>
+<span class="w">    </span><span class="n">block_device</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ExtentStoreExecutorConfig</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">),</span>
+<span class="p">)</span><span class="o">?</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NofTargetConfig</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s">"nof-disk-0"</span><span class="p">,</span><span class="w"> </span><span class="n">NofBackend</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">executor</span><span class="p">)</span><span class="o">?</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StoreClientBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span><span class="w"> </span><span class="s">"storage-0"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">nof_target</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">nof_replica_count</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">build</span><span class="p">(</span><span class="n">expires_at_ms</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">KvcsCapiExecutor::new()</span></code> is the environment-variable convenience constructor for a single target.
+<code class="docutils literal notranslate"><span class="pre">with_low_level_config</span></code> remains a single-target convenience API. Standard mode uses
+<code class="docutils literal notranslate"><span class="pre">with_standard_config</span></code>; the provider owns its internal placement, so it is registered as one
+logical target.</p>
+<p>The target list is immutable for the lifetime of a <code class="docutils literal notranslate"><span class="pre">StoreClient</span></code>. Temporary target availability is
+dynamic: the existing owner heartbeat excludes a target after three consecutive failures. One
+successful probe restores a short-circuited target; after long-failure route downline, manifest
+recovery must also succeed before the target is admitted. Permanent additions or removals require a
+coordinated configuration rollout and client restart. A new target must not accept writes until
+every client has registered it, and a removed target must be drained by the provider before it
+disappears from the inventory. Mooncake does not parse private EFC
+configuration, invent target IDs, or implement an SDK-independent discovery protocol.</p>
+<p>A target ID, its provider endpoint, mountpoint, mode, and maximum value size are immutable
+configuration. The ownership fingerprint identifies target IDs, data-plane shape, and replica
+count; it cannot verify that two processes mapped a target ID to the same provider endpoint or mountpoint.
+Deployment configuration must enforce that mapping.</p>
+<p>Standard sharded writes return an SDK error when any shard fails, after which Mooncake may retry the
+object write. Mooncake does not maintain a second shard manifest or independently clean up a
+partially accepted write. Correct retry and incomplete-manifest behavior therefore depends on the
+KVCS Standard API’s idempotency and manifest contract.</p>
+</section>
+</section>
+<section id="four-node-managed-nof-validation">
+<h2>Four-node managed NoF validation<a class="headerlink" href="#four-node-managed-nof-validation" title="Link to this heading">#</a></h2>
+<p>The SPDK shim is compiled with the Rust/C bridge and links the external SPDK/DPDK libraries
+dynamically. Build on a system whose libc is compatible with every initiator. Every initiator must
+already have an ABI-compatible RDMA-enabled SPDK runtime at <code class="docutils literal notranslate"><span class="pre">NOF_SPDK_LIB_DIR</span></code>; the runner keeps
+that directory in <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> and rejects unresolved symbols before starting a client.</p>
+<p>The reproducible commands are:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run from the Mooncake Store-RS repository root on the build host.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_SPDK_PREFIX</span><span class="o">=</span>&lt;spdk-prefix&gt;
+<span class="c1"># The reserved initiator and NoF hosts are CPU-only.</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_ENABLE_CUDA</span><span class="o">=</span><span class="m">0</span>
+mooncake-store-rs/scripts/e2e/build-nof-multi-client.sh
+<span class="c1"># Optional: run the SPDK-backed NoF unit-test subset with the same environment.</span>
+<span class="nv">NOF_RUN_UNIT_TESTS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>mooncake-store-rs/scripts/e2e/build-nof-multi-client.sh
+</pre></div>
+</div>
+<p>The multi-client build defaults <code class="docutils literal notranslate"><span class="pre">MOONCAKE_ENABLE_CUDA</span></code> to <code class="docutils literal notranslate"><span class="pre">0</span></code> because the
+reserved validation hosts have no CUDA device. Override it explicitly to <code class="docutils literal notranslate"><span class="pre">1</span></code>
+only when running the binary on a GPU-capable initiator. This avoids compiling
+CUDA pointer/copy paths that fail during CPU-only validation even when CUDA headers are present on
+the build host.</p>
+<p><code class="docutils literal notranslate"><span class="pre">build-nof-multi-client.sh</span></code> validates <code class="docutils literal notranslate"><span class="pre">spdk_nvme.pc</span></code>, <code class="docutils literal notranslate"><span class="pre">spdk_env_dpdk.pc</span></code>,
+<code class="docutils literal notranslate"><span class="pre">spdk_syslibs.pc</span></code>, the shared SPDK libraries, Rust formatting, and the final binary’s dynamic
+library resolution. It also requires a clean tree and verifies that <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> did not change during
+the build; the emitted build manifest binds that commit to the binary SHA256. The test artifact is
+<code class="docutils literal notranslate"><span class="pre">target/debug/nof_multi_client</span></code> (or the release path when <code class="docutils literal notranslate"><span class="pre">NOF_BUILD_PROFILE=release</span></code>). The bastion
+runner passes the same profile and expected commit through to staging; set <code class="docutils literal notranslate"><span class="pre">NOF_RUN_UNIT_TESTS=1</span></code>
+to run the NoF unit subset before any target reset.</p>
+<p>RDMA targets require an RDMA-capable NIC on both endpoints and an SPDK build configured with
+<code class="docutils literal notranslate"><span class="pre">--with-rdma</span></code>; <code class="docutils literal notranslate"><span class="pre">NOF_SPDK_LIB_DIR</span></code> must select that RDMA-enabled runtime on each initiator.</p>
+<p><code class="docutils literal notranslate"><span class="pre">run-nof-multi-client.sh</span></code> repeats <code class="docutils literal notranslate"><span class="pre">ldd</span> <span class="pre">-r</span></code> on the actual initiator after adding its SPDK runtime
+directory, and writes hostname, kernel, interface inventory, binary hash, and runtime-library
+status to <code class="docutils literal notranslate"><span class="pre">run-manifest.txt</span></code>. A run is not started when a shared library or symbol is unresolved.</p>
+<p>The multi-node command runs on the bastion. It builds on <code class="docutils literal notranslate"><span class="pre">NOF_BUILD_HOST</span></code>, optionally resets the
+provisioned NoF image on every configured target, stages the exact binary and runner with <code class="docutils literal notranslate"><span class="pre">rsync</span></code>,
+verifies the build commit and binary SHA256 on each initiator, and runs the configured client
+subset on each initiator. Initiators do not need to SSH to target public addresses, so target
+cleanup, when enabled, is deliberately performed from the bastion:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># On the bastion, from a checked-out Mooncake Store-RS repository.</span>
+<span class="nv">NOF_BUILD_HOST</span><span class="o">=</span><span class="s1">'&lt;build-ssh-host&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">NOF_BUILD_ROOT</span><span class="o">=</span><span class="s1">'&lt;repo-path-on-build-host&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_SPDK_PREFIX</span><span class="o">=</span><span class="s1">'&lt;spdk-prefix-on-build-host-and-initiators&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">NOF_SPDK_LIB_DIR</span><span class="o">=</span><span class="s1">'&lt;spdk-shared-library-directory-on-initiators&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">NOF_TARGETS</span><span class="o">=</span><span class="s1">'&lt;target-ssh-host-a&gt;|&lt;target-traddr-a&gt;|&lt;target-id-a&gt;|&lt;target-subnqn-a&gt;|&lt;target-port-a&gt;|tcp,&lt;target-ssh-host-b&gt;|&lt;target-traddr-b&gt;|&lt;target-id-b&gt;|&lt;target-subnqn-b&gt;|&lt;target-port-b&gt;|rdma'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">NOF_CLIENT_IDS</span><span class="o">=</span><span class="s1">'&lt;client-id-a&gt;,&lt;client-id-b&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">NOF_INITIATORS</span><span class="o">=</span><span class="s1">'&lt;initiator-ssh-host-a&gt;|&lt;initiator-bind-ip-a&gt;|&lt;client-id-a&gt;;&lt;initiator-ssh-host-b&gt;|&lt;initiator-bind-ip-b&gt;|&lt;client-id-b&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">NOF_REDIS_URL</span><span class="o">=</span><span class="s1">'redis://&lt;redis-host&gt;:&lt;redis-port&gt;/&lt;redis-db&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">NOF_REPLICA_COUNT</span><span class="o">=</span><span class="s1">'&lt;replica-count&gt;'</span><span class="w"> </span><span class="se">\</span>
+mooncake-store-rs/scripts/e2e/run-nof-multi-client-from-bastion.sh
+</pre></div>
+</div>
+<p>The multi-node script intentionally has no target, initiator, Redis, build-host, or client-list
+defaults. A real reservation must pass the topology explicitly:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_TARGETS</span></code> is a comma-separated target list. Each entry is
+<code class="docutils literal notranslate"><span class="pre">public_host|traddr|target_id|subnqn|port[|transport]</span></code>. <code class="docutils literal notranslate"><span class="pre">transport</span></code> accepts <code class="docutils literal notranslate"><span class="pre">tcp</span></code> or <code class="docutils literal notranslate"><span class="pre">rdma</span></code> and
+defaults to <code class="docutils literal notranslate"><span class="pre">tcp</span></code> when omitted. Both transports use the same SPDK block-device and ExtentStore
+implementation. The number of NoF targets is the number of entries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_CLIENT_IDS</span></code> is the global client list used by the test binary for barriers and read
+verification.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_INITIATORS</span></code> is a semicolon-separated initiator list. Each entry is
+<code class="docutils literal notranslate"><span class="pre">ssh_host|bind_ip|local_client_ids</span></code>; the number of initiator machines is the number of entries.
+<code class="docutils literal notranslate"><span class="pre">local_client_ids</span></code> is the comma-separated subset started on that initiator.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_SPDK_PREFIX</span></code> is required on the build host. <code class="docutils literal notranslate"><span class="pre">NOF_SPDK_LIB_DIR</span></code> is required explicitly
+and must name the ABI-compatible SPDK shared-library directory present on every initiator.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_BARRIER_REDIS_URL</span></code> controls the cross-initiator barrier. It defaults to <code class="docutils literal notranslate"><span class="pre">NOF_REDIS_URL</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_HOST_NQN</span></code> is required by the per-initiator runner. The bastion runner derives one from the
+initiator client list when it is omitted from an initiator entry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_RESET_TARGETS=1</span></code> enables target image reset from the bastion. When it is enabled,
+<code class="docutils literal notranslate"><span class="pre">NOF_NVMF_SERVICE</span></code> and <code class="docutils literal notranslate"><span class="pre">NOF_TARGET_IMAGE</span></code> must also be set explicitly. This convenience mode
+supports at most one configured target per SSH host; provision targets separately when one host
+exports multiple images or uses different services.</p></li>
+</ul>
+<p>Every reset stops <code class="docutils literal notranslate"><span class="pre">NOF_NVMF_SERVICE</span></code>, removes and recreates <code class="docutils literal notranslate"><span class="pre">NOF_TARGET_IMAGE</span></code> at
+<code class="docutils literal notranslate"><span class="pre">NOF_TEST_IMAGE_BYTES</span></code>, and restarts the service; it never touches the system NVMe disk unless the
+operator explicitly points <code class="docutils literal notranslate"><span class="pre">NOF_TARGET_IMAGE</span></code> there. Run logs and the manifest are left under
+<code class="docutils literal notranslate"><span class="pre">NOF_INITIATOR_DIR/logs/&lt;run-tag&gt;/</span></code> on each initiator.</p>
+<p>For a manually staged run, use <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/scripts/e2e/run-nof-multi-client.sh</span></code> with
+<code class="docutils literal notranslate"><span class="pre">NOF_RESET_TARGETS=0</span></code>, <code class="docutils literal notranslate"><span class="pre">NOF_SKIP_TARGET_SSH_CHECK=1</span></code>, the local <code class="docutils literal notranslate"><span class="pre">NOF_BIND_IP</span></code>, and the same
+Redis/SPDK settings after performing the reset from the bastion. <code class="docutils literal notranslate"><span class="pre">NOF_LOCAL_CLIENT_IDS</span></code> can be
+used to start only the client subset that belongs on the current machine while keeping
+<code class="docutils literal notranslate"><span class="pre">NOF_CLIENT_IDS</span></code> as the global client set. Do not use <code class="docutils literal notranslate"><span class="pre">scp</span></code>.</p>
+<p>The runner sets <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ENABLE_COLD_TIER=1</span></code>, creates per-run registration, write/offload,
+and read-start barriers, and starts the client IDs from <code class="docutils literal notranslate"><span class="pre">NOF_CLIENT_IDS</span></code> with
+<code class="docutils literal notranslate"><span class="pre">NOF_REPLICA_COUNT</span></code>. Each client writes a disjoint object set and calls the synchronous
+<code class="docutils literal notranslate"><span class="pre">debug_evict_all</span></code> API. A client joins the offload barrier only after eviction reports completion,
+zero remaining hot replicas, and no replica dropped without cold backing. After every configured
+client reaches that barrier, all clients issue <code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code> reads concurrently and verify the
+complete object set. Read-only recovery runs wait separately for recovered target manifests because
+there are no hot replicas for <code class="docutils literal notranslate"><span class="pre">debug_evict_all</span></code> to process. The test binary uses
+<code class="docutils literal notranslate"><span class="pre">NoopTransport</span></code> for the local hot segment, so it does not claim to validate remote hot-memory
+transfers; the cross-client assertion is the managed NoF read path. A passing run must contain the
+configured write/offload and read verification counts in each client log. The target list is
+configured by <code class="docutils literal notranslate"><span class="pre">NOF_TARGETS</span></code>, client IDs by <code class="docutils literal notranslate"><span class="pre">NOF_CLIENT_IDS</span></code>, local client subset by
+<code class="docutils literal notranslate"><span class="pre">NOF_LOCAL_CLIENT_IDS</span></code>, initiator machines by <code class="docutils literal notranslate"><span class="pre">NOF_INITIATORS</span></code>, and the image size by
+<code class="docutils literal notranslate"><span class="pre">NOF_TEST_IMAGE_BYTES</span></code>; the reset operation removes and recreates only <code class="docutils literal notranslate"><span class="pre">NOF_TARGET_IMAGE</span></code>.</p>
+<p>The same runner exposes focused lifecycle checks without embedding a topology:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_EXPECT_NOF_COPIES</span></code> verifies the number of materialized target copies per route and requires
+those copies to use distinct target IDs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_EXPECT_MAX_TARGET_COPY_SKEW</span></code> verifies that total materialized copies are distributed across
+configured targets within the supplied maximum count difference.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_WATERMARK_HIGH_BYTES</span></code> and <code class="docutils literal notranslate"><span class="pre">NOF_WATERMARK_LOW_BYTES</span></code>, combined with
+<code class="docutils literal notranslate"><span class="pre">NOF_POST_OFFLOAD_WAIT_SECONDS</span></code>, verify owner-driven high-to-low watermark cleanup.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_EXPECT_POST_WAIT_MISSING_ROUTES=true</span></code> verifies that watermark reclaim removes logical routes
+when it evicts their final payload copy.</p></li>
+</ul>
+<p>Watermark validation is intentionally layered. Existing Cold Tier CLOCK unit tests verify hot/cold
+victim ordering, the managed-NoF tracker unit test verifies that only locally owned target copies
+enter that same CLOCK, and the multi-machine test verifies that selected records are physically
+released until the low watermark and are not resurrected on restart. The multi-machine test does
+not implement a second LRU oracle.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_DELETE_AND_REWRITE=true</span></code> deletes the first object set and writes a second set, allowing a
+deliberately small <code class="docutils literal notranslate"><span class="pre">NOF_DEVICE_BYTES</span></code> to verify extent release and reuse; the test also requires
+an old and rewritten route to share a target/locator pair.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_HANDOFF_DEPARTING_CLIENT=&lt;client-id&gt;</span></code> makes one of exactly two clients exit normally after
+offload; the survivor then deletes, rewrites, offloads, and reads the complete object set.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_HANDOFF_ABRUPT_EXIT=true</span></code> kills that departing client with <code class="docutils literal notranslate"><span class="pre">SIGKILL</span></code>, without drain; the
+runner accepts exit status 137 only for that client. The survivor continues renewing its own
+lease while it waits for the departed owner’s lease to expire, then exercises takeover. Set
+<code class="docutils literal notranslate"><span class="pre">NOF_LEASE_TTL_MS</span></code> to a short test lease and set
+<code class="docutils literal notranslate"><span class="pre">NOF_HANDOFF_WAIT_SECONDS</span></code> greater than the lease plus two seconds. The per-client timeout must
+also exceed the handoff wait.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_READ_ONLY=true</span></code> skips writes and validates routes rebuilt from existing target manifests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_EXPECT_MISSING_ROUTES=true</span></code> combines with read-only mode to verify that tombstoned/reclaimed
+records are not resurrected after a fresh startup scan, then writes and reads a probe object to
+prove that the recovered target is usable.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_EXPECT_ABSENT_TARGETS</span></code> verifies that long-failed target copies have been removed after an
+externally orchestrated target outage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_EXIT_AFTER_POST_WAIT=true</span></code> ends a successful fault-downline stage before the final read. It
+is intended for a following read-only invocation, with the same keyspace and a new barrier run
+ID, that restarts the target and verifies manifest recovery from its original records.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_REONLINE_WAIT_SECONDS</span></code> adds a second live-client window after downline. Restart the failed
+target after all clients reach the <code class="docutils literal notranslate"><span class="pre">reonline-ready</span></code> barrier; the same client processes then
+require every pre-fault target/key association and replica count to recover before reading.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NOF_BARRIER_RUN_ID</span></code> namespaces synchronization keys independently of <code class="docutils literal notranslate"><span class="pre">NOF_KEYSPACE</span></code>; use a new
+value for every invocation, including restart checks that intentionally reuse the same objects.</p></li>
+</ul>
+</section>
+<section id="validation">
+<h2>Validation<a class="headerlink" href="#validation" title="Link to this heading">#</a></h2>
+<p>Default build and tests do not require KVCS:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cargo<span class="w"> </span>fmt<span class="w"> </span>--all<span class="w"> </span>--<span class="w"> </span>--check
+<span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-core<span class="w"> </span>--offline
+<span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--lib<span class="w"> </span>--offline<span class="w"> </span>--<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Managed ExtentStore validation does not require KVCS or SPDK:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--lib<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>client::cold_tier::nof::extent_store::<span class="w"> </span>--offline<span class="w"> </span>--<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Official mock validation:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">KVCS_SDK_ROOT</span><span class="o">=</span>/opt/kvcs-sdk/latest
+<span class="nb">export</span><span class="w"> </span><span class="nv">KVCS_SDK_USE_MOCK</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$KVCS_SDK_ROOT</span><span class="s2">/mock/lib</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="p">:+:</span><span class="nv">$LD_LIBRARY_PATH</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span>--lib<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>nof::<span class="w"> </span>--offline<span class="w"> </span>--<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">1</span>
+
+<span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span>--lib<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>client::cold_tier::nof::kvcs::executor::standard::tests::live_standard_round_trip_smoke<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--offline<span class="w"> </span>--<span class="w"> </span>--exact<span class="w"> </span>--ignored<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">1</span>
+
+<span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span>--lib<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>client::cold_tier::nof::kvcs::executor::low_level::tests::live_low_level_round_trip_smoke<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--offline<span class="w"> </span>--<span class="w"> </span>--exact<span class="w"> </span>--ignored<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">1</span>
+
+<span class="nv">MOONCAKE_KVCS_MAX_VALUE_SIZE</span><span class="o">=</span><span class="m">8</span><span class="w"> </span><span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span>--lib<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>client::cold_tier::nof::kvcs::executor::low_level::tests::live_low_level_round_trip_smoke<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--offline<span class="w"> </span>--<span class="w"> </span>--exact<span class="w"> </span>--ignored<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">1</span>
+
+<span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span>clippy<span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--all-targets<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--offline<span class="w"> </span>--<span class="w"> </span>-D<span class="w"> </span>warnings
+</pre></div>
+</div>
+<p>Live Standard validation requires EFC plus Redis; live Low-Level validation requires EFC plus a
+configured mountpoint:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">KVCS_SDK_ROOT</span><span class="o">=</span>/opt/kvcs-sdk/latest
+<span class="nb">export</span><span class="w"> </span><span class="nv">KVCS_SDK_USE_MOCK</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$KVCS_SDK_ROOT</span><span class="s2">/lib</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="p">:+:</span><span class="nv">$LD_LIBRARY_PATH</span><span class="si">}</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_EFC_SOCKET</span><span class="o">=</span>/var/run/kvcs/efc-grpc.sock
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_KVCS_REDIS_ENDPOINTS</span><span class="o">=</span>tcp://127.0.0.1:6379
+
+<span class="nv">MOONCAKE_KVCS_MODE</span><span class="o">=</span>standard<span class="w"> </span><span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span>--lib<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>client::cold_tier::nof::kvcs::executor::standard::tests::live_standard_round_trip_smoke<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--offline<span class="w"> </span>--<span class="w"> </span>--exact<span class="w"> </span>--ignored<span class="w"> </span>--nocapture<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">1</span>
+
+<span class="nv">MOONCAKE_KVCS_MODE</span><span class="o">=</span>low-level<span class="w"> </span><span class="nv">MOONCAKE_SKIP_NATIVE_BUILD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--features<span class="w"> </span>kvcs-capi<span class="w"> </span>--lib<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>client::cold_tier::nof::kvcs::executor::low_level::tests::live_low_level_round_trip_smoke<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--offline<span class="w"> </span>--<span class="w"> </span>--exact<span class="w"> </span>--ignored<span class="w"> </span>--nocapture<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>The official mock validates ABI marshalling, error handling, and executor behavior. It does not
+exercise real I/O, shared memory, Redis, timeouts, failover, disk faults, capacity, watermarks, or
+performance. It also omits the full shard details needed for a Standard sharded-object read, so
+that path requires live EFC and Redis.</p>
+</section>
+<section id="compatibility">
+<h2>Compatibility<a class="headerlink" href="#compatibility" title="Link to this heading">#</a></h2>
+<p>Managed NoF routes are stored in <code class="docutils literal notranslate"><span class="pre">ObjectRoute.nof_backing</span></code> using protobuf field 15; field 14
+remains reserved. The metadata capability gate rejects managed NoF routes on backends that do not
+advertise NoF backing support. Existing routes without <code class="docutils literal notranslate"><span class="pre">nof_backing</span></code> continue to decode normally;
+a cluster must enable the backing-route capability before it writes managed NoF placement metadata.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="rolling-upgrade.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Mooncake Store Rolling Upgrade Guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cold-tier.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Store-RS Cold-Tier Validation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#source-layout">Source layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-kvcs-sdk-and-efc">Install KVCS SDK and EFC</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-dependencies">Build dependencies</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spdk-build-dependency">SPDK build dependency</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-configuration">Runtime configuration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#static-target-registration">Static target registration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#four-node-managed-nof-validation">Four-node managed NoF validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation">Validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility">Compatibility</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

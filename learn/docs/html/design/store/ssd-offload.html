@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SSD Offload 设计 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/ssd-offload';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Immutable DFS bucket allocator｜不可变 DFS 桶分配器" href="immutable-dfs-bucket-allocator.html" />
+    <link rel="prev" title="Metadata Management｜元数据管理" href="metadata-management.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="mooncake-store.html">Mooncake Store</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="metadata-management.html">元数据管理</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">SSD 卸载设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="immutable-dfs-bucket-allocator.html">不可变 DFS 桶分配器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd-free-ratio-first-allocation.html">SSD 空闲率优先分配设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nvme-kv-backend.html">NVMe KV 后端设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="oss-backend.html">OSS 后端设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="engram.html">EngramStore 后端</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/ssd-offload.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/store/ssd-offload.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>SSD 卸载设计</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-flow">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offload-memory-ssd">Offload (内存 → SSD)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#load-ssd-memory">Load (SSD → 内存)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-backends">存储 后端</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bucketstoragebackend-default">BucketStorageBackend (默认)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storagebackendadaptor-fileperkey">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offsetallocatorstoragebackend">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eviction">驱逐</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#write-time-eviction-bucketstoragebackend">写入-时间 驱逐 (BucketStorageBackend)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-disk-cap-bucketstoragebackend">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proactive-watermark-eviction">Proactive watermark 驱逐</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#policies">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#two-phase-eviction-protocol">Two-phase 驱逐 protocol</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#io-uring-file-i-o">io_uring 文件 I/O</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thread-local-rings-shareduringring">线程-本地 rings (<code class="docutils literal notranslate"><span class="pre">SharedUringRing</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-buffer-registration">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#o-direct-and-alignment">O_DIRECT 和 alignment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#i-o-operations">I/O 操作</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-with-storage-backends">Integration 使用 存储 后端</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-recovery-on-restart">元数据 恢复 on Restart</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="ssd-offload-design">
+<h1>SSD 卸载设计<a class="headerlink" href="#ssd-offload-design" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="overview">
+<h2>概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake Store 支持 offloading KV cache 对象 从 distributed 内存 to 本地 SSD. 此 extends the effective cache 容量 beyond DRAM 限制 at lower cost, while preserving 该 性能 characteristics of the 热 路径 通过 zero-copy RDMA-based 内存 transfers.</p>
+<p>SSD offload is implemented as a background subsystem 在……内 the <strong>real 客户端</strong> 进程. It is transparent to the application: a <code class="docutils literal notranslate"><span class="pre">Put</span></code> 该 would otherwise be evicted 从 内存 is persisted to disk, 和 a <code class="docutils literal notranslate"><span class="pre">Get</span></code> 该 finds no 内存 副本 自动 falls back to reading 从 SSD.</p>
+<p>For multi-turn conversation benchmark 结果, see <a class="reference internal" href="../../performance/mooncake/ssd-offload-benchmark-results.html"><span class="std std-doc">Mooncake SSD 卸载基准测试</span></a>.</p>
+</section>
+<hr class="docutils" />
+<section id="architecture">
+<h2>架构<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────────────────────────┐
+│                  Application (vLLM, etc.)               │
+└──────────────────────────┬──────────────────────────────┘
+                           │ MooncakeDistributedStore API
+                           ▼
+┌─────────────────────────────────────────────────────────┐
+│                      Real Client                        │
+│                                                         │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │                  FileStorage                     │   │
+│  │  ┌────────────┐  ┌──────────────────────────┐    │   │
+│  │  │  Heartbeat │  │   ClientBuffer (staging) │    │   │
+│  │  │   Thread   │  └──────────────────────────┘    │   │
+│  │  └─────┬──────┘                                  │   │
+│  │        │ offload / load                          │   │
+│  │        ▼                                         │   │
+│  │  ┌─────────────────────────────────────────┐     │   │
+│  │  │        StorageBackendInterface          │     │   │
+│  │  │  ┌───────────┐ ┌──────────┐ ┌────────┐  │     │   │
+│  │  │  │  Bucket   │ │FilePerKey│ │Offset  │  │     │   │
+│  │  │  │  Backend  │ │ Backend  │ │Alloc.  │  │     │   │
+│  │  │  └───────────┘ └──────────┘ └────────┘  │     │   │
+│  │  └─────────────────────────────────────────┘     │   │
+│  └──────────────────────────────────────────────────┘   │
+│                                                         │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │         In-memory distributed KV cache           │   │
+│  │              (Transfer Engine / RDMA)            │   │
+│  └──────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────┘
+                           │
+                    Local SSD / NVMe
+</pre></div>
+</div>
+<p>The key 组件 are:</p>
+<ul class="simple">
+<li><p><strong>相关内容</strong>: The top-级别 coordinator. It owns 该 存储 后端, a staging buffer (<code class="docutils literal notranslate"><span class="pre">ClientBuffer</span></code>), 和 background 线程 for heartbeating 和 buffer garbage collection.</p></li>
+<li><p><strong>相关内容</strong>: An abstract 接口 implemented by three 后端 (see below). Responsible for the actual on-disk 布局 和 I/O.</p></li>
+<li><p><strong>Heartbeat 线程</strong>: Periodically contacts 该 主节点. 该 主节点 返回 a list of 对象 to offload; the heartbeat 线程 写入 them to SSD 和 notifies 该 主节点 of completion.</p></li>
+<li><p><strong>相关内容</strong>: A pre-registered, O_DIRECT-aligned staging area used for zero-copy 读取 从 SSD back 到 application 内存.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="data-flow">
+<h2>相关内容<a class="headerlink" href="#data-flow" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="offload-memory-ssd">
+<h3>Offload (内存 → SSD)<a class="headerlink" href="#offload-memory-ssd" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The offload 路径 is driven entirely by the heartbeat 线程 inside <code class="docutils literal notranslate"><span class="pre">FileStorage</span></code>. No 写入 路径 从 the application is involved.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Heartbeat Thread          Master                  Local Memory Segment
+      │                     │                             │
+      │─OffloadObjectHB ───▶│                             │
+      │◀─ {key→size} map ───│  (objects to evict from     │
+      │                     │   memory to SSD)            │
+      │                     │                             │
+      │─ BatchQuery(keys) ───────────────────────────────▶│
+      │◀─ {key→Slice} ────────────────────────────────────│
+      │                     │                             │
+      │  [PrepareEviction: remove old buckets, notify master via BatchEvictDiskReplica]
+      │─ BatchEvictDiskReplica(evicted_keys) ────────────▶│ (master removes stale replicas)
+      │  [FinalizeEviction: delete evicted files]
+      │                     │                             │
+      │  BatchOffload(slices) → StorageBackend → SSD      │
+      │                     │                             │
+      │─ NotifyOffloadSuccess(keys, metadata) ───────────▶│
+      │                     │  (master adds LOCAL_DISK    │
+      │                     │   replica to object entry)  │
+</pre></div>
+</div>
+<p>相关内容</p>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong>: The heartbeat 线程 wakes up 每个 <code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_HEARTBEAT_INTERVAL_SECONDS</span></code> seconds 和 calls <code class="docutils literal notranslate"><span class="pre">client_-&gt;OffloadObjectHeartbeat(enable_offloading_,</span> <span class="pre">offloading_objects)</span></code>. 该 主节点 replies 使用 a map of <code class="docutils literal notranslate"><span class="pre">{key</span> <span class="pre">→</span> <span class="pre">size}</span></code> for 对象 it has 已选择 to evict 从 内存.</p></li>
+<li><p><strong>读取 slices 从 内存</strong>: <code class="docutils literal notranslate"><span class="pre">FileStorage::OffloadObjects</span></code> groups the keys 到 桶 (for <code class="docutils literal notranslate"><span class="pre">BucketStorageBackend</span></code>) 和 calls <code class="docutils literal notranslate"><span class="pre">BatchQuerySegmentSlices</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">{key</span> <span class="pre">→</span> <span class="pre">Slice}</span></code> 从 该 本地 内存 segment via <code class="docutils literal notranslate"><span class="pre">client_-&gt;BatchQuery</span></code>.</p></li>
+<li><p><strong>驱逐</strong> (if 容量 限制 is set): 在……之前 writing, <code class="docutils literal notranslate"><span class="pre">PrepareEviction</span></code> removes old 桶 从 元数据 under the exclusive 锁 和 collects their keys. The <code class="docutils literal notranslate"><span class="pre">eviction_handler</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">client_-&gt;BatchEvictDiskReplica</span></code> to notify 该 主节点 in one batched RPC. <code class="docutils literal notranslate"><span class="pre">FinalizeEviction</span></code> 然后 deletes the corresponding 文件.</p></li>
+<li><p><strong>写入 to SSD</strong>: <code class="docutils literal notranslate"><span class="pre">StorageBackend::BatchOffload</span></code> serializes 和 写入 the key-值 data to disk.</p></li>
+<li><p><strong>Notify 主节点</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">complete_handler</span></code> Logical membership remains fixed. 之后 每个 进程 observes 该 Mooncake <code class="docutils literal notranslate"><span class="pre">client_-&gt;NotifyOffloadSuccess(keys,</span> <span class="pre">metadatas)</span></code>. 该 主节点 adds a <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> 副本 条目 (carrying the real 客户端’s RPC 地址 as <code class="docutils literal notranslate"><span class="pre">transport_endpoint</span></code>) to 该 对象’s 副本 list.</p></li>
+</ol>
+</section>
+<section id="load-ssd-memory">
+<h3>Load (SSD → 内存)<a class="headerlink" href="#load-ssd-memory" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 默认 load 路径 involves three parties: the <strong>requesting 客户端</strong>相关内容 <strong>target 客户端</strong> 该 holds the SSD data, 和 the <strong>传输引擎</strong> for 数据移动.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Requesting Client                 Target Client                    Master
+       │                                    │                         │
+       │─ BatchGet(keys) ──────────────────────────────────────────▶│
+       │◀─ QueryResult {replicas: [LOCAL_DISK(rpc_addr)]} ──────────│
+       │                                    │                         │
+       │  (no memory replica available)     │                         │
+       │─ batch_get_offload_object(keys, sizes) ───────────────────▶│
+       │                                    │                         │
+       │                    FileStorage::BatchGet                     │
+       │                    → StorageBackend::BatchLoad               │
+       │                    → read from SSD into ClientBuffer         │
+       │                                    │                         │
+       │◀─ BatchGetOffloadObjectResponse ───│                         │
+       │   {batch_id, pointers[], transfer_engine_addr, gc_ttl_ms}   │
+       │                                    │                         │
+       │─ Transfer Engine: BatchGetOffloadObject ──────────────────▶│
+       │  (RDMA/TCP: pull data from ClientBuffer into app memory)     │
+       │◀─ done ────────────────────────────│                         │
+       │                                    │                         │
+       │─ release_offload_buffer(batch_id) ────────────────────────▶│
+       │                                    │ (free ClientBuffer slot)│
+</pre></div>
+</div>
+<p>For a 相同-进程 GPU destination, FileStorage 读取 到 a 配额-bounded pinned 恢复 arena 和 submits H2D copies to the caller’s GPU slices. Tensor ranges use a source 偏移量, avoiding another CPU staging 分配. 此 路径 requires 本地 memcpy 和 a pinned 配额; CPU 和 远程 restores are unchanged.</p>
+<p>相关内容</p>
+<ol class="arabic simple">
+<li><p><strong>Query 主节点</strong>: The requesting 客户端 calls <code class="docutils literal notranslate"><span class="pre">client_-&gt;BatchGet(keys,</span> <span class="pre">...)</span></code> to query 该 主节点 for 副本 locations. If 该 对象 has been offloaded, 该 主节点 返回 a <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> 副本 描述符 containing the target 客户端’s RPC 地址 (<code class="docutils literal notranslate"><span class="pre">transport_endpoint</span></code>).</p></li>
+<li><p><strong>选择 the owner 路径</strong>: For a 不同 进程, the requesting 客户端 calls <code class="docutils literal notranslate"><span class="pre">batch_get_offload_object(keys,</span> <span class="pre">sizes)</span></code> on the target 客户端 identified by <code class="docutils literal notranslate"><span class="pre">transport_endpoint</span></code>. For a 相同-进程 GPU 恢复 使用 pinned 配额 和 本地 memcpy enabled, it calls 该 本地 <code class="docutils literal notranslate"><span class="pre">FileStorage::BatchGetLocal</span></code> 路径.</p></li>
+<li><p><strong>响应 使用 buffer pointers</strong>: 远程 请求 receive pointers 在……内 <code class="docutils literal notranslate"><span class="pre">ClientBuffer</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">batch_id</span></code>, Transfer 引擎 地址, 和 buffer lease TTL. 该 本地 路径 receives pointers 在……内 the pinned 恢复 arena 和 keeps their 分配 owner in the requesting 进程.</p></li>
+<li><p><strong>相关内容</strong>: 远程 restores use the Transfer 引擎 (RDMA or TCP). The 相同-进程 pinned branch submits H2D copies 从 该 本地 恢复 arena 和 支持 per-对象 source offsets for tensor payloads.</p></li>
+<li><p><strong>相关内容</strong>: 远程 restores call <code class="docutils literal notranslate"><span class="pre">release_offload_buffer(batch_id)</span></code> 和 retain TTL GC as a 故障 fallback. A 相同-进程 分配 is held by an RAII owner 通过 该 同步 H2D 操作 和 released 自动 on success or 故障; it is never published in 该 远程 batch map.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="storage-backends">
+<h2>存储 后端<a class="headerlink" href="#storage-backends" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="bucketstoragebackend-default">
+<h3>BucketStorageBackend (默认)<a class="headerlink" href="#bucketstoragebackend-default" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>对象 are grouped 到 <strong>桶</strong> 在……之前 being written to disk. 每个 桶 produces two 文件:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.bucket</span></code></strong> — binary data 文件 containing serialized key-值 记录</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.meta</span></code></strong> — 元数据 文件 describing the keys 和 byte offsets 在……内 the data 文件</p></li>
+</ul>
+<p>桶 IDs are monotonically increasing timestamps 使用 a sequence suffix, so <code class="docutils literal notranslate"><span class="pre">buckets_</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">std::map&lt;int64_t,</span> <span class="pre">BucketMetadata&gt;</span></code>) is always ordered by creation 时间.</p>
+<p><strong>相关内容</strong> (<code class="docutils literal notranslate"><span class="pre">GroupOffloadingKeysByBucket</span></code>): 对象 are accumulated 到 a 桶 until either <code class="docutils literal notranslate"><span class="pre">bucket_size_limit</span></code> (默认 256 MB) or <code class="docutils literal notranslate"><span class="pre">bucket_keys_limit</span></code> (默认 500) is reached. 对象 该 do 不 fill a complete 桶 are held in <code class="docutils literal notranslate"><span class="pre">ungrouped_offloading_objects_</span></code> 和 retried on the 下一页 heartbeat.</p>
+<p>Set（术语）rpc_server_hostname on multi-homed or containerized hosts. <code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_FLUSH_PARTIAL_BUCKETS=1</span></code> 在……之前 starting a 客户端 to 写入 its final partial 桶 in the 相同 offload cycle. 该 默认 is <code class="docutils literal notranslate"><span class="pre">0</span></code>, preserving 该 现有 grouping policy. The setting is 读取 当 该 桶 后端 配置 is created; 一个 现有 后端 does 不 change 当 the environment changes.</p>
+<p>此 opt-in policy avoids the deferred-task loss described in <a class="reference external" href="https://github.com/kvcache-ai/Mooncake/issues/3006">相关内容</a>: carrying 仅 keys 和 sizes across heartbeats does 不 preserve their offload tasks. Flushing the tail keeps eligible 对象 in the cycle 该 owns those tasks. It does 不 change completion notification, 写入-故障 handling, or the on-disk format. Smaller 桶 can increase 文件/元数据 overhead 和 reduce 写入 efficiency; 此 policy does 不 guarantee a disk 副本 if an offload fails. An alternative is to retain the tasks across cycles while waiting for full 桶, as proposed in <a class="reference external" href="https://github.com/kvcache-ai/Mooncake/pull/3009">相关内容</a>.</p>
+<p><strong>In-flight 读取 tracking</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">BucketReadGuard</span></code> RAII 对象 increments <code class="docutils literal notranslate"><span class="pre">BucketMetadata::inflight_reads_</span></code> on construction 和 decrements it on destruction. 此 允许 安全 deletion of 桶 文件 even 当 concurrent 读取 are in progress.</p>
+<p><strong>相关内容<code class="docutils literal notranslate"><span class="pre">storage_path</span></code>)</strong>: 本地_DISK 允许 <strong>one live 客户端 per <code class="docutils literal notranslate"><span class="pre">storage_path</span></code></strong>. <code class="docutils literal notranslate"><span class="pre">BucketStorageBackend::Init()</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">.mooncake_local_disk.lock</span></code> under 该 directory 和 takes a non-blocking exclusive <code class="docutils literal notranslate"><span class="pre">flock</span></code>; a second live 客户端 fails Init immediately 使用 an actionable 错误 (<code class="docutils literal notranslate"><span class="pre">storage_path</span> <span class="pre">already</span> <span class="pre">held</span> <span class="pre">by</span> <span class="pre">another</span> <span class="pre">live</span> <span class="pre">client</span> <span class="pre">…</span> <span class="pre">use</span> <span class="pre">standalone</span> <span class="pre">store</span> <span class="pre">or</span> <span class="pre">per-client</span> <span class="pre">directories</span></code>). Do 不 删除 the 锁 文件 while a 客户端 is running — 该 would release the flock for other 进程. <code class="docutils literal notranslate"><span class="pre">flock</span></code> is 仅 meaningful on 本地 filesystems (NFS 和 similar may 不 honor exclusive 锁 the 相同 way).</p>
+<p><strong>桶-id pid salt (defense in depth)</strong>: <code class="docutils literal notranslate"><span class="pre">BucketIdGenerator</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">getpid()</span> <span class="pre">&amp;</span> <span class="pre">SEQUENCE_MASK</span></code> (<code class="docutils literal notranslate"><span class="pre">SEQUENCE_BITS</span> <span class="pre">=</span> <span class="pre">12</span></code>, so pids alias mod 4096) 到 the starting id so two 客户端 该 somehow race in the 相同 second are 更少 likely to emit the 相同 sequence. The salt 仅 <strong>相关内容</strong> the restart/collision window; it is 不 a substitute for exclusive ownership. The load-bearing guards remain the 路径 <code class="docutils literal notranslate"><span class="pre">flock</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">O_EXCL</span></code> 当 creating a 新 桶 data 文件.</p>
+</section>
+<section id="storagebackendadaptor-fileperkey">
+<h3>相关内容<a class="headerlink" href="#storagebackendadaptor-fileperkey" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>每个 对象 is stored as an individual 文件. The 文件 路径 is derived 从 the key via a two-级别 hash-sharded directory structure to avoid 大型 flat directories. 此 后端 is 简单 和 easy to inspect 但 does 不 scale well to millions of 对象.</p>
+</section>
+<section id="offsetallocatorstoragebackend">
+<h3>相关内容<a class="headerlink" href="#offsetallocatorstoragebackend" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>A 单个 pre-allocated 文件 (<code class="docutils literal notranslate"><span class="pre">kv_cache.data</span></code>) is 共享 by 所有 对象. Space 在……内 the 文件 is managed by an <code class="docutils literal notranslate"><span class="pre">OffsetAllocator</span></code>. 元数据 is sharded across 1024 independent maps to reduce 锁 contention under 高 concurrency. 记录 follow 该 布局 <code class="docutils literal notranslate"><span class="pre">[key_len:</span> <span class="pre">u32</span> <span class="pre">|</span> <span class="pre">value_len:</span> <span class="pre">u32</span> <span class="pre">|</span> <span class="pre">seq:</span> <span class="pre">u64</span> <span class="pre">|</span> <span class="pre">flags:</span> <span class="pre">u32</span> <span class="pre">|</span> <span class="pre">crc32:</span> <span class="pre">u32</span> <span class="pre">|</span> <span class="pre">key</span> <span class="pre">|</span> <span class="pre">zero</span> <span class="pre">padding</span> <span class="pre">|</span> <span class="pre">value]</span></code>. 该 值 region always starts at a 4 KiB boundary 在……内 该 记录 (padding is a pure 函数 of <code class="docutils literal notranslate"><span class="pre">key_len</span></code>) so 该 DMA writers (e.g. GDS/cuFile) can use aligned 文件 offsets. <code class="docutils literal notranslate"><span class="pre">seq</span></code> is a monotonic stamp used by restart 恢复 to drop post-checkpoint 写入; <code class="docutils literal notranslate"><span class="pre">crc32</span></code> is a CRC-32C over header prefix + key + 值 和 is present 仅 当 <code class="docutils literal notranslate"><span class="pre">flags</span> <span class="pre">&amp;</span> <span class="pre">kFlagHasCrc</span></code> 中文翻译：(see subscriber-guide <code class="docutils literal notranslate"><span class="pre">enable_record_crc</span></code> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">OffsetAllocatorBackendConfig</span></code>).</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="eviction">
+<h2>驱逐<a class="headerlink" href="#eviction" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="write-time-eviction-bucketstoragebackend">
+<h3>写入-时间 驱逐 (BucketStorageBackend)<a class="headerlink" href="#write-time-eviction-bucketstoragebackend" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>当metadata_server=P2PHANDSHAKE is configured, the system automatically selects available ports to avoid conflicts. Testing steps: <code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_BUCKET_MAX_TOTAL_SIZE</span></code> is set, 该 后端 evicts 现有 桶 to make room 在……之前 writing a 新 one. 驱逐 is disabled by 默认 (<code class="docutils literal notranslate"><span class="pre">BucketEvictionPolicy::NONE</span></code>).</p>
+</section>
+<section id="physical-disk-cap-bucketstoragebackend">
+<h3>相关内容<a class="headerlink" href="#physical-disk-cap-bucketstoragebackend" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_BUCKET_MAX_TOTAL_SIZE</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">total_size_</span></code>相关内容 <em>相关内容</em> byte counter kept in 内存: incremented on 写入, decremented per 对象 as 桶 are evicted. Two properties 限制 what it can guarantee:</p>
+<ul class="simple">
+<li><p>相关内容 <strong>per 后端 instance</strong>. At 运行时 每个 instance’s <code class="docutils literal notranslate"><span class="pre">total_size_</span></code> counts 仅 the bytes <em>相关内容</em> wrote. Because 本地_DISK enforces one live 客户端 per <code class="docutils literal notranslate"><span class="pre">storage_path</span></code>相关内容 <strong>per-rank / per-客户端 directories</strong> (or separate disks) rather than pointing several ranks at the 相同 <code class="docutils literal notranslate"><span class="pre">ssd_offload_path</span></code> — a second live 客户端 now fails at Init. On restart, <code class="docutils literal notranslate"><span class="pre">Init()</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">total_size_</span></code> by scanning 该 exclusive <code class="docutils literal notranslate"><span class="pre">storage_path_</span></code>.</p></li>
+<li><p>相关内容 <strong>logical, 不 physical</strong>. It ignores filesystem block rounding 和 can lag the real on-disk footprint — a 256 MB 桶 文件 stays on disk until 每个 对象 packed 到 it has been evicted.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_BUCKET_MAX_PHYSICAL_BYTES</span></code> (默认9003) and <code class="docutils literal notranslate"><span class="pre">0</span></code> 相关内容 <em>相关内容</em> 相关内容 <code class="docutils literal notranslate"><span class="pre">ActualDiskBytesUsedLocked()</span></code>:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">storage_path_</span></code> package 与 Conductor 支持 或 一个 rebuild 与 WITH_CONDUCTOR=ON. <code class="docutils literal notranslate"><span class="pre">std::filesystem::recursive_directory_iterator</span></code> 和 sums <code class="docutils literal notranslate"><span class="pre">stat.st_blocks</span> <span class="pre">*</span> <span class="pre">512</span></code> over 该 条目. <code class="docutils literal notranslate"><span class="pre">st_blocks</span></code> is 该 数量 of 512-byte blocks actually allocated to a 文件 — a fixed POSIX unit, independent of the filesystem block 大小 — so the total equals what <code class="docutils literal notranslate"><span class="pre">du</span></code> reports 和 what a Kubernetes <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> <code class="docutils literal notranslate"><span class="pre">sizeLimit</span></code> is accounted against (it 包括 block rounding 和 excludes sparse holes).</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">storage_path_</span></code>. 使用 the one-客户端-per-路径 contract, 每个 rank should use its <strong>相关内容</strong> directory (or disk); the physical cap 然后 bounds 该 rank’s footprint 仅. A 共享 offload directory across live 客户端 is no longer a supported 部署 shape — Init fails fast instead. (A cap on 该 全局 sum across ranks would require 主节点-side aggregation 和 is out of scope here.)</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_BUCKET_DISK_SCAN_CACHE_MS</span></code> (默认 500 ms; <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">0</span></code> re-scans on 每个 check) to bound its cost, 和 is snapshotted once per <code class="docutils literal notranslate"><span class="pre">PrepareEviction</span></code> call under 该 元数据 锁. <code class="docutils literal notranslate"><span class="pre">FinalizeEviction</span></code> invalidates the cache 在……之后 deleting 文件 so the 下一页 check re-measures.</p></li>
+<li><p>If the directory cannot be scanned — 一个 打开 错误, or an iteration 错误 partway 通过 — 该 函数 <strong>相关内容</strong>: it reports the cap as reached 和 does 不 cache the partial total, so a transient scan 故障 drives 驱逐/rejection 而不是 silently disabling the cap.</p></li>
+</ul>
+<p>The two caps are independent 和 may be combined; 当 both are set a 写入 must satisfy both, 和 驱逐 continues until the projected post-驱逐 usage is under both 限制.</p>
+</section>
+<section id="proactive-watermark-eviction">
+<h3>Proactive watermark 驱逐<a class="headerlink" href="#proactive-watermark-eviction" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">FileStorage::Heartbeat()</span></code> 还 calls 该 后端-级别 proactive disk watermark 路径 当 <code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_ENABLE_DISK_WATERMARK_EVICTION=true</span></code>. The 高 watermark decides 当 驱逐 starts 和 the 低 watermark decides the target usage 在……之后 驱逐. 此 路径 is independent of 写入 admission, so disk usage can move back toward the 低 watermark even 当 no 新 写入 arrives.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>后端</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BucketStorageBackend</span></code></p></td>
+<td><p>The configured 桶 驱逐 policy (<code class="docutils literal notranslate"><span class="pre">FIFO</span></code> 或 <code class="docutils literal notranslate"><span class="pre">LRU</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StorageBackendAdaptor</span></code></p></td>
+<td><p>The FIFO 文件 队列 rebuilt by <code class="docutils literal notranslate"><span class="pre">StorageBackend::Init()</span></code>; <code class="docutils literal notranslate"><span class="pre">ScanMeta()</span></code> restores 对象 keys for recovered 文件</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OffsetAllocatorStorageBackend</span></code></p></td>
+<td><p>No-op in 此 版本</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The watermark 路径 uses the 相同 主节点-notification ordering as 桶 写入-时间 驱逐: 已选择 keys are reported 通过 该 驱逐 handler 在……之前 文件 are deleted. If 主节点 notification fails, <code class="docutils literal notranslate"><span class="pre">BucketStorageBackend</span></code> restores the prepared 元数据 和 <code class="docutils literal notranslate"><span class="pre">StorageBackendAdaptor</span></code> restores 该 已选择 文件 记录 to the FIFO 队列.</p>
+<p>用于--seg_type=DRAM, tebench allocates one buffer of <code class="docutils literal notranslate"><span class="pre">BucketStorageBackend</span></code>, 写入-时间 驱逐 和 watermark 驱逐 both use <code class="docutils literal notranslate"><span class="pre">PrepareEviction()</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">FinalizeEviction()</span></code>, so 桶 candidate selection is serialized by the 相同 元数据 锁. For <code class="docutils literal notranslate"><span class="pre">StorageBackendAdaptor</span></code>, 写入-时间 reactive 驱逐 和 watermark 驱逐 use the 相同 FIFO 队列 和 space-accounting 锁.</p>
+</section>
+<section id="policies">
+<h3>相关内容<a class="headerlink" href="#policies" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FIFO</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">buckets_.begin()</span></code> — always the oldest 桶, since <code class="docutils literal notranslate"><span class="pre">buckets_</span></code> is ordered by 桶 ID</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LRU</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lru_index_</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">{last_access_ns_,</span> <span class="pre">bucket_id}</span></code> — 该 桶 使用 the smallest last-读取 timestamp</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">last_access_ns_</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">int64_t</span></code> updated on 每个 <code class="docutils literal notranslate"><span class="pre">BatchLoad</span></code> 使用 relaxed ordering. 桶 该 have never been 读取 have <code class="docutils literal notranslate"><span class="pre">last_access_ns_</span> <span class="pre">==</span> <span class="pre">0</span></code> 和 are therefore always evicted 首先 under LRU, giving FIFO-among-unread semantics.</p>
+</section>
+<section id="two-phase-eviction-protocol">
+<h3>Two-phase 驱逐 protocol<a class="headerlink" href="#two-phase-eviction-protocol" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>驱逐 is split 到 two phases to 确保 该 该 主节点 is notified 在……之前 文件 are deleted, 和 该 no in-flight 读取 are interrupted.</p>
+<p><strong>相关内容 <code class="docutils literal notranslate"><span class="pre">PrepareEviction(required_size)</span></code></strong> (called under exclusive 锁):</p>
+<ol class="arabic simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">SelectEvictionCandidate()</span></code> until the projected post-驱逐 usage is 在……内 每个 configured cap: <code class="docutils literal notranslate"><span class="pre">total_size_</span> <span class="pre">+</span> <span class="pre">required_size</span> <span class="pre">&lt;=</span> <span class="pre">max_total_size</span></code> (logical), 和 — 当 <code class="docutils literal notranslate"><span class="pre">max_physical_bytes</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> — <code class="docutils literal notranslate"><span class="pre">physical_used_start</span> <span class="pre">+</span> <span class="pre">required_size</span> <span class="pre">-</span> <span class="pre">accumulated_freed_space</span> <span class="pre">&lt;=</span> <span class="pre">max_physical_bytes</span></code> (physical), 其中 <code class="docutils literal notranslate"><span class="pre">physical_used_start</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">ActualDiskBytesUsedLocked()</span></code> 快照 taken once at the start of the call. If the candidate supply is exhausted 在……之前 the caps are satisfied, 该 写入 is rejected 使用 <code class="docutils literal notranslate"><span class="pre">FILE_WRITE_FAIL</span></code>.</p></li>
+<li><p>For 每个 已选择 桶: 移除 it 从 <code class="docutils literal notranslate"><span class="pre">buckets_</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">object_bucket_map_</span></code>, subtract its 大小 从 <code class="docutils literal notranslate"><span class="pre">total_size_</span></code>.</p></li>
+<li><p>Collect 所有 evicted keys 和 桶 元数据 到 a <code class="docutils literal notranslate"><span class="pre">PendingEviction</span></code> struct 和 返回 it — no 文件 I/O at 此 point.</p></li>
+</ol>
+<p><strong>在……之间 phases</strong> — notify 主节点:</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">eviction_handler</span></code> callback 使用 the full list of evicted keys. The handler calls <code class="docutils literal notranslate"><span class="pre">MasterClient::BatchEvictDiskReplica</span></code>, 这 sends one batched RPC to 该 主节点 和 receives a per-key 结果.</p>
+<p><strong>相关内容 <code class="docutils literal notranslate"><span class="pre">FinalizeEviction(pending)</span></code></strong> (called 在……之后 主节点 notification):</p>
+<p>For 每个 evicted 桶:</p>
+<ol class="arabic simple">
+<li><p>Attempt to 删除 the <code class="docutils literal notranslate"><span class="pre">.meta</span></code> 文件 首先, reducing the chance 该 a later restart recovers a 桶 whose 主节点 副本 has already been removed.</p></li>
+<li><p>Spin-wait (使用 a 10-second 超时) until <code class="docutils literal notranslate"><span class="pre">inflight_reads_</span> <span class="pre">==</span> <span class="pre">0</span></code>.</p></li>
+<li><p>Evict any stale 文件-handle cache 条目.</p></li>
+<li><p>删除 the <code class="docutils literal notranslate"><span class="pre">.bucket</span></code> 文件.</p></li>
+</ol>
+<p>此 ordering 提供 以下 behavior 当 the relevant 文件 操作 succeed:</p>
+<ul class="simple">
+<li><p>该 主节点 never serves a stale disk-副本 location for a 文件 该 has already been deleted.</p></li>
+<li><p>Ongoing 读取 complete 成功地 在……之前 their 文件 are removed.</p></li>
+<li><p>Freed disk space is 可用 for the incoming 写入 在……之前 <code class="docutils literal notranslate"><span class="pre">WriteBucket</span></code> 相关内容</p></li>
+</ul>
+<p>Cleanup 故障 在……之后 该 主节点 更新 are logged 和 treated as best-effort. A crash or filesystem 故障 该 leaves both 文件 intact still requires cross-节点 reconciliation; 本地 文件 ordering alone cannot make 该 window transactional.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="io-uring-file-i-o">
+<h2>io_uring 文件 I/O<a class="headerlink" href="#io-uring-file-i-o" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>当metadata_server=P2PHANDSHAKE is configured, the system automatically selects available ports to avoid conflicts. Testing steps: <code class="docutils literal notranslate"><span class="pre">MOONCAKE_OFFLOAD_USE_URING=true</span></code>, 该 存储 后端 replace POSIX <code class="docutils literal notranslate"><span class="pre">pread</span></code>/<code class="docutils literal notranslate"><span class="pre">pwrite</span></code> calls 使用 an io_uring-based 实现 (<code class="docutils literal notranslate"><span class="pre">UringFile</span></code>). 该设计 prioritizes eliminating inter-线程 锁 contention, 这 was the dominant 延迟 source in the 上一页 全局-ring approach.</p>
+<section id="thread-local-rings-shareduringring">
+<h3>线程-本地 rings (<code class="docutils literal notranslate"><span class="pre">SharedUringRing</span></code>)<a class="headerlink" href="#thread-local-rings-shareduringring" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>每个 线程 owns exactly one <code class="docutils literal notranslate"><span class="pre">io_uring</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">thread_local</span></code> 存储. 此 means:</p>
+<ul class="simple">
+<li><p><strong>No mutex 在……之间 线程.</strong> 每个 ring is accessed 仅 by its owning 线程, so concurrent I/O 从 多个 线程 is fully 并行 使用 zero synchronization overhead.</p></li>
+<li><p><strong>在……内-线程 batching.</strong> 多个 SQEs can be enqueued 在……之前 calling <code class="docutils literal notranslate"><span class="pre">io_uring_submit_and_wait</span></code>, exposing NVMe 队列 depth > 1 在……内 a 单个 线程. <code class="docutils literal notranslate"><span class="pre">batch_read</span></code> exploits 此 to issue up to <code class="docutils literal notranslate"><span class="pre">QUEUE_DEPTH</span></code> (32) independent 读取 in one submission.</p></li>
+<li><p><strong>文件-描述符 registration is omitted.</strong> 相关内容 <code class="docutils literal notranslate"><span class="pre">fdget()</span></code> overhead (~50 ns) is negligible compared to the 锁 contention (> 1 ms) the old 全局 ring imposed, so <code class="docutils literal notranslate"><span class="pre">IOSQE_FIXED_FILE</span></code> is 不 used.</p></li>
+</ul>
+<p>Rings are initialized lazily on 首先 use 和 destroyed 当 该 线程 exits. If ring initialization fails (e.g., kernel too old), 该 后端 falls back gracefully to POSIX I/O.</p>
+</section>
+<section id="fixed-buffer-registration">
+<h3>相关内容<a class="headerlink" href="#fixed-buffer-registration" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 Master Service <code class="docutils literal notranslate"><span class="pre">ClientBuffer</span></code> (the staging buffer used for SSD 读取) is registered 使用 io_uring as a <strong>相关内容</strong> 相关内容 <code class="docutils literal notranslate"><span class="pre">io_uring_register_buffers</span></code>. 当 a 读取 destination falls 在……内 the registered region, 该 后端 uses <code class="docutils literal notranslate"><span class="pre">io_uring_prep_read_fixed</span></code> 而不是 <code class="docutils literal notranslate"><span class="pre">io_uring_prep_read</span></code>, 这 avoids a per-I/O <code class="docutils literal notranslate"><span class="pre">mmap</span></code>/<code class="docutils literal notranslate"><span class="pre">munmap</span></code> in the kernel 和 reduces 系统-call overhead.</p>
+<p>Buffer registration is 全局 但 applied <strong>lazily per 线程</strong>: <code class="docutils literal notranslate"><span class="pre">g_buf</span></code> stores the base 地址 和 长度 atomically; 每个 线程-本地 ring calls <code class="docutils literal notranslate"><span class="pre">ensure_buf_registered()</span></code> on its 首先 I/O 和 registers the buffer independently. 此 avoids a 全局 barrier at startup.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">io_uring</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">FOLL_LONGTERM</span></code> 页面 pinning 从 failing on systems 使用 Transparent Huge Pages (THP) enabled, <code class="docutils literal notranslate"><span class="pre">MADV_NOHUGEPAGE</span></code> is applied to the buffer region 在……之前 registration. 此 forces the kernel to back the range 使用 4 KB pages, making long-term pinning reliable regardless of 系统 THP policy.</p>
+</section>
+<section id="o-direct-and-alignment">
+<h3>O_DIRECT 和 alignment<a class="headerlink" href="#o-direct-and-alignment" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">UringFile</span></code> 支持 一个 可选 <code class="docutils literal notranslate"><span class="pre">O_DIRECT</span></code> 模式. 当 enabled:</p>
+<ul class="simple">
+<li><p>所有 文件 descriptors are opened 使用 <code class="docutils literal notranslate"><span class="pre">O_DIRECT</span></code>.</p></li>
+<li><p>Buffers, lengths, 和 offsets must be aligned to 4 KB (<code class="docutils literal notranslate"><span class="pre">ALIGNMENT_</span> <span class="pre">=</span> <span class="pre">4096</span></code>).</p></li>
+<li><p>For unaligned 写入 (e.g., 元数据 serialized 到 a <code class="docutils literal notranslate"><span class="pre">std::string</span></code>), 该 后端 allocates a 临时 aligned bounce buffer via <code class="docutils literal notranslate"><span class="pre">posix_memalign</span></code>, copies the data, performs the aligned 写入, 和 frees the bounce buffer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_aligned</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">write_aligned</span></code> are the primary I/O 路径; they assert alignment constraints 和 delegate 直接 to the ring.</p></li>
+</ul>
+</section>
+<section id="i-o-operations">
+<h3>I/O 操作<a class="headerlink" href="#i-o-operations" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">read</span></code> / <code class="docutils literal notranslate"><span class="pre">write</span></code></p></td>
+<td><p>Contiguous 读取 or 写入, chunked 到 up to <code class="docutils literal notranslate"><span class="pre">QUEUE_DEPTH</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">read_aligned</span></code> / <code class="docutils literal notranslate"><span class="pre">write_aligned</span></code></p></td>
+<td><p>相同 as above 但 使用 alignment preconditions for O_DIRECT</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">batch_read</span></code></p></td>
+<td><p>Submits 多个 independent 读取 (不同 offsets) in batches of up to <code class="docutils literal notranslate"><span class="pre">QUEUE_DEPTH</span></code>, maximizing NVMe 队列 utilization</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vector_read</span></code> / <code class="docutils literal notranslate"><span class="pre">vector_write</span></code></p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">iovec</span></code>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">datasync</span></code></p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">IORING_FSYNC_DATASYNC</span></code> 和 waits for completion</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="integration-with-storage-backends">
+<h3>Integration 使用 存储 后端<a class="headerlink" href="#integration-with-storage-backends" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong>相关内容</strong>相关内容 <code class="docutils literal notranslate"><span class="pre">UringFile</span></code> for both 桶 data 文件 和 元数据 文件 当 <code class="docutils literal notranslate"><span class="pre">use_uring_</span></code> is set. A 文件-handle cache (<code class="docutils literal notranslate"><span class="pre">file_cache_</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">open</span></code>/<code class="docutils literal notranslate"><span class="pre">close</span></code> for 热 桶. On 驱逐, the cache 条目 is explicitly removed 在……之前 the 文件 is deleted to prevent stale handles.</p></li>
+<li><p><strong>相关内容</strong>: opens 该 单个 pre-allocated data 文件 使用 <code class="docutils literal notranslate"><span class="pre">O_DIRECT</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">UringFile</span></code>, 和 uses <code class="docutils literal notranslate"><span class="pre">GetFileInstance()</span></code> to expose the 文件 handle for external buffer registration.</p></li>
+<li><p><strong>相关内容</strong> 相关内容 <code class="docutils literal notranslate"><span class="pre">UringFile</span></code> for 读取 当 <code class="docutils literal notranslate"><span class="pre">use_uring_</span></code> is set; 写入 use POSIX 路径.</p></li>
+</ul>
+</section>
+</section>
+<section id="metadata-recovery-on-restart">
+<h2>元数据 恢复 on Restart<a class="headerlink" href="#metadata-recovery-on-restart" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">FileStorage::Init</span></code> Logical membership remains fixed. 之后 每个 进程 observes 该 Mooncake <code class="docutils literal notranslate"><span class="pre">StorageBackend::ScanMeta</span></code>, 这 读取 on-disk 元数据 和 invokes a callback for 每个 discovered 对象. The callback calls <code class="docutils literal notranslate"><span class="pre">MasterClient::NotifyOffloadSuccess</span></code> to re-register 该 对象 使用 该 主节点. 此 restores the full disk-副本 view 无需 any application-级别 intervention for 该 后端 该 preserve restart 元数据, namely <code class="docutils literal notranslate"><span class="pre">BucketStorageBackend</span></code> 和 the 文件-per-key 后端.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OffsetAllocatorStorageBackend</span></code> is the exception. It truncates its pre-allocated data 文件 在……期间 initialization 和 clears its in-内存 元数据, so previously offloaded 对象 are 不 recoverable 在……之后 a real 客户端 restart.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="metadata-management.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">元数据管理</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="immutable-dfs-bucket-allocator.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">不可变 DFS 桶分配器</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-flow">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offload-memory-ssd">Offload (内存 → SSD)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#load-ssd-memory">Load (SSD → 内存)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-backends">存储 后端</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bucketstoragebackend-default">BucketStorageBackend (默认)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storagebackendadaptor-fileperkey">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#offsetallocatorstoragebackend">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eviction">驱逐</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#write-time-eviction-bucketstoragebackend">写入-时间 驱逐 (BucketStorageBackend)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-disk-cap-bucketstoragebackend">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proactive-watermark-eviction">Proactive watermark 驱逐</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#policies">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#two-phase-eviction-protocol">Two-phase 驱逐 protocol</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#io-uring-file-i-o">io_uring 文件 I/O</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thread-local-rings-shareduringring">线程-本地 rings (<code class="docutils literal notranslate"><span class="pre">SharedUringRing</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-buffer-registration">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#o-direct-and-alignment">O_DIRECT 和 alignment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#i-o-operations">I/O 操作</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-with-storage-backends">Integration 使用 存储 后端</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-recovery-on-restart">元数据 恢复 on Restart</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

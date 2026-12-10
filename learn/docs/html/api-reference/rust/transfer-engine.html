@@ -1,0 +1,931 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Transfer Engine Rust API &#8212; Mooncake
+Transfer Engine Rust API &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/rust/transfer-engine';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Error Code Explanation｜错误码说明" href="../../troubleshooting/error-code.html" />
+    <link rel="prev" title="Mooncake Store Rust API｜Mooncake Store Rust API" href="mooncake-store.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../http/index.html">HTTP</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Rust</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="store-rs.html">Rust Guide<br />
+Rust 指南</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mooncake-store.html">Mooncake Store Rust API<br />
+Mooncake Store Rust API</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Transfer Engine Rust API<br />
+Transfer Engine Rust API</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/rust/transfer-engine.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/rust/transfer-engine.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Transfer Engine Rust API<br />
+Transfer Engine Rust API</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-runtime-prerequisites">Build &amp; runtime prerequisites<br />
+Build &amp; 运行时 prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start<br />
+快速开始</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mental-model">Mental model<br />
+Mental 模型</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API reference<br />
+API 参考</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types<br />
+Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-lifecycle">Engine lifecycle<br />
+引擎 lifecycle</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#memory">Memory</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segments">Segments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transfers-zero-copy-hot-path">Transfers (zero-copy hot path)<br />
+传输 (zero-copy hot path)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-shaped-transfers">Python-shaped transfers<br />
+Python-shaped 传输</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notifications-and-diagnostics">Notifications and diagnostics<br />
+Notifications 和 diagnostics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors<br />
+Errors</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#safety-thread-safety">Safety &amp; thread-safety<br />
+Safety &amp; 线程-safety</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="transfer-engine-rust-api">
+<h1>Transfer Engine Rust API<br />
+Transfer Engine Rust API<a class="headerlink" href="#transfer-engine-rust-api" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<p>This page documents the Rust crate<br />
+此 page documents 该 Rust crate <code class="docutils literal notranslate"><span class="pre">transfer_engine_rust</span></code> (located at<br />
+(located 在
+<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/rust</span></code>). It is a<br />
+). It 是 一个 <strong>library</strong> wrapper around the
+Transfer Engine C API (<br />
+wrapper around 该
+Transfer Engine C API (<code class="docutils literal notranslate"><span class="pre">transfer_engine_c.h</span></code>).</p>
+<p>Hot-path types (<br />
+Hot-path 类型 (<code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code>, <code class="docutils literal notranslate"><span class="pre">BufferEntry</span></code>, <code class="docutils literal notranslate"><span class="pre">TransferStatus</span></code>) are<br />
+) 是
+<code class="docutils literal notranslate"><span class="pre">#[repr(C)]</span></code> and compile-time layout-checked against the bindgen C types, so<br />
+和 compile-时间 layout-checked against 该 bindgen C 类型, so
+<code class="docutils literal notranslate"><span class="pre">submit_transfer</span></code> passes a Rust slice to C with<br />
+passes 一个 Rust slice 到 C 与 <strong>no heap allocation and no
+per-request copy<br />
+no heap allocation 和 no
+per-请求 copy</strong> on the Rust side.<br />
+在 该 Rust side.</p>
+<p>For Transfer Engine design docs and non-Rust APIs, see:<br />
+用于 Transfer Engine design docs 和 non-Rust APIs, see：</p>
+<ul class="simple">
+<li><p>Transfer Engine design docs:<br />
+Transfer Engine design docs： <code class="docutils literal notranslate"><span class="pre">design/transfer-engine/index</span></code></p></li>
+<li><p>Transfer Engine C++ API:<br />
+Transfer Engine C++ API： <code class="docutils literal notranslate"><span class="pre">api-reference/cpp/transfer-engine</span></code></p></li>
+<li><p>Transfer Engine Python API:<br />
+Transfer Engine Python API： <code class="docutils literal notranslate"><span class="pre">api-reference/python/transfer-engine</span></code></p></li>
+</ul>
+<section id="build-runtime-prerequisites">
+<h2>Build &amp; runtime prerequisites<br />
+Build &amp; 运行时 prerequisites<a class="headerlink" href="#build-runtime-prerequisites" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Build</strong>:</p>
+<ul>
+<li><p>Requires a Rust toolchain and libclang (bindgen).<br />
+需要 一个 Rust toolchain 和 libclang (bindgen).</p></li>
+<li><p>CMake: <code class="docutils literal notranslate"><span class="pre">-DWITH_RUST_EXAMPLE=ON</span></code>, then<br />
+, 然后
+<code class="docutils literal notranslate"><span class="pre">cmake</span> <span class="pre">--build</span> <span class="pre">build</span> <span class="pre">--target</span> <span class="pre">build_transfer_engine_rust</span></code>.</p></li>
+<li><p>Or Cargo after exporting<br />
+或 Cargo 之后 exporting <code class="docutils literal notranslate"><span class="pre">MOONCAKE_BUILD_DIR</span></code> / <code class="docutils literal notranslate"><span class="pre">MOONCAKE_TE_LIB_DIR</span></code> /
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_TE_INCLUDE_DIR</span></code> (see<br />
+(see<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/rust/README.md</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Runtime</strong>:</p>
+<ul>
+<li><p>Dynamic linker must find Transfer Engine shared libraries (<br />
+Dynamic linker 必须 find Transfer Engine shared libraries (<code class="docutils literal notranslate"><span class="pre">libasio.so</span></code>, …).</p></li>
+<li><p>A metadata server (HTTP metadata, etcd, or<br />
+一个 元数据 服务器 (HTTP 元数据, etcd, 或 <code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code>) must be reachable.<br />
+) 必须 是 reachable.</p></li>
+<li><p>GitHub Actions runs<br />
+GitHub Actions 运行<code class="docutils literal notranslate"><span class="pre">scripts/ci/run_transfer_engine_rust_smoke.sh</span></code> after the
+C++ build (<br />
+之后 该
+C++ build (<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--lib</span></code> plus the TCP loopback<br />
+plus 该 TCP loopback <code class="docutils literal notranslate"><span class="pre">minimal_smoke</span></code> test).</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="quick-start">
+<h2>Quick start<br />
+快速开始<a class="headerlink" href="#quick-start" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">use</span><span class="w"> </span><span class="n">transfer_engine_rust</span><span class="p">::{</span><span class="n">MemoryPool</span><span class="p">,</span><span class="w"> </span><span class="n">TransferEngine</span><span class="p">,</span><span class="w"> </span><span class="n">TransferRequest</span><span class="p">,</span><span class="w"> </span><span class="n">WILDCARD_LOCATION</span><span class="p">};</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="n">transfer_engine_rust</span><span class="p">::</span><span class="n">EngineError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TransferEngine</span><span class="p">::</span><span class="n">initialize</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"127.0.0.1:12345"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"http://127.0.0.1:8080/metadata"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"tcp"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">""</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">pool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MemoryPool</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">engine</span><span class="p">.</span><span class="n">register_local_memory</span><span class="p">(</span><span class="n">pool</span><span class="p">.</span><span class="n">as_void_ptr</span><span class="p">(),</span><span class="w"> </span><span class="n">pool</span><span class="p">.</span><span class="n">len</span><span class="p">(),</span><span class="w"> </span><span class="n">WILDCARD_LOCATION</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">seg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">.</span><span class="n">open_segment</span><span class="p">(</span><span class="s">"peer:12345"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TransferRequest</span><span class="p">::</span><span class="n">write</span><span class="p">(</span><span class="n">pool</span><span class="p">.</span><span class="n">as_void_ptr</span><span class="p">(),</span><span class="w"> </span><span class="n">seg</span><span class="p">,</span><span class="w"> </span><span class="cm">/*offset*/</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4096</span><span class="p">);</span>
+<span class="w">        </span><span class="n">engine</span><span class="p">.</span><span class="n">submit_and_wait</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="n">req</span><span class="p">],</span><span class="w"> </span><span class="nb">None</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">engine</span><span class="p">.</span><span class="n">unregister_local_memory</span><span class="p">(</span><span class="n">pool</span><span class="p">.</span><span class="n">as_void_ptr</span><span class="p">())</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">initialize(local_hostname,</span> <span class="pre">metadata_server,</span> <span class="pre">protocol,</span> <span class="pre">device_name)</span></code> matches
+the Python constructor.<br />
+matches
+该 Python constructor. <code class="docutils literal notranslate"><span class="pre">device_name</span></code> is accepted for API compatibility; NIC
+filtering is done with<br />
+是 accepted 用于 API compatibility; NIC
+filtering 是 done 与 <code class="docutils literal notranslate"><span class="pre">MC_TE_FILTERS</span></code> because the C ABI has no device-name
+argument.<br />
+because 该 C ABI 具有 no 设备-名称
+argument.</p>
+<p>The lower-level constructors map onto<br />
+该 lower-level constructors 映射 onto <code class="docutils literal notranslate"><span class="pre">createTransferEngine</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">TransferEngine::new(metadata_uri,</span> <span class="pre">local_server_name,</span> <span class="pre">rpc_port)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TransferEngine::create(TransferEngineOptions</span> <span class="pre">{</span> <span class="pre">…</span> <span class="pre">})</span></code></p></li>
+</ul>
+</section>
+<section id="mental-model">
+<h2>Mental model<br />
+Mental 模型<a class="headerlink" href="#mental-model" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<ul class="simple">
+<li><p>Register local memory regions as RDMA/TCP-capable buffers.<br />
+Register 本地 内存 regions 作为 RDMA/TCP-capable buffers.</p></li>
+<li><p>Open a remote segment to obtain a<br />
+Open 一个 远程 段 到 obtain 一个 <code class="docutils literal notranslate"><span class="pre">SegmentId</span></code>.</p></li>
+<li><p>Allocate a<br />
+Allocate 一个 <code class="docutils literal notranslate"><span class="pre">BatchId</span></code> for a fixed number of requests.<br />
+用于 一个 fixed 数量 的 请求.</p></li>
+<li><p>Submit a<br />
+Submit 一个 <code class="docutils literal notranslate"><span class="pre">&amp;[TransferRequest]</span></code> (zero-copy FFI).<br />
+(zero-copy FFI).</p></li>
+<li><p>Poll <code class="docutils literal notranslate"><span class="pre">get_transfer_status</span></code> / <code class="docutils literal notranslate"><span class="pre">wait_all</span></code>, then<br />
+, 然后<code class="docutils literal notranslate"><span class="pre">free_batch_id</span></code>.</p></li>
+</ul>
+<p>Python-shaped helpers (<br />
+Python-shaped helpers (<code class="docutils literal notranslate"><span class="pre">transfer_sync_write</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_transfer_sync_*</span></code>,
+<code class="docutils literal notranslate"><span class="pre">transfer_submit_write</span></code>) cache segment ids by hostname. They allocate a
+batch internally. Use<br />
+) cache 段 ids 由 主机名. They allocate 一个
+batch internally. 使用 <code class="docutils literal notranslate"><span class="pre">submit_transfer</span></code> + <code class="docutils literal notranslate"><span class="pre">wait_all</span></code> when you need to keep
+the batch/request arrays on the stack.<br />
+当 您 need 到 keep
+该 batch/请求 arrays 在 该 stack.</p>
+</section>
+<section id="api-reference">
+<h2>API reference<br />
+API 参考<a class="headerlink" href="#api-reference" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="types">
+<h3>Types<br />
+Types<a class="headerlink" href="#types" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Opcode::{Read,</span> <span class="pre">Write}</span></code> — <code class="docutils literal notranslate"><span class="pre">OPCODE_READ</span></code> / <code class="docutils literal notranslate"><span class="pre">OPCODE_WRITE</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TransferStatusCode::{Waiting,</span> <span class="pre">Pending,</span> <span class="pre">Invalid,</span> <span class="pre">Canceled,</span> <span class="pre">Completed,</span> <span class="pre">Timeout,</span> <span class="pre">Failed}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TransferRequest</span> <span class="pre">{</span> <span class="pre">opcode,</span> <span class="pre">source,</span> <span class="pre">target_id,</span> <span class="pre">target_offset,</span> <span class="pre">length</span> <span class="pre">}</span></code> —
+layout matches<br />
+—
+layout matches <code class="docutils literal notranslate"><span class="pre">transfer_request_t</span></code>. Helpers:<br />
+. Helpers： <code class="docutils literal notranslate"><span class="pre">TransferRequest::read</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TransferRequest::write</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BufferEntry</span> <span class="pre">{</span> <span class="pre">addr,</span> <span class="pre">length</span> <span class="pre">}</span></code> — layout matches<br />
+— 布局 matches<code class="docutils literal notranslate"><span class="pre">buffer_entry_t</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TransferStatus</span> <span class="pre">{</span> <span class="pre">status,</span> <span class="pre">transferred_bytes</span> <span class="pre">}</span></code> — layout matches<br />
+— 布局 matches<code class="docutils literal notranslate"><span class="pre">transfer_status_t</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BatchId(u64)</span></code> — <code class="docutils literal notranslate"><span class="pre">INVALID_BATCH</span></code> on allocate failure<br />
+在 allocate 失败</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NotifyMsg</span> <span class="pre">{</span> <span class="pre">name,</span> <span class="pre">msg</span> <span class="pre">}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NicLoadStat</span> <span class="pre">{</span> <span class="pre">device_name,</span> <span class="pre">inflight_bytes,</span> <span class="pre">ewma_bandwidth_bps</span> <span class="pre">}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MemoryPool</span></code> — page-aligned, zeroed host buffer for registration<br />
+— page-aligned, zeroed 主机 buffer 用于 registration</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WILDCARD_LOCATION</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;*&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">LOCAL_SEGMENT</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>)</p></li>
+</ul>
+</section>
+<section id="engine-lifecycle">
+<h3>Engine lifecycle<br />
+引擎 lifecycle<a class="headerlink" href="#engine-lifecycle" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">initialize(local_hostname,</span> <span class="pre">metadata_server,</span> <span class="pre">protocol,</span> <span class="pre">device_name)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">new</span></code> / <code class="docutils literal notranslate"><span class="pre">create</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">discover_topology</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">install_transport</span></code> / <code class="docutils literal notranslate"><span class="pre">uninstall_transport</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">local_ip_and_port</span></code></p></li>
+<li><p>Drop destroys the native handle (no double-free)<br />
+Drop destroys 该 native handle (no double-free)</p></li>
+</ul>
+</section>
+<section id="memory">
+<h3>Memory<a class="headerlink" href="#memory" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>All pointer APIs are<br />
+所有 pointer APIs 是 <code class="docutils literal notranslate"><span class="pre">unsafe</span></code>. Registered memory must stay valid until
+unregistered.<br />
+. Registered 内存 必须 stay valid until
+unregistered.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">register_local_memory</span></code> / <code class="docutils literal notranslate"><span class="pre">register_local_memory_ex</span></code> (remote-accessible flag)<br />
+(远程-accessible flag)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unregister_local_memory</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">register_memory</span></code> / <code class="docutils literal notranslate"><span class="pre">unregister_memory</span></code> — Python aliases using<br />
+— Python aliases 使用 <code class="docutils literal notranslate"><span class="pre">WILDCARD_LOCATION</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">register_local_memory_batch(&amp;[BufferEntry])</span></code> — zero-copy<br />
+— zero-copy</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unregister_local_memory_batch(&amp;[*mut</span> <span class="pre">c_void])</span></code></p></li>
+</ul>
+</section>
+<section id="segments">
+<h3>Segments<a class="headerlink" href="#segments" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">open_segment</span></code> / <code class="docutils literal notranslate"><span class="pre">open_segment_no_cache</span></code> / <code class="docutils literal notranslate"><span class="pre">open_segment_cached</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">close_segment</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warmup_efa_segment</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remove_local_segment</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sync_segment_cache</span></code></p></li>
+</ul>
+</section>
+<section id="transfers-zero-copy-hot-path">
+<h3>Transfers (zero-copy hot path)<br />
+传输 (zero-copy hot path)<a class="headerlink" href="#transfers-zero-copy-hot-path" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">allocate_batch_id(batch_size)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">submit_transfer(batch_id,</span> <span class="pre">&amp;[TransferRequest])</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">submit_transfer_with_notify(batch_id,</span> <span class="pre">requests,</span> <span class="pre">&amp;NotifyMsg)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_transfer_status(batch_id,</span> <span class="pre">task_id)</span> <span class="pre">-&gt;</span> <span class="pre">TransferStatus</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wait_all(batch_id,</span> <span class="pre">count,</span> <span class="pre">timeout)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">submit_and_wait(&amp;[TransferRequest],</span> <span class="pre">timeout)</span></code> — allocate + submit + wait + free<br />
+— 分配 + 提交 + wait + 释放</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">free_batch_id</span></code></p></li>
+</ul>
+</section>
+<section id="python-shaped-transfers">
+<h3>Python-shaped transfers<br />
+Python-shaped 传输<a class="headerlink" href="#python-shaped-transfers" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>These open (and cache) a segment by hostname:<br />
+这些 open (和 cache) 一个 段 由 主机名：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">transfer_sync</span></code> / <code class="docutils literal notranslate"><span class="pre">transfer_sync_write</span></code> / <code class="docutils literal notranslate"><span class="pre">transfer_sync_read</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_transfer_sync</span></code> / <code class="docutils literal notranslate"><span class="pre">batch_transfer_sync_write</span></code> / <code class="docutils literal notranslate"><span class="pre">batch_transfer_sync_read</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">transfer_submit_write</span></code> — returns<br />
+— 返回<code class="docutils literal notranslate"><span class="pre">BatchId</span></code>; caller must<br />
+; caller 必须 <code class="docutils literal notranslate"><span class="pre">free_batch_id</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">transfer_check_status</span></code> — polls task 0; does<br />
+— polls 任务 0; does <strong>not</strong> free the batch<br />
+free 该 batch</p></li>
+</ul>
+</section>
+<section id="notifications-and-diagnostics">
+<h3>Notifications and diagnostics<br />
+Notifications 和 diagnostics<a class="headerlink" href="#notifications-and-diagnostics" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">take_notifies()</span> <span class="pre">-&gt;</span> <span class="pre">Vec&lt;NotifyMsg&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">send_notify(target_id,</span> <span class="pre">&amp;NotifyMsg)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nic_load_stats()</span> <span class="pre">-&gt;</span> <span class="pre">Vec&lt;NicLoadStat&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">enable_graceful_shutdown</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">show_links(json:</span> <span class="pre">bool)</span> <span class="pre">-&gt;</span> <span class="pre">String</span></code></p></li>
+</ul>
+</section>
+<section id="errors">
+<h3>Errors<br />
+Errors<a class="headerlink" href="#errors" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">EngineError</span></code> (<code class="docutils literal notranslate"><span class="pre">thiserror</span></code>, <code class="docutils literal notranslate"><span class="pre">#[non_exhaustive]</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NullHandle</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InvalidString</span></code> (interior NUL)<br />
+(interior NUL)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OperationFailed(i32)</span></code> — raw C status<br />
+— raw C 状态</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InvalidArgument</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TransferFailed</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Timeout</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="safety-thread-safety">
+<h2>Safety &amp; thread-safety<br />
+Safety &amp; 线程-safety<a class="headerlink" href="#safety-thread-safety" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code> is <code class="docutils literal notranslate"><span class="pre">Send</span> <span class="pre">+</span> <span class="pre">Sync</span></code>; the C++ engine serializes internally.<br />
+; 该 C++ 引擎 serializes internally.</p></li>
+<li><p>Pointer arguments must satisfy Rust aliasing and lifetime rules.<br />
+Pointer arguments 必须 satisfy Rust aliasing 和 lifetime rules.</p></li>
+<li><p>Registered memory must remain valid until unregistered.<br />
+Registered 内存 必须 remain valid until unregistered.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">submit_transfer</span></code> does not copy request bytes; do not mutate a submitted<br />
+不 copy 请求 字节; do 不 mutate 一个 submitted
+<code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code> until the C call returns (the C layer copies into its own
+vector before returning).<br />
+until 该 C call returns (该 C layer copies 到 其 own
+vector 之前 returning).</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="mooncake-store.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">Mooncake Store Rust API<br />
+Mooncake Store Rust API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../troubleshooting/error-code.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">Error Code Explanation<br />
+错误码说明</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-runtime-prerequisites">Build &amp; runtime prerequisites<br />
+Build &amp; 运行时 prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick start<br />
+快速开始</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mental-model">Mental model<br />
+Mental 模型</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API reference<br />
+API 参考</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types">Types<br />
+Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-lifecycle">Engine lifecycle<br />
+引擎 lifecycle</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#memory">Memory</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segments">Segments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transfers-zero-copy-hot-path">Transfers (zero-copy hot path)<br />
+传输 (zero-copy hot path)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-shaped-transfers">Python-shaped transfers<br />
+Python-shaped 传输</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notifications-and-diagnostics">Notifications and diagnostics<br />
+Notifications 和 diagnostics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors<br />
+Errors</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#safety-thread-safety">Safety &amp; thread-safety<br />
+Safety &amp; 线程-safety</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

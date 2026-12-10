@@ -1,0 +1,1851 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>MPComm Transport &#8212; Mooncake
+MPComm 传输 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/transfer-engine/transport/mpcomm_transport';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="MemFabric Transport｜MemFabric 传输" href="memfabric_transport.html" />
+    <link rel="prev" title="FlagOS FlagCX Transport｜FlagOS FlagCX 传输" href="flagcx_transport.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl<br />
+Ctrl（术语）</kbd>+<kbd>K<br />
+K（术语）</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署 &amp; 调优 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake x SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake x vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake x LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake x LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake Performance<br />
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang Integration Performance<br />
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM Integration Performance<br />
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Transfer Engine<br />
+传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../getting_started/supported-protocols.html">Supported Communication Protocols<br />
+支持的通信协议</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="efa_transport.html">AWS EFA Transport for Mooncake<br />
+Mooncake 的 AWS EFA 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_direct_transport.html">Ascend Direct Transport<br />
+Ascend 直连传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_transport.html">Ascend Transport<br />
+Ascend 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="heterogeneous_ascend.html">Heterogeneous Ascend Transport<br />
+异构 Ascend 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kunpeng_ub_transport.html">Kunpeng UB Transport for Mooncake<br />
+鲲鹏 UB 传输 用于 Mooncake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sunrise_link_transport.html">Sunrise Link Transport<br />
+Sunrise Link 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flagcx_transport.html">FlagOS FlagCX Transport<br />
+FlagOS FlagCX 传输</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">MPComm Transport<br />
+MPComm 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memfabric_transport.html">MemFabric Transport<br />
+MemFabric 传输</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../transfer-engine-bench-tuning.html">Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store<br />
+P2P Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python<br />
+Python（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP<br />
+HTTP（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust<br />
+Rust（术语）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">Governance<br />
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态系统 PR 仪表板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/transfer-engine/transport/mpcomm_transport.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/transfer-engine/transport/mpcomm_transport.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md<br />
+.md（术语）</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf<br />
+.pdf（术语）</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>MPComm Transport<br />
+MPComm 传输</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents <br />
+ 目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-structure">Code Structure<br />
+Code Structure（术语）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-pipeline">Transfer Pipeline<br />
+传输 Pipeline</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-dependencies">Additional Dependencies<br />
+额外依赖</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wheel-packaging">Wheel Packaging<br />
+Wheel Packaging（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-compile">Build and Compile<br />
+构建 和 编译</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-the-transport">Enabling the Transport<br />
+Enabling 该 传输</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-and-test">Run and Test<br />
+运行 和 测试</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-tests">Unit Tests<br />
+单元 测试</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-performance">Measured Performance<br />
+Measured 性能</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gpu-device-memory">GPU (Device) Memory<br />
+GPU (设备) 内存</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment Variables<br />
+环境变量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-options-tent">Configuration Options (TENT)<br />
+配置 选项 (TENT)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#important-notes">Important Notes<br />
+重要说明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-and-trust-boundary">Security and Trust Boundary<br />
+Security 和 Trust Boundary</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addressing">Addressing<br />
+Addressing（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting<br />
+故障排查</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-fails-with-a-missing-mpcomm-root">Configuration fails with a missing <br />
+配置 fails 与 一个 missing<code class="docutils literal notranslate"><span class="pre">MPCOMM_ROOT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-fails-with-mpcomm-not-found">Configuration fails with MPComm not found<br />
+配置 fails 与 MPComm 不 found</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-while-loading-shared-libraries-libmpcomm-so"><code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">while</span> <span class="pre">loading</span> <span class="pre">shared</span> <span class="pre">libraries:</span> <span class="pre">libmpcomm.so</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-peer-connects-to-an-unexpected-address">The peer connects to an unexpected address<br />
+该 peer connects 到 一个 unexpected 地址</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mpcomm-no-rdma-devices-found"><code class="docutils literal notranslate"><span class="pre">MPComm:</span> <span class="pre">No</span> <span class="pre">RDMA</span> <span class="pre">devices</span> <span class="pre">found</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#failed-to-query-remote-buffers"><code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">query</span> <span class="pre">remote</span> <span class="pre">buffers</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lower-than-expected-bandwidth">Lower than expected bandwidth<br />
+更低 比 expected bandwidth</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mpcomm-transport">
+<h1>MPComm Transport<br />
+MPComm 传输<a class="headerlink" href="#mpcomm-transport" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="overview">
+<h2>Overview<br />
+概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>UCL-MPComm (Unified Communication Library - Memory Pool Communication) is a high-performance RDMA
+communication library for heterogeneous memory pooling, developed by the Tencent Astral Network
+Team. In Mooncake it is integrated as a transport backend of the TENT transfer framework and
+registered as <br />
+UCL-MPComm (Unified 通信 库 - 内存 Pool 通信) 是 一个 high-性能 RDMA
+通信 库 用于 heterogeneous 内存 pooling, developed 由 该 Tencent Astral 网络
+Team. 在 Mooncake it 是 integrated 作为 一个 传输 backend 的 该 TENT 传输 framework 和
+已注册 作为<code class="docutils literal notranslate"><span class="pre">MPCOMM</span></code>; the library is shortened to MPComm throughout this document.<br />
+; 该 库 是 shortened 到 MPComm throughout 此 document.</p>
+<ul class="simple">
+<li><p>Upstream repository: <br />
+Upstream 代码仓库:<a class="github reference external" href="https://github.com/Tencent/UCL-MPComm">Tencent/UCL-MPComm<br />
+Tencent/UCL-MPComm（术语）</a></p></li>
+</ul>
+<p>MPComm drives multiple RDMA NICs concurrently and performs two-level load balancing (across NICs
+and across QPs within a NIC), with NUMA-aware worker placement. It exposes one-sided
+<br />
+MPComm drives 多个 RDMA NICs concurrently 和 performs two-level load balancing (跨越 NICs
+和 跨越 QPs 在……内 一个 NIC), 与 NUMA-aware 工作线程 placement. It exposes one-sided<code class="docutils literal notranslate"><span class="pre">put</span></code>/<code class="docutils literal notranslate"><span class="pre">get</span></code> primitives that the transport maps onto TENT’s <br />
+ primitives 该 该 传输 maps onto TENT’s<code class="docutils literal notranslate"><span class="pre">WRITE</span></code>/<code class="docutils literal notranslate"><span class="pre">READ</span></code> requests.<br />
+ requests.（术语）</p>
+<p>At runtime, <br />
+At runtime,（术语）<code class="docutils literal notranslate"><span class="pre">TransferEngineImpl</span></code> loads MPComm Transport when <br />
+ loads MPComm 传输 当<code class="docutils literal notranslate"><span class="pre">USE_MPCOMM</span></code> is enabled at build time
+and <br />
+ 是 已启用 at 构建 时间
+和<code class="docutils literal notranslate"><span class="pre">transports/mpcomm/enable=true</span></code> is set in the configuration.<br />
+ 是 set 在 该 配置.</p>
+<blockquote>
+<div><p><strong>TENT only.<br />
+TENT only.（术语）</strong> This transport is implemented for the TENT runtime
+(<br />
+ 此 传输 是 实现 用于 该 TENT runtime
+(<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/tent/</span></code>) and is not available through the legacy Transfer Engine
+transport path. Builds must therefore enable <br />
+) 和 是 不 可用的 通过 该 legacy 传输引擎
+传输 path. Builds 必须 因此 启用<code class="docutils literal notranslate"><span class="pre">USE_TENT</span></code> together with <br />
+ 一起 与<code class="docutils literal notranslate"><span class="pre">USE_MPCOMM</span></code>, and
+benchmarks must run with <br />
+, 和
+benchmarks 必须 运行 与<code class="docutils literal notranslate"><span class="pre">--backend=tent</span></code>.</p>
+</div></blockquote>
+<section id="code-structure">
+<h3>Code Structure<br />
+Code Structure（术语）<a class="headerlink" href="#code-structure" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The transport is split so that everything reaching MPComm goes through one interface. That keeps the
+provider out of most translation units, which is what makes the TENT-side logic buildable and
+testable without libmpcomm - the same arrangement <br />
+该 传输 是 split so 该 everything reaching MPComm goes 通过 一个 interface. 该 保持 该
+provider out 的 most translation units, 其 是 what makes 该 TENT-side logic buildable 和
+testable 不使用 libmpcomm - 该 相同的 arrangement<code class="docutils literal notranslate"><span class="pre">TpuPjrtShim</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">UrmaAdapter</span></code> use for their
+providers.<br />
+ 使用 用于 their
+providers.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Unit<br />
+单元</p></th>
+<th class="head"><p>Responsibility<br />
+Responsibility（术语）</p></th>
+<th class="head text-center"><p>Needs <br />
+需要<code class="docutils literal notranslate"><span class="pre">mpcomm.h</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mpcomm_adapter.{h,cpp}</span></code></p></td>
+<td><p>The MPComm boundary. A thin pass-through: MPComm owns its slicing, NIC/QP selection and worker threads, so there is no scheduling to model here. Compiles to an unavailable stub when <br />
+该 MPComm boundary. 一个 thin pass-through: MPComm owns its slicing, NIC/QP 选择 和 工作线程 线程, so there 是 no scheduling 到 model here. Compiles 到 一个 unavailable stub 当<code class="docutils literal notranslate"><span class="pre">USE_MPCOMM</span></code> is off<br />
+ 是 off</p></td>
+<td class="text-center"><p><strong>yes<br />
+yes（术语）</strong> (only here)<br />
+ (仅 here)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mpcomm_peer_registry.{h,cpp}</span></code></p></td>
+<td><p>Peer cache and endpoint attribute parsing: which peers are connected, whose keys are current, and who may talk to a peer at any moment<br />
+Peer cache 和 端点 attribute parsing: 其 peers 是 connected, whose keys 是 当前的, 和 who 可能 talk 到 一个 peer at any moment</p></td>
+<td class="text-center"><p>no<br />
+no（术语）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mpcomm_task_mapping.{h,cpp}</span></code></p></td>
+<td><p>Request and completion mapping: WRITE/READ onto put/get, provider outcome onto <br />
+请求 和 完成 mapping: 写入/读取 onto put/get, provider outcome onto<code class="docutils literal notranslate"><span class="pre">TransferStatus</span></code>, handle release<br />
+, handle 释放</p></td>
+<td class="text-center"><p>no<br />
+no（术语）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mpcomm_transport.{h,cpp}</span></code></p></td>
+<td><p>What needs the TENT runtime: resolving a <br />
+What 需要 该 TENT runtime: resolving 一个<code class="docutils literal notranslate"><span class="pre">SegmentID</span></code> to a peer, reading the endpoint it advertises, driving batches, publishing capabilities<br />
+ 到 一个 peer, reading 该 端点 it advertises, driving batches, publishing capabilities</p></td>
+<td class="text-center"><p>no<br />
+no（术语）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MpcommTransport</span></code> also accepts an adapter through a second constructor, which is how tests
+substitute the provider.<br />
+ 还 accepts 一个 adapter 通过 一个 second constructor, 其 是 how 测试
+substitute 该 provider.</p>
+</section>
+<section id="transfer-pipeline">
+<h3>Transfer Pipeline<br />
+传输 Pipeline<a class="headerlink" href="#transfer-pipeline" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Init<br />
+Init（术语）</strong>: <code class="docutils literal notranslate"><span class="pre">MPComm::init()</span></code> is called with the local segment name as the MPComm host id, the
+RDMA device list derived from the TENT <br />
+ 是 称为 与 该 本地 段 名称 作为 该 MPComm 主机 id, 该
+RDMA 设备 list derived 从 该 TENT<code class="docutils literal notranslate"><span class="pre">Topology</span></code>, and a TCP port used for MPComm’s own
+metadata handshake. <br />
+, 和 一个 TCP 端口 使用 用于 MPComm’s own
+元数据 handshake.<code class="docutils literal notranslate"><span class="pre">startAcceptThread()</span></code> then serves incoming handshakes.<br />
+ 然后 serves incoming handshakes.</p></li>
+<li><p><strong>Advertisement<br />
+Advertisement（术语）</strong>: the transport publishes <br />
+: 该 传输 publishes<code class="docutils literal notranslate"><span class="pre">v1:&lt;host&gt;:&lt;mpcomm_tcp_port&gt;</span></code> into the local segment’s
+<br />
+ 到 该 本地 段’s<code class="docutils literal notranslate"><span class="pre">transport_attrs</span></code> under the <br />
+ 在……下 该<code class="docutils literal notranslate"><span class="pre">MPCOMM</span></code> key, via <br />
+ key, 通过<code class="docutils literal notranslate"><span class="pre">SegmentManager::updateLocal()</span></code> followed by
+<br />
+ followed 由<code class="docutils literal notranslate"><span class="pre">synchronizeLocal()</span></code>. Peers read this to learn where to complete the MPComm handshake. The <br />
+. Peers 读取 此 到 learn 其中 到 complete 该 MPComm handshake. 该<code class="docutils literal notranslate"><span class="pre">v1:</span></code>
+prefix makes a later format change detectable instead of silently misparsed; an attribute without
+a prefix is read as <br />
+
+prefix makes 一个 later 格式 change detectable instead 的 silently misparsed; 一个 attribute 不使用
+一个 prefix 是 读取 作为<code class="docutils literal notranslate"><span class="pre">v1</span></code>. Only IPv4 endpoints are accepted.<br />
+. 仅 IPv4 端点 是 accepted.</p></li>
+<li><p><strong>Registration<br />
+Registration（术语）</strong>: <code class="docutils literal notranslate"><span class="pre">addMemoryBuffer()</span></code> calls <br />
+ calls（术语）<code class="docutils literal notranslate"><span class="pre">registerMemory()</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">publishBuffer()</span></code> so the
+buffer’s rkeys become visible to peers. NUMA placement is auto-detected by MPComm.<br />
+ so 该
+缓冲区’s rkeys become visible 到 peers. NUMA placement 是 auto-detected 由 MPComm.</p></li>
+<li><p><strong>Connection<br />
+连接</strong>: on the first request to a peer, <br />
+: 在 该 首先 请求 到 一个 peer,<code class="docutils literal notranslate"><span class="pre">ensurePeerConnected()</span></code> resolves the peer’s
+MPComm endpoint from its <br />
+ resolves 该 peer’s
+MPComm 端点 从 its<code class="docutils literal notranslate"><span class="pre">transport_attrs</span></code>, calls <br />
+, calls（术语）<code class="docutils literal notranslate"><span class="pre">connect()</span></code>, and then fetches the peer’s
+memory keys with <br />
+, 和 然后 fetches 该 peer’s
+内存 keys 与<code class="docutils literal notranslate"><span class="pre">queryRemoteBuffer()</span></code>. Concurrent callers for the same peer wait for the first
+one rather than starting a second handshake.<br />
+. Concurrent callers 用于 该 相同的 peer 等待 用于 该 首先
+一个 rather 比 启动 一个 second handshake.</p>
+<p>The cache is keyed by <br />
+该 cache 是 keyed 由<strong>MPComm host id<br />
+MPComm 主机 id</strong> (the segment name), not by <br />
+ (该 段 名称), 不 由<code class="docutils literal notranslate"><span class="pre">SegmentID</span></code>, because that is
+what MPComm keys connections by. Closing and reopening a segment yields a fresh <br />
+, 因为 该 是
+what MPComm keys 连接 by. Closing 和 reopening 一个 段 yields 一个 fresh<code class="docutils literal notranslate"><span class="pre">SegmentID</span></code> for
+the same peer, and a second <br />
+ 用于
+该 相同的 peer, 和 一个 second<code class="docutils literal notranslate"><span class="pre">connect()</span></code> to an already connected peer replaces its connection
+record wholesale - discarding the keys it carries and leaking its queue pairs - so keying on the
+<br />
+ 到 一个 already connected peer replaces its 连接
+record wholesale - discarding 该 keys it carries 和 leaking its 队列 pairs - so keying 在 该<code class="docutils literal notranslate"><span class="pre">SegmentID</span></code> would reconnect a peer that is already connected.<br />
+ 会 reconnect 一个 peer 该 是 already connected.</p>
+<p>For the same reason the connection and the keys are tracked separately. A connection cannot be
+closed, so once established it is kept and reused; if only the key query failed, the peer is left
+in <br />
+用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为
+已关闭, so once established it 是 kept 和 reused; 如果 仅 该 key query 失败的, 该 peer 是 左
+在<code class="docutils literal notranslate"><span class="pre">CONNECTED_NO_KEYS</span></code> and the next request retries <br />
+ 和 该 下一页 请求 retries<strong>the query alone<br />
+该 query alone</strong>. A connection that was
+never established is not cached at all, so the next request retries the full handshake.<br />
+. 一个 连接 该 是
+从不 established 是 不 cached at 所有, so 该 下一页 请求 retries 该 完整的 handshake.</p>
+<p>Keys are also refetched when the peer registers memory after they were fetched, which TENT
+permits at any time. The transport compares the peer’s currently published buffer ranges against
+those the cached keys cover; a range that is not covered triggers a refresh. Unregistered ranges
+do not, since a key for memory the peer no longer publishes is never used. Because segment
+descriptors are cached per thread with a TTL, a newly registered buffer becomes visible only
+after that TTL expires.<br />
+Keys 是 还 refetched 当 该 peer registers 内存 在……之后 they 是 fetched, 其 TENT
+permits at any time. 该 传输 compares 该 peer’s 目前 published 缓冲区 范围 against
+那些 该 cached keys cover; 一个 范围 该 是 不 covered triggers 一个 refresh. Unregistered 范围
+执行 不, since 一个 key 用于 内存 该 peer no longer publishes 是 从不 used. 因为 段
+descriptors 是 cached 每个 线程 与 一个 TTL, 一个 newly 已注册 缓冲区 becomes visible 仅
+在……之后 该 TTL expires.</p>
+</li>
+<li><p><strong>Execution<br />
+Execution（术语）</strong>: <code class="docutils literal notranslate"><span class="pre">submitTransferTasks()</span></code> issues <br />
+ issues（术语）<code class="docutils literal notranslate"><span class="pre">putAsync()</span></code> for <br />
+ 用于<code class="docutils literal notranslate"><span class="pre">WRITE</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">getAsync()</span></code> for
+<br />
+ 用于<code class="docutils literal notranslate"><span class="pre">READ</span></code>, one MPComm transfer per request. MPComm performs its own slicing and NIC/QP selection
+internally.<br />
+, 一个 MPComm 传输 每个 request. MPComm performs its own slicing 和 NIC/QP 选择
+internally.</p></li>
+<li><p><strong>Completion<br />
+完成</strong>: <code class="docutils literal notranslate"><span class="pre">getTransferStatus()</span></code> polls lazily with <br />
+ polls lazily 与<code class="docutils literal notranslate"><span class="pre">isTransferComplete()</span></code>, then reads
+<br />
+, 然后 reads<code class="docutils literal notranslate"><span class="pre">getTransferResult()</span></code> to obtain the error code and a byte count, and releases the handle. The
+count is of bytes <br />
+ 到 obtain 该 错误 code 和 一个 byte count, 和 释放 该 handle. 该
+count 是 的 bytes<em>posted<br />
+posted（术语）</em>, which equals the request length once MPComm reports success; a
+transfer reported as successful but short is demoted to failed rather than trusted.<br />
+, 其 equals 该 请求 length once MPComm 报告 success; 一个
+传输 reported 作为 成功的 但 short 是 demoted 到 失败的 rather 比 trusted.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="additional-dependencies">
+<h2>Additional Dependencies<br />
+额外依赖<a class="headerlink" href="#additional-dependencies" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>In addition to Mooncake’s base dependencies, MPComm Transport requires the MPComm library:<br />
+在 addition 到 Mooncake’s base 依赖, MPComm 传输 需要 该 MPComm library:</p>
+<ul class="simple">
+<li><p><strong>Header<br />
+Header（术语）</strong>: <code class="docutils literal notranslate"><span class="pre">${MPCOMM_ROOT}/include/mpcomm.h</span></code></p></li>
+<li><p><strong>Library<br />
+库</strong>: <code class="docutils literal notranslate"><span class="pre">${MPCOMM_ROOT}/lib/libmpcomm.so</span></code></p></li>
+<li><p><strong>Version<br />
+Version（术语）</strong>: <strong>1.4 or newer, and major version 1.<br />
+1.4 或 newer, 和 major version 1.</strong> Configuration reads MPComm’s CMake package
+config and fails with an explicit message if the version is older or the major differs - MPComm
+declares <br />
+ 配置 reads MPComm’s CMake package
+config 和 fails 与 一个 explicit message 如果 该 version 是 older 或 该 major differs - MPComm
+declares<code class="docutils literal notranslate"><span class="pre">SameMajorVersion</span></code> compatibility, so a different major is an ABI break by its own
+definition. Both the standalone install and the wheel ship that config, and the resolved version
+is printed as <br />
+ compatibility, so 一个 不同的 major 是 一个 ABI break 由 its own
+definition. 两者 该 standalone 安装 和 该 wheel ship 该 config, 和 该 resolved version
+是 printed 作为<code class="docutils literal notranslate"><span class="pre">MPComm</span> <span class="pre">version:</span> <span class="pre">&lt;x.y.z&gt;</span></code>. A prefix that has only the headers and the library copied
+into it reports <br />
+. 一个 prefix 该 has 仅 该 headers 和 该 库 copied
+到 it 报告<code class="docutils literal notranslate"><span class="pre">unknown</span></code> instead, and the version is then not checked.<br />
+ instead, 和 该 version 是 然后 不 checked.</p></li>
+</ul>
+<p>Both are provided by an MPComm installation, which may come either from a standalone CMake install
+or from the MPComm Python wheel (in which case <br />
+两者 是 提供的 由 一个 MPComm 安装, 其 可能 come either 从 一个 standalone CMake 安装
+或 从 该 MPComm Python wheel (在 其 case<code class="docutils literal notranslate"><span class="pre">MPCOMM_ROOT</span></code> is the <br />
+ 是 该<code class="docutils literal notranslate"><span class="pre">mpcomm</span></code> package directory
+inside <br />
+ package directory
+inside（术语）<code class="docutils literal notranslate"><span class="pre">site-packages</span></code>, since the wheel ships <br />
+, since 该 wheel ships<code class="docutils literal notranslate"><span class="pre">include/</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">lib/</span></code> under the package root).<br />
+ 在……下 该 package root).</p>
+<p>The two routes are not necessarily equivalent: MPComm gates several features behind build options
+that default to <br />
+该 两个 routes 是 不 necessarily equivalent: MPComm gates several features behind 构建 选项
+该 默认值 到<code class="docutils literal notranslate"><span class="pre">OFF</span></code>, notably <br />
+, notably（术语）<code class="docutils literal notranslate"><span class="pre">USE_CUDA</span></code> (device memory support) and <br />
+ (设备 内存 支持) 和<code class="docutils literal notranslate"><span class="pre">USE_MLNX</span></code> (Mellanox-specific
+QP tuning that spreads traffic across ECMP paths, which affects multi-QP throughput). Its own
+<br />
+ (Mellanox-specific
+QP 调优 该 spreads traffic 跨越 ECMP 路径, 其 affects multi-QP throughput). Its own<code class="docutils literal notranslate"><span class="pre">build.sh</span></code> turns them on, whereas a plain <br />
+ turns them 在, whereas 一个 plain<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> does not. Check how the library you install
+was configured if device memory or multi-QP performance matters.<br />
+ 执行 not. Check how 该 库 you 安装
+是 配置 如果 设备 内存 或 multi-QP 性能 matters.</p>
+<p>Make sure <br />
+Make sure（术语）<code class="docutils literal notranslate"><span class="pre">libmpcomm.so</span></code> can be found by the dynamic linker at run time, for example via
+<br />
+ 可以 为 found 由 该 动态 linker at 运行 时间, 用于 示例 通过<code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code>.</p>
+<section id="wheel-packaging">
+<h3>Wheel Packaging<br />
+Wheel Packaging（术语）<a class="headerlink" href="#wheel-packaging" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The <br />
+该<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine</span></code> wheel <br />
+ wheel（术语）<strong>deliberately does not bundle MPComm<br />
+deliberately 执行 不 bundle MPComm</strong>. <code class="docutils literal notranslate"><span class="pre">scripts/build_wheel.sh</span></code>
+passes <br />
+
+passes（术语）<code class="docutils literal notranslate"><span class="pre">--exclude</span> <span class="pre">libmpcomm.so*</span></code> to <br />
+ 到<code class="docutils literal notranslate"><span class="pre">auditwheel</span> <span class="pre">repair</span></code>, so <br />
+, so（术语）<code class="docutils literal notranslate"><span class="pre">engine.so</span></code> keeps its <br />
+ 保持 its<code class="docutils literal notranslate"><span class="pre">DT_NEEDED</span></code> entry
+on <br />
+ entry
+在<code class="docutils literal notranslate"><span class="pre">libmpcomm.so.&lt;N&gt;</span></code> and the library stays an external dependency resolved at run time. This keeps
+MPComm independently upgradable: replacing <br />
+ 和 该 库 stays 一个 external dependency resolved at 运行 time. 此 保持
+MPComm independently upgradable: replacing<code class="docutils literal notranslate"><span class="pre">libmpcomm.so</span></code> does not require rebuilding or repackaging
+Mooncake, as long as the MPComm major version (its <br />
+ 执行 不 需要 rebuilding 或 repackaging
+Mooncake, 作为 long 作为 该 MPComm major version (its<code class="docutils literal notranslate"><span class="pre">SOVERSION</span></code>) is unchanged. A major bump does
+require rebuilding Mooncake against the new headers.<br />
+) 是 unchanged. 一个 major bump 执行
+需要 rebuilding Mooncake against 该 新的 headers.</p>
+<p>Consequently, importing the Python extension without MPComm available fails with:<br />
+Consequently, importing 该 Python extension 不使用 MPComm 可用的 fails with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ne">ImportError</span><span class="p">:</span> <span class="n">libmpcomm</span><span class="o">.</span><span class="n">so</span><span class="mf">.1</span><span class="p">:</span> <span class="n">cannot</span> <span class="nb">open</span> <span class="n">shared</span> <span class="nb">object</span> <span class="n">file</span><span class="p">:</span> <span class="n">No</span> <span class="n">such</span> <span class="n">file</span> <span class="ow">or</span> <span class="n">directory</span>
+</pre></div>
+</div>
+<p>Provide the library through either MPComm installation form, then point the linker at it:<br />
+提供 该 库 通过 either MPComm 安装 form, 然后 point 该 linker at it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># From the MPComm wheel</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MPCOMM_ROOT</span><span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mpcomm, os; print(os.path.dirname(mpcomm.__file__))"</span><span class="k">)</span>
+<span class="c1"># ...or from a standalone CMake install, e.g. MPCOMM_ROOT=/opt/mpcomm</span>
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="nv">$MPCOMM_ROOT</span>/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from mooncake import engine"</span><span class="w">   </span><span class="c1"># should now import cleanly</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="build-and-compile">
+<h2>Build and Compile<br />
+构建 和 编译<a class="headerlink" href="#build-and-compile" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><strong>Prerequisites<br />
+先决条件</strong></p>
+<ul class="simple">
+<li><p>MPComm is installed, providing both <br />
+MPComm 是 installed, 提供 两者<code class="docutils literal notranslate"><span class="pre">include/mpcomm.h</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">lib/libmpcomm.so</span></code></p></li>
+<li><p>RDMA devices are available and <br />
+RDMA 设备 是 可用的 和<code class="docutils literal notranslate"><span class="pre">libibverbs</span></code> is installed<br />
+ 是 installed</p></li>
+<li><p>Build environment can access Mooncake and its base dependencies<br />
+构建 环境 可以 访问 Mooncake 和 its base 依赖</p></li>
+</ul>
+<p><strong>CMake Configuration<br />
+CMake 配置</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Clone Mooncake</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/kvcache-ai/Mooncake.git
+<span class="nb">cd</span><span class="w"> </span>Mooncake
+
+<span class="c1"># Enable TENT + MPComm. Add -DUSE_CUDA=ON if you need VRAM segments.</span>
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>..<span class="w"> </span>-DUSE_TENT<span class="o">=</span>ON<span class="w"> </span>-DUSE_MPCOMM<span class="o">=</span>ON<span class="w"> </span>-DMPCOMM_ROOT<span class="o">=</span>/opt/mpcomm
+
+<span class="c1"># Build</span>
+make<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MPCOMM_ROOT</span></code> is mandatory when <br />
+ 是 mandatory 当<code class="docutils literal notranslate"><span class="pre">USE_MPCOMM=ON</span></code>. Configuration fails early if it is unset, or if
+the expected header and library cannot be found underneath it. On success the configure log
+reports the resolved paths:<br />
+. 配置 fails early 如果 it 是 unset, 或 如果
+该 expected header 和 库 cannot 为 found underneath it. 在 success 该 配置 log
+报告 该 resolved paths:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span> <span class="n">MPComm</span> <span class="n">transport</span> <span class="ow">is</span> <span class="n">enabled</span>
+<span class="o">--</span>   <span class="n">MPComm</span> <span class="n">include</span><span class="p">:</span> <span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">mpcomm</span><span class="o">/</span><span class="n">include</span>
+<span class="o">--</span>   <span class="n">MPComm</span> <span class="n">library</span><span class="p">:</span> <span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">mpcomm</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">libmpcomm</span><span class="o">.</span><span class="n">so</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="enabling-the-transport">
+<h2>Enabling the Transport<br />
+Enabling 该 传输<a class="headerlink" href="#enabling-the-transport" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Loading the transport and selecting it for a transfer are two separate steps.<br />
+Loading 该 传输 和 selecting it 用于 一个 传输 是 两个 独立的 steps.</p>
+<p><strong>1. Load it.<br />
+1. Load it.（术语）</strong> The transport is only instantiated when its config gate is on:<br />
+ 该 传输 是 仅 instantiated 当 its config gate 是 on:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"mpcomm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>2. Select it.<br />
+2. 选择 it.</strong> Any of the standard TENT mechanisms work:<br />
+ Any 的 该 standard TENT mechanisms work:</p>
+<ul>
+<li><p>A transport policy (see <br />
+一个 传输 policy (see<a class="reference internal" href="../../tent/transport-selector.html"><span class="std std-doc">Transport Selector<br />
+传输 Selector</span></a>):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"mpcomm"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"policy"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mpcomm_memory"</span><span class="p">,</span><span class="w"> </span><span class="nt">"segment_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span><span class="w"> </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mpcomm"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>A per-request override, which takes precedence over policies:<br />
+一个 per-request override, 其 takes precedence 超过 policies:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Request</span><span class="w"> </span><span class="n">r</span><span class="p">{};</span>
+<span class="n">r</span><span class="p">.</span><span class="n">transport_hint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TransportType</span><span class="o">::</span><span class="n">MPCOMM</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>A policy or a hint is effectively <br />
+一个 policy 或 一个 hint 是 effectively<strong>required<br />
+必需的</strong>. In the default ordering returned by
+<br />
+. 在 该 默认值 ordering returned 由<code class="docutils literal notranslate"><span class="pre">getSupportedTransports()</span></code>, <code class="docutils literal notranslate"><span class="pre">MPCOMM</span></code> comes second to last – only <br />
+ comes second 到 最后 – 仅<code class="docutils literal notranslate"><span class="pre">TPU</span></code> follows it – so leaving
+the choice to the default means MPComm is unlikely to be picked at all.<br />
+ follows it – so leaving
+该 choice 到 该 默认值 means MPComm 是 unlikely 到 为 picked at all.</p>
+</section>
+<hr class="docutils" />
+<section id="run-and-test">
+<h2>Run and Test<br />
+运行 和 测试<a class="headerlink" href="#run-and-test" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tebench</span></code> (the TENT benchmark, built at <br />
+ (该 TENT benchmark, built at<code class="docutils literal notranslate"><span class="pre">build/mooncake-transfer-engine/benchmark/tebench</span></code>)
+supports <br />
+)
+支持<code class="docutils literal notranslate"><span class="pre">mpcomm</span></code> for connectivity and performance validation. The role is determined by
+<br />
+ 用于 connectivity 和 性能 validation. 该 role 是 determined 由<code class="docutils literal notranslate"><span class="pre">--target_seg_name</span></code>: empty means target, otherwise initiator.<br />
+: empty means 目标端, otherwise 发起端.</p>
+<p>There is also a unit test, which is built when <br />
+There 是 还 一个 单元 测试, 其 是 built 当<code class="docutils literal notranslate"><span class="pre">USE_MPCOMM=ON</span></code> and unit tests are enabled. Its
+functional case needs RDMA devices and MPComm at run time and skips itself otherwise:<br />
+ 和 单元 测试 是 已启用. Its
+functional case 需要 RDMA 设备 和 MPComm at 运行 时间 和 skips itself otherwise:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>-R<span class="w"> </span>tent_mpcomm_transport_test<span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--xport_type=mpcomm</span></code> selects the <br />
+ selects 该<code class="docutils literal notranslate"><span class="pre">MemoryOptions.type</span></code> used when registering buffers. It also
+restricts the enabled transports, but setting <br />
+ 使用 当 registering buffers. It 还
+restricts 该 已启用 transports, 但 setting<code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> replaces the configuration wholesale
+and undoes that (see <br />
+ replaces 该 配置 wholesale
+和 undoes 该 (see<a class="reference internal" href="#important-notes">Important Notes<br />
+重要说明</a>), so the examples below list the
+<br />
+), so 该 示例 below list 该<code class="docutils literal notranslate"><span class="pre">transports</span></code> gates explicitly. Keeping them in a shell variable avoids repeating the block:<br />
+ gates explicitly. Keeping them 在 一个 shell 变量 避免 repeating 该 block:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">XPORTS</span><span class="o">=</span><span class="s1">'"transports":{"mpcomm":{"enable":true},"rdma":{"enable":false},</span>
+<span class="s1">        "tcp":{"enable":false},"shm":{"enable":false},"nvlink":{"enable":false},</span>
+<span class="s1">        "mnnvl":{"enable":false},"gds":{"enable":false},"io_uring":{"enable":false}}'</span>
+
+<span class="c1"># Terminal 1: target</span>
+<span class="nv">MC_TENT_CONF</span><span class="o">=</span><span class="s2">"{\"rpc_server_hostname\":\"10.0.0.1\",</span><span class="nv">$XPORTS</span><span class="s2">}"</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MPCOMM_TCP_PORT</span><span class="o">=</span><span class="m">13579</span><span class="w"> </span><span class="se">\</span>
+./tebench<span class="w"> </span>--backend<span class="o">=</span>tent<span class="w"> </span>--xport_type<span class="o">=</span>mpcomm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_type<span class="o">=</span>p2p<span class="w"> </span>--rpc_server_port<span class="o">=</span><span class="m">12345</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seg_type<span class="o">=</span>DRAM<span class="w"> </span>--total_buffer_size<span class="o">=</span><span class="m">2147483648</span>
+
+<span class="c1"># Terminal 2: initiator</span>
+<span class="nv">MC_TENT_CONF</span><span class="o">=</span><span class="s2">"{\"rpc_server_hostname\":\"10.0.0.2\",</span><span class="nv">$XPORTS</span><span class="s2">}"</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MPCOMM_TCP_PORT</span><span class="o">=</span><span class="m">13579</span><span class="w"> </span><span class="se">\</span>
+./tebench<span class="w"> </span>--backend<span class="o">=</span>tent<span class="w"> </span>--xport_type<span class="o">=</span>mpcomm<span class="w"> </span>--tent_transport_hint<span class="o">=</span>mpcomm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_type<span class="o">=</span>p2p<span class="w"> </span>--rpc_server_port<span class="o">=</span><span class="m">12346</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target_seg_name<span class="o">=</span><span class="m">10</span>.0.0.1:12345<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--seg_type<span class="o">=</span>DRAM<span class="w"> </span>--total_buffer_size<span class="o">=</span><span class="m">2147483648</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--op_type<span class="o">=</span><span class="nb">read</span><span class="w"> </span>--start_block_size<span class="o">=</span><span class="m">262144</span><span class="w"> </span>--max_block_size<span class="o">=</span><span class="m">262144</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_batch_size<span class="o">=</span><span class="m">32</span><span class="w"> </span>--max_batch_size<span class="o">=</span><span class="m">32</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--start_num_threads<span class="o">=</span><span class="m">4</span><span class="w"> </span>--max_num_threads<span class="o">=</span><span class="m">4</span><span class="w"> </span>--duration<span class="o">=</span><span class="m">30</span>
+</pre></div>
+</div>
+<p>Setting <br />
+Setting（术语）<code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code> is strongly recommended on multi-homed or containerized hosts; see
+<br />
+ 是 strongly recommended 在 multi-homed 或 containerized 主机; see<a class="reference internal" href="#important-notes">Important Notes<br />
+重要说明</a>. <code class="docutils literal notranslate"><span class="pre">--seg_name</span></code> is deliberately absent: with <br />
+ 是 deliberately absent: 与<code class="docutils literal notranslate"><span class="pre">metadata_type=p2p</span></code>
+TENT derives the local segment name from <br />
+
+TENT derives 该 本地 段 名称 从<code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">rpc_server_port</span></code> and ignores
+the flag.<br />
+ 和 ignores
+该 flag.</p>
+<p><strong>On a single host<br />
+在 一个 单个 主机</strong> both processes share the port namespace, so give them different handshake
+ports. Avoid the 15000-17000 range, which the TENT RPC server allocates from:<br />
+ 两者 进程 share 该 端口 namespace, so give them 不同的 handshake
+ports. 避免 该 15000-17000 范围, 其 该 TENT RPC 服务器 allocates from:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MPCOMM_TCP_PORT</span><span class="o">=</span><span class="m">13579</span><span class="w"> </span>...<span class="w">   </span><span class="c1"># target</span>
+<span class="nv">MPCOMM_TCP_PORT</span><span class="o">=</span><span class="m">13580</span><span class="w"> </span>...<span class="w">   </span><span class="c1"># initiator</span>
+</pre></div>
+</div>
+<p>To confirm that traffic really went over MPComm, look for these lines:<br />
+到 confirm 该 traffic really went 超过 MPComm, look 用于 这些 lines:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MpcommTransport</span><span class="p">:</span> <span class="n">Installed</span> <span class="n">successfully</span><span class="p">,</span> <span class="n">host_id</span><span class="o">=</span><span class="mf">10.0.0.2</span><span class="p">:</span><span class="mi">12346</span><span class="p">,</span> <span class="n">tcp_port</span><span class="o">=</span><span class="mi">13579</span><span class="p">,</span> <span class="n">devices</span><span class="o">=</span><span class="n">mlx5_0</span><span class="p">,</span><span class="n">mlx5_1</span>
+<span class="n">MpcommTransport</span><span class="p">:</span> <span class="n">Connected</span> <span class="n">to</span> <span class="n">segment</span> <span class="mf">10.0.0.1</span><span class="p">:</span><span class="mi">12345</span>
+</pre></div>
+</div>
+<p>If MPComm fails to start, the engine only logs <br />
+如果 MPComm fails 到 启动, 该 engine 仅 logs<code class="docutils literal notranslate"><span class="pre">Transport</span> <span class="pre">mpcomm</span> <span class="pre">skipped:</span> <span class="pre">...</span></code> and continues with
+the remaining transports. With every other transport disabled the run then fails later and less
+obviously, when buffer registration finds no usable transport.<br />
+ 和 continues 与
+该 remaining transports. 与 every 其他 传输 禁用 该 运行 然后 fails later 和 更少
+obviously, 当 缓冲区 registration finds no usable 传输.</p>
+<p>Add <br />
+Add（术语）<code class="docutils literal notranslate"><span class="pre">--check_consistency=true</span></code> to verify payload correctness. It writes and reads every block back,
+so it changes the access pattern as well as lowering the reported bandwidth; leave it off when
+measuring throughput.<br />
+ 到 验证 payload correctness. It writes 和 reads every block 返回,
+so it changes 该 访问 pattern 作为 well 作为 lowering 该 reported bandwidth; leave it off 当
+measuring throughput.</p>
+<section id="unit-tests">
+<h3>Unit Tests<br />
+单元 测试<a class="headerlink" href="#unit-tests" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>There are two suites, because the data path needs hardware and the logic around it does not.<br />
+There 是 两个 suites, 因为 该 数据 路径 需要 hardware 和 该 logic 约 it 执行 not.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tent_mpcomm_boundary_test</span></code> drives the transport against an injected <br />
+ drives 该 传输 against 一个 injected<code class="docutils literal notranslate"><span class="pre">MpcommAdapter</span></code>, so it needs
+neither an RDMA device nor libmpcomm and is built in every configuration:<br />
+, so it 需要
+neither 一个 RDMA 设备 nor libmpcomm 和 是 built 在 every 配置:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>..<span class="w"> </span>-DUSE_TENT<span class="o">=</span>ON<span class="w"> </span>-DBUILD_UNIT_TESTS<span class="o">=</span>ON<span class="w">   </span><span class="c1"># USE_MPCOMM not required</span>
+make<span class="w"> </span>-j<span class="w"> </span>tent_mpcomm_boundary_test
+ctest<span class="w"> </span>-R<span class="w"> </span>tent_mpcomm_boundary_test<span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>It covers endpoint publication and parsing, single-flight connection under concurrency, key-query
+retry over an existing connection, refreshing keys when a peer registers memory, the WRITE/READ
+mapping, short-transfer and error handling, releasing each handle exactly once, and teardown. It does
+not cover MPComm’s own behaviour - slicing, NIC and QP selection, worker scheduling - which is the
+provider’s responsibility.<br />
+It covers 端点 publication 和 parsing, single-flight 连接 在……下 concurrency, key-query
+retry 超过 一个 现有的 连接, refreshing keys 当 一个 peer registers 内存, 该 写入/读取
+mapping, short-transfer 和 错误 处理, releasing 每个 handle exactly once, 和 teardown. It 执行
+不 cover MPComm’s own behaviour - slicing, NIC 和 QP 选择, 工作线程 scheduling - 其 是 该
+provider’s responsibility.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tent_mpcomm_transport_test</span></code> exercises the real data path: it forks a target, drives a WRITE followed
+by a READ over MPComm and verifies the payload. It requires RDMA devices and a working MPComm
+installation, and skips itself when the engine cannot be brought up:<br />
+ exercises 该 实际的 数据 path: it forks 一个 目标端, drives 一个 写入 followed
+由 一个 读取 超过 MPComm 和 验证 该 payload. It 需要 RDMA 设备 和 一个 working MPComm
+安装, 和 skips itself 当 该 engine cannot 为 brought up:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>..<span class="w"> </span>-DUSE_TENT<span class="o">=</span>ON<span class="w"> </span>-DUSE_MPCOMM<span class="o">=</span>ON<span class="w"> </span>-DBUILD_UNIT_TESTS<span class="o">=</span>ON<span class="w"> </span>-DMPCOMM_ROOT<span class="o">=</span>&lt;prefix&gt;
+make<span class="w"> </span>-j<span class="w"> </span>tent_mpcomm_transport_test
+ctest<span class="w"> </span>-R<span class="w"> </span>tent_mpcomm_transport_test<span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>Parent and child use distinct <br />
+Parent 和 child 使用 distinct<code class="docutils literal notranslate"><span class="pre">MPCOMM_TCP_PORT</span></code> values derived from the pid, since MPComm’s handshake
+listener would otherwise collide; see the note on port uniqueness above.<br />
+ 值 derived 从 该 pid, since MPComm’s handshake
+listener 会 otherwise collide; see 该 note 在 端口 uniqueness above.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="measured-performance">
+<h2>Measured Performance<br />
+Measured 性能<a class="headerlink" href="#measured-performance" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Numbers from a two-node cross-machine run on <br />
+Numbers 从 一个 two-node cross-machine 运行 在<strong>AMD Turin CPUs with 8x400 Gbps CX-7 NICs<br />
+AMD Turin CPUs 与 8x400 Gbps CX-7 NICs</strong>, two NUMA
+nodes per host, transferring host DRAM. Utilisation is against the line rate of the NICs actually in
+use (400 Gbps = 50 GB/s each).<br />
+, 两个 NUMA
+节点 每个 主机, transferring 主机 DRAM. Utilisation 是 against 该 行 rate 的 该 NICs actually 在
+使用 (400 Gbps = 50 GB/s 每个).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer<br />
+Layer（术语）</p></th>
+<th class="head"><p>Workload<br />
+Workload（术语）</p></th>
+<th class="head"><p>Bandwidth<br />
+Bandwidth（术语）</p></th>
+<th class="head"><p>NICs in use<br />
+NICs 在 使用</p></th>
+<th class="head"><p>Utilisation<br />
+Utilisation（术语）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Transfer Engine<br />
+传输引擎</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tebench</span></code>, READ<br />
+, 读取</p></td>
+<td><p><strong>392 GB/s<br />
+392 GB/s（术语）</strong></p></td>
+<td><p>8 (2 NUMA)<br />
+8 (2 NUMA)（术语）</p></td>
+<td><p>98%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transfer Engine<br />
+传输引擎</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tebench</span></code>, WRITE<br />
+, 写入</p></td>
+<td><p><strong>392 GB/s<br />
+392 GB/s（术语）</strong></p></td>
+<td><p>8 (2 NUMA)<br />
+8 (2 NUMA)（术语）</p></td>
+<td><p>98%</p></td>
+</tr>
+<tr class="row-even"><td><p>Mooncake Store<br />
+Mooncake Store（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">get_tensor_into</span></code></p></td>
+<td><p><strong>190 GB/s<br />
+190 GB/s（术语）</strong></p></td>
+<td><p>4 (1 NUMA)<br />
+4 (1 NUMA)（术语）</p></td>
+<td><p>95%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mooncake Store<br />
+Mooncake Store（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">put_tensor_from</span></code></p></td>
+<td><p><strong>191 GB/s<br />
+191 GB/s（术语）</strong></p></td>
+<td><p>4 (1 NUMA)<br />
+4 (1 NUMA)（术语）</p></td>
+<td><p>95.5%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="gpu-device-memory">
+<h2>GPU (Device) Memory<br />
+GPU (设备) 内存<a class="headerlink" href="#gpu-device-memory" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>MPComm transfers device memory as well as host DRAM, so VRAM segments are supported in all four
+combinations (DRAM to DRAM, DRAM to GPU, GPU to DRAM, GPU to GPU).<br />
+MPComm transfers 设备 内存 作为 well 作为 主机 DRAM, so VRAM 段 是 支持的 在 所有 four
+combinations (DRAM 到 DRAM, DRAM 到 GPU, GPU 到 DRAM, GPU 到 GPU).</p>
+<p>Three preconditions must all hold, and only the first one is checked at run time:<br />
+Three preconditions 必须 所有 hold, 和 仅 该 首先 一个 是 checked at 运行 time:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code> is loaded.<br />
+ 是 loaded.</strong> Device memory is registered through the ordinary <br />
+ 设备 内存 是 已注册 通过 该 ordinary<code class="docutils literal notranslate"><span class="pre">ibv_reg_mr</span></code>
+path: the kernel’s <br />
+
+path: 该 内核’s<code class="docutils literal notranslate"><span class="pre">get_user_pages()</span></code> is intercepted by <br />
+ 是 intercepted 由<code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code>
+(<code class="docutils literal notranslate"><span class="pre">ib_peer_memory_client</span></code>) to pin GPU pages. There is no dma-buf fallback. This is the same
+dependency <br />
+) 到 pin GPU pages. There 是 no dma-buf fallback. 此 是 该 相同的
+dependency<code class="docutils literal notranslate"><span class="pre">RdmaTransport</span></code> has for GPU-Direct.<br />
+ has 用于 GPU-Direct.</p></li>
+<li><p><strong>MPComm itself was built with <br />
+MPComm itself 是 built 与<code class="docutils literal notranslate"><span class="pre">-DUSE_CUDA=ON</span></code>.</strong> That option defaults to <br />
+ 该 选项 defaults 到<code class="docutils literal notranslate"><span class="pre">OFF</span></code>, and its device
+detection is compiled out entirely when it is off, so device pointers are then registered as
+host memory and NUMA/PCIe affinity selection silently degrades. The upstream <br />
+, 和 its 设备
+detection 是 已编译 out entirely 当 it 是 off, so 设备 pointers 是 然后 已注册 作为
+主机 内存 和 NUMA/PCIe affinity 选择 silently degrades. 该 upstream<code class="docutils literal notranslate"><span class="pre">build.sh</span></code> enables
+it; a plain <br />
+ 启用
+it; 一个 plain<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> of the MPComm package does not.<br />
+ 的 该 MPComm package 执行 not.</p></li>
+<li><p><strong>Mooncake was built with <br />
+Mooncake 是 built 与<code class="docutils literal notranslate"><span class="pre">-DUSE_CUDA=ON</span></code></strong>, otherwise <br />
+, otherwise（术语）<code class="docutils literal notranslate"><span class="pre">--seg_type=VRAM</span></code> is rejected outright.<br />
+ 是 rejected outright.</p></li>
+</ol>
+<p>The transport probes <br />
+该 传输 probes<code class="docutils literal notranslate"><span class="pre">/proc/modules</span></code> during <br />
+ 在……期间<code class="docutils literal notranslate"><span class="pre">install()</span></code> and advertises the GPU capabilities only
+when <br />
+ 和 advertises 该 GPU capabilities 仅
+当<code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code> is present. Otherwise it logs<br />
+ 是 present. Otherwise it logs</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MpcommTransport</span><span class="p">:</span> <span class="n">nvidia_peermem</span> <span class="ow">not</span> <span class="n">detected</span><span class="p">,</span> <span class="n">GPU</span> <span class="n">memory</span> <span class="n">support</span> <span class="ow">is</span> <span class="n">disabled</span>
+</pre></div>
+</div>
+<p>and reports <br />
+和 报告<code class="docutils literal notranslate"><span class="pre">dram_to_dram</span></code> only, so transport selection will not route device memory to MPComm.
+Setting <br />
+ 仅, so 传输 选择 将 不 route 设备 内存 到 MPComm.
+Setting<code class="docutils literal notranslate"><span class="pre">transports/mpcomm/disable_gpu_direct_rdma</span></code> to <br />
+ 到<code class="docutils literal notranslate"><span class="pre">true</span></code> forces the same behaviour on a host
+that does have the module, which is reported separately:<br />
+ forces 该 相同的 behaviour 在 一个 主机
+该 执行 have 该 module, 其 是 reported separately:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MpcommTransport</span><span class="p">:</span> <span class="n">GPU</span> <span class="n">memory</span> <span class="n">support</span> <span class="n">disabled</span> <span class="n">by</span> <span class="n">transports</span><span class="o">/</span><span class="n">mpcomm</span><span class="o">/</span><span class="n">disable_gpu_direct_rdma</span>
+</pre></div>
+</div>
+<p>Note that conditions 2 and 3 are <br />
+Note 该 conditions 2 和 3 是<strong>not<br />
+不</strong> detectable by that probe. If GPU transfers behave oddly
+while the module is loaded, confirm how MPComm was built.<br />
+ detectable 由 该 probe. 如果 GPU transfers behave oddly
+而 该 module 是 loaded, confirm how MPComm 是 built.</p>
+<p>Buffer registration is attempted for every loaded transport irrespective of capabilities, so on a
+host without the module registering a VRAM buffer logs a warning from MPComm. That is harmless:
+the buffer simply does not list <br />
+缓冲区 registration 是 attempted 用于 every loaded 传输 irrespective 的 capabilities, so 在 一个
+主机 不使用 该 module registering 一个 VRAM 缓冲区 logs 一个 warning 从 MPComm. 该 是 harmless:
+该 缓冲区 simply 执行 不 list<code class="docutils literal notranslate"><span class="pre">MPCOMM</span></code> among its transports, and selection skips it.<br />
+ among its transports, 和 选择 skips it.</p>
+<p>To exercise device memory with <br />
+到 exercise 设备 内存 与<code class="docutils literal notranslate"><span class="pre">tebench</span></code>, pass <br />
+, pass（术语）<code class="docutils literal notranslate"><span class="pre">--seg_type=VRAM</span></code> on either or both sides, or
+<br />
+ 在 either 或 两者 sides, 或<code class="docutils literal notranslate"><span class="pre">--seg_type_mix=dram,vram</span></code> to drive both memory types from a single process:<br />
+ 到 drive 两者 内存 types 从 一个 单个 process:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tebench<span class="w"> </span>--backend<span class="o">=</span>tent<span class="w"> </span>--xport_type<span class="o">=</span>mpcomm<span class="w"> </span>--seg_type<span class="o">=</span>VRAM<span class="w"> </span>...
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="environment-variables">
+<h2>Environment Variables<br />
+环境变量<a class="headerlink" href="#environment-variables" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>MPComm reads its own tuning parameters directly from the environment. The transport adds the two
+<br />
+MPComm reads its own 调优 parameters 直接 从 该 environment. 该 传输 adds 该 两个<code class="docutils literal notranslate"><span class="pre">*_TCP_PORT</span></code> variables.<br />
+ variables.（术语）</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable<br />
+变量</p></th>
+<th class="head"><p>Description<br />
+描述</p></th>
+<th class="head"><p>Default<br />
+默认值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_TCP_PORT</span></code></p></td>
+<td><p>Local TCP port for MPComm’s metadata handshake. Must be unique per process on a host: MPComm binds it and fails to initialise if it is taken, with no retry. <br />
+本地 TCP 端口 用于 MPComm’s 元数据 handshake. 必须 为 unique 每个 进程 在 一个 host: MPComm binds it 和 fails 到 initialise 如果 it 是 taken, 与 no retry.<code class="docutils literal notranslate"><span class="pre">0</span></code> does not mean “pick one”. The value is validated, and a non-numeric or out-of-range one fails <br />
+ 执行 不 mean “pick 一个”. 该 值 是 validated, 和 一个 non-numeric 或 out-of-range 一个 fails<code class="docutils literal notranslate"><span class="pre">install()</span></code> rather than being silently treated as <br />
+ rather 比 being silently treated 作为<code class="docutils literal notranslate"><span class="pre">0</span></code>. This port hands out remote memory keys - see <br />
+. 此 端口 hands out 远程 内存 keys - see<a class="reference internal" href="#security-and-trust-boundary">Security and Trust Boundary<br />
+Security 和 Trust Boundary</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13579</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_REMOTE_TCP_PORT</span></code></p></td>
+<td><p>Peer handshake port, used only when the peer published no <br />
+Peer handshake 端口, 使用 仅 当 该 peer published no<code class="docutils literal notranslate"><span class="pre">transport_attrs</span></code>. Without it such a peer is rejected: the attribute is written by <br />
+. 不使用 it 此类 一个 peer 是 rejected: 该 attribute 是 写入 由<code class="docutils literal notranslate"><span class="pre">install()</span></code>, so its absence means the peer runs no MPComm transport, and guessing a port would point <br />
+, so its absence means 该 peer runs no MPComm 传输, 和 guessing 一个 端口 会 point<code class="docutils literal notranslate"><span class="pre">connect()</span></code> at an unrelated process - which, since the handshake has no timeout, can block the submitting thread indefinitely<br />
+ at 一个 unrelated 进程 - 其, since 该 handshake has no timeout, 可以 block 该 submitting 线程 无限期地</p></td>
+<td><p>(none; peer is rejected)<br />
+(none; peer 是 rejected)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_GID_INDEX</span></code></p></td>
+<td><p>RoCE/IB GID index used when creating QPs. Devices whose GID at this index is all zeroes are skipped, which can leave MPComm reporting no usable devices. Use <br />
+RoCE/IB GID 索引 使用 当 creating QPs. 设备 whose GID at 此 索引 是 所有 zeroes 是 skipped, 其 可以 leave MPComm reporting no usable devices. 使用<code class="docutils literal notranslate"><span class="pre">-1</span></code> to pick the first non-zero GID<br />
+ 到 pick 该 首先 non-zero GID</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_NIC_FILTER</span></code></p></td>
+<td><p>Comma-separated list of allowed RDMA device names. When unset, the transport passes the device list derived from the TENT <br />
+Comma-separated list 的 allowed RDMA 设备 names. 当 unset, 该 传输 passes 该 设备 list derived 从 该 TENT<code class="docutils literal notranslate"><span class="pre">Topology</span></code>; setting this variable overrides that list<br />
+; setting 此 变量 overrides 该 list</p></td>
+<td><p>(TENT topology)<br />
+(TENT topology)（术语）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_MAX_RDMA_TRANSFER_SIZE</span></code></p></td>
+<td><p>Maximum bytes per RDMA operation; larger requests are sliced across NICs<br />
+Maximum bytes 每个 RDMA 操作; larger 请求 是 sliced 跨越 NICs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">GB</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_QPS_PER_CONNECTION</span></code></p></td>
+<td><p>Number of QPs per NIC per connection. Values above 16 make initialisation fail<br />
+数量 的 QPs 每个 NIC 每个 连接. 值 above 16 make initialisation fail</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_POLL_BATCH_SIZE</span></code></p></td>
+<td><p>Maximum work completions per <br />
+Maximum work 完成 每个<code class="docutils literal notranslate"><span class="pre">ibv_poll_cq</span></code> call<br />
+ call（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_MAX_IDLE_SPINS</span></code></p></td>
+<td><p>Number of idle polling iterations a worker spins (with a CPU pause hint) before backing off<br />
+数量 的 idle polling iterations 一个 工作线程 spins (与 一个 CPU pause hint) 在……之前 backing off</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10000</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_MAX_SEND_WR</span></code></p></td>
+<td><p>QP send queue depth<br />
+QP 发送 队列 depth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">512</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_MAX_OUTSTANDING_PER_QP</span></code></p></td>
+<td><p>Maximum outstanding work requests per QP<br />
+Maximum outstanding work 请求 每个 QP</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">256</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_LOG_LEVEL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">error</span></code> / <code class="docutils literal notranslate"><span class="pre">warn</span></code> / <code class="docutils literal notranslate"><span class="pre">info</span></code> / <code class="docutils literal notranslate"><span class="pre">debug</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">info</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MPCOMM_TRANSFER_STATS_INTERVAL</span></code></p></td>
+<td><p>Print statistics every N transfers (requires <br />
+打印 statistics every N transfers (需要<code class="docutils literal notranslate"><span class="pre">debug</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> (every transfer)<br />
+ (every 传输)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="configuration-options-tent">
+<h2>Configuration Options (TENT)<br />
+配置 选项 (TENT)<a class="headerlink" href="#configuration-options-tent" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">transports/mpcomm/enable</span></code>: enable or disable the transport (default: <br />
+: 启用 或 disable 该 传输 (默认值:<code class="docutils literal notranslate"><span class="pre">true</span></code> once
+<br />
+ once（术语）<code class="docutils literal notranslate"><span class="pre">USE_MPCOMM</span></code> is compiled in)<br />
+ 是 已编译 在)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">transports/mpcomm/disable_gpu_direct_rdma</span></code>: force the GPU capabilities off even when
+<br />
+: force 该 GPU capabilities off even 当<code class="docutils literal notranslate"><span class="pre">nvidia-peermem</span></code> is loaded (default: <br />
+ 是 loaded (默认值:<code class="docutils literal notranslate"><span class="pre">false</span></code>). See <br />
+). See（术语）<a class="reference internal" href="#gpu-device-memory">GPU (Device) Memory<br />
+GPU (设备) 内存</a>.</p></li>
+</ul>
+<p>MPComm’s own behaviour is tuned through the environment variables above rather than through TENT
+configuration keys.<br />
+MPComm’s own behaviour 是 tuned 通过 该 环境变量 above rather 比 通过 TENT
+配置 keys.</p>
+</section>
+<hr class="docutils" />
+<section id="important-notes">
+<h2>Important Notes<br />
+重要说明<a class="headerlink" href="#important-notes" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>TENT only.<br />
+TENT only.（术语）</strong> There is no MPComm backend on the legacy Transfer Engine transport path, so
+<br />
+ There 是 no MPComm backend 在 该 legacy 传输引擎 传输 路径, so<code class="docutils literal notranslate"><span class="pre">--backend=classic</span></code> and <br />
+ 和<code class="docutils literal notranslate"><span class="pre">transfer_engine_bench</span> <span class="pre">--protocol=mpcomm</span></code> are not supported.<br />
+ 是 不 supported.</p></li>
+<li><p><strong>Set <br />
+Set（术语）<code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code> on multi-homed or containerized hosts.<br />
+ 在 multi-homed 或 containerized hosts.</strong> With
+<br />
+ 与<code class="docutils literal notranslate"><span class="pre">metadata_type=p2p</span></code>, TENT overwrites <br />
+, TENT overwrites（术语）<code class="docutils literal notranslate"><span class="pre">local_segment_name</span></code> with <br />
+ 与<code class="docutils literal notranslate"><span class="pre">rpc_server_hostname:port</span></code>. When
+<br />
+. 当<code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code> is unset it is auto-discovered, which may pick an address that peers
+cannot route to (for example a container overlay address). Since the published
+<br />
+ 是 unset it 是 auto-discovered, 其 可能 pick 一个 地址 该 peers
+cannot route 到 (用于 示例 一个 container overlay 地址). Since 该 published<code class="docutils literal notranslate"><span class="pre">transport_attrs</span></code> are derived from that name, MPComm would then advertise an unreachable
+endpoint. <br />
+ 是 derived 从 该 名称, MPComm 会 然后 advertise 一个 unreachable
+endpoint.<code class="docutils literal notranslate"><span class="pre">tebench</span></code> has no command-line flag for it, so pass it through <br />
+ has no command-line flag 用于 it, so pass it 通过<code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> replaces the configuration wholesale.<br />
+ replaces 该 配置 wholesale.</strong> Keys other than the metadata identity
+(<br />
+ Keys 其他 比 该 元数据 identity
+(<code class="docutils literal notranslate"><span class="pre">metadata_type</span></code>, <code class="docutils literal notranslate"><span class="pre">metadata_servers</span></code>, <code class="docutils literal notranslate"><span class="pre">local_segment_name</span></code>, <code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rpc_server_port</span></code>) are not preserved across the load. If you set <br />
+) 是 不 preserved 跨越 该 load. 如果 you set<code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> <em>and<br />
+和</em> rely on
+<br />
+ rely 在<code class="docutils literal notranslate"><span class="pre">--xport_type</span></code> to disable the other transports, list the <br />
+ 到 disable 该 其他 transports, list 该<code class="docutils literal notranslate"><span class="pre">transports</span></code> gates explicitly in
+<br />
+ gates explicitly 在<code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code> as well, otherwise they revert to their defaults.<br />
+ 作为 well, otherwise they revert 到 their defaults.</p></li>
+<li><p><strong>Segment metadata mutation.<br />
+段 元数据 mutation.</strong> The transport publishes its endpoint through
+<br />
+ 该 传输 publishes its 端点 通过<code class="docutils literal notranslate"><span class="pre">SegmentManager::updateLocal()</span></code>. Snapshots returned by <br />
+. Snapshots returned 由<code class="docutils literal notranslate"><span class="pre">getLocal()</span></code> are copy-on-write and must
+never be written through.<br />
+ 是 copy-on-写入 和 必须
+从不 为 写入 through.</p></li>
+<li><p><strong>Buffer registration cost.<br />
+缓冲区 registration cost.</strong> <code class="docutils literal notranslate"><span class="pre">registerMemory()</span></code> pins and maps memory on every NIC, so
+registration of large buffers takes noticeable time at startup. Register once and reuse.<br />
+ pins 和 maps 内存 在 every NIC, so
+registration 的 大型 缓冲区 takes noticeable 时间 at startup. 注册 once 和 reuse.</p></li>
+<li><p><strong>Optional transport interfaces are not implemented.<br />
+可选的 传输 接口 是 不 implemented.</strong> MPComm Transport does not provide
+cancellation (<br />
+ MPComm 传输 执行 不 提供
+cancellation (<code class="docutils literal notranslate"><span class="pre">supportsCancellation()</span></code> returns <br />
+ 返回<code class="docutils literal notranslate"><span class="pre">false</span></code>), notification
+(<br />
+), notification
+(（术语）<code class="docutils literal notranslate"><span class="pre">supportNotification()</span></code> returns <br />
+ 返回<code class="docutils literal notranslate"><span class="pre">false</span></code>, so <br />
+, so（术语）<code class="docutils literal notranslate"><span class="pre">tebench</span> <span class="pre">--notifi</span></code> is unavailable), bandwidth
+estimation, or NIC load statistics, and it does not consume the <br />
+ 是 unavailable), bandwidth
+estimation, 或 NIC load statistics, 和 it 执行 不 consume 该<code class="docutils literal notranslate"><span class="pre">qp_pool</span></code> or
+progress-notification facilities of <br />
+ 或
+progress-notification facilities 的<code class="docutils literal notranslate"><span class="pre">Transport::SubBatch</span></code>. Failover and QoS features that
+depend on those hooks fall back to their defaults.<br />
+. Failover 和 QoS features 该
+depend 在 那些 hooks fall 返回 到 their defaults.</p></li>
+<li><p><strong>The first transfer to a peer performs the MPComm handshake inline.<br />
+该 首先 传输 到 一个 peer performs 该 MPComm handshake inline.</strong> Connection setup happens
+on the submitting thread the first time a segment is used, so that submission takes noticeably
+longer than subsequent ones.<br />
+ 连接 setup happens
+在 该 submitting 线程 该 首先 时间 一个 段 是 使用, so 该 submission takes noticeably
+longer 比 subsequent ones.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="security-and-trust-boundary">
+<h2>Security and Trust Boundary<br />
+Security 和 Trust Boundary<a class="headerlink" href="#security-and-trust-boundary" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>MPComm’s metadata handshake is a plain TCP exchange with <br />
+MPComm’s 元数据 handshake 是 一个 plain TCP exchange 与<strong>no authentication and no encryption<br />
+no authentication 和 no encryption</strong>,
+and what it exchanges is remote memory metadata:<br />
+,
+和 what it exchanges 是 远程 内存 metadata:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">RemoteBufferEntry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">addr</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">numa_node</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">uint32_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">rkeys</span><span class="p">;</span><span class="w">   </span><span class="c1">// &lt;- remote keys</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>An address together with its rkey is exactly what an RDMA READ or WRITE needs. Anything that can
+reach <br />
+一个 地址 一起 与 its rkey 是 exactly what 一个 RDMA 读取 或 写入 needs. Anything 该 可以
+reach<code class="docutils literal notranslate"><span class="pre">MPCOMM_TCP_PORT</span></code> can therefore obtain the means to read and write the process’s registered
+memory directly, without going through TENT at all.<br />
+ 可以 因此 obtain 该 means 到 读取 和 写入 该 进程’s 已注册
+内存 直接, 不使用 going 通过 TENT at all.</p>
+<p><strong>Treat that port as being at the same trust level as the RDMA fabric itself.<br />
+Treat 该 端口 作为 being at 该 相同的 trust 级别 作为 该 RDMA fabric itself.</strong> In practice:<br />
+ 在 practice:</p>
+<ul class="simple">
+<li><p>Keep it on the same trusted network as the fabric, and do not expose it to untrusted networks or
+to the internet. Restrict it with host firewall rules if the host also carries untrusted traffic.<br />
+保持 it 在 该 相同的 trusted 网络 作为 该 fabric, 和 执行 不 expose it 到 untrusted networks 或
+到 该 internet. Restrict it 与 主机 firewall rules 如果 该 主机 还 carries untrusted traffic.</p></li>
+<li><p>Registered buffers are reachable by any peer that completes the handshake. There is no per-peer
+authorisation, and no per-buffer permission model beyond what the fabric enforces.<br />
+已注册 缓冲区 是 reachable 由 any peer 该 completes 该 handshake. There 是 no per-peer
+authorisation, 和 no per-buffer permission model beyond what 该 fabric enforces.</p></li>
+<li><p>This is the same exposure model as raw RDMA between trusted nodes; MPComm adds no protection of
+its own and does not weaken the fabric’s either.<br />
+此 是 该 相同的 exposure model 作为 raw RDMA 在……之间 trusted 节点; MPComm adds no protection 的
+its own 和 执行 不 weaken 该 fabric’s either.</p></li>
+</ul>
+<section id="addressing">
+<h3>Addressing<br />
+Addressing（术语）<a class="headerlink" href="#addressing" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong>Only IPv4 endpoints are supported.<br />
+仅 IPv4 端点 是 supported.</strong> The handshake sockets are <br />
+ 该 handshake sockets 是<code class="docutils literal notranslate"><span class="pre">AF_INET</span></code>, and the endpoint
+attribute is parsed as <br />
+, 和 该 端点
+attribute 是 parsed 作为<code class="docutils literal notranslate"><span class="pre">&lt;ipv4&gt;:&lt;port&gt;</span></code>; an IPv6 literal is rejected at parse time rather than
+being silently split at the wrong colon.<br />
+; 一个 IPv6 literal 是 rejected at parse 时间 rather 比
+being silently split at 该 wrong colon.</p></li>
+<li><p><strong>The listener binds all interfaces<br />
+该 listener binds 所有 接口</strong> (<code class="docutils literal notranslate"><span class="pre">INADDR_ANY</span></code>) and this is not configurable - it is
+MPComm’s own behaviour. Use firewall rules to restrict which interfaces are actually reachable.<br />
+) 和 此 是 不 configurable - it 是
+MPComm’s own behaviour. 使用 firewall rules 到 restrict 其 接口 是 actually reachable.</p></li>
+<li><p><strong>The advertised address follows <br />
+该 advertised 地址 follows<code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code></strong>, since the endpoint attribute is derived
+from the local segment name. On a multi-homed host this ties the handshake path to whichever
+address TENT uses for RPC. Setting <br />
+, since 该 端点 attribute 是 derived
+从 该 本地 段 名称. 在 一个 multi-homed 主机 此 ties 该 handshake 路径 到 whichever
+地址 TENT 使用 用于 RPC. Setting<code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code> explicitly is therefore the way to
+control it today; a dedicated setting for advertising an address separate from the RPC one is not
+implemented yet.<br />
+ explicitly 是 因此 该 way 到
+控制 it today; 一个 dedicated setting 用于 advertising 一个 地址 独立的 从 该 RPC 一个 是 不
+实现 yet.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="troubleshooting">
+<h2>Troubleshooting<br />
+故障排查<a class="headerlink" href="#troubleshooting" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="configuration-fails-with-a-missing-mpcomm-root">
+<h3>Configuration fails with a missing <br />
+配置 fails 与 一个 missing<code class="docutils literal notranslate"><span class="pre">MPCOMM_ROOT</span></code><a class="headerlink" href="#configuration-fails-with-a-missing-mpcomm-root" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">USE_MPCOMM</span><span class="o">=</span><span class="n">ON</span> <span class="n">requires</span> <span class="n">MPCOMM_ROOT</span> <span class="n">to</span> <span class="n">point</span> <span class="n">at</span> <span class="n">the</span> <span class="n">MPComm</span> <span class="n">install</span> <span class="n">prefix</span>
+</pre></div>
+</div>
+<p>Pass <br />
+Pass（术语）<code class="docutils literal notranslate"><span class="pre">-DMPCOMM_ROOT=&lt;prefix&gt;</span></code>. The prefix must contain <br />
+. 该 prefix 必须 contain<code class="docutils literal notranslate"><span class="pre">include/mpcomm.h</span></code> and
+<br />
+ 和<code class="docutils literal notranslate"><span class="pre">lib/libmpcomm.so</span></code> (<code class="docutils literal notranslate"><span class="pre">lib64</span></code> is searched as well).<br />
+ 是 searched 作为 well).</p>
+</section>
+<section id="configuration-fails-with-mpcomm-not-found">
+<h3>Configuration fails with MPComm not found<br />
+配置 fails 与 MPComm 不 found<a class="headerlink" href="#configuration-fails-with-mpcomm-not-found" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MPComm</span> <span class="ow">not</span> <span class="n">found</span> <span class="n">under</span> <span class="n">MPCOMM_ROOT</span><span class="o">=&lt;</span><span class="n">prefix</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Verify the layout, and remember that CMake caches find results:<br />
+验证 该 layout, 和 remember 该 CMake caches find results:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="nv">$MPCOMM_ROOT</span>/include/mpcomm.h<span class="w"> </span><span class="nv">$MPCOMM_ROOT</span>/lib/libmpcomm.so
+cmake<span class="w"> </span>..<span class="w"> </span>-UMPCOMM_LIBRARY<span class="w"> </span>-UMPCOMM_INCLUDE_DIR
+</pre></div>
+</div>
+</section>
+<section id="error-while-loading-shared-libraries-libmpcomm-so">
+<h3><code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">while</span> <span class="pre">loading</span> <span class="pre">shared</span> <span class="pre">libraries:</span> <span class="pre">libmpcomm.so</span></code><a class="headerlink" href="#error-while-loading-shared-libraries-libmpcomm-so" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The library is resolved by absolute path at link time, but the dynamic linker still needs to find
+it at run time:<br />
+该 库 是 resolved 由 absolute 路径 at 链接 时间, 但 该 动态 linker still 需要 到 find
+it at 运行 time:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="nv">$MPCOMM_ROOT</span>/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+ldd<span class="w"> </span>./tebench<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"mpcomm|not found"</span>
+</pre></div>
+</div>
+</section>
+<section id="the-peer-connects-to-an-unexpected-address">
+<h3>The peer connects to an unexpected address<br />
+该 peer connects 到 一个 unexpected 地址<a class="headerlink" href="#the-peer-connects-to-an-unexpected-address" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Symptom: the initiator logs <br />
+Symptom: 该 发起端 logs<code class="docutils literal notranslate"><span class="pre">MPComm:</span> <span class="pre">Connecting</span> <span class="pre">to</span> <span class="pre">&lt;host_id&gt;</span> <span class="pre">at</span> <span class="pre">&lt;ip&gt;:&lt;port&gt;</span></code> with an address peers
+cannot reach, and stalls, while the segment itself was opened successfully.<br />
+ 与 一个 地址 peers
+cannot reach, 和 stalls, 而 该 段 itself 是 已打开 successfully.</p>
+<p>The address MPComm uses comes from the peer’s segment name and <br />
+该 地址 MPComm 使用 comes 从 该 peer’s 段 名称 和<code class="docutils literal notranslate"><span class="pre">transport_attrs</span></code>, which are
+derived from <br />
+, 其 是
+derived 从<code class="docutils literal notranslate"><span class="pre">rpc_server_hostname</span></code>. Set it explicitly on <br />
+. Set it explicitly 在<strong>both<br />
+两者</strong> sides, then confirm the target
+advertises the intended address:<br />
+ sides, 然后 confirm 该 目标端
+advertises 该 intended address:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MpcommTransport</span><span class="p">:</span> <span class="n">Installed</span> <span class="n">successfully</span><span class="p">,</span> <span class="n">host_id</span><span class="o">=&lt;</span><span class="n">expected</span><span class="o">-</span><span class="n">ip</span><span class="o">&gt;</span><span class="p">:</span><span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">...</span>
+</pre></div>
+</div>
+</section>
+<section id="mpcomm-no-rdma-devices-found">
+<h3><code class="docutils literal notranslate"><span class="pre">MPComm:</span> <span class="pre">No</span> <span class="pre">RDMA</span> <span class="pre">devices</span> <span class="pre">found</span></code><a class="headerlink" href="#mpcomm-no-rdma-devices-found" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>MPComm skips any device whose GID at <br />
+MPComm skips any 设备 whose GID at<code class="docutils literal notranslate"><span class="pre">MPCOMM_GID_INDEX</span></code> (default <br />
+ (默认值<code class="docutils literal notranslate"><span class="pre">3</span></code>) is all zeroes, which is
+common on InfiniBand and on RoCE setups with a different GID layout. Set <br />
+) 是 所有 zeroes, 其 是
+常见的 在 InfiniBand 和 在 RoCE setups 与 一个 不同的 GID layout. Set<code class="docutils literal notranslate"><span class="pre">MPCOMM_GID_INDEX=-1</span></code> to
+pick the first non-zero GID, or point it at the correct index.<br />
+ 到
+pick 该 首先 non-zero GID, 或 point it at 该 correct 索引.</p>
+</section>
+<section id="failed-to-query-remote-buffers">
+<h3><code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">query</span> <span class="pre">remote</span> <span class="pre">buffers</span></code><a class="headerlink" href="#failed-to-query-remote-buffers" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MpcommTransport</span><span class="p">:</span> <span class="n">Failed</span> <span class="n">to</span> <span class="n">query</span> <span class="n">remote</span> <span class="n">buffers</span> <span class="kn">from</span><span class="w"> </span><span class="o">&lt;</span><span class="n">host</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">error</span><span class="o">=&lt;</span><span class="n">code</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>The connection succeeded but fetching the peer’s memory keys did not. Those keys are the only way
+to address the peer’s memory, so this is a hard failure and the request fails.<br />
+该 连接 succeeded 但 fetching 该 peer’s 内存 keys did not. 那些 keys 是 该 仅 way
+到 地址 该 peer’s 内存, so 此 是 一个 hard 失败 和 该 请求 fails.</p>
+<p>The connection itself is kept - MPComm cannot close one, and reconnecting would replace its
+connection record and leak its queue pairs - so the peer is left in <br />
+该 连接 itself 是 kept - MPComm cannot 关闭 一个, 和 reconnecting 会 replace its
+连接 record 和 leak its 队列 pairs - so 该 peer 是 左 在<code class="docutils literal notranslate"><span class="pre">CONNECTED_NO_KEYS</span></code> and the
+next request retries <br />
+ 和 该
+下一页 请求 retries<strong>only the query<br />
+仅 该 query</strong>, not the handshake.<br />
+, 不 该 handshake.</p>
+<p>The usual cause is that the peer had not finished registering its buffers yet, so start the target
+and let it finish registration before starting the initiator. Since the retry is a query, the
+recovery needs no restart on either side.<br />
+该 usual cause 是 该 该 peer had 不 finished registering its 缓冲区 yet, so 启动 该 目标端
+和 let it finish registration 在……之前 启动 该 发起端. Since 该 retry 是 一个 query, 该
+恢复 需要 no restart 在 either side.</p>
+</section>
+<section id="lower-than-expected-bandwidth">
+<h3>Lower than expected bandwidth<br />
+更低 比 expected bandwidth<a class="headerlink" href="#lower-than-expected-bandwidth" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>Remove <br />
+Remove（术语）<code class="docutils literal notranslate"><span class="pre">--check_consistency=true</span></code>; it writes and reads every block back.<br />
+; it writes 和 reads every block back.</p></li>
+<li><p>Increase <br />
+Increase（术语）<code class="docutils literal notranslate"><span class="pre">--duration</span></code>; the inline handshake on the first transfer to a peer is included in the
+measurement.<br />
+; 该 inline handshake 在 该 首先 传输 到 一个 peer 是 included 在 该
+measurement.</p></li>
+<li><p>Increase <br />
+Increase（术语）<code class="docutils literal notranslate"><span class="pre">--start_batch_size</span></code> / <code class="docutils literal notranslate"><span class="pre">--max_batch_size</span></code>; with a batch size of 1 there are not enough
+in-flight requests to fill <br />
+; 与 一个 批次 大小 的 1 there 是 不 enough
+in-flight 请求 到 fill<code class="docutils literal notranslate"><span class="pre">MPCOMM_MAX_OUTSTANDING_PER_QP</span></code>.</p></li>
+<li><p>Check <br />
+Check（术语）<code class="docutils literal notranslate"><span class="pre">MPCOMM_MAX_RDMA_TRANSFER_SIZE</span></code> against the block size. Slicing is what spreads a transfer
+over several NICs, so a request smaller than this limit becomes a single chunk on a single NIC.
+Lower it to engage more NICs per request.<br />
+ against 该 block 大小. Slicing 是 what spreads 一个 传输
+超过 several NICs, so 一个 请求 smaller 比 此 limit becomes 一个 单个 chunk 在 一个 单个 NIC.
+更低 it 到 engage 更多 NICs 每个 request.</p></li>
+<li><p>For <br />
+用于<code class="docutils literal notranslate"><span class="pre">--seg_type=DRAM</span></code>, <code class="docutils literal notranslate"><span class="pre">tebench</span></code> allocates one buffer of <br />
+ allocates 一个 缓冲区 的<code class="docutils literal notranslate"><span class="pre">--total_buffer_size</span></code> per NUMA node.
+Restricting memory to a single node with <br />
+ 每个 NUMA node.
+Restricting 内存 到 一个 单个 节点 与<code class="docutils literal notranslate"><span class="pre">numactl</span> <span class="pre">--membind</span></code> while NICs on another node drive
+traffic results in cross-socket access.<br />
+ 而 NICs 在 另一个 节点 drive
+traffic 结果 在 cross-socket access.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="flagcx_transport.html"
+       title="previous page｜上一页 页面">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+上一页</p>
+        <p class="prev-next-title">FlagOS FlagCX Transport<br />
+FlagOS FlagCX 传输</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="memfabric_transport.html"
+       title="next page｜下一页 页面">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+下一页</p>
+        <p class="prev-next-title">MemFabric Transport<br />
+MemFabric 传输</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  <br />
+ 目录</div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-structure">Code Structure<br />
+Code Structure（术语）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-pipeline">Transfer Pipeline<br />
+传输 Pipeline</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-dependencies">Additional Dependencies<br />
+额外依赖</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wheel-packaging">Wheel Packaging<br />
+Wheel Packaging（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-compile">Build and Compile<br />
+构建 和 编译</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-the-transport">Enabling the Transport<br />
+Enabling 该 传输</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-and-test">Run and Test<br />
+运行 和 测试</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-tests">Unit Tests<br />
+单元 测试</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-performance">Measured Performance<br />
+Measured 性能</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gpu-device-memory">GPU (Device) Memory<br />
+GPU (设备) 内存</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment Variables<br />
+环境变量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-options-tent">Configuration Options (TENT)<br />
+配置 选项 (TENT)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#important-notes">Important Notes<br />
+重要说明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-and-trust-boundary">Security and Trust Boundary<br />
+Security 和 Trust Boundary</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addressing">Addressing<br />
+Addressing（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting<br />
+故障排查</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-fails-with-a-missing-mpcomm-root">Configuration fails with a missing <br />
+配置 fails 与 一个 missing<code class="docutils literal notranslate"><span class="pre">MPCOMM_ROOT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-fails-with-mpcomm-not-found">Configuration fails with MPComm not found<br />
+配置 fails 与 MPComm 不 found</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-while-loading-shared-libraries-libmpcomm-so"><code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">while</span> <span class="pre">loading</span> <span class="pre">shared</span> <span class="pre">libraries:</span> <span class="pre">libmpcomm.so</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-peer-connects-to-an-unexpected-address">The peer connects to an unexpected address<br />
+该 peer connects 到 一个 unexpected 地址</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mpcomm-no-rdma-devices-found"><code class="docutils literal notranslate"><span class="pre">MPComm:</span> <span class="pre">No</span> <span class="pre">RDMA</span> <span class="pre">devices</span> <span class="pre">found</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#failed-to-query-remote-buffers"><code class="docutils literal notranslate"><span class="pre">Failed</span> <span class="pre">to</span> <span class="pre">query</span> <span class="pre">remote</span> <span class="pre">buffers</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lower-than-expected-bandwidth">Lower than expected bandwidth<br />
+更低 比 expected bandwidth</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+<br />
+
+由 该 Mooncake Team</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br />
+
+
+      © Copyright 2026, Mooncake Team.（术语）<br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

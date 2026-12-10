@@ -1,0 +1,1131 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>MemFabric Transport &#8212; Mooncake
+MemFabric 传输 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/transfer-engine/transport/memfabric_transport';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="Transfer Engine Benchmarking & Tuning Guide｜传输引擎基准测试与调优指南" href="../transfer-engine-bench-tuning.html" />
+    <link rel="prev" title="MPComm Transport｜MPComm 传输" href="mpcomm_transport.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl<br />
+Ctrl（术语）</kbd>+<kbd>K<br />
+K（术语）</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署 &amp; 调优 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake x SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake x vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake x LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake x LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake Performance<br />
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang Integration Performance<br />
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM Integration Performance<br />
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Transfer Engine<br />
+传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../getting_started/supported-protocols.html">Supported Communication Protocols<br />
+支持的通信协议</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="efa_transport.html">AWS EFA Transport for Mooncake<br />
+Mooncake 的 AWS EFA 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_direct_transport.html">Ascend Direct Transport<br />
+Ascend 直连传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_transport.html">Ascend Transport<br />
+Ascend 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="heterogeneous_ascend.html">Heterogeneous Ascend Transport<br />
+异构 Ascend 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kunpeng_ub_transport.html">Kunpeng UB Transport for Mooncake<br />
+鲲鹏 UB 传输 用于 Mooncake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sunrise_link_transport.html">Sunrise Link Transport<br />
+Sunrise Link 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flagcx_transport.html">FlagOS FlagCX Transport<br />
+FlagOS FlagCX 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mpcomm_transport.html">MPComm Transport<br />
+MPComm 传输</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">MemFabric Transport<br />
+MemFabric 传输</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../transfer-engine-bench-tuning.html">Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store<br />
+P2P Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python<br />
+Python（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP<br />
+HTTP（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust<br />
+Rust（术语）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">Governance<br />
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态系统 PR 仪表板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/transfer-engine/transport/memfabric_transport.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/transfer-engine/transport/memfabric_transport.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md<br />
+.md（术语）</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf<br />
+.pdf（术语）</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>MemFabric Transport<br />
+MemFabric 传输</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents <br />
+ 目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture<br />
+架构</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-components">Key Components<br />
+Key Components（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites<br />
+先决条件</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hardware-and-software">Hardware and Software<br />
+Hardware 和 Software</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-memfabric">Installing memfabric<br />
+Installing memfabric（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building">Building<br />
+Building（术语）</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-memfabric-transport">Enabling MemFabric Transport<br />
+Enabling MemFabric 传输</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment Variables<br />
+环境变量</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-config-file-example">TENT Config File Example<br />
+TENT Config 文件 示例</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-configuration">Basic Configuration<br />
+基本的 配置</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification">Verification<br />
+Verification（术语）</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-tests">Unit Tests<br />
+单元 测试</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#completion-contract">Completion contract<br />
+完成 contract</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#important-notes">Important Notes<br />
+重要说明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting<br />
+故障排查</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#devicenotfound-libmf-smem-so-unavailable"><code class="docutils literal notranslate"><span class="pre">DeviceNotFound:</span> <span class="pre">libmf_smem.so</span> <span class="pre">unavailable</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#invalidargument-mf-protocol-must-be-set"><code class="docutils literal notranslate"><span class="pre">InvalidArgument:</span> <span class="pre">MF_PROTOCOL</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">set</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mmap-failed-errno-12-cannot-allocate-memory"><code class="docutils literal notranslate"><span class="pre">mmap</span> <span class="pre">failed,</span> <span class="pre">errno=12</span> <span class="pre">(Cannot</span> <span class="pre">allocate</span> <span class="pre">memory)</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="memfabric-transport">
+<h1>MemFabric Transport<br />
+MemFabric 传输<a class="headerlink" href="#memfabric-transport" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>MemFabric Transport is located at <br />
+MemFabric 传输 是 位于 at<code class="docutils literal notranslate"><span class="pre">Mooncake/mooncake-transfer-engine/tent/src/transport/memfabric</span></code>. It is a data transport backend within the TENT framework that dynamically loads the memfabric shared library (<br />
+. It 是 一个 数据 传输 backend 在……内 该 TENT framework 该 dynamically loads 该 memfabric shared 库 (<code class="docutils literal notranslate"><span class="pre">libmf_smem.so</span></code>) via dlopen to provide SDMA/RDMA data transfer capabilities for Ascend NPU.<br />
+) 通过 dlopen 到 提供 SDMA/RDMA 数据传输 capabilities 用于 Ascend NPU.</p>
+<section id="overview">
+<h2>Overview<br />
+概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>MemFabric is a shared memory transport framework developed by Huawei, implementing cross-node/cross-device batch data copy via the smem_trans API. MemFabric Transport wraps it as a TENT Transport interface with the following characteristics:<br />
+MemFabric 是 一个 shared 内存 传输 framework developed 由 Huawei, implementing cross-node/cross-device 批次 数据 copy 通过 该 smem_trans API. MemFabric 传输 wraps it 作为 一个 TENT 传输 接口 与 该 以下 characteristics:</p>
+<ul class="simple">
+<li><p><strong>Dynamic Loading<br />
+动态 Loading</strong>: Loads <br />
+: Loads（术语）<code class="docutils literal notranslate"><span class="pre">libmf_smem.so</span></code> via dlopen/dlsym; no compile-time dependency on memfabric headers<br />
+ 通过 dlopen/dlsym; no compile-time dependency 在 memfabric headers</p></li>
+<li><p><strong>Batch Transfer<br />
+批次 传输</strong>: Supports <br />
+: 支持<code class="docutils literal notranslate"><span class="pre">smem_trans_batch_copy</span></code> for asynchronous batch transfer, reducing per-call overhead<br />
+ 用于 asynchronous 批次 传输, reducing per-call overhead</p></li>
+<li><p><strong>TENT Integration<br />
+TENT Integration（术语）</strong>: Participates in transport selection and failover as a TENT transport type<br />
+: Participates 在 传输 选择 和 failover 作为 一个 TENT 传输 类型</p></li>
+<li><p><strong>Multi-Protocol<br />
+Multi-协议</strong>: Supports <br />
+: 支持<code class="docutils literal notranslate"><span class="pre">device_rdma</span></code>、<code class="docutils literal notranslate"><span class="pre">device_urma</span></code>、<code class="docutils literal notranslate"><span class="pre">device_sdma</span></code>, and other underlying operation types<br />
+, 和 其他 underlying 操作 types</p></li>
+</ul>
+<section id="architecture">
+<h3>Architecture<br />
+架构<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────────────┐
+│  TENT TransferEngine                        │
+│  - transport_selector selects memfabric     │
+├─────────────────────────────────────────────┤
+│  MemFabricTransport                         │
+│  - install: load lib → create smem_trans    │
+│  - submitTransferTasks: batch batch_copy    │
+│  - getTransferStatus: poll batch status     │
+│  - addMemoryBuffer: register local memory   │
+├─────────────────────────────────────────────┤
+│  MemFabricUnderApi (dlopen wrapper)         │
+│  - LoadLibrary / CleanupLibrary             │
+│  - 13 smem_trans API function pointers      │
+├─────────────────────────────────────────────┤
+│  libmf_smem.so (memfabric shared library)   │
+│  - smem_trans_init / create / batch_copy    │
+└─────────────────────────────────────────────┘
+</pre></div>
+</div>
+</section>
+<section id="key-components">
+<h3>Key Components<br />
+Key Components（术语）<a class="headerlink" href="#key-components" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component<br />
+Component（术语）</p></th>
+<th class="head"><p>Description<br />
+描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MemFabricTransport</span></code></p></td>
+<td><p>Implements TENT Transport interface; manages smem_trans instance lifecycle<br />
+Implements TENT 传输 接口; manages smem_trans instance lifecycle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MemFabricUnderApi</span></code></p></td>
+<td><p>All-static class wrapping dlopen/dlsym; provides inline forwarding for 13 APIs<br />
+All-static 类 wrapping dlopen/dlsym; 提供 inline forwarding 用于 13 APIs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MemFabricSubBatch</span></code></p></td>
+<td><p>Batch task container with task_list, batch_status_cache, pending_batch_count<br />
+批次 task container 与 task_list, batch_status_cache, pending_batch_count</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<br />
+先决条件<a class="headerlink" href="#prerequisites" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="hardware-and-software">
+<h3>Hardware and Software<br />
+Hardware 和 Software<a class="headerlink" href="#hardware-and-software" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong>Hardware<br />
+Hardware（术语）</strong>: Atlas A2/A3/A5 series NPU<br />
+: Atlas A2/A3/A5 series NPU（术语）</p></li>
+<li><p><strong>CANN<br />
+CANN（术语）</strong>: &gt;= 9.0.0<br />
+: &gt;= 9.0.0（术语）</p></li>
+<li><p><strong>memfabric<br />
+memfabric（术语）</strong>: <code class="docutils literal notranslate"><span class="pre">libmf_smem.so</span></code> installed and available in <br />
+ installed 和 可用的 在<code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code></p></li>
+</ul>
+</section>
+<section id="installing-memfabric">
+<h3>Installing memfabric<br />
+Installing memfabric（术语）<a class="headerlink" href="#installing-memfabric" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Set <br />
+Set（术语）<code class="docutils literal notranslate"><span class="pre">MEMFABRIC_WHEEL</span></code> to the wheel built from a compatible MemFabric revision:<br />
+ 到 该 wheel built 从 一个 compatible MemFabric revision:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"</span><span class="nv">$MEMFABRIC_WHEEL</span><span class="s2">"</span><span class="w">  </span><span class="c1"># Wheel built with the compatible query ABI below</span>
+</pre></div>
+</div>
+<p>After installation, <br />
+在……之后 安装,<code class="docutils literal notranslate"><span class="pre">libmf_smem.so</span></code> is placed in the Python site-packages
+directory. Add it to <br />
+ 是 placed 在 该 Python site-packages
+directory. Add it 到<code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SITE_PKG</span><span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import site; print(site.getsitepackages()[0])"</span><span class="k">)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="nv">$SITE_PKG</span>/memfabric_hybrid/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+</pre></div>
+</div>
+<p>Verify:<br />
+Verify:（术语）</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="nv">$SITE_PKG</span>/memfabric_hybrid/lib/libmf_smem.so
+</pre></div>
+</div>
+</section>
+</section>
+<section id="building">
+<h2>Building<br />
+Building（术语）<a class="headerlink" href="#building" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="enabling-memfabric-transport">
+<h3>Enabling MemFabric Transport<br />
+Enabling MemFabric 传输<a class="headerlink" href="#enabling-memfabric-transport" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DUSE_TENT<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DUSE_MEMFABRIC<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DBUILD_UNIT_TESTS<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DBUILD_SHARED_LIBS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
+
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel
+cmake<span class="w"> </span>--install<span class="w"> </span>build
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">USE_MEMFABRIC</span></code> automatically enables ACL header/library paths and is decoupled from <br />
+ 自动 启用 ACL header/library 路径 和 是 decoupled 从<code class="docutils literal notranslate"><span class="pre">USE_ASCEND</span></code> / <code class="docutils literal notranslate"><span class="pre">USE_ASCEND_DIRECT</span></code>.</p>
+<p>By default, enable either Ascend / Ascend Direct (HIXL) or MemFabric.<br />
+由 默认值, 启用 either Ascend / Ascend 直接 (HIXL) 或 MemFabric.</p>
+</section>
+</section>
+<section id="environment-variables">
+<h2>Environment Variables<br />
+环境变量<a class="headerlink" href="#environment-variables" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable<br />
+变量</p></th>
+<th class="head"><p>Required<br />
+必需的</p></th>
+<th class="head"><p>Default<br />
+默认值</p></th>
+<th class="head"><p>Description<br />
+描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code></p></td>
+<td><p>Yes<br />
+Yes（术语）</p></td>
+<td><p>—</p></td>
+<td><p>Directory containing <br />
+Directory containing（术语）<code class="docutils literal notranslate"><span class="pre">libmf_smem.so</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MF_PROTOCOL</span></code></p></td>
+<td><p>Yes for standalone TE / PD<br />
+Yes 用于 standalone TE / PD</p></td>
+<td><p>—</p></td>
+<td><p>Default transport protocol: <br />
+默认值 传输 协议:<code class="docutils literal notranslate"><span class="pre">device_sdma</span></code> / <code class="docutils literal notranslate"><span class="pre">device_rdma</span></code> / <code class="docutils literal notranslate"><span class="pre">host_rdma</span></code> / <code class="docutils literal notranslate"><span class="pre">device_urma</span></code> / <code class="docutils literal notranslate"><span class="pre">device_uboe</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MF_STORE_PROTOCOL</span></code></p></td>
+<td><p>No<br />
+No（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MF_PROTOCOL</span></code></p></td>
+<td><p>Store transport protocol; also controls Store Host memory allocation. Unset or empty values use <br />
+Store 传输 协议; 还 controls Store 主机 内存 allocation. Unset 或 empty 值 使用<code class="docutils literal notranslate"><span class="pre">MF_PROTOCOL</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MF_TRANSFER_TIMEOUT</span></code></p></td>
+<td><p>No<br />
+No（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10000</span></code></p></td>
+<td><p>Quiesce polling timeout in milliseconds<br />
+Quiesce polling timeout 在 milliseconds</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_USE_TENT</span></code></p></td>
+<td><p>Yes<br />
+Yes（术语）</p></td>
+<td><p>—</p></td>
+<td><p>Set to <br />
+Set 到<code class="docutils literal notranslate"><span class="pre">1</span></code> to enable TENT mode<br />
+ 到 启用 TENT 模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_TENT_CONF</span></code></p></td>
+<td><p>Yes<br />
+Yes（术语）</p></td>
+<td><p>—</p></td>
+<td><p>Path to TENT config JSON file; must include <br />
+路径 到 TENT config JSON 文件; 必须 包括<code class="docutils literal notranslate"><span class="pre">transports/memfabric/enable:</span> <span class="pre">true</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_USE_HUGEPAGE</span></code></p></td>
+<td><p>No<br />
+No（术语）</p></td>
+<td><p>—</p></td>
+<td><p>Set to <br />
+Set 到<code class="docutils literal notranslate"><span class="pre">1</span></code> to enable Store hugepage allocation (recommended when using Store pooling)<br />
+ 到 启用 Store hugepage allocation (recommended 当 使用 Store pooling)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_HUGEPAGE_SIZE</span></code></p></td>
+<td><p>No<br />
+No（术语）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2MB</span></code></p></td>
+<td><p>Hugepage size: <br />
+Hugepage 大小:<code class="docutils literal notranslate"><span class="pre">2MB</span></code> / <code class="docutils literal notranslate"><span class="pre">512MB</span></code> / <code class="docutils literal notranslate"><span class="pre">1GB</span></code>; must match the system-allocated hugepage size<br />
+; 必须 match 该 system-allocated hugepage 大小</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="tent-config-file-example">
+<h3>TENT Config File Example<br />
+TENT Config 文件 示例<a class="headerlink" href="#tent-config-file-example" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"memfabric"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="basic-configuration">
+<h3>Basic Configuration<br />
+基本的 配置<a class="headerlink" href="#basic-configuration" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MF_PROTOCOL</span><span class="o">=</span>device_rdma
+<span class="nb">export</span><span class="w"> </span><span class="nv">MF_TRANSFER_TIMEOUT</span><span class="o">=</span><span class="m">10000</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_USE_TENT</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_TENT_CONF</span><span class="o">=</span>/path/to/memfabric_tent.json
+<span class="nv">SITE_PKG</span><span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import site; print(site.getsitepackages()[0])"</span><span class="k">)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="nv">$SITE_PKG</span>/memfabric_hybrid/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+<span class="nb">source</span><span class="w"> </span>/usr/local/Ascend/ascend-toolkit/set_env.sh
+</pre></div>
+</div>
+</section>
+</section>
+<section id="verification">
+<h2>Verification<br />
+Verification（术语）<a class="headerlink" href="#verification" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="unit-tests">
+<h3>Unit Tests<br />
+单元 测试<a class="headerlink" href="#unit-tests" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Run from the repository root</span>
+cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-memfabric-mock<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DUSE_TENT<span class="o">=</span>ON<span class="w"> </span>-DUSE_MEMFABRIC<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DBUILD_UNIT_TESTS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DWITH_STORE<span class="o">=</span>OFF<span class="w"> </span>-DWITH_STORE_RUST<span class="o">=</span>OFF
+cmake<span class="w"> </span>--build<span class="w"> </span>build-memfabric-mock<span class="w"> </span>--parallel<span class="w"> </span><span class="m">2</span><span class="w"> </span>--target<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>tent_memfabric_transport_test
+ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-memfabric-mock/mooncake-transfer-engine/tent/tests<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-R<span class="w"> </span><span class="s1">'^tent_memfabric_transport_test$'</span><span class="w"> </span>--output-on-failure<span class="w"> </span>--no-tests<span class="o">=</span>error<span class="w"> </span>--timeout<span class="w"> </span><span class="m">120</span>
+</pre></div>
+</div>
+</section>
+<section id="completion-contract">
+<h3>Completion contract<br />
+完成 contract<a class="headerlink" href="#completion-contract" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The adapter requires the four-argument query API with an execution-result output:
+<br />
+该 adapter 需要 该 four-argument query API 与 一个 execution-result output:<code class="docutils literal notranslate"><span class="pre">smem_trans_batch_status_query(handle,</span> <span class="pre">batch_id,</span> <span class="pre">&amp;result,</span> <span class="pre">flags)</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SM_NEED_RETRY</span></code> means pending. <br />
+ means pending.（术语）<code class="docutils literal notranslate"><span class="pre">SM_OK</span></code> means the execution result is available
+and <br />
+ means 该 execution 结果 是 可用的
+和<strong>all memory accesses by that batch have stopped<br />
+所有 内存 accesses 由 该 批次 have 已停止</strong>, even if <br />
+, even 如果<code class="docutils literal notranslate"><span class="pre">result</span></code> reports
+failure. Only a successful execution counts transferred bytes.
+A failed batch can have partially modified memory; zero confirmed bytes does
+not imply rollback.<br />
+ 报告
+failure. 仅 一个 成功的 execution counts transferred bytes.
+一个 失败的 批次 可以 have partially modified 内存; zero confirmed bytes 执行
+不 imply rollback.</p>
+<p>Queries consume the backend result once. The adapter caches each terminal result
+for all tasks in that vendor batch. A query error is returned to the caller and
+leaves tasks pending without decrementing the pending count.<br />
+Queries consume 该 backend 结果 once. 该 adapter caches 每个 terminal 结果
+用于 所有 tasks 在 该 vendor batch. 一个 query 错误 是 returned 到 该 caller 和
+leaves tasks pending 不使用 decrementing 该 pending count.</p>
+<p><code class="docutils literal notranslate"><span class="pre">quiesce()</span></code> stops new submissions and polls outstanding tasks until their results
+are available or <br />
+ stops 新的 submissions 和 polls outstanding tasks until their 结果
+是 可用的 或<code class="docutils literal notranslate"><span class="pre">MF_TRANSFER_TIMEOUT</span></code> expires. It reuses normal status handling
+to update task states and the in-flight count. Polling and submission are
+serialized; the polling wait releases the lock between iterations. Submission
+remains disabled after quiesce returns, including after a timeout.<br />
+ expires. It reuses 正常的 状态 处理
+到 update task states 和 该 in-flight count. Polling 和 submission 是
+serialized; 该 polling 等待 释放 该 lock 在……之间 iterations. Submission
+保持 禁用 在……之后 quiesce 返回, 包括 在……之后 一个 timeout.</p>
+<p>A timeout returns an error without completing pending tasks or clearing their
+in-flight count. A later query or quiesce call can still observe completion.
+The timeout does not cancel backend operations or preempt a blocked backend
+call. The engine currently logs quiesce errors and continues teardown, so a
+timeout is not proof that buffers and batches are safe to reclaim.<br />
+一个 timeout 返回 一个 错误 不使用 completing pending tasks 或 clearing their
+in-flight count. 一个 later query 或 quiesce call 可以 still observe completion.
+该 timeout 执行 不 cancel backend 操作 或 preempt 一个 blocked backend
+call. 该 engine 目前 logs quiesce 错误 和 continues teardown, so 一个
+timeout 是 不 proof 该 缓冲区 和 batches 是 safe 到 reclaim.</p>
+</section>
+</section>
+<section id="important-notes">
+<h2>Important Notes<br />
+重要说明<a class="headerlink" href="#important-notes" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libmf_smem.so</span></code> must be in <br />
+ 必须 为 在<code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code></strong>: MemFabric Transport loads it via dlopen at runtime. If the library cannot be found, <br />
+: MemFabric 传输 loads it 通过 dlopen at runtime. 如果 该 库 cannot 为 found,<code class="docutils literal notranslate"><span class="pre">install()</span></code> returns <br />
+ 返回<code class="docutils literal notranslate"><span class="pre">DeviceNotFound</span></code>.</p></li>
+<li><p><strong>A protocol must be set<br />
+一个 协议 必须 为 set</strong>: Standalone TE / PD requires <br />
+: Standalone TE / PD 需要<code class="docutils literal notranslate"><span class="pre">MF_PROTOCOL</span></code>; Store
+accepts <br />
+; Store
+accepts（术语）<code class="docutils literal notranslate"><span class="pre">MF_STORE_PROTOCOL</span></code> or falls back to <br />
+ 或 falls 返回 到<code class="docutils literal notranslate"><span class="pre">MF_PROTOCOL</span></code>.</p></li>
+<li><p><strong>Hugepage configuration<br />
+Hugepage 配置</strong>: When using Store pooling (<br />
+: 当 使用 Store pooling (<code class="docutils literal notranslate"><span class="pre">protocol=ascend</span></code>), hugepages must be reserved.
+The page size depends on the system configuration; check with <br />
+), hugepages 必须 为 reserved.
+该 页面 大小 depends 在 该 system 配置; check 与<code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/meminfo</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">Hugepagesize</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check supported hugepage sizes</span>
+ls<span class="w"> </span>/sys/kernel/mm/hugepages/
+<span class="c1"># e.g.: hugepages-2048kB  hugepages-524288kB</span>
+
+<span class="c1"># Allocate 2MB hugepages (e.g., 200GB → 102400 pages)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="m">102400</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages
+
+<span class="c1"># Or allocate 512MB hugepages (e.g., 200GB → 400 pages)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="m">400</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/kernel/mm/hugepages/hugepages-524288kB/nr_hugepages
+
+<span class="c1"># Persist across reboots</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'vm.nr_hugepages = 102400'</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/sysctl.d/99-hugepages.conf
+sysctl<span class="w"> </span>-p<span class="w"> </span>/etc/sysctl.d/99-hugepages.conf
+
+<span class="c1"># Enable Store hugepage allocation</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_USE_HUGEPAGE</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_STORE_HUGEPAGE_SIZE</span><span class="o">=</span>2MB
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MC_STORE_HUGEPAGE_SIZE</span></code> accepts <br />
+ accepts（术语）<code class="docutils literal notranslate"><span class="pre">2MB</span></code> / <code class="docutils literal notranslate"><span class="pre">512MB</span></code> / <code class="docutils literal notranslate"><span class="pre">1GB</span></code>; it must match the system-allocated hugepage size.<br />
+; it 必须 match 该 system-allocated hugepage 大小.</p>
+</li>
+<li><p><strong>Log level<br />
+Log 级别</strong>: MemFabric Transport follows TENT’s <br />
+: MemFabric 传输 follows TENT’s<code class="docutils literal notranslate"><span class="pre">log_level</span></code> configuration; no separate environment variable is needed.<br />
+ 配置; no 独立的 环境 变量 是 needed.</p></li>
+</ol>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<br />
+故障排查<a class="headerlink" href="#troubleshooting" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="devicenotfound-libmf-smem-so-unavailable">
+<h3><code class="docutils literal notranslate"><span class="pre">DeviceNotFound:</span> <span class="pre">libmf_smem.so</span> <span class="pre">unavailable</span></code><a class="headerlink" href="#devicenotfound-libmf-smem-so-unavailable" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MemFabricUnderApi</span><span class="p">::</span><span class="n">LoadLibrary</span> <span class="n">failed</span><span class="p">,</span> <span class="n">libmf_smem</span><span class="o">.</span><span class="n">so</span> <span class="n">unavailable</span>
+</pre></div>
+</div>
+<p><strong>Solution<br />
+Solution（术语）</strong>: Ensure <br />
+: Ensure（术语）<code class="docutils literal notranslate"><span class="pre">libmf_smem.so</span></code> is in <br />
+ 是 在<code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SITE_PKG</span><span class="o">=</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import site; print(site.getsitepackages()[0])"</span><span class="k">)</span>
+ls<span class="w"> </span><span class="nv">$SITE_PKG</span>/memfabric_hybrid/lib/libmf_smem.so
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="nv">$SITE_PKG</span>/memfabric_hybrid/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+</pre></div>
+</div>
+</section>
+<section id="invalidargument-mf-protocol-must-be-set">
+<h3><code class="docutils literal notranslate"><span class="pre">InvalidArgument:</span> <span class="pre">MF_PROTOCOL</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">set</span></code><a class="headerlink" href="#invalidargument-mf-protocol-must-be-set" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><strong>Solution<br />
+Solution（术语）</strong>: Set the <br />
+: Set 该<code class="docutils literal notranslate"><span class="pre">MF_PROTOCOL</span></code> environment variable:<br />
+ 环境 变量:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MF_PROTOCOL</span><span class="o">=</span>device_rdma
+</pre></div>
+</div>
+</section>
+<section id="mmap-failed-errno-12-cannot-allocate-memory">
+<h3><code class="docutils literal notranslate"><span class="pre">mmap</span> <span class="pre">failed,</span> <span class="pre">errno=12</span> <span class="pre">(Cannot</span> <span class="pre">allocate</span> <span class="pre">memory)</span></code><a class="headerlink" href="#mmap-failed-errno-12-cannot-allocate-memory" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><strong>Cause<br />
+Cause（术语）</strong>: Insufficient hugepages.<br />
+: Insufficient hugepages.（术语）</p>
+<p><strong>Solution<br />
+Solution（术语）</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check supported hugepage sizes</span>
+ls<span class="w"> </span>/sys/kernel/mm/hugepages/
+<span class="c1"># Allocate pages of the appropriate size</span>
+<span class="nb">echo</span><span class="w"> </span>&lt;page_count&gt;<span class="w"> </span>&gt;<span class="w"> </span>/sys/kernel/mm/hugepages/hugepages-&lt;size_in_kB&gt;/nr_hugepages
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="mpcomm_transport.html"
+       title="previous page｜上一页 页面">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+上一页</p>
+        <p class="prev-next-title">MPComm Transport<br />
+MPComm 传输</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../transfer-engine-bench-tuning.html"
+       title="next page｜下一页 页面">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+下一页</p>
+        <p class="prev-next-title">Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  <br />
+ 目录</div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture<br />
+架构</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-components">Key Components<br />
+Key Components（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites<br />
+先决条件</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hardware-and-software">Hardware and Software<br />
+Hardware 和 Software</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-memfabric">Installing memfabric<br />
+Installing memfabric（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building">Building<br />
+Building（术语）</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-memfabric-transport">Enabling MemFabric Transport<br />
+Enabling MemFabric 传输</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment Variables<br />
+环境变量</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tent-config-file-example">TENT Config File Example<br />
+TENT Config 文件 示例</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-configuration">Basic Configuration<br />
+基本的 配置</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification">Verification<br />
+Verification（术语）</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-tests">Unit Tests<br />
+单元 测试</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#completion-contract">Completion contract<br />
+完成 contract</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#important-notes">Important Notes<br />
+重要说明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting<br />
+故障排查</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#devicenotfound-libmf-smem-so-unavailable"><code class="docutils literal notranslate"><span class="pre">DeviceNotFound:</span> <span class="pre">libmf_smem.so</span> <span class="pre">unavailable</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#invalidargument-mf-protocol-must-be-set"><code class="docutils literal notranslate"><span class="pre">InvalidArgument:</span> <span class="pre">MF_PROTOCOL</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">set</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mmap-failed-errno-12-cannot-allocate-memory"><code class="docutils literal notranslate"><span class="pre">mmap</span> <span class="pre">failed,</span> <span class="pre">errno=12</span> <span class="pre">(Cannot</span> <span class="pre">allocate</span> <span class="pre">memory)</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+<br />
+
+由 该 Mooncake Team</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br />
+
+
+      © Copyright 2026, Mooncake Team.（术语）<br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

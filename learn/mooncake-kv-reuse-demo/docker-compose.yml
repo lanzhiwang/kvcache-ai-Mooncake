@@ -1,0 +1,94 @@
+services:
+  # 1. Mooncake 全局分布式缓存协调主控
+  mooncake-store-master:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.store
+    image: mooncake-store-master:local
+    container_name: mooncake-store-master
+    network_mode: "host"
+    ipc: "host"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    restart: unless-stopped
+  # 2. vLLM 实例 A (运行在 A100 GPU 0)
+  vllm-instance-a:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.vllm
+    image: vllm-mooncake:local
+    container_name: vllm-instance-a
+    network_mode: "host"
+    ipc: "host"
+    shm_size: "16gb"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      - CUDA_VISIBLE_DEVICES=6
+      - MOONCAKE_CONFIG_PATH=/etc/mooncake/mooncake.json
+      - VLLM_MOONCAKE_BOOTSTRAP_PORT=8998
+    volumes:
+      - ./config:/etc/mooncake:ro
+      - /data/model/Qwen2.5-0.5B-Instruct:/model
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        vllm serve /model \
+          --served-model-name qwen \
+          --host 0.0.0.0 \
+          --port 8010 \
+          --gpu-memory-utilization 0.85 \
+          --max-model-len 8192 \
+          --enable-prefix-caching \
+          --kv-transfer-config '{"kv_connector": "MooncakeConnector", "kv_role": "kv_both", "kv_buffer_device": "cuda"}'
+    depends_on:
+      - mooncake-store-master
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+  # 3. vLLM 实例 B (运行在 A100 GPU 1)
+  vllm-instance-b:
+    image: vllm-mooncake:local
+    container_name: vllm-instance-b
+    network_mode: "host"
+    ipc: "host"
+    shm_size: "16gb"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      - CUDA_VISIBLE_DEVICES=7
+      - MOONCAKE_CONFIG_PATH=/etc/mooncake/mooncake.json
+      - VLLM_MOONCAKE_BOOTSTRAP_PORT=8999
+    volumes:
+      - ./config:/etc/mooncake:ro
+      - /data/model/Qwen2.5-0.5B-Instruct:/model
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        vllm serve /model \
+          --served-model-name qwen \
+          --host 0.0.0.0 \
+          --port 8020 \
+          --gpu-memory-utilization 0.85 \
+          --max-model-len 8192 \
+          --enable-prefix-caching \
+          --kv-transfer-config '{"kv_connector": "MooncakeConnector", "kv_role": "kv_both", "kv_buffer_device": "cuda"}'
+    depends_on:
+      - mooncake-store-master
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

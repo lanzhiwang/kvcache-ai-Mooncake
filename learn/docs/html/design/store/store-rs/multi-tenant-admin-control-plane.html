@@ -1,0 +1,1998 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Multi-租户 Admin Control-Plane 设计 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/store-rs/multi-tenant-admin-control-plane';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="Tenant Quota Consistency Design｜租户 配额 一致性 设计" href="tenant-quota-consistency.html" />
+    <link rel="prev" title="Store-RS NoF Design｜Store-RS NoF 设计" href="nof.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS 设计</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier-design.html">Store-RS 冷-Tier 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF 设计</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Multi-租户 Admin Control-Plane 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tenant-quota-consistency.html">租户 配额 一致性 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">特性</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/store-rs/multi-tenant-admin-control-plane.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/store/store-rs/multi-tenant-admin-control-plane.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Multi-租户 Admin Control-Plane 设计</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goal">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#non-goals">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-state">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#existing-admin-surface">现有 admin surface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#existing-runtime-control-plane-capabilities-relevant-to-multi-tenancy">现有 运行时/control-plane capabilities relevant to multi-tenancy</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-aware-object-identity">Scope-aware 对象 identity</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-aware-route-control-interfaces">租户-aware route/control 接口</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-aware-metadata-helpers">Scope-aware 元数据 helpers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-side-quota-enforcement">运行时-side 配额 enforcement</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#status-update">Status 更新</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-statement">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-summary">设计 总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#architectural-principle">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-components">Proposed 组件</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-policy-store">1. 租户 Policy Store</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stored-entity">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-model">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-backend-abstraction">存储 后端 abstraction</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#admin-service-layer">2. Admin 服务 Layer</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#responsibilities">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-service-layer">Why a 服务 layer</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-plane-admin-adapters">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#candidate-operations">Candidate 操作</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#read-only-inspection">读取-仅 inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-maintenance">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-constraint">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cli-design">CLI 设计</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#top-level-structure">Top-级别 structure</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-flags">全局 flags</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-groups">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-management">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-inspection">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-cli-scope-flags">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-model">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-policy-fields">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quota">配额</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#placement-defaults">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-defaults">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicitly-excluded-from-v1">Explicitly excluded 从 v1</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-consumption-model">运行时 Consumption Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-runtime-behavior">Proposed 运行时 behavior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matching-order">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-update-flow">Policy 更新 Flow</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-cas">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-inspection-flow">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-maintenance-flow">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-invariant">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-model-proposal">元数据 Model Proposal</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-shape">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#serialization">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#versioning">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-safety-model">安全性 / Safety Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#safety-principles">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#access-model">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility-and-rollout">Compatibility 和 Rollout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backward-compatibility">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rollout-phases">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-1-metadata-backed-tenant-policy">Phase 1: 元数据-backed 租户 policy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-2-runtime-policy-consumption">Phase 2: 运行时 policy consumption</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-3-admin-inspection">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-4-explicit-maintenance">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-questions">打开 Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-v1-command-set">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#file-level-impact">文件-级别 Impact</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-changed-likely-areas">新 / changed likely areas</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#admin-cli">相关内容</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-traits-and-implementations">元数据 traits 和 实现</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#core-policy-types">Core policy 类型</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-consumption">运行时 consumption</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-later-control-plane-admin-helpers">可选 later control-plane admin helpers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-design-fits-store-rs">Why 此 设计 Fits Store-RS</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="multi-tenant-admin-control-plane-design">
+<h1>Multi-租户 Admin Control-Plane 设计<a class="headerlink" href="#multi-tenant-admin-control-plane-design" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="background">
+<h2>背景<a class="headerlink" href="#background" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Store-RS already enforces multi-租户 isolation inside 该 运行时 和 控制平面:</p>
+<ul class="simple">
+<li><p>请求 identity carries <code class="docutils literal notranslate"><span class="pre">tenant</span> <span class="pre">/</span> <span class="pre">domain</span> <span class="pre">/</span> <span class="pre">object_set</span> <span class="pre">/</span> <span class="pre">qos_tier</span></code></p></li>
+<li><p>相关内容</p></li>
+<li><p>配额 checks happen on 写入 路径</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">namespace</span></code> 相关内容</p></li>
+<li><p>元数据 traits already support scope-aware route listing</p></li>
+</ul>
+<p>相关内容 <strong>相关内容</strong> for operators to configure 和 inspect 租户-级别 policy 无需 pushing 该 responsibility 到 该 请求 路径.</p>
+<p>此 文档 proposes extending <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> 到 该 management surface.</p>
+</section>
+<section id="goal">
+<h2>相关内容<a class="headerlink" href="#goal" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Add a multi-租户 management plane to <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> 相关内容</p>
+<ul class="simple">
+<li><p>configure 租户-scoped control-plane policy</p></li>
+<li><p>inspect 租户-scoped state</p></li>
+<li><p>run explicit 租户-scoped maintenance 和 reconciliation commands</p></li>
+</ul>
+<p>相关内容 <strong>不</strong> responsible for executing resource isolation in 该 请求 路径. 运行时 客户端 和 存储/control-plane 服务 remain the enforcement point.</p>
+</section>
+<section id="non-goals">
+<h2>相关内容<a class="headerlink" href="#non-goals" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>此 设计 does <strong>不</strong> move 这些 responsibilities 到 admin:</p>
+<ul class="simple">
+<li><p>请求-路径 租户 identification</p></li>
+<li><p>请求-路径 配额 enforcement</p></li>
+<li><p>route selection 在……期间 读取/写入</p></li>
+<li><p>分配器 reservation decisions 在……期间 data 写入</p></li>
+<li><p>background 驱逐 / reclaim execution</p></li>
+<li><p>传输 pacing / fairness enforcement</p></li>
+</ul>
+<p>Admin 仅 manages policy 和 triggers explicit maintenance actions.</p>
+</section>
+<hr class="docutils" />
+<section id="current-state">
+<h2>相关内容<a class="headerlink" href="#current-state" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="existing-admin-surface">
+<h3>现有 admin surface<a class="headerlink" href="#existing-admin-surface" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> 目前 提供 a 单个 explicit 元数据 maintenance command:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cleanup-stale-segments</span></code></p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-admin/src/bin/mooncake-store-rs-admin.rs</span></code></p></li>
+</ul>
+</section>
+<section id="existing-runtime-control-plane-capabilities-relevant-to-multi-tenancy">
+<h3>现有 运行时/control-plane capabilities relevant to multi-tenancy<a class="headerlink" href="#existing-runtime-control-plane-capabilities-relevant-to-multi-tenancy" title="Link to this heading｜链接到此标题">#</a></h3>
+<section id="scope-aware-object-identity">
+<h4>Scope-aware 对象 identity<a class="headerlink" href="#scope-aware-object-identity" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>该 运行时 already models 对象 identity as:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">object_set</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qos_tier</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key</span></code></p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/types.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-core/src/identity.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-core/src/identity_codec.rs</span></code></p></li>
+</ul>
+</section>
+<section id="tenant-aware-route-control-interfaces">
+<h4>租户-aware route/control 接口<a class="headerlink" href="#tenant-aware-route-control-interfaces" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">namespace</span></code> (str, 可选)： 设备 或 locality hint. Defaults 到 一个 空</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/control_plane/mod.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/control_plane/client.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/control_plane/server.rs</span></code></p></li>
+</ul>
+</section>
+<section id="scope-aware-metadata-helpers">
+<h4>Scope-aware 元数据 helpers<a class="headerlink" href="#scope-aware-metadata-helpers" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>元数据 traits already expose route listing by scope.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-core/src/traits.rs</span></code></p></li>
+</ul>
+</section>
+<section id="runtime-side-quota-enforcement">
+<h4>运行时-side 配额 enforcement<a class="headerlink" href="#runtime-side-quota-enforcement" title="Link to this heading｜链接到此标题">#</a></h4>
+<p>Namespace 配额 exists today, 但 it is 目前 a 运行时-side 配置 对象 rather than a centralized policy store.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/types.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/mod.rs</span></code></p></li>
+</ul>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="status-update">
+<h2>Status 更新<a class="headerlink" href="#status-update" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The core 设计 本文中 is now substantially implemented:</p>
+<ul class="simple">
+<li><p>unified 租户 policy is stored in 元数据</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> is the preferred 租户 policy entrypoint</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">policy</span> <span class="pre">list</span> <span class="pre">--tenant</span> <span class="pre">&lt;tenant&gt;</span></code> is pushed down to 元数据 后端 而不是 scanning 每个 租户 policy in 进程</p></li>
+<li><p>Store-RS 运行时 consumes 和 enforces 租户-scoped routing/配额/fairness/shaping/placement defaults</p></li>
+<li><p>non-默认 对象 scopes use deterministic full-scope route keys, while 该 默认 namespace keeps the legacy <code class="docutils literal notranslate"><span class="pre">tenant::logical_key</span></code> 相关内容</p></li>
+</ul>
+<p>The remaining follow-up work is compatibility cleanup: legacy 运行时-本地 builder / Python / CLI / env knobs are still accepted as compatibility fallbacks, 但 should no longer be presented as the preferred policy authoring surface.</p>
+</section>
+<section id="problem-statement">
+<h2>相关内容<a class="headerlink" href="#problem-statement" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Today, multi-租户 control-plane behavior is partly implemented, 但 operators lack a 首先-class management surface for:</p>
+<ul class="simple">
+<li><p>writing 租户 policies 到 a durable store</p></li>
+<li><p>reading back current 租户 policy</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+</ul>
+<p>因此, 租户 配置 is fragmented across 运行时 builder options, 部署 config, 和 ad-hoc inspection.</p>
+<p>We need a dedicated management plane 该:</p>
+<ol class="arabic simple">
+<li><p>is explicit 和 operator-driven like 现有 admin behavior</p></li>
+<li><p>can persist 租户 policy centrally</p></li>
+<li><p>can query both 元数据 和 control-plane state</p></li>
+<li><p>does 不 become part of 该 请求-路径 fast 路径</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="design-summary">
+<h2>设计 总结<a class="headerlink" href="#design-summary" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> 使用 two 新 capability groups:</p>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong></p>
+<ul class="simple">
+<li><p>get/set/删除 租户-scoped policy 记录 in 元数据</p></li>
+</ul>
+</li>
+<li><p><strong>Observation 和 explicit maintenance</strong></p>
+<ul class="simple">
+<li><p>inspect 租户-scoped routes 和 placement state</p></li>
+<li><p>run explicit 租户-scoped reconciliation/cleanup actions</p></li>
+</ul>
+</li>
+</ol>
+<p>该设计 adds a 新 <strong>租户 Policy Store</strong> in 元数据 和 a thin <strong>Admin 服务 Layer</strong> inside the CLI 该 decides whether 每个 command should talk to:</p>
+<ul class="simple">
+<li><p>元数据 直接</p></li>
+<li><p>相关内容</p></li>
+<li><p>是 nil 在</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="architecture">
+<h2>架构<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a></h2>
+<pre  class="mermaid">
+        flowchart TB
+    operator[Operator]
+    admin[mooncake-store-rs-admin]
+
+    subgraph Admin Layer
+        parser[CLI command parser]
+        service[Admin service layer]
+        policyapi[Tenant policy API]
+        inspectapi[Inspection API]
+        maintapi[Maintenance API]
+    end
+
+    subgraph Control Plane
+        metadata[(Metadata backend\nRedis / etcd / memory)]
+        authority[Route authority service]
+        allocator[Allocator service]
+        eviction[Eviction service]
+    end
+
+    subgraph Runtime/Data Plane
+        clients[Store clients]
+        storage[Storage runtimes]
+    end
+
+    operator --&gt; admin
+    admin --&gt; parser
+    parser --&gt; service
+    service --&gt; policyapi
+    service --&gt; inspectapi
+    service --&gt; maintapi
+
+    policyapi --&gt; metadata
+    inspectapi --&gt; metadata
+    inspectapi --&gt; authority
+    inspectapi --&gt; allocator
+    inspectapi --&gt; eviction
+    maintapi --&gt; metadata
+    maintapi --&gt; authority
+    maintapi --&gt; allocator
+    maintapi --&gt; eviction
+
+    metadata --&gt; clients
+    metadata --&gt; storage
+    authority --&gt; clients
+    allocator --&gt; clients
+    eviction --&gt; storage
+    </pre><section id="architectural-principle">
+<h3>相关内容<a class="headerlink" href="#architectural-principle" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong>Admin 写入 policy 和 asks questions</strong></p></li>
+<li><p><strong>运行时 enforces policy 和 performs isolation work</strong></p></li>
+</ul>
+<p>此 keeps the fast 路径 unchanged while still giving operators a real control surface.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="proposed-components">
+<h2>Proposed 组件<a class="headerlink" href="#proposed-components" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="tenant-policy-store">
+<h2>1. 租户 Policy Store<a class="headerlink" href="#tenant-policy-store" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Add a durable 元数据-backed store for 租户-scoped control-plane policy.</p>
+<section id="stored-entity">
+<h3>相关内容<a class="headerlink" href="#stored-entity" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>A 新 记录, conceptually:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>TenantPolicy {
+  scope: NamespaceScopeSelector,
+  quota: {
+    max_bytes,
+    max_objects,
+  },
+  placement: {
+    default_replica_count,
+    prefer_local,
+    preferred_storage_owners,
+    preferred_segments,
+  },
+  qos: {
+    default_qos_tier,
+    execution_fairness,
+    bandwidth_shaping,
+  },
+  routing: {
+    route_scope_label,
+    allowed_route_authorities,
+  },
+  metadata: {
+    version,
+    updated_at_ms,
+    updated_by,
+  }
+}
+</pre></div>
+</div>
+</section>
+<section id="scope-model">
+<h3>相关内容<a class="headerlink" href="#scope-model" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Policy can target one of 这些 级别:</p>
+<ol class="arabic simple">
+<li><p>租户</p></li>
+<li><p>租户 + domain</p></li>
+<li><p>租户 + domain + 对象_set</p></li>
+</ol>
+<p>此 matches 该 现有 namespace identity model 和 avoids inventing a second scope 系统.</p>
+</section>
+<section id="storage-backend-abstraction">
+<h3>存储 后端 abstraction<a class="headerlink" href="#storage-backend-abstraction" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Implemented 元数据 trait 方法 include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">get_tenant_policy(scope)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_tenant_policies(scopes)</span></code> for exact batched policy 读取</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">list_tenant_policies(tenant)</span></code> for 可选 租户-filtered admin listing</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">put_tenant_policy(policy,</span> <span class="pre">expected_version)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">delete_tenant_policy(scope,</span> <span class="pre">expected_version)</span></code></p></li>
+</ul>
+<p>租户-filtered listing is a 后端 concern: Redis 和 etcd narrow the 读取 to 该 租户-root policy 和 该 租户’s nested subtree 而不是 scanning 所有 租户 policies 和 filtering in the admin 进程.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="admin-service-layer">
+<h2>2. Admin 服务 Layer<a class="headerlink" href="#admin-service-layer" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code>, add an internal 服务 layer 该 maps CLI commands to 后端.</p>
+<section id="responsibilities">
+<h3>相关内容<a class="headerlink" href="#responsibilities" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>parse scope flags 到 a namespace selector</p></li>
+<li><p>route commands to 元数据 vs control-plane RPC</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容</p></li>
+<li><p>keep destructive 操作 explicit</p></li>
+</ul>
+</section>
+<section id="why-a-service-layer">
+<h3>Why a 服务 layer<a class="headerlink" href="#why-a-service-layer" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The current admin binary 直接 constructs <code class="docutils literal notranslate"><span class="pre">RedisMetadataBackend</span></code> 和 calls one 方法. 该 is fine for one command, 但 it will 不 scale once some commands need 元数据 和 others need authority/分配器 inspection.</p>
+<p>A 服务 layer keeps the CLI parsing separate 从 operational logic.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="control-plane-admin-adapters">
+<h2>相关内容<a class="headerlink" href="#control-plane-admin-adapters" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>For commands 该 need live control-plane state, admin should talk to a thin adapter over 现有 control-plane primitives.</p>
+<section id="candidate-operations">
+<h3>Candidate 操作<a class="headerlink" href="#candidate-operations" title="Link to this heading｜链接到此标题">#</a></h3>
+<section id="read-only-inspection">
+<h4>读取-仅 inspection<a class="headerlink" href="#read-only-inspection" title="Link to this heading｜链接到此标题">#</a></h4>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>list routes by 副本 owner in scope</p></li>
+<li><p>summarize authority placement for a 租户</p></li>
+<li><p>summarize 分配器-visible ownership or 容量 by 租户</p></li>
+</ul>
+</section>
+<section id="explicit-maintenance">
+<h4>相关内容<a class="headerlink" href="#explicit-maintenance" title="Link to this heading｜链接到此标题">#</a></h4>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>移除 stale route mirrors for a scope</p></li>
+<li><p>相关内容</p></li>
+<li><p>可选 future drain orchestration hooks</p></li>
+</ul>
+</section>
+</section>
+<section id="important-constraint">
+<h3>相关内容<a class="headerlink" href="#important-constraint" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>这些 are <strong>相关内容</strong>, 不 background controllers.</p>
+<p>该 matches the 相同 philosophy as <code class="docutils literal notranslate"><span class="pre">cleanup-stale-segments</span></code>: avoid automatic guesses 当 the blast radius is 租户 data/control 元数据.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="cli-design">
+<h2>CLI 设计<a class="headerlink" href="#cli-design" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="top-level-structure">
+<h2>Top-级别 structure<a class="headerlink" href="#top-level-structure" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="o">[</span>global<span class="w"> </span>flags<span class="o">]</span><span class="w"> </span>&lt;group&gt;<span class="w"> </span>&lt;subcommand&gt;<span class="w"> </span><span class="o">[</span>flags<span class="o">]</span>
+</pre></div>
+</div>
+<section id="global-flags">
+<h3>全局 flags<a class="headerlink" href="#global-flags" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--metadata-url</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">--metadata_url</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--keyspace</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--trace-filter</span></code></p></li>
+<li><p>可选 future <code class="docutils literal notranslate"><span class="pre">--control-address</span></code> 或 <code class="docutils literal notranslate"><span class="pre">--authority-runtime</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="command-groups">
+<h2>相关内容<a class="headerlink" href="#command-groups" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="policy-management">
+<h3>相关内容<a class="headerlink" href="#policy-management" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span>policy<span class="w"> </span>get<span class="w"> </span>--tenant<span class="w"> </span>t1
+mooncake-store-rs-admin<span class="w"> </span>policy<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--tenant<span class="w"> </span>t1<span class="w"> </span>--max-bytes<span class="w"> </span>1TiB<span class="w"> </span>--max-objects<span class="w"> </span><span class="m">10000000</span>
+mooncake-store-rs-admin<span class="w"> </span>policy<span class="w"> </span>delete<span class="w"> </span>--tenant<span class="w"> </span>t1
+mooncake-store-rs-admin<span class="w"> </span>policy<span class="w"> </span>list<span class="w"> </span>--tenant<span class="w"> </span>t1
+</pre></div>
+</div>
+</section>
+<section id="scope-inspection">
+<h3>相关内容<a class="headerlink" href="#scope-inspection" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Implemented Phase 2 读取-仅 inspection commands 目前 focus on strict-配额 元数据:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span>quota<span class="w"> </span>state<span class="w"> </span>--tenant<span class="w"> </span>t1
+mooncake-store-rs-admin<span class="w"> </span>quota<span class="w"> </span>object<span class="w"> </span>--tenant<span class="w"> </span>t1<span class="w"> </span>--key<span class="w"> </span>object-a
+mooncake-store-rs-admin<span class="w"> </span>quota<span class="w"> </span>reservations<span class="w"> </span>--tenant<span class="w"> </span>t1<span class="w"> </span>--state<span class="w"> </span>pending
+</pre></div>
+</div>
+<p>The 相同 data is 还 exposed over the admin HTTP surface:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GET /v1/tenant-quotas/&lt;tenant&gt;[/&lt;domain&gt;[/&lt;object_set&gt;]]
+GET /v1/tenant-quotas/&lt;tenant&gt;[/&lt;domain&gt;[/&lt;object_set&gt;]]/reservations?state=pending|finalized|aborted
+POST /v1/tenant-quotas/&lt;tenant&gt;[/&lt;domain&gt;[/&lt;object_set&gt;]]/reservations/&lt;reservation_id&gt;/abort
+POST /v1/tenant-quotas/&lt;tenant&gt;[/&lt;domain&gt;[/&lt;object_set&gt;]]/reconcile
+GET /v1/tenant-object-accounting/&lt;tenant&gt;/objects/&lt;key&gt;
+GET /v1/tenant-object-accounting/&lt;tenant&gt;/&lt;domain&gt;/objects/&lt;key&gt;
+GET /v1/tenant-object-accounting/&lt;tenant&gt;/&lt;domain&gt;/&lt;object_set&gt;/objects/&lt;key&gt;
+</pre></div>
+</div>
+<p>配额 state 和 reservation listing intentionally collapse to 该 租户-root scope because Phase 1 stores strict 配额 state authoritatively at 该 租户 root. 对象-accounting lookup still accepts nested scope selectors so operators can ask for the logical 对象 they care about while 该 服务 derives the canonical scoped key. The Phase 5 maintenance surface now adds explicit reservation abort 和 reconcile commands 使用 <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> support so operators can inspect expired or visible-但-unfinalized reservations 在……之前 applying repair.</p>
+</section>
+<section id="id1">
+<h3>相关内容<a class="headerlink" href="#id1" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span>maintain<span class="w"> </span>reconcile-routes<span class="w"> </span>--tenant<span class="w"> </span>t1
+mooncake-store-rs-admin<span class="w"> </span>maintain<span class="w"> </span>cleanup-stale-routes<span class="w"> </span>--tenant<span class="w"> </span>t1
+mooncake-store-rs-admin<span class="w"> </span>maintain<span class="w"> </span>cleanup-stale-segments<span class="w"> </span>--tenant<span class="w"> </span>t1
+</pre></div>
+</div>
+<blockquote>
+<div><p>Note: 现有 全局 stale-segment cleanup remains, 但 租户-scoped variants can be layered on top 当 enough route/segment 元数据 is scope-identifiable.</p>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="proposed-cli-scope-flags">
+<h2>相关内容<a class="headerlink" href="#proposed-cli-scope-flags" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>所有 multi-租户 admin commands should share a common selector surface:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--tenant</span> <span class="pre">&lt;tenant&gt;</span></code> (所需 for 租户-scoped commands)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--domain</span> <span class="pre">&lt;domain&gt;</span></code> (可选)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--object-set</span> <span class="pre">&lt;object-set&gt;</span></code> (可选)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--qos-tier</span> <span class="pre">&lt;tier&gt;</span></code> (可选 for some policy commands)</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">domain</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">tenant</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">object-set</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">tenant</span></code> 和 usually <code class="docutils literal notranslate"><span class="pre">domain</span></code></p></li>
+<li><p>commands must print the resolved canonical scope 在……之前 executing</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="policy-model">
+<h2>相关内容<a class="headerlink" href="#policy-model" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="v1-policy-fields">
+<h2>相关内容<a class="headerlink" href="#v1-policy-fields" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>To keep 该 首先 版本 小型, v1 should support 仅 fields 该 already have strong 运行时 analogs:</p>
+<section id="quota">
+<h3>配额<a class="headerlink" href="#quota" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">max_bytes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_objects</span></code></p></li>
+</ul>
+</section>
+<section id="placement-defaults">
+<h3>相关内容<a class="headerlink" href="#placement-defaults" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">default_replica_count</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prefer_local</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_storage_owners</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code></p></li>
+</ul>
+</section>
+<section id="qos-defaults">
+<h3>相关内容<a class="headerlink" href="#qos-defaults" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">default_qos_tier</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">execution_fairness.max_remote_batch_items_per_tenant</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bandwidth_shaping.max_remote_batch_bytes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bandwidth_shaping.max_remote_batch_burst_items</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bandwidth_shaping.max_inflight_bytes_per_batch</span></code></p></li>
+</ul>
+</section>
+<section id="explicitly-excluded-from-v1">
+<h3>Explicitly excluded 从 v1<a class="headerlink" href="#explicitly-excluded-from-v1" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>per-请求 override policy templates</p></li>
+<li><p>传输 后端 selection</p></li>
+<li><p>生命周期 automation policies</p></li>
+<li><p>动态 background remediation policies</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="runtime-consumption-model">
+<h2>运行时 Consumption Model<a class="headerlink" href="#runtime-consumption-model" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The admin tool 写入 租户 policy. 运行时 客户端 consume it.</p>
+<section id="proposed-runtime-behavior">
+<h3>Proposed 运行时 behavior<a class="headerlink" href="#proposed-runtime-behavior" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p>客户端 starts</p></li>
+<li><p>客户端 loads 默认 集群 policy as today</p></li>
+<li><p>客户端 loads 租户 policy 快照 for configured/默认 租户 scope</p></li>
+<li><p>请求 路径 resolves the 大多数 specific matching policy</p></li>
+<li><p>运行时 applies policy 在……期间 现有 enforcement points</p></li>
+</ol>
+</section>
+<section id="matching-order">
+<h3>相关内容<a class="headerlink" href="#matching-order" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>大多数 specific wins:</p>
+<ol class="arabic simple">
+<li><p>租户 + domain + 对象_set</p></li>
+<li><p>租户 + domain</p></li>
+<li><p>租户</p></li>
+<li><p>运行时 默认</p></li>
+</ol>
+<p>此 preserves backward compatibility 和 keeps config layering intuitive. 对象 route identity follows the 相同 namespace boundary: 默认-scope routes keep the legacy <code class="docutils literal notranslate"><span class="pre">tenant::logical_key</span></code> key, while non-默认 scopes include 租户, domain, 对象_set, 和 logical_key in the deterministic route key.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="policy-update-flow">
+<h2>Policy 更新 Flow<a class="headerlink" href="#policy-update-flow" title="Link to this heading｜链接到此标题">#</a></h2>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant Op as Operator
+    participant Admin as mooncake-store-rs-admin
+    participant Meta as Metadata backend
+    participant Client as Store client runtime
+
+    Op-&gt;&gt;Admin: policy set --tenant=t1 --max-bytes=1TiB
+    Admin-&gt;&gt;Meta: read current tenant policy
+    Meta--&gt;&gt;Admin: current policy + version
+    Admin-&gt;&gt;Meta: CAS upsert tenant policy(version=n-&gt;n+1)
+    Meta--&gt;&gt;Admin: success
+    Admin--&gt;&gt;Op: updated policy report
+    Client-&gt;&gt;Meta: refresh tenant policy snapshot
+    Meta--&gt;&gt;Client: latest tenant policy
+    Client-&gt;&gt;Client: apply on existing enforcement points
+    </pre><section id="why-cas">
+<h3>相关内容<a class="headerlink" href="#why-cas" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>We should use optimistic concurrency for policy 写入 so operators do 不 unknowingly overwrite 每个 other.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="scope-inspection-flow">
+<h2>相关内容<a class="headerlink" href="#scope-inspection-flow" title="Link to this heading｜链接到此标题">#</a></h2>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant Op as Operator
+    participant Admin as mooncake-store-rs-admin
+    participant Meta as Metadata backend
+    participant CP as Control plane authority
+
+    Op-&gt;&gt;Admin: inspect routes --tenant=t1
+    Admin-&gt;&gt;Meta: list routes in scope(t1)
+    Meta--&gt;&gt;Admin: route snapshot
+    Admin-&gt;&gt;CP: optional authority validation for scope(t1)
+    CP--&gt;&gt;Admin: live authority view
+    Admin-&gt;&gt;Admin: compare metadata vs authority view
+    Admin--&gt;&gt;Op: route report + drift summary
+    </pre><p>此 command should support both:</p>
+<ul class="simple">
+<li><p>元数据-仅 inspection</p></li>
+<li><p>元数据 + live authority cross-check</p></li>
+</ul>
+<p>The latter is slower 但 better for debugging divergence.</p>
+</section>
+<hr class="docutils" />
+<section id="explicit-maintenance-flow">
+<h2>相关内容<a class="headerlink" href="#explicit-maintenance-flow" title="Link to this heading｜链接到此标题">#</a></h2>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant Op as Operator
+    participant Admin as mooncake-store-rs-admin
+    participant Meta as Metadata backend
+    participant CP as Control plane authority
+
+    Op-&gt;&gt;Admin: maintain reconcile-routes --tenant=t1
+    Admin-&gt;&gt;Meta: list routes in scope(t1)
+    Meta--&gt;&gt;Admin: candidate routes
+    Admin-&gt;&gt;CP: inspect mirrored authority state
+    CP--&gt;&gt;Admin: live route replicas / authority copies
+    Admin-&gt;&gt;Admin: build reconciliation plan
+    Admin-&gt;&gt;CP: apply explicit repair requests
+    CP--&gt;&gt;Admin: per-route results
+    Admin--&gt;&gt;Op: reconciliation report
+    </pre><section id="important-invariant">
+<h3>相关内容<a class="headerlink" href="#important-invariant" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The admin tool computes 和 submits an explicit repair action. It does <strong>不</strong> 相关内容</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="metadata-model-proposal">
+<h2>元数据 Model Proposal<a class="headerlink" href="#metadata-model-proposal" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="key-shape">
+<h2>相关内容<a class="headerlink" href="#key-shape" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>此 文档 does 不 锁 the exact Redis key strings, 但 the logical structure should be:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_policies/&lt;tenant&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_policies/&lt;tenant&gt;/&lt;domain&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_policies/&lt;tenant&gt;/&lt;domain&gt;/&lt;object_set&gt;</span></code></p></li>
+<li><p>可选 索引 for listing by 租户 prefix</p></li>
+</ul>
+<section id="serialization">
+<h3>相关内容<a class="headerlink" href="#serialization" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Use the 相同 serde-based pattern used elsewhere in store 元数据 记录.</p>
+</section>
+<section id="versioning">
+<h3>相关内容<a class="headerlink" href="#versioning" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>每个 policy 记录 should contain:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">updated_at_ms</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">updated_by</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">updated_by</span></code> 相关内容</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="security-safety-model">
+<h2>安全性 / Safety Model<a class="headerlink" href="#security-safety-model" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Admin is powerful 和 must stay explicit.</p>
+<section id="safety-principles">
+<h3>相关内容<a class="headerlink" href="#safety-principles" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p>所有 写入 操作 are explicit subcommands</p></li>
+<li><p>相关内容</p></li>
+<li><p>maintenance commands print scope 和 counts 在……之前 applying</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> 其中 practical</p></li>
+<li><p>policy 写入 use CAS/版本 checks</p></li>
+<li><p>相关内容</p></li>
+</ol>
+</section>
+<section id="access-model">
+<h3>相关内容<a class="headerlink" href="#access-model" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>此 设计 does 不 introduce authz in the CLI itself. It assumes access control is enforced by:</p>
+<ul class="simple">
+<li><p>部署 environment</p></li>
+<li><p>元数据 后端 credentials</p></li>
+<li><p>网络 reachability to control-plane endpoints</p></li>
+</ul>
+<p>If stronger control is 所需 later, the right place is likely 后端-side or 服务-side auth, 不 本地 CLI argument checks.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="compatibility-and-rollout">
+<h2>Compatibility 和 Rollout<a class="headerlink" href="#compatibility-and-rollout" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="backward-compatibility">
+<h2>相关内容<a class="headerlink" href="#backward-compatibility" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>现有 runtimes continue working 使用 no 租户 policy 记录 present</p></li>
+<li><p>absence of 租户 policy means 运行时 defaults apply</p></li>
+<li><p>现有 <code class="docutils literal notranslate"><span class="pre">cleanup-stale-segments</span></code> 相关内容</p></li>
+</ul>
+</section>
+<section id="rollout-phases">
+<h2>相关内容<a class="headerlink" href="#rollout-phases" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="phase-1-metadata-backed-tenant-policy">
+<h3>Phase 1: 元数据-backed 租户 policy<a class="headerlink" href="#phase-1-metadata-backed-tenant-policy" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>元数据 trait + Redis/etcd 实现</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">policy</span> <span class="pre">get/set/delete/list</span></code></p></li>
+<li><p>no 运行时 consumption yet beyond 可选 debug 读取</p></li>
+</ul>
+</section>
+<section id="phase-2-runtime-policy-consumption">
+<h3>Phase 2: 运行时 policy consumption<a class="headerlink" href="#phase-2-runtime-policy-consumption" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>运行时 租户 policy 快照 loading</p></li>
+<li><p>相关内容</p></li>
+<li><p>enforcement reuse 通过 现有 配额 / placement / QoS hooks</p></li>
+</ul>
+</section>
+<section id="phase-3-admin-inspection">
+<h3>相关内容<a class="headerlink" href="#phase-3-admin-inspection" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">inspect</span> <span class="pre">routes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inspect</span> <span class="pre">owners</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inspect</span> <span class="pre">quota-usage</span></code></p></li>
+<li><p>元数据-仅 首先, live authority cross-check second</p></li>
+</ul>
+</section>
+<section id="phase-4-explicit-maintenance">
+<h3>相关内容<a class="headerlink" href="#phase-4-explicit-maintenance" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">maintain</span> <span class="pre">reconcile-routes</span></code></p></li>
+<li><p>相关内容</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code></p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="open-questions">
+<h2>打开 Questions<a class="headerlink" href="#open-questions" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p>Should 租户 policy live 仅 in 元数据, or 还 be cached in route authorities?</p>
+<ul class="simple">
+<li><p>Recommendation: 元数据 is source of truth; 运行时 caches locally.</p></li>
+</ul>
+</li>
+<li><p>Do we want scope selectors 无需 <code class="docutils literal notranslate"><span class="pre">domain</span></code> 但 使用 <code class="docutils literal notranslate"><span class="pre">object_set</span></code>?</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+</ul>
+</li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">qos_tier</span></code> be part of policy scope or 仅 a policy field?</p>
+<ul class="simple">
+<li><p>Recommendation: policy field in v1, 不 part of scope identity.</p></li>
+</ul>
+</li>
+<li><p>Should admin inspect 分配器 state 通过 direct 元数据 读取 or control-plane RPC?</p>
+<ul class="simple">
+<li><p>Recommendation: 元数据 首先 其中 possible; RPC 仅 for live/derived state.</p></li>
+</ul>
+</li>
+<li><p>Do we need 租户 policy inheritance visualization in CLI output?</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">policy</span> <span class="pre">get</span> <span class="pre">--effective</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="recommended-v1-command-set">
+<h2>相关内容<a class="headerlink" href="#recommended-v1-command-set" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>If we want the smallest useful 首先 cut, build exactly 这些 commands 首先:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span>policy<span class="w"> </span>get<span class="w"> </span>--tenant<span class="w"> </span>&lt;t&gt;
+mooncake-store-rs-admin<span class="w"> </span>policy<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--tenant<span class="w"> </span>&lt;t&gt;<span class="w"> </span><span class="o">[</span>policy<span class="w"> </span>flags<span class="o">]</span>
+mooncake-store-rs-admin<span class="w"> </span>policy<span class="w"> </span>delete<span class="w"> </span>--tenant<span class="w"> </span>&lt;t&gt;
+mooncake-store-rs-admin<span class="w"> </span>policy<span class="w"> </span>list
+mooncake-store-rs-admin<span class="w"> </span>inspect<span class="w"> </span>routes<span class="w"> </span>--tenant<span class="w"> </span>&lt;t&gt;
+</pre></div>
+</div>
+<p>Why 此 set 首先:</p>
+<ul class="simple">
+<li><p>it gives operators real 值 immediately</p></li>
+<li><p>it requires no 请求-路径 redesign</p></li>
+<li><p>it matches 该 现有 explicit-operator philosophy</p></li>
+<li><p>it establishes 该 元数据 model needed for later 运行时 consumption</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="file-level-impact">
+<h2>文件-级别 Impact<a class="headerlink" href="#file-level-impact" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="new-changed-likely-areas">
+<h3>新 / changed likely areas<a class="headerlink" href="#new-changed-likely-areas" title="Link to this heading｜链接到此标题">#</a></h3>
+<section id="admin-cli">
+<h4>相关内容<a class="headerlink" href="#admin-cli" title="Link to this heading｜链接到此标题">#</a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-admin/src/bin/mooncake-store-rs-admin.rs</span></code></p>
+<ul>
+<li><p>相关内容</p></li>
+<li><p>add 共享 scope flag parsing</p></li>
+<li><p>call 新 admin 服务 layer</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="metadata-traits-and-implementations">
+<h4>元数据 traits 和 实现<a class="headerlink" href="#metadata-traits-and-implementations" title="Link to this heading｜链接到此标题">#</a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-core/src/traits.rs</span></code></p>
+<ul>
+<li><p>add 租户 policy trait 方法</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-metadata/src/redis_backend.rs</span></code></p>
+<ul>
+<li><p>store/load/list/删除 租户 policy</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-metadata/src/etcd_backend.rs</span></code></p>
+<ul>
+<li><p>matching 实现</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-metadata/src/in_memory.rs</span></code></p>
+<ul>
+<li><p>测试 实现</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="core-policy-types">
+<h4>Core policy 类型<a class="headerlink" href="#core-policy-types" title="Link to this heading｜链接到此标题">#</a></h4>
+<ul class="simple">
+<li><p>likely 新 policy structs in <code class="docutils literal notranslate"><span class="pre">mooncake-store-core</span></code></p>
+<ul>
+<li><p>keeps admin, 元数据, 和 运行时 sharing one schema</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="runtime-consumption">
+<h4>运行时 consumption<a class="headerlink" href="#runtime-consumption" title="Link to this heading｜链接到此标题">#</a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/*</span></code></p>
+<ul>
+<li><p>load effective 租户 policy</p></li>
+<li><p>feed 现有 配额 / placement / QoS hooks</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="optional-later-control-plane-admin-helpers">
+<h4>可选 later control-plane admin helpers<a class="headerlink" href="#optional-later-control-plane-admin-helpers" title="Link to this heading｜链接到此标题">#</a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/control_plane/*</span></code></p>
+<ul>
+<li><p>仅 if inspection/maintenance needs 新 RPCs</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="why-this-design-fits-store-rs">
+<h2>Why 此 设计 Fits Store-RS<a class="headerlink" href="#why-this-design-fits-store-rs" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>此 设计 matches 现有 代码仓库 principles:</p>
+<ul class="simple">
+<li><p>explicit operator action for cleanup 和 maintenance</p></li>
+<li><p>元数据 as source of truth for durable policy</p></li>
+<li><p>运行时/控制平面 as the execution 引擎</p></li>
+<li><p>no 新 always-on coordinator for management tasks</p></li>
+<li><p>preserves current route-control 和 data-plane 架构</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> 相关内容 <strong>相关内容</strong></p></li>
+<li><p>元数据 becomes the <strong>durable 租户 policy plane</strong></p></li>
+<li><p>运行时/控制平面 remains the <strong>相关内容</strong></p></li>
+</ul>
+<p>该 separation is the cleanest way to add 租户 management 无需 polluting the fast 路径.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="nof.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">Store-RS NoF 设计</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tenant-quota-consistency.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">租户 配额 一致性 设计</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goal">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#non-goals">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-state">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#existing-admin-surface">现有 admin surface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#existing-runtime-control-plane-capabilities-relevant-to-multi-tenancy">现有 运行时/control-plane capabilities relevant to multi-tenancy</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-aware-object-identity">Scope-aware 对象 identity</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-aware-route-control-interfaces">租户-aware route/control 接口</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-aware-metadata-helpers">Scope-aware 元数据 helpers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-side-quota-enforcement">运行时-side 配额 enforcement</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#status-update">Status 更新</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-statement">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-summary">设计 总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#architectural-principle">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-components">Proposed 组件</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tenant-policy-store">1. 租户 Policy Store</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stored-entity">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-model">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-backend-abstraction">存储 后端 abstraction</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#admin-service-layer">2. Admin 服务 Layer</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#responsibilities">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-service-layer">Why a 服务 layer</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-plane-admin-adapters">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#candidate-operations">Candidate 操作</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#read-only-inspection">读取-仅 inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-maintenance">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-constraint">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cli-design">CLI 设计</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#top-level-structure">Top-级别 structure</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-flags">全局 flags</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-groups">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-management">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-inspection">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-cli-scope-flags">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-model">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#v1-policy-fields">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quota">配额</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#placement-defaults">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-defaults">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explicitly-excluded-from-v1">Explicitly excluded 从 v1</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-consumption-model">运行时 Consumption Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-runtime-behavior">Proposed 运行时 behavior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matching-order">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-update-flow">Policy 更新 Flow</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-cas">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-inspection-flow">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explicit-maintenance-flow">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#important-invariant">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-model-proposal">元数据 Model Proposal</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-shape">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#serialization">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#versioning">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-safety-model">安全性 / Safety Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#safety-principles">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#access-model">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility-and-rollout">Compatibility 和 Rollout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backward-compatibility">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rollout-phases">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-1-metadata-backed-tenant-policy">Phase 1: 元数据-backed 租户 policy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-2-runtime-policy-consumption">Phase 2: 运行时 policy consumption</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-3-admin-inspection">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-4-explicit-maintenance">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-questions">打开 Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-v1-command-set">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#file-level-impact">文件-级别 Impact</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-changed-likely-areas">新 / changed likely areas</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#admin-cli">相关内容</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-traits-and-implementations">元数据 traits 和 实现</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#core-policy-types">Core policy 类型</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-consumption">运行时 consumption</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-later-control-plane-admin-helpers">可选 later control-plane admin helpers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-design-fits-store-rs">Why 此 设计 Fits Store-RS</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

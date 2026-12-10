@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake x SGLang HiCache System Design &#8212; Mooncake
+Mooncake x SGLang HiCache 系统 设计 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/hicache-design';</script>
+    <script src="../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../search.html" />
+    <link rel="next" title="Python｜Python（编程语言）" href="../api-reference/python/index.html" />
+    <link rel="prev" title="P2P Store｜P2P Store 点对点存储" href="p2p-store.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl
+Ctrl 键</kbd>+<kbd>K
+K 键</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake 首页"/>
+    <script>document.write(`<img src="../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake 存储 Deployment &amp; Tuning 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes Deployment 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT Kernel 编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/sglang/index.html">SGLang Integration Performance
+SGLang Integration 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/vllm/index.html">vLLM Integration Performance
+vLLM Integration 性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transfer-engine/index.html">Transfer Engine
+Transfer Engine 传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tent/overview.html">TENT: Transfer Engine NEXT
+TENT: 传输 引擎 NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/mooncake-store.html">Mooncake Store
+Mooncake Store 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 按存在预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conductor/index.html">Mooncake Conductor
+Mooncake Conductor 协调器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-reshard/index.html">Mooncake Reshard
+Mooncake Reshard 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p2p-store.html">P2P Store
+P2P Store 点对点存储</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/python/index.html">Python
+Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/http/index.html">HTTP
+HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/rust/index.html">Rust
+Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/error-code.html">Error Code Explanation
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜中文翻译：Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源 repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源 repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/hicache-design.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜Download 此 page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../_sources/design/hicache-design.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md
+Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf
+PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次级侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overall-architecture">Overall Architecture
+总体架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hiradixtree-metadata-organization-in-hicache">HiRadixTree: Metadata Organization in HiCache
+HiRadixTree: Metadata Organization 在 HiCache</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overall-workflow">Overall Workflow
+总体工作流</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-match">Local Match
+本地匹配</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prefetch-from-l3">Prefetch from L3
+从 L3 预取</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-write-back">Data Write-back
+数据回写</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-rank-synchronization">Multi-Rank Synchronization
+多 Rank 同步</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-transfer-optimization">Data Transfer Optimization
+数据传输优化</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-with-pd-disaggregation-deployment-mode">Integration with PD-Disaggregation Deployment Mode
+Integration 使用 PD-Disaggregation Deployment Mode</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-x-sglang-hicache-system-design">
+<h1>Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计<a class="headerlink" href="#mooncake-x-sglang-hicache-system-design" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>With the rapid development of tasks such as Agentic Coding, the length of request contexts continues to grow. Increasing the capacity of the KV Cache to improve its hit rate has become increasingly important for enhancing throughput and reducing TTFT. In this context, SGLang introduces
+随着 Agentic Coding 等任务快速发展，请求上下文的长度持续增长。 提高 KV 缓存 容量以提升命中率，对于提高吞吐量和降低 TTFT 变得越来越重要。 在此背景下，SGLang 引入了 <strong>HiCache
+HiCache（分层缓存）</strong>, which extends the original RadixAttention (previously limited to GPU memory) by adding hierarchical caching support and integrating with distributed storage backends such as Mooncake.
+, 哪个 extends 该 original RadixAttention (previously limited 到 GPU 内存) 通过 adding hierarchical caching 支持 和 integrating 使用 distributed 存储 后端 such 作为 Mooncake.</p>
+<p>Inspired by the classic three-level cache design of modern CPUs, HiCache organizes GPU memory as L1, host memory as L2, and distributed storage as L3. This hierarchy enables HiCache to fully exploit the “idle” storage space of GPUs and CPUs, while integrating distributed cache systems for global KV cache storage and scheduling. As a result, HiCache significantly expands KV cache capacity while maintaining strong read performance, especially in workloads such as multi-QA and long-context inference, where KV cache reuse is frequent. For detailed benchmark results, see
+HiCache 借鉴现代 CPU 的三级缓存设计，将 GPU 内存组织为 L1、主机内存组织为 L2，并将分布式存储组织为 L3。 此 hierarchy 支持 HiCache 到 完全 exploit 该 “idle” 存储 空间 的 GPUs 和 CPUs, 同时 integrating distributed 缓存 系统 用于 全局 KV 缓存 存储 和 scheduling. 作为 一个 result, HiCache 显著地 expands KV 缓存 容量 同时 maintaining strong 读取 性能, 尤其 在 工作负载 such 作为 multi-QA 和 long-context inference, 其中 KV 缓存 reuse 是 frequent. 用于 detailed benchmark results, see <a class="reference external" href="https://kvcache-ai.github.io/Mooncake/performance/sglang/sglang-hicache-benchmark-results-v1.html">this document
+此 document</a>.</p>
+<p>While HiCache supports multiple L3 backends, this document focuses primarily on the
+同时 HiCache 支持 multiple L3 后端, 此 document focuses primarily 在 该 <strong>Mooncake
+Mooncake 项目</strong> backend.
+后端.</p>
+<section id="overall-architecture">
+<h2>Overall Architecture
+总体架构<a class="headerlink" href="#overall-architecture" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>In many modern CPU architectures, the small but fast L1 and L2 caches are private to each core, enabling rapid access to the hottest data, while the larger L3 cache is shared across all cores to significantly reduce redundancy within the cache. Similarly, in HiCache, the L1 and L2 KV caches are private to each inference instance, whereas the L3 KV cache is shared among all inference instances within the cluster.
+在 多个 modern CPU architectures, 该 小型 but 快速 L1 和 L2 缓存 是 私有 到 每个 core, enabling rapid access 到 该 hottest 数据, 同时 该 larger L3 缓存 是 共享 跨越 所有 cores 到 显著地 reduce redundancy 在……内 该 缓存. Similarly, 在 HiCache, 该 L1 和 L2 KV 缓存 是 私有 到 每个 inference 实例, whereas 该 L3 KV 缓存 是 共享 among 所有 inference 实例 在……内 该 cluster.</p>
+<p><img alt="overall architecture｜overall 架构" src="../_images/hicache-arch-simple.png" /></p>
+</section>
+<section id="hiradixtree-metadata-organization-in-hicache">
+<h2>HiRadixTree: Metadata Organization in HiCache
+HiRadixTree: Metadata Organization 在 HiCache<a class="headerlink" href="#hiradixtree-metadata-organization-in-hicache" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>For KV cache data organization, HiCache builds upon the RadixTree structure introduced in RadixAttention and proposes HiRadixTree. In RadixAttention, each node of the RadixTree corresponds to the KV cache of a consecutive span of tokens in GPU memory. A path from the root to a leaf node represents the prefix of a request, and shared prefixes across multiple requests can reuse the same nodes, thereby avoiding redundant storage.
+用于 KV 缓存 数据 organization, HiCache builds upon 该 RadixTree structure introduced 在 RadixAttention 和 proposes HiRadixTree. 在 RadixAttention, 每个 节点 的 该 RadixTree corresponds 到 该 KV 缓存 的 一个 consecutive span 的 Token 在 GPU 内存. 一个 路径 从 该 root 到 一个 leaf 节点 represents 该 前缀 的 一个 请求, 和 共享 prefixes 跨越 multiple 请求 可以 reuse 该 相同 节点, thereby avoiding redundant 存储.</p>
+<p>HiRadixTree extends this idea: each node corresponds to the KV cache of a span of consecutive tokens and records where that KV cache is stored—whether in local GPU memory, CPU memory, L3 storage, or multiple of these tiers. If stored locally, HiRadixTree maintains precise metadata, including the exact storage address. However, to reduce overhead, HiRadixTree does not store or continuously synchronize metadata for L3 KV cache. Instead, when accessing L3 data, it queries the backend in real time to retrieve the necessary metadata, such as whether the data exists and on which server and location it resides.
+HiRadixTree extends 此 idea: 每个 节点 corresponds 到 该 KV 缓存 的 一个 span 的 consecutive Token 和 records 其中 该 KV 缓存 是 stored—是否 在 本地 GPU 内存, CPU 内存, L3 存储, 或 multiple 的 这些 层. If stored locally, HiRadixTree maintains precise metadata, 包括 该 exact 存储 地址. 但是, 到 reduce overhead, HiRadixTree does not 存储 或 持续 synchronize metadata 用于 L3 KV 缓存. Instead, 当 accessing L3 数据, 它 查询 该 后端 在 real 时间 到 retrieve 该 必要 metadata, such 作为 是否 该 数据 exists 和 在 哪个 服务器 和 location 它 resides.</p>
+</section>
+<section id="overall-workflow">
+<h2>Overall Workflow
+总体工作流<a class="headerlink" href="#overall-workflow" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The workflow of HiCache mainly involves three key operations:
+HiCache 的工作流主要包含三个关键操作： <strong>local match
+本地 match</strong>, <strong>prefetch
+预取</strong> and
+和 <strong>write-back
+回写</strong>. When the system receives a new request, it first searches the local L1 and L2 caches for matching KV caches. For parts not found locally, it attempts to prefetch from L3. After prefetching, all required KV caches are loaded into the GPU for computation. Once the prefill computation is complete, the system considers storing the newly generated data into L2 or L3.
+. 当 该 系统 receives 一个 新 请求, 它 第一 searches 该 本地 L1 和 L2 缓存 用于 matching KV 缓存. 用于 parts not found locally, 它 attempts 到 prefetch 从 L3. 之后 prefetching, 所有 所需 KV 缓存 是 loaded 到 该 GPU 用于 computation. Once 该 prefill computation 是 完成, 该 系统 considers storing 该 newly generated 数据 到 L2 或 L3.</p>
+<p><img alt="HiCache Workflow｜HiCache 工作流" src="https://lmsys.org/images/blog/hicache/hicache_overview.png" /></p>
+</section>
+<section id="local-match">
+<h2>Local Match
+本地匹配<a class="headerlink" href="#local-match" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Local matching is the first step in HiCache’s workflow, where incoming request tokens are matched against the HiRadixTree to locate cached KV data in local memory tiers (L1 GPU memory and L2 host memory).
+本地匹配是 HiCache 工作流的第一步, 其中 incoming 请求 Token 是 matched against 该 HiRadixTree 到 locate cached KV 数据 在 本地 内存 层 (L1 GPU 内存 和 L2 host 内存).</p>
+<p>The matching algorithm traverses the HiRadixTree from the root node, following child nodes that match the token sequence prefix. At each node, the incoming token sequence is compared with the node’s stored token sequence. When
+该 matching 算法 traverses 该 HiRadixTree 从 该 root 节点, following child 节点 该 match 该 Token 序列 前缀. At 每个 节点, 该 incoming Token 序列 是 compared 使用 该 节点’s stored Token 序列. 当 <code class="docutils literal notranslate"><span class="pre">page_size</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>, matching is performed at the page granularity to optimize memory access patterns. If a match terminates within a node’s stored sequence, the node is automatically split to create an exact boundary, improving the efficiency of future matches.
+, matching 是 performed at 该 page granularity 到 optimize 内存 access patterns. If 一个 match terminates 在……内 一个 节点’s stored 序列, 该 节点 是 自动 split 到 创建 一个 exact boundary, improving 该 efficiency 的 未来 matches.</p>
+<p>The algorithm returns a continuous prefix of the request, with the first part residing in L1 and the latter part in L2.
+该 算法 返回 一个 连续 前缀 的 该 请求, 使用 该 第一 part residing 在 L1 和 该 latter part 在 L2.</p>
+<p>Since the process only requires traversing the local HiRadixTree and does not involve any actual data copying, local matching is extremely fast.
+Since 该 进程 仅 requires traversing 该 本地 HiRadixTree 和 does not involve any actual 数据 copying, 本地 matching 是 extremely 快速.</p>
+</section>
+<section id="prefetch-from-l3">
+<h2>Prefetch from L3
+从 L3 预取<a class="headerlink" href="#prefetch-from-l3" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Data prefetching is one of HiCache’s core optimization techniques, designed to proactively load KV caches from L3 storage into local L2 memory, thereby reducing access latency during subsequent operations.
+数据预取是 HiCache 的核心优化技术之一, designed 到 proactively 负载 KV 缓存 从 L3 存储 到 本地 L2 内存, thereby reducing access 延迟 期间 subsequent 操作.</p>
+<p><strong>Prefetch Trigger Conditions
+预取触发条件</strong>: After local matching, for the parts not found in L1 or L2, the system queries L3 to retrieve metadata for the next continuous matching KV caches. If the length of the hit cache in L3 exceeds a threshold (default: 256 tokens, configurable), a prefetch operation is triggered.
+: 之后 本地 matching, 用于 该 parts not found 在 L1 或 L2, 该 系统 查询 L3 到 retrieve metadata 用于 该 下一 连续 matching KV 缓存. If 该 长度 的 该 hit 缓存 在 L3 exceeds 一个 threshold (默认: 256 Token, configurable), 一个 prefetch 操作 是 triggered.</p>
+<p><img alt="prefetch token classification｜预取 Token 分类" src="../_images/hicache-prefetch-token-classification.png" /></p>
+<p><strong>Prefix Awareness
+前缀感知</strong>: The algorithm ensures that the retrieved KV cache always forms a complete and continuous prefix, while the portion that requires recomputation is a complete and continuous suffix, as illustrated above. This design simplifies the implementation of the computation phase.
+: 该 算法 ensures 该 该 retrieved KV 缓存 始终 forms 一个 完成 和 连续 前缀, 同时 该 portion 该 requires recomputation 是 一个 完成 和 连续 suffix, 作为 illustrated above. 此 设计 simplifies 该 implementation 的 该 computation phase.</p>
+<p><strong>Multithreading and Asynchronous Computation:
+多线程与异步计算:</strong> Data prefetching is implemented using multithreading and asynchronous computation to improve efficiency. HiCache employs a two-thread pipeline that continuously processes prefetch requests. The
+数据 prefetching 是 implemented 使用 multithreading 和 asynchronous computation 到 improve efficiency. HiCache employs 一个 two-thread pipeline 该 持续 进程 prefetch 请求. 该 <code class="docutils literal notranslate"><span class="pre">prefetch_thread_func</span></code> thread continuously queries the L3 backend to determine the hit prefix length for each request. Meanwhile, the
+thread 持续 查询 该 L3 后端 到 determine 该 hit 前缀 长度 用于 每个 请求. Meanwhile, 该 <code class="docutils literal notranslate"><span class="pre">prefetch_io_aux_func</span></code> thread continuously submits requests whose hit rates exceed the threshold to the L3 backend for execution. For the submitted requests,
+thread 持续 submits 请求 whose hit rates exceed 该 threshold 到 该 L3 后端 用于 执行. 用于 该 submitted 请求, <strong>Mooncake
+Mooncake 项目</strong> uses RDMA to read data in parallel from multiple remote storage nodes. This design enables efficient and high-speed data prefetching.
+使用 RDMA 到 读取 数据 在 并行 从 multiple 远程 存储 节点. 此 设计 支持 高效 和 high-speed 数据 prefetching.</p>
+<p><strong>Prefetch Strategies
+预取策略</strong>: Prefetching operations face a fundamental challenge of timing uncertainty: how long should we wait for the prefetch operation before proactively terminating it? The completion time of a prefetch depends on various factors, such as network conditions, storage backend load, and data size (determined by the model, configuration, and number of tokens to prefetch, etc.), making it difficult to predict accurately. If the waiting time is too long, prefill computation will be significantly delayed, hurting overall inference performance. Conversely, if the waiting time is too short, the prefetch operation may be terminated before completion, preventing the use of prefetched results and wasting computation and I/O overhead. To address these issues, HiCache provides three distinct prefetch termination strategies, enabling flexible adaptation to different runtime scenarios:
+: Prefetching 操作 face 一个 fundamental challenge 的 timing uncertainty: 如何 long 应 we wait 用于 该 prefetch 操作 之前 proactively terminating 它? 该 completion 时间 的 一个 prefetch depends 在 various factors, such 作为 网络 conditions, 存储 后端 负载, 和 数据 大小 (determined 通过 该 模型, 配置, 和 数量 的 Token 到 prefetch, etc.), making 它 difficult 到 predict accurately. If 该 waiting 时间 是 too long, prefill computation will be 显著地 delayed, hurting overall inference 性能. Conversely, if 该 waiting 时间 是 too short, 该 prefetch 操作 may be terminated 之前 completion, preventing 该 use 的 prefetched results 和 wasting computation 和 I/O overhead. 到 地址 这些 issues, HiCache 提供 three distinct prefetch termination strategies, enabling flexible adaptation 到 不同 runtime scenarios:</p>
+<ul class="simple">
+<li><p><strong>best_effort
+best_effort（尽力而为）</strong>: Terminates immediately when GPU can execute prefill computation, with no waiting time, suitable for scenarios extremely sensitive to latency.
+: Terminates immediately 当 GPU 可以 execute prefill computation, 使用 no waiting 时间, suitable 用于 scenarios extremely sensitive 到 延迟.</p></li>
+<li><p><strong>wait_complete
+wait_complete（等待完成）</strong>: Must wait for all prefetch operations to complete, suitable for scenarios requiring high cache hit rates.
+: 必须 wait 用于 所有 prefetch 操作 到 完成, suitable 用于 scenarios requiring 高 缓存 hit rates.</p></li>
+<li><p><strong>timeout
+timeout（超时）</strong>: Terminates after specified time or when complete, balancing latency and cache hit rate needs.
+: Terminates 之后 指定的 时间 或 当 完成, balancing 延迟 和 缓存 hit 速率 needs.</p></li>
+</ul>
+<p>After prefetching stops, the data already fetched (
+之后 prefetching 停止, 该 数据 已经 fetched (<code class="docutils literal notranslate"><span class="pre">C2a</span></code> in the figure) is used together with the local data (
+在 该 figure) 是 使用 together 使用 该 本地 数据 (<code class="docutils literal notranslate"><span class="pre">C1</span></code> in the figure) for the prefill computation.
+在 该 figure) 用于 该 prefill computation.</p>
+<p>We find that in real-world deployments, the
+We find 该 在 real-world deployments, 该 <code class="docutils literal notranslate"><span class="pre">timeout</span></code> strategy tends to be more practical. On one hand, prefetch latency is inherently unpredictable; on the other hand, the prefetch deadline is constrained by the Service Level Objective (SLO). Therefore, it offers significant practical value to allow users to flexibly configure prefetch timeout parameters and to dynamically determine timeout values based on the number of tokens to be prefetched for each request. To support fine-grained control over prefetch timeout conditions, HiCache introduces two configuration parameters:
+strategy tends 到 be 更多 practical. 在 一个 hand, prefetch 延迟 是 inherently unpredictable; 在 该 其他 hand, 该 prefetch deadline 是 constrained 通过 该 服务 层级 Objective (SLO). 因此, 它 offers significant practical 值 到 allow users 到 flexibly configure prefetch timeout parameters 和 到 dynamically determine timeout 值 based 在 该 数量 的 Token 到 be prefetched 用于 每个 请求. 到 支持 fine-grained control over prefetch timeout conditions, HiCache introduces two 配置 parameters:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">prefetch_timeout_base</span></code>: the base timeout, representing overhead unrelated to the number of tokens (e.g., scheduling and synchronization).
+: 该 base timeout, representing overhead unrelated 到 该 数量 的 Token (e.g., scheduling 和 synchronization).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prefetch_timeout_per_ki_token</span></code>: the incremental timeout per thousand tokens.
+: 该 incremental timeout 每 thousand Token.</p></li>
+</ul>
+<p>The timeout is computed as:
+该 timeout 是 computed 作为:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">timeout</span> <span class="o">=</span> <span class="n">prefetch_timeout_base</span> <span class="o">+</span> <span class="n">prefetch_timeout_per_ki_token</span> <span class="o">*</span> <span class="n">num_token_to_fetch</span> <span class="o">/</span> <span class="mi">1024</span>
+</pre></div>
+</div>
+<p>This dynamic timeout mechanism allows the system to intelligently adjust the prefetch time window based on the actual data transfer volume, maximizing prefetch efficiency while ensuring compliance with SLO requirements.
+此 动态 timeout mechanism 允许 该 系统 到 intelligently adjust 该 prefetch 时间 window based 在 该 actual 数据 传输 volume, maximizing prefetch efficiency 同时 ensuring compliance 使用 SLO requirements.</p>
+</section>
+<section id="data-write-back">
+<h2>Data Write-back
+数据回写<a class="headerlink" href="#data-write-back" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The write-back mechanism is responsible for moving frequently accessed KV caches from L1 to L2 and L3, enabling larger and longer-term storage as well as cache sharing across instances.
+该 write-back mechanism 是 responsible 用于 moving frequently accessed KV 缓存 从 L1 到 L2 和 L3, enabling larger 和 longer-term 存储 作为 well 作为 缓存 sharing 跨越 实例.</p>
+<p><strong>Configurable Write-back Policies
+可配置的回写策略</strong>: Write-back operations are carried out at the granularity of HiRadixTree nodes. The system triggers the write-back once the KV cache in a node meets the specified conditions. HiCache supports three write-back strategies:
+: Write-back 操作 是 carried out at 该 granularity 的 HiRadixTree 节点. 该 系统 triggers 该 write-back once 该 KV 缓存 在 一个 节点 meets 该 指定的 conditions. HiCache 支持 three write-back strategies:</p>
+<ul class="simple">
+<li><p><strong>write_through
+write_through（直写）</strong>: Every access is immediately written back to the next level. When bandwidth is sufficient, this strategy provides the strongest caching benefit.
+: 每个 access 是 immediately written back 到 该 下一 层级. 当 bandwidth 是 sufficient, 此 strategy 提供 该 strongest caching benefit.</p></li>
+<li><p><strong>write_through_selective
+write_through_selective（选择性直写）</strong>: Data is written back only after the access frequency exceeds a threshold. This strategy backs up only hot data, reducing I/O overhead.
+: 数据 是 written back 仅 之后 该 access frequency exceeds 一个 threshold. 此 strategy backs 向上 仅 hot 数据, reducing I/O overhead.</p></li>
+<li><p><strong>write_back
+write_back（回写）</strong>: Data is written back to the next level only when it is evicted from the upper level. This strategy alleviates storage pressure and is suitable for scenarios where storage capacity is limited but memory utilization must be maximized.
+: 数据 是 written back 到 该 下一 层级 仅 当 它 是 已驱逐 从 该 upper 层级. 此 strategy alleviates 存储 pressure 和 是 suitable 用于 scenarios 其中 存储 容量 是 limited but 内存 utilization 必须 be maximized.</p></li>
+</ul>
+<p><strong>Asynchronous and Parallel Write-back:
+异步并行回写:</strong> Data write-back is performed asynchronously and in parallel to improve efficiency.
+数据 write-back 是 performed 异步地 和 在 并行 到 improve efficiency.</p>
+<p>When data is written back from L1 to L2, the
+当 数据 是 written back 从 L1 到 L2, 该 <code class="docutils literal notranslate"><span class="pre">write_backup</span></code> function is invoked for asynchronous data transfer, preventing blocking of the main scheduling flow.
+function 是 invoked 用于 asynchronous 数据 传输, preventing blocking 的 该 main scheduling flow.</p>
+<p>When data is written back from L2 to L3 storage, the system calls the
+当 数据 是 written back 从 L2 到 L3 存储, 该 系统 调用 该 <code class="docutils literal notranslate"><span class="pre">write_backup_storage</span></code> function, placing the write-back operation into the
+function, placing 该 write-back 操作 到 该 <code class="docutils literal notranslate"><span class="pre">backup_queue</span></code>. A dedicated
+. 一个 dedicated <code class="docutils literal notranslate"><span class="pre">backup_thread_func</span></code> thread continuously retrieves write-back tasks from the queue and invokes the L3 backend to perform the data transfer. Similar to prefetching,
+thread 持续 retrieves write-back 任务 从 该 queue 和 invokes 该 L3 后端 到 perform 该 数据 传输. Similar 到 prefetching, <strong>Mooncake
+Mooncake 项目</strong> can complete these transfers in parallel and at high speed via RDMA.
+可以 完成 这些 传输 在 并行 和 at 高 speed 通过 RDMA.</p>
+<p><strong>Cross-instance Sharing
+跨实例共享</strong>: When data is written back from L2 to Mooncake, only data not already present in Mooncake is transferred. KV caches stored in Mooncake can then be shared across all SGLang instances in the cluster, significantly improving cache hit rates within the same memory budget.
+: 当 数据 是 written back 从 L2 到 Mooncake, 仅 数据 not 已经 present 在 Mooncake 是 transferred. KV 缓存 stored 在 Mooncake 可以 then be 共享 跨越 所有 SGLang 实例 在 该 cluster, 显著地 improving 缓存 hit rates 在……内 该 相同 内存 budget.</p>
+</section>
+<section id="multi-rank-synchronization">
+<h2>Multi-Rank Synchronization
+多 Rank 同步<a class="headerlink" href="#multi-rank-synchronization" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>During multi-GPU parallel computation, such as tensor parallelism (TP), HiCache must ensure consistent states across different ranks. Therefore, critical computation steps require the use of
+期间 multi-GPU 并行 computation, such 作为 tensor parallelism (TP), HiCache 必须 ensure consistent 状态 跨越 不同 Rank. 因此, critical computation steps require 该 use 的 <code class="docutils literal notranslate"><span class="pre">all_reduce</span></code> for state synchronization.
+用于 状态 synchronization.</p>
+<p>For example, during prefetching,
+用于 示例, 期间 prefetching, <code class="docutils literal notranslate"><span class="pre">all_reduce(op=min)</span></code> is used to ensure that all ranks obtain the same number of L3 hits, preventing inconsistent judgments about whether the prefetch threshold has been reached. Similarly, after prefetching completes or terminates,
+是 使用 到 ensure 该 所有 Rank obtain 该 相同 数量 的 L3 hits, preventing inconsistent judgments about 是否 该 prefetch threshold has been reached. Similarly, 之后 prefetching completes 或 terminates, <code class="docutils literal notranslate"><span class="pre">all_reduce(op=min)</span></code> is again required to guarantee consensus among ranks on the prefix length of the successfully retrieved KV cache.
+是 again 所需 到 guarantee consensus among Rank 在 该 前缀 长度 的 该 successfully retrieved KV 缓存.</p>
+</section>
+<section id="data-transfer-optimization">
+<h2>Data Transfer Optimization
+数据传输优化<a class="headerlink" href="#data-transfer-optimization" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><strong>Zero-Copy Data Transfers
+零拷贝数据传输</strong>: Both prefetching and write-back involve substantial data movement. Minimizing the number of data copies can significantly improve system performance:
+: 两者 prefetching 和 write-back involve substantial 数据 movement. Minimizing 该 数量 的 数据 copies 可以 显著地 improve 系统 性能:</p>
+<ul class="simple">
+<li><p>HiCache supports passing memory addresses and sizes directly when transferring data from L2 memory to an L3 backend.
+HiCache 支持 passing 内存 地址 和 sizes 直接 当 transferring 数据 从 L2 内存 到 一个 L3 后端.</p></li>
+<li><p><strong>Mooncake
+Mooncake 项目</strong> provides zero-copy read and write interfaces, enabling fully zero-copy data transfers between L2 memory and RDMA. During prefetching, data can be directly read from remote memory into the target L2 memory via RDMA. During write-back, data in L2 can be directly written to the remote target address through RDMA, achieving a completely zero-copy data transfer process.
+提供 zero-copy 读取 和 写入 interfaces, enabling 完全 zero-copy 数据 传输 之间 L2 内存 和 RDMA. 期间 prefetching, 数据 可以 be 直接 读取 从 远程 内存 到 该 目标 L2 内存 通过 RDMA. 期间 write-back, 数据 在 L2 可以 be 直接 written 到 该 远程 目标 地址 通过 RDMA, achieving 一个 completely zero-copy 数据 传输 进程.</p></li>
+</ul>
+<p><strong>“Batch-Oriented” Data Organization
+“面向批次”的数据组织</strong>: The granularity of data reads and writes has a major impact on performance. To address this, HiCache L3 stores and transfers KV cache data at the granularity of
+: 该 granularity 的 数据 读取 和 写入 has 一个 major impact 在 性能. 到 地址 此, HiCache L3 存储 和 传输 KV 缓存 数据 at 该 granularity 的 <strong>pages
+页面</strong> and supports different data layouts beyond the existing
+和 支持 不同 数据 布局 beyond 该 existing <code class="docutils literal notranslate"><span class="pre">layer</span> <span class="pre">first</span></code> scheme, including
+scheme, 包括 <code class="docutils literal notranslate"><span class="pre">page</span> <span class="pre">first</span></code> and
+和 <code class="docutils literal notranslate"><span class="pre">page</span> <span class="pre">first</span> <span class="pre">direct</span></code>. Under the
+. Under 该 <code class="docutils literal notranslate"><span class="pre">page</span> <span class="pre">first</span></code> and
+和 <code class="docutils literal notranslate"><span class="pre">page</span> <span class="pre">first</span> <span class="pre">direct</span></code> layouts, all KV cache data belonging to the same page is placed in contiguous memory, allowing it to be passed as a single object to L3 using zero-copy transfers.
+布局, 所有 KV 缓存 数据 belonging 到 该 相同 page 是 placed 在 contiguous 内存, 允许 它 到 be passed 作为 一个 single 对象 到 L3 使用 zero-copy 传输.</p>
+<p><img alt="HiCache L2 MEM layout｜HiCache L2 MEM 布局" src="https://lmsys.org/images/blog/hicache/hicache_layout.png" /></p>
+<p>However, because GPU KV computation is naturally performed layer by layer, the GPU inherently operates in a
+但是, 因为 GPU KV computation 是 naturally performed 层 通过 层, 该 GPU inherently operates 在 一个 <code class="docutils literal notranslate"><span class="pre">layer</span> <span class="pre">first</span></code> layout. When transferring
+布局. 当 transferring <code class="docutils literal notranslate"><span class="pre">page</span> <span class="pre">first</span></code> data from L2 to the GPU, data must be transferred at the granularity of one token per layer. The
+数据 从 L2 到 该 GPU, 数据 必须 be transferred at 该 granularity 的 一个 Token 每 层. 该 <code class="docutils literal notranslate"><span class="pre">page</span> <span class="pre">first</span> <span class="pre">direct</span></code> layout mitigates this issue by grouping together all tokens of a given layer within a page, allowing transfers from L2 to GPU to be aggregated at the page-layer level.
+布局 mitigates 此 issue 通过 grouping together 所有 Token 的 一个 given 层 在……内 一个 page, 允许 传输 从 L2 到 GPU 到 be aggregated at 该 page-layer 层级.</p>
+<p><img alt="HiCache page first direct layout｜HiCache page 第一 直接 布局" src="../_images/hicache-page-first-direct-layout.png" /></p>
+<p>Furthermore,
+此外， <strong>Mooncake
+Mooncake 项目</strong> supports efficient batch read and write operations and leverages RDMA to transfer data in parallel across multiple NICs to multiple remote nodes. Currently, the batch size is empirically capped at 128 pages; requests exceeding this limit are split into multiple smaller ones. This design strikes a balance: on one hand, batched parallel transfers improve I/O efficiency; on the other hand, completing data transfer in batches ensures that when
+支持 高效 batch 读取 和 写入 操作 和 leverages RDMA 到 传输 数据 在 并行 跨越 multiple NICs 到 multiple 远程 节点. 目前, 该 batch 大小 是 empirically capped at 128 pages; 请求 exceeding 此 limit 是 split 到 multiple smaller ones. 此 设计 strikes 一个 balance: 在 一个 hand, batched 并行 传输 improve I/O efficiency; 在 该 其他 hand, completing 数据 传输 在 batches ensures 该 当 <code class="docutils literal notranslate"><span class="pre">best_effort</span></code> or
+或 <code class="docutils literal notranslate"><span class="pre">timeout</span></code> conditions trigger termination, at least the completed batch data can still be effectively utilized.
+conditions trigger termination, at least 该 已完成 batch 数据 可以 仍然 be effectively utilized.</p>
+<p><strong>CPU-to-GPU Transfer Optimizations
+CPU 到 GPU 的传输优化</strong>: In HiCache, moving data from CPU memory to GPU is as performance-critical as prefetching data from L3 to L2. HiCache employs several optimizations for this process:
+: 在 HiCache, moving 数据 从 CPU 内存 到 GPU 是 作为 performance-critical 作为 prefetching 数据 从 L3 到 L2. HiCache employs several optimizations 用于 此 进程:</p>
+<ul class="simple">
+<li><p><strong>Compute-Transfer Overlap
+计算与传输重叠</strong>: During the prefill phase, when transferring data from CPU to GPU, HiCache overlaps layers by concurrently loading the KV cache of layer N+1 while computing layer N. This effectively hides data transfer latency.
+: 期间 该 prefill phase, 当 transferring 数据 从 CPU 到 GPU, HiCache overlaps 层 通过 concurrently loading 该 KV 缓存 的 层 N+1 同时 computing 层 N. 此 effectively hides 数据 传输 延迟.</p></li>
+<li><p><strong>GPU-assisted I/O Kernels
+GPU 辅助 I/O 内核</strong>: On top of
+: 在 top 的 <code class="docutils literal notranslate"><span class="pre">cudaMemcpyAsync</span></code>, HiCache implements a set of GPU-assisted I/O kernels specifically optimized for KV cache transfers between CPU and GPU. Compared to the baseline approach, these kernels achieve up to 3x higher transfer speed.
+, HiCache implements 一个 set 的 GPU-assisted I/O kernels specifically optimized 用于 KV 缓存 传输 之间 CPU 和 GPU. Compared 到 该 baseline approach, 这些 kernels achieve 向上 到 3x 更高 传输 speed.</p></li>
+</ul>
+<p><strong>Write-back Optimization for MLA
+MLA 回写优化</strong>: For MHA (Multi-Head Attention) models under multi-TP, each rank holds
+: 用于 MHA (Multi-Head Attention) 模型 under multi-TP, 每个 Rank holds <code class="docutils literal notranslate"><span class="pre">1/tp_size</span></code> of a token’s KV data. In contrast, for MLA (Multi-Layer Attention) models, all ranks hold the complete and identical KV data for each token. HiCache includes a dedicated optimization for MLA: only one rank initiates the write-back operation, ensuring that data is not redundantly stored across ranks.
+的 一个 Token’s KV 数据. 在 contrast, 用于 MLA (Multi-Layer Attention) 模型, 所有 Rank hold 该 完成 和 identical KV 数据 用于 每个 Token. HiCache 包括 一个 dedicated optimization 用于 MLA: 仅 一个 Rank initiates 该 write-back 操作, ensuring 该 数据 是 not redundantly stored 跨越 Rank.</p>
+</section>
+<section id="integration-with-pd-disaggregation-deployment-mode">
+<h2>Integration with PD-Disaggregation Deployment Mode
+Integration 使用 PD-Disaggregation Deployment Mode<a class="headerlink" href="#integration-with-pd-disaggregation-deployment-mode" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>SGLang supports a PD (Prefill-Decode) disaggregation deployment mode through the
+SGLang 支持 一个 PD (Prefill-Decode) disaggregation deployment mode 通过 该 <strong>Mooncake TransferEngine
+中文翻译：Mooncake TransferEngine</strong> (for details, see
+(用于 详细信息, see <a class="reference external" href="https://docs.sglang.ai/advanced_features/pd_disaggregation.html">this document
+此 document</a>).</p>
+<p>In the PD-disaggregation deployment mode, HiCache can be enabled on the Prefill nodes to optimize prefill performance. With the hierarchical caching mechanism provided by
+在 该 PD-disaggregation deployment mode, HiCache 可以 be enabled 在 该 Prefill 节点 到 optimize prefill 性能. 使用 该 hierarchical caching mechanism provided 通过 <strong>HiCache + Mooncake Store
+HiCache + Mooncake 存储</strong>, prefill nodes can handle long-context and multi-turn dialogue scenarios more efficiently, significantly improving performance during the prefill phase. HiCache can also be enabled on the decode nodes to write computation results back to L3.
+, prefill 节点 可以 handle long-context 和 multi-turn dialogue scenarios 更多 高效地, 显著地 improving 性能 期间 该 prefill phase. HiCache 可以 还 be enabled 在 该 decode 节点 到 写入 computation results back 到 L3.</p>
+<p>Therefore, deploying
+因此, deploying <strong>one Mooncake cluster
+一个 Mooncake cluster</strong> is enough to
+是 enough 到 <strong>fully experience all the above features!
+完全 experience 所有 该 above features!</strong></p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="p2p-store.html"
+       title="previous page｜上一 page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">P2P Store
+P2P Store 点对点存储</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../api-reference/python/index.html"
+       title="next page｜下一 page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">Python
+Python（编程语言）</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overall-architecture">Overall Architecture
+总体架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hiradixtree-metadata-organization-in-hicache">HiRadixTree: Metadata Organization in HiCache
+HiRadixTree: Metadata Organization 在 HiCache</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overall-workflow">Overall Workflow
+总体工作流</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-match">Local Match
+本地匹配</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prefetch-from-l3">Prefetch from L3
+从 L3 预取</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-write-back">Data Write-back
+数据回写</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-rank-synchronization">Multi-Rank Synchronization
+多 Rank 同步</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-transfer-optimization">Data Transfer Optimization
+数据传输优化</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integration-with-pd-disaggregation-deployment-mode">Integration with PD-Disaggregation Deployment Mode
+Integration 使用 PD-Disaggregation Deployment Mode</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

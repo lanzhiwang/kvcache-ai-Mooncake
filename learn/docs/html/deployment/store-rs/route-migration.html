@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Route Migration Guide &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deployment/store-rs/route-migration';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Strict Tenant Quota E2E Test Guide" href="quota-validation.html" />
+    <link rel="prev" title="Multi-Tenant Isolation User Guide" href="multi-tenant.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS Deployment and Operations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Store-RS Deployment Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">Store-RS Python Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant.html">Multi-Tenant Isolation User Guide</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Route Migration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quota-validation.html">Strict Tenant Quota E2E Test Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rolling-upgrade.html">Mooncake Store Rolling Upgrade Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier.html">Store-RS Cold-Tier Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Store-RS Test and Validation Guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/sglang/index.html">Mooncake x SGLang Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/vllm/index.html">Mooncake x vLLM Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep-jit.html">JIT Kernel Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmcache/index.html">Mooncake x LMCache Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmdeploy.html">Mooncake x LMDeploy Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/deployment/store-rs/route-migration.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/deployment/store-rs/route-migration.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Route Migration Guide</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capability-summary">1. Capability Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-surfaces">2. Operator Surfaces</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-api">2.1 HTTP API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cli">2.2 CLI</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-flow-and-responsibility-boundaries">3. Execution Flow and Responsibility Boundaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-task-executor-means">4. What <code class="docutils literal notranslate"><span class="pre">task_executor</span></code> Means</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-usage">5. Recommended Usage</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-or-script-usage">5.1 Operator or Script Usage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#programmatic-controller-usage">5.2 Programmatic Controller Usage</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#request-fields">6. Request Fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-and-retry-semantics">7. Failure and Retry Semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-boundaries">8. Scope Boundaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-docs">9. Related Docs</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="route-migration-guide">
+<h1>Route Migration Guide<a class="headerlink" href="#route-migration-guide" title="Link to this heading">#</a></h1>
+<p>Last updated: 2026-04-23</p>
+<p>This guide is for operators and control-plane callers that need to submit
+explicit key-level route migration tasks in <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs</span></code>.</p>
+<section id="capability-summary">
+<h2>1. Capability Summary<a class="headerlink" href="#capability-summary" title="Link to this heading">#</a></h2>
+<p>The current implementation exposes two explicit route-migration task types.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">copy</span></code></p>
+<ul>
+<li><p>requires an explicit <code class="docutils literal notranslate"><span class="pre">source_segment</span></code></p></li>
+<li><p>accepts one or more explicit <code class="docutils literal notranslate"><span class="pre">target_segments</span></code></p></li>
+<li><p>keeps the source replica and appends the target replica set to the
+authoritative route</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">move</span></code></p>
+<ul>
+<li><p>requires an explicit <code class="docutils literal notranslate"><span class="pre">source_segment</span></code></p></li>
+<li><p>currently accepts exactly one <code class="docutils literal notranslate"><span class="pre">target_segment</span></code></p></li>
+<li><p>removes the source replica from the authoritative route after the target
+replica is committed</p></li>
+</ul>
+</li>
+</ul>
+<p>Shared constraints:</p>
+<ul class="simple">
+<li><p>the migration granularity is <code class="docutils literal notranslate"><span class="pre">tenant/domain/object_set/key</span></code></p></li>
+<li><p>the durable truth remains the object route, not the admin task record</p></li>
+<li><p>the admin task queue exists only in the memory of <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">server</span></code></p></li>
+<li><p>multi-target <code class="docutils literal notranslate"><span class="pre">copy</span></code> currently uses all-or-nothing semantics</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">task_executor</span></code> must be explicitly selected</p></li>
+</ul>
+</section>
+<section id="operator-surfaces">
+<h2>2. Operator Surfaces<a class="headerlink" href="#operator-surfaces" title="Link to this heading">#</a></h2>
+<p>The current product surface exposes two operator entry points:</p>
+<ol class="arabic simple">
+<li><p>admin HTTP API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">--admin-url</span> <span class="pre">...</span></code> CLI</p></li>
+</ol>
+<p>There is currently no dedicated Python route-migration API.</p>
+<section id="http-api">
+<h3>2.1 HTTP API<a class="headerlink" href="#http-api" title="Link to this heading">#</a></h3>
+<p>Endpoint paths, request fields, and retry semantics are documented in the <a class="reference internal" href="../../api-reference/http/store-rs-admin.html"><span class="std std-doc">Store-RS Admin HTTP API reference</span></a>.</p>
+</section>
+<section id="cli">
+<h3>2.2 CLI<a class="headerlink" href="#cli" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> is an operator client for the admin HTTP surface. It does
+not own a private task queue.</p>
+<p>Current commands:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">...</span> <span class="pre">migrate</span> <span class="pre">copy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">...</span> <span class="pre">migrate</span> <span class="pre">move</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">...</span> <span class="pre">migrate</span> <span class="pre">task</span> <span class="pre">list</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">...</span> <span class="pre">migrate</span> <span class="pre">task</span> <span class="pre">get</span></code></p></li>
+</ul>
+<p>Implementation entry point:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-rs-admin/src/bin/mooncake-store-rs-admin.rs">mooncake-store-rs-admin.rs</a></p></li>
+</ul>
+<p>Key constraints:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">migrate</span></code> commands must pass <code class="docutils literal notranslate"><span class="pre">--admin-url</span></code></p></li>
+<li><p>the CLI does not start an in-process task queue</p></li>
+<li><p>route migration is asynchronous; it is not a synchronous CLI subcommand</p></li>
+<li><p>submit request bodies accept only the documented fields; legacy <code class="docutils literal notranslate"><span class="pre">mode</span></code> or
+other unknown fields return <code class="docutils literal notranslate"><span class="pre">400</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="execution-flow-and-responsibility-boundaries">
+<h2>3. Execution Flow and Responsibility Boundaries<a class="headerlink" href="#execution-flow-and-responsibility-boundaries" title="Link to this heading">#</a></h2>
+<p>The current end-to-end flow is:</p>
+<ol class="arabic simple">
+<li><p>the caller submits a task through admin HTTP or through
+<code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">--admin-url</span> <span class="pre">...</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">server</span></code> stores the task in an in-memory queue</p></li>
+<li><p>admin resolves the live lease for the selected <code class="docutils literal notranslate"><span class="pre">task_executor</span></code></p></li>
+<li><p>admin submits <code class="docutils literal notranslate"><span class="pre">SubmitMigrationTask</span></code> through control-plane RPC to the chosen
+executor runtime</p></li>
+<li><p>the executor runtime receives the task in <code class="docutils literal notranslate"><span class="pre">LocalMigrationAdapter</span></code></p></li>
+<li><p>the executor runtime reuses <code class="docutils literal notranslate"><span class="pre">execute_explicit_route_migration(...)</span></code></p></li>
+<li><p>the executor writes the target replica set and CAS-publishes the new route</p></li>
+<li><p>admin polls <code class="docutils literal notranslate"><span class="pre">GetMigrationExecutionStatus</span></code>; if executor status is lost, admin
+falls back to authoritative route visibility</p></li>
+</ol>
+<p>Key implementation locations:</p>
+<ul class="simple">
+<li><p>admin scheduling and retry:</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-rs-admin/src/admin/service.rs">service.rs</a></p></li>
+</ul>
+</li>
+<li><p>control-plane migration service:</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-client/src/control_plane/mod.rs">control_plane/mod.rs</a></p></li>
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-client/src/control_plane/server.rs">server.rs</a></p></li>
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-client/src/control_plane/client.rs">client.rs</a></p></li>
+</ul>
+</li>
+<li><p>executor-side worker:</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-client/src/client/state_adapters.rs">state_adapters.rs</a></p></li>
+</ul>
+</li>
+<li><p>migration execution kernel:</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/crates/mooncake-store-client/src/client/runtime_io.rs">runtime_io.rs</a></p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="what-task-executor-means">
+<h2>4. What <code class="docutils literal notranslate"><span class="pre">task_executor</span></code> Means<a class="headerlink" href="#what-task-executor-means" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">task_executor</span></code> is not a temporary thread and it is not the admin process.</p>
+<p>It means:</p>
+<ul class="simple">
+<li><p>which stable runtime is responsible for executing the migration task</p></li>
+</ul>
+<p>Current executor-side implementation:</p>
+<ul class="simple">
+<li><p>each runtime can host a long-lived <code class="docutils literal notranslate"><span class="pre">LocalMigrationAdapter</span></code></p></li>
+<li><p>the adapter owns a long-lived worker thread</p></li>
+<li><p>each task is queued to that worker instead of spawning a one-off execution
+thread</p></li>
+</ul>
+<p>The current model is therefore “select a runtime and let its background worker
+execute the task”, not “one task equals one thread”.</p>
+</section>
+<section id="recommended-usage">
+<h2>5. Recommended Usage<a class="headerlink" href="#recommended-usage" title="Link to this heading">#</a></h2>
+<section id="operator-or-script-usage">
+<h3>5.1 Operator or Script Usage<a class="headerlink" href="#operator-or-script-usage" title="Link to this heading">#</a></h3>
+<p>Prefer the CLI for manual operations or lightweight scripts:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-url<span class="w"> </span>http://127.0.0.1:18080<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>migrate<span class="w"> </span>copy<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--authority<span class="w"> </span>source-store<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--domain<span class="w"> </span>domain-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--object-set<span class="w"> </span>set-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key<span class="w"> </span>object-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source-segment<span class="w"> </span>source-segment<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target-segment<span class="w"> </span>target-segment-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target-segment<span class="w"> </span>target-segment-b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--task-executor<span class="w"> </span>executor-store<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-retries<span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+<p>Query tasks:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-url<span class="w"> </span>http://127.0.0.1:18080<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>migrate<span class="w"> </span>task<span class="w"> </span>list
+
+mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--admin-url<span class="w"> </span>http://127.0.0.1:18080<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>migrate<span class="w"> </span>task<span class="w"> </span>get<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--task-id<span class="w"> </span>route-migration-1
+</pre></div>
+</div>
+</section>
+<section id="programmatic-controller-usage">
+<h3>5.2 Programmatic Controller Usage<a class="headerlink" href="#programmatic-controller-usage" title="Link to this heading">#</a></h3>
+<p>Prefer direct admin HTTP calls from an operator/controller:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:18080/v1/route-migrations/copy<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "authority": "source-store",</span>
+<span class="s1">    "tenant": "tenant-a",</span>
+<span class="s1">    "domain": "domain-a",</span>
+<span class="s1">    "object_set": "set-a",</span>
+<span class="s1">    "key": "object-a",</span>
+<span class="s1">    "source_segment": "source-segment",</span>
+<span class="s1">    "target_segments": ["target-a", "target-b"],</span>
+<span class="s1">    "task_executor": "executor-store",</span>
+<span class="s1">    "max_retries": 5</span>
+<span class="s1">  }'</span>
+</pre></div>
+</div>
+<p>Query tasks:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:18080/v1/route-migrations
+curl<span class="w"> </span>http://127.0.0.1:18080/v1/route-migrations/&lt;task_id&gt;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="request-fields">
+<h2>6. Request Fields<a class="headerlink" href="#request-fields" title="Link to this heading">#</a></h2>
+<p>See the <a class="reference internal" href="../../api-reference/http/store-rs-admin.html#route-migration-api"><span class="std std-ref">HTTP API request reference</span></a> for field names and request constraints.</p>
+</section>
+<section id="failure-and-retry-semantics">
+<h2>7. Failure and Retry Semantics<a class="headerlink" href="#failure-and-retry-semantics" title="Link to this heading">#</a></h2>
+<p>See the <a class="reference internal" href="../../api-reference/http/store-rs-admin.html#route-migration-api"><span class="std std-ref">HTTP API retry reference</span></a> for completion and failure semantics.</p>
+</section>
+<section id="scope-boundaries">
+<h2>8. Scope Boundaries<a class="headerlink" href="#scope-boundaries" title="Link to this heading">#</a></h2>
+<p>What this feature is:</p>
+<ul class="simple">
+<li><p>an explicit operator/control-plane migration surface</p></li>
+<li><p>a task-based way to pre-place or rebalance selected keys</p></li>
+<li><p>a route-authoritative migration mechanism</p></li>
+</ul>
+<p>What this feature is not:</p>
+<ul class="simple">
+<li><p>not a full-segment migration API</p></li>
+<li><p>not a durable scheduler that survives admin restart</p></li>
+<li><p>not a replacement for the normal <code class="docutils literal notranslate"><span class="pre">put/get/remove</span></code> data plane</p></li>
+</ul>
+</section>
+<section id="related-docs">
+<h2>9. Related Docs<a class="headerlink" href="#related-docs" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../api-reference/python/store-rs.html"><span class="std std-doc">Python Guide</span></a></p></li>
+<li><p><a class="reference internal" href="../../design/store/store-rs/features.html"><span class="std std-doc">Features</span></a></p></li>
+<li><p><a class="reference internal" href="configuration.html"><span class="std std-doc">Configuration Reference</span></a></p></li>
+<li><p><a class="reference internal" href="../../design/store/store-rs/architecture.html"><span class="std std-doc">Architecture</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="multi-tenant.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Multi-Tenant Isolation User Guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="quota-validation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Strict Tenant Quota E2E Test Guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capability-summary">1. Capability Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-surfaces">2. Operator Surfaces</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-api">2.1 HTTP API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cli">2.2 CLI</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-flow-and-responsibility-boundaries">3. Execution Flow and Responsibility Boundaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-task-executor-means">4. What <code class="docutils literal notranslate"><span class="pre">task_executor</span></code> Means</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-usage">5. Recommended Usage</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-or-script-usage">5.1 Operator or Script Usage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#programmatic-controller-usage">5.2 Programmatic Controller Usage</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#request-fields">6. Request Fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#failure-and-retry-semantics">7. Failure and Retry Semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-boundaries">8. Scope Boundaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-docs">9. Related Docs</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

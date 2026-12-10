@@ -1,0 +1,928 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Multi-Tenant Isolation User Guide &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deployment/store-rs/multi-tenant';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Route Migration Guide" href="route-migration.html" />
+    <link rel="prev" title="Store-RS Python Operations" href="python.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS Deployment and Operations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Store-RS Deployment Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">Store-RS Python Operations</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Multi-Tenant Isolation User Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="route-migration.html">Route Migration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quota-validation.html">Strict Tenant Quota E2E Test Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rolling-upgrade.html">Mooncake Store Rolling Upgrade Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier.html">Store-RS Cold-Tier Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">Store-RS Test and Validation Guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/sglang/index.html">Mooncake x SGLang Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/vllm/index.html">Mooncake x vLLM Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep-jit.html">JIT Kernel Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmcache/index.html">Mooncake x LMCache Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmdeploy.html">Mooncake x LMDeploy Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/deployment/store-rs/multi-tenant.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/deployment/store-rs/multi-tenant.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Multi-Tenant Isolation User Guide</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-multi-tenant-isolation-covers">What Multi-Tenant Isolation Covers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-control-plane-model">Recommended Control-Plane Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility-isolation-model">Python Compatibility Isolation Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-precedence">Policy Precedence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-operator-workflow">Basic Operator Workflow</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#write-tenant-policy">1. Write tenant policy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-runtimes-with-tenant-identity">2. Start runtimes with tenant identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#placement-policy-notes">Placement policy notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-and-bandwidth-policy-notes">QoS and bandwidth policy notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-authoritative-tenant-state">3. Inspect authoritative tenant state</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-explicit-repair-when-needed">4. Run explicit repair when needed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-quota-semantics">Strict Quota Semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-model-summary">Metadata Model Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-and-bandwidth-operational-tips">QoS and bandwidth operational tips</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operational-tips">Operational Tips</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-entry-points">Validation Entry Points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-documents">Related Documents</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="multi-tenant-isolation-user-guide">
+<h1>Multi-Tenant Isolation User Guide<a class="headerlink" href="#multi-tenant-isolation-user-guide" title="Link to this heading">#</a></h1>
+<p>This guide explains how to use Store-RS multi-tenant isolation as an operator or application integrator.</p>
+<p>The current implementation follows one principle:</p>
+<ul class="simple">
+<li><p>author tenant-scoped policy through <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code></p></li>
+<li><p>let Store-RS runtimes enforce that policy on bootstrap and on request paths</p></li>
+</ul>
+<p>Runtime-local builder, Python, CLI, and environment knobs still exist as compatibility fallbacks, but they are no longer the preferred place to author tenant policy.</p>
+<section id="what-multi-tenant-isolation-covers">
+<h2>What Multi-Tenant Isolation Covers<a class="headerlink" href="#what-multi-tenant-isolation-covers" title="Link to this heading">#</a></h2>
+<p>Store-RS multi-tenant isolation currently spans these areas:</p>
+<ul class="simple">
+<li><p>tenant-scoped routing defaults such as <code class="docutils literal notranslate"><span class="pre">route_topk</span></code></p></li>
+<li><p>tenant-scoped quota defaults such as <code class="docutils literal notranslate"><span class="pre">max_bytes</span></code> and <code class="docutils literal notranslate"><span class="pre">max_objects</span></code></p></li>
+<li><p>placement defaults such as replica count, preferred storage owners, and preferred segment hints</p></li>
+<li><p>QoS-related defaults such as fairness and shaping knobs</p></li>
+<li><p>tenant namespace selection through <code class="docutils literal notranslate"><span class="pre">tenant</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code>, and <code class="docutils literal notranslate"><span class="pre">object_set</span></code></p></li>
+<li><p>strict quota admission backed by authoritative metadata rather than best-effort request-local checks</p></li>
+<li><p>Python compatibility worker isolation through <code class="docutils literal notranslate"><span class="pre">keyspace</span></code> and <code class="docutils literal notranslate"><span class="pre">worker_scope</span></code></p></li>
+</ul>
+<p>Current scope model:</p>
+<ul class="simple">
+<li><p>tenant</p></li>
+<li><p>tenant + domain</p></li>
+<li><p>tenant + domain + object_set</p></li>
+</ul>
+<p>Object identity is deterministic across that scope model: the default namespace keeps the legacy route key shape <code class="docutils literal notranslate"><span class="pre">tenant::logical_key</span></code>, while non-default <code class="docutils literal notranslate"><span class="pre">domain</span></code> / <code class="docutils literal notranslate"><span class="pre">object_set</span></code> scopes use a full-scope route key so the same tenant can store the same logical key in different scopes without collision.</p>
+<p>Python compatibility clients can now select a default namespace scope at setup time with <code class="docutils literal notranslate"><span class="pre">tenant</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code>, and <code class="docutils literal notranslate"><span class="pre">object_set</span></code>, or through <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TENANT</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_DOMAIN</span></code>, and <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_OBJECT_SET</span></code> when an integration layer such as SGLang cannot forward those fields directly. The compatibility API applies that default scope to both read and write paths. An explicit tenant value must match the runtime’s bound tenant; use a separate setup for another tenant. Treat <code class="docutils literal notranslate"><span class="pre">object_set</span></code> as an opaque namespace component; URI-like values such as checkpoint paths are percent-encoded in route keys rather than parsed or inferred from object key patterns.</p>
+<p>In Phase 1 strict quota rollout, mutable quota state is still tenant-root metadata. Nested selectors remain useful for object-accounting lookups and for future policy expansion.</p>
+</section>
+<section id="recommended-control-plane-model">
+<h2>Recommended Control-Plane Model<a class="headerlink" href="#recommended-control-plane-model" title="Link to this heading">#</a></h2>
+<p>Use this split of responsibilities:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> writes tenant policy and runs explicit inspection / repair</p></li>
+<li><p>Store-RS runtimes enforce routing, quota, placement, and request-path isolation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant</span></code> remains the default namespace selector used for startup policy lookup and request builders</p></li>
+</ul>
+<p>For metadata backends that support tenant binding, each Store-RS runtime binds metadata to its default tenant during bootstrap. Runtime control-plane metadata such as client leases, client resource records, object routes, and handoff plans is stored under a tenant-rooted keyspace like <code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;/tenants/&lt;tenant&gt;/...</span></code>; route-authority discovery uses that tenant-bound metadata namespace too. This is separate from request-path object identity: route keys still carry deterministic tenant/domain/object-set identity, but metadata listing and lookup for runtime state starts from the tenant root instead of scanning a global root and filtering in process.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">StoreClient</span></code> backed by tenant-bound metadata belongs to exactly one tenant. Explicit APIs such as <code class="docutils literal notranslate"><span class="pre">get_in_tenant</span></code>, <code class="docutils literal notranslate"><span class="pre">put_in_tenant</span></code>, and tenant-bearing batch requests may restate that tenant, but they cannot switch the client’s control plane. A different tenant requires a separately built <code class="docutils literal notranslate"><span class="pre">StoreClient</span></code>; cross-tenant requests fail before route or storage access. This prevents a request from combining one tenant’s object identity with another tenant’s leases, routes, quota state, or placement view.</p>
+<p>Tenant policy APIs take the policy scope as their single tenant source. When they are called on an unbound administrative backend, the backend derives the tenant keyspace from <code class="docutils literal notranslate"><span class="pre">TenantPolicyScope</span></code>; callers do not need to call <code class="docutils literal notranslate"><span class="pre">for_tenant</span></code> first. When they are called on an already tenant-bound backend, the scope tenant must match the bound tenant or the operation is rejected.</p>
+<p>This keeps management explicit while avoiding control-plane policy decisions in the fast path.</p>
+</section>
+<section id="python-compatibility-isolation-model">
+<h2>Python Compatibility Isolation Model<a class="headerlink" href="#python-compatibility-isolation-model" title="Link to this heading">#</a></h2>
+<p>The Python compatibility layer has two separate isolation knobs and they should not be treated as synonyms:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">keyspace</span></code> isolates metadata-backed routing, policy lookup, and object visibility</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> isolates compat-local worker state such as the Python dispatcher runtime, local hot cache domain, tracked-key registry, and dummy side-channel namespace</p></li>
+</ul>
+<p>Current defaulting behavior:</p>
+<ul class="simple">
+<li><p>if <code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> is set explicitly, that value is used</p></li>
+<li><p>otherwise Python derives <code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> from <code class="docutils literal notranslate"><span class="pre">keyspace</span></code> when <code class="docutils literal notranslate"><span class="pre">keyspace</span></code> is present</p></li>
+<li><p>otherwise real-mode Python setups allocate a unique per-setup worker scope so separate setups do not silently share compat-local state; dummy-mode setups without an explicit scope fall back to the legacy <code class="docutils literal notranslate"><span class="pre">worker-1</span></code> compat scope so they stay compatible with standalone daemon side-channel aliases</p></li>
+</ul>
+<p>This means two Python setups can intentionally share metadata namespace through the same <code class="docutils literal notranslate"><span class="pre">keyspace</span></code> while still keeping their compat-local caches and worker state isolated by different <code class="docutils literal notranslate"><span class="pre">worker_scope</span></code> values.</p>
+</section>
+<section id="policy-precedence">
+<h2>Policy Precedence<a class="headerlink" href="#policy-precedence" title="Link to this heading">#</a></h2>
+<p>Tenant-scoped policy resolution is ordered like this:</p>
+<ol class="arabic simple">
+<li><p>admin-managed tenant policy stored in metadata</p></li>
+<li><p>legacy compatibility metadata reads where still supported during migration</p></li>
+<li><p>runtime-local builder / Python / standalone client fallback values when metadata does not provide the relevant section</p></li>
+</ol>
+<p>Practical takeaway:</p>
+<ul class="simple">
+<li><p>if a tenant policy exists in metadata, treat it as the source of truth</p></li>
+<li><p>local <code class="docutils literal notranslate"><span class="pre">route_topk</span></code>, <code class="docutils literal notranslate"><span class="pre">namespace_quota</span></code>, <code class="docutils literal notranslate"><span class="pre">execution_fairness</span></code>, and <code class="docutils literal notranslate"><span class="pre">bandwidth_shaping</span></code> are fallback knobs, not the preferred authoring surface</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">route_control</span></code> is a cluster-level deployment setting (CLI only), not a per-tenant knob</p></li>
+</ul>
+</section>
+<section id="basic-operator-workflow">
+<h2>Basic Operator Workflow<a class="headerlink" href="#basic-operator-workflow" title="Link to this heading">#</a></h2>
+<section id="write-tenant-policy">
+<h3>1. Write tenant policy<a class="headerlink" href="#write-tenant-policy" title="Link to this heading">#</a></h3>
+<p>Set tenant-scoped routing, quota, and QoS policy through admin:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>policy<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--route-topk<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--route-control<span class="w"> </span>embedded-wrh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-bytes<span class="w"> </span><span class="m">1048576</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-objects<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-remote-batch-items-per-tenant<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-remote-batch-bytes<span class="w"> </span><span class="m">1048576</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-remote-batch-burst-items<span class="w"> </span><span class="m">32</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-inflight-bytes-per-batch<span class="w"> </span><span class="m">4194304</span>
+</pre></div>
+</div>
+<p>Common related commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>policy<span class="w"> </span>list
+
+mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>policy<span class="w"> </span>get<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-a
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">policy</span> <span class="pre">list</span> <span class="pre">--tenant</span> <span class="pre">&lt;tenant&gt;</span></code> pushes the tenant filter into metadata backends, so Redis and etcd only read the tenant-root policy plus that tenant’s nested policy subtree instead of listing every tenant policy and filtering in process.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--keyspace</span> <span class="pre">&lt;prefix&gt;</span></code> when the deployment keeps multiple environments or tenants in separate metadata namespaces.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">policy</span> <span class="pre">set</span></code> shrinks <code class="docutils literal notranslate"><span class="pre">max_bytes</span></code> or <code class="docutils literal notranslate"><span class="pre">max_objects</span></code> below the tenant’s current usage, the runtime
+does not require a separate manual quota-repair step before future writes can proceed. The next
+write may evict older objects inside that tenant first. Admission only blocks further positive
+growth on the dimensions that are over limit, so non-growing overwrites and delete-side quota
+accounting stay admissible even while the tenant is temporarily above the new limit.</p>
+</section>
+</section>
+<section id="start-runtimes-with-tenant-identity">
+<h2>2. Start runtimes with tenant identity<a class="headerlink" href="#start-runtimes-with-tenant-identity" title="Link to this heading">#</a></h2>
+<p>A runtime should still declare its tenant identity even when policy lives in metadata.</p>
+<p>Standalone client example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--stable-id<span class="w"> </span>tenant-a-store-1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--state<span class="w"> </span>active<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--storage-bytes<span class="w"> </span><span class="m">268435456</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scratch-bytes<span class="w"> </span><span class="m">16777216</span>
+</pre></div>
+</div>
+<p>Rust example:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StoreClientBuilder</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span><span class="w"> </span><span class="s">"tenant-a-store-1"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">tenant</span><span class="p">(</span><span class="s">"tenant-a"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">state</span><span class="p">(</span><span class="n">ClientLifecycleState</span><span class="p">::</span><span class="n">Active</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">local_memory</span><span class="p">(</span>
+<span class="w">        </span><span class="n">LocalMemoryConfig</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="n">storage_bytes</span><span class="p">(</span><span class="mi">256</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">scratch_bytes</span><span class="p">(</span><span class="mi">16</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">location</span><span class="p">(</span><span class="s">"cpu:0"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">with_tent</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">transport_factory</span><span class="p">(</span><span class="n">factory</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">build</span><span class="p">(</span><span class="n">now_ms</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">600_000</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Important points:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant(...)</span></code> selects the default scope used for startup policy lookup and request builders</p></li>
+<li><p>request-scoped domain, object-set, QoS, and replication settings remain normal execution-time inputs; an explicit request tenant must match the client’s bound tenant</p></li>
+<li><p>transport and memory setup remain runtime responsibilities even when route / quota policy is metadata-managed</p></li>
+</ul>
+<p>Python real-mode example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeDistributedStore</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">MooncakeDistributedStore</span><span class="p">()</span>
+<span class="n">store</span><span class="o">.</span><span class="n">setup</span><span class="p">({</span>
+    <span class="s2">"local_hostname"</span><span class="p">:</span> <span class="s2">"127.0.0.1"</span><span class="p">,</span>
+    <span class="c1"># transport_metadata_url omitted: defaults to P2PHANDSHAKE in the dict-form path.</span>
+    <span class="s2">"global_segment_size"</span><span class="p">:</span> <span class="mi">256</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="s2">"local_buffer_size"</span><span class="p">:</span> <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="s2">"protocol"</span><span class="p">:</span> <span class="s2">"tcp"</span><span class="p">,</span>
+    <span class="s2">"rdma_devices"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="s2">"metadata_url"</span><span class="p">:</span> <span class="s2">"redis://127.0.0.1:6380/0"</span><span class="p">,</span>            <span class="c1"># arg7: Store-RS metadata backend</span>
+    <span class="s2">"tenant"</span><span class="p">:</span> <span class="s2">"tenant-a"</span><span class="p">,</span>
+    <span class="s2">"domain"</span><span class="p">:</span> <span class="s2">"sglang-chat"</span><span class="p">,</span>
+    <span class="s2">"object_set"</span><span class="p">:</span> <span class="s2">"deepseek-r1__2026-04-19-build-44"</span><span class="p">,</span>
+    <span class="s2">"keyspace"</span><span class="p">:</span> <span class="s2">"tenant-a-prod"</span><span class="p">,</span>
+    <span class="s2">"worker_scope"</span><span class="p">:</span> <span class="s2">"py-worker-a"</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+<p>Use real mode when Python should participate directly in the same distributed runtime as Rust clients. If the caller cannot pass <code class="docutils literal notranslate"><span class="pre">domain</span></code> / <code class="docutils literal notranslate"><span class="pre">object_set</span></code>, set <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_DOMAIN</span></code> and <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_OBJECT_SET</span></code> before startup so compatibility reads, writes, route queries, removes, size checks, and local hot-cache keys all use the same default namespace scope.</p>
+<p>Python dummy-mode example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">MooncakeDistributedStore</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">MooncakeDistributedStore</span><span class="p">()</span>
+<span class="n">store</span><span class="o">.</span><span class="n">setup_dummy</span><span class="p">(</span>
+    <span class="mi">256</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="s2">"127.0.0.1:50051"</span><span class="p">,</span>
+    <span class="n">keyspace</span><span class="o">=</span><span class="s2">"tenant-a-prod"</span><span class="p">,</span>
+    <span class="n">worker_scope</span><span class="o">=</span><span class="s2">"dummy-worker-a"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Use dummy mode when Python should attach to a standalone <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span></code> daemon. In dummy mode, clients only share shm-backed hot-cache hits and side channels when they intentionally use the same worker-scoped dummy server boundary.</p>
+</section>
+<section id="placement-policy-notes">
+<h2>Placement policy notes<a class="headerlink" href="#placement-policy-notes" title="Link to this heading">#</a></h2>
+<p>Tenant placement policy can provide default replica and routing hints, including <code class="docutils literal notranslate"><span class="pre">preferred_storage_owners</span></code> and <code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code>.</p>
+<p>Important semantics:</p>
+<ul class="simple">
+<li><p>request-level <code class="docutils literal notranslate"><span class="pre">ReplicationPolicy.preferred_segments</span></code> is still the explicit pinning surface</p></li>
+<li><p>request-level <code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code> stays hard by default and only becomes best-effort when <code class="docutils literal notranslate"><span class="pre">with_soft_pin=true</span></code></p></li>
+<li><p>tenant policy <code class="docutils literal notranslate"><span class="pre">placement.preferred_segments</span></code> is a default placement hint, not a mandatory constraint</p></li>
+<li><p>tenant-policy preferred segments are tried first when they exist, but missing / stale entries only emit a warning and then fall back to normal placement</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code> must contain the exact active segment name, not a stable id such as <code class="docutils literal notranslate"><span class="pre">store-a</span></code></p></li>
+<li><p>because segment names are process-scoped and can churn across restarts, stale tenant-policy segment hints are expected to happen occasionally</p></li>
+<li><p>placement patch merge is sticky: omitting <code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code> from a later policy patch does not clear an older stored value</p></li>
+</ul>
+<p>Operational takeaway:</p>
+<ul class="simple">
+<li><p>prefer <code class="docutils literal notranslate"><span class="pre">preferred_storage_owners</span></code> when you want a more stable long-lived hint</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code> only when you intentionally want to bias toward a specific currently active segment</p></li>
+<li><p>clear or overwrite bad <code class="docutils literal notranslate"><span class="pre">preferred_segments</span></code> explicitly if an earlier policy write stored the wrong value</p></li>
+</ul>
+</section>
+<section id="qos-and-bandwidth-policy-notes">
+<h2>QoS and bandwidth policy notes<a class="headerlink" href="#qos-and-bandwidth-policy-notes" title="Link to this heading">#</a></h2>
+<p>The current tenant policy surface includes these QoS-related defaults:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">execution_fairness.max_remote_batch_items_per_tenant</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bandwidth_shaping.max_remote_batch_bytes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bandwidth_shaping.max_remote_batch_burst_items</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bandwidth_shaping.max_inflight_bytes_per_batch</span></code></p></li>
+</ul>
+<p>A practical reading of them is:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">max_remote_batch_items_per_tenant</span></code> limits how many items one tenant can occupy in a remote batch</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_remote_batch_bytes</span></code> caps total bytes per remote batch</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_remote_batch_burst_items</span></code> caps short burst size in item count</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_inflight_bytes_per_batch</span></code> caps in-flight batch bytes and is part of bandwidth shaping / isolation behavior</p></li>
+</ul>
+<p>Keep this distinction clear:</p>
+<ul class="simple">
+<li><p>strict quota governs admission and authoritative metadata accounting</p></li>
+<li><p>fairness and shaping govern request-path batching, burst control, and bandwidth occupancy</p></li>
+</ul>
+<p>They are all part of the multi-tenant isolation model, but they are not the same mechanism.</p>
+<p>If you inspect tenant policy through admin, these values should appear as metadata-authored policy rather than only runtime-local fallback knobs.</p>
+</section>
+<section id="inspect-authoritative-tenant-state">
+<h2>3. Inspect authoritative tenant state<a class="headerlink" href="#inspect-authoritative-tenant-state" title="Link to this heading">#</a></h2>
+<p>Inspect strict quota and object-accounting state through admin:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>quota<span class="w"> </span>state<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-a
+
+mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>quota<span class="w"> </span>object<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key<span class="w"> </span>object-a
+
+mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>quota<span class="w"> </span>reservations<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--state<span class="w"> </span>pending
+</pre></div>
+</div>
+<p>Interpretation notes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">quota</span> <span class="pre">state</span></code> and <code class="docutils literal notranslate"><span class="pre">quota</span> <span class="pre">reservations</span></code> reflect authoritative metadata state, not best-effort local counters</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">quota</span> <span class="pre">object</span></code> is the fastest way to inspect one logical object’s committed accounting record</p></li>
+<li><p>when inspecting non-default <code class="docutils literal notranslate"><span class="pre">domain</span></code> / <code class="docutils literal notranslate"><span class="pre">object_set</span></code> scopes, admin uses the same deterministic full-scope object key as request serving; it does not probe legacy keys as a fallback</p></li>
+<li><p>in the current strict-quota rollout, quota state and reservations collapse to the tenant-root scope</p></li>
+</ul>
+</section>
+<section id="run-explicit-repair-when-needed">
+<h2>4. Run explicit repair when needed<a class="headerlink" href="#run-explicit-repair-when-needed" title="Link to this heading">#</a></h2>
+<p>When operators suspect an interrupted write left visible pending reservations, inspect the repair plan first:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-admin<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://127.0.0.1:6380/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>quota<span class="w"> </span>reconcile<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>tenant-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dry-run
+</pre></div>
+</div>
+<p>Repair guidance:</p>
+<ul class="simple">
+<li><p>use <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> first to see what admin would finalize or abort</p></li>
+<li><p>healthy completed runs should usually leave no reconcile work</p></li>
+<li><p>admin repair is explicit by design; Store-RS does not silently guess on tenant metadata cleanup</p></li>
+</ul>
+</section>
+<section id="strict-quota-semantics">
+<h2>Strict Quota Semantics<a class="headerlink" href="#strict-quota-semantics" title="Link to this heading">#</a></h2>
+<p>Strict quota is part of the multi-tenant isolation model, not a separate optional add-on.</p>
+<p>Current behavior:</p>
+<ul class="simple">
+<li><p>single-object <code class="docutils literal notranslate"><span class="pre">put</span></code> reserves quota in metadata before allocation/write</p></li>
+<li><p>route publication happens before quota finalization becomes visible as success</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remove</span></code> refunds quota when the route delete CAS becomes authoritative</p></li>
+<li><p>overwrites are charged on committed byte delta</p></li>
+<li><p>routed <code class="docutils literal notranslate"><span class="pre">batch_put</span></code> reserves quota for every item before storage reservation proceeds and finalizes only after each route CAS is authoritative</p></li>
+</ul>
+<p>This avoids the older best-effort model where concurrent writers could over-admit on stale snapshots.</p>
+</section>
+<section id="metadata-model-summary">
+<h2>Metadata Model Summary<a class="headerlink" href="#metadata-model-summary" title="Link to this heading">#</a></h2>
+<p>Strict quota enforcement now relies on tenant metadata primitives:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantQuotaState</span></code> for committed and pending usage</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantObjectAccounting</span></code> for authoritative committed object size/version</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantQuotaReservation</span></code> for reserve/finalize/abort coordination</p></li>
+</ul>
+<p>Backend behavior:</p>
+<ul class="simple">
+<li><p>in-memory backend applies the model under one write lock</p></li>
+<li><p>Redis uses backend-atomic Lua reserve/finalize/abort scripts</p></li>
+<li><p>etcd uses multi-key compare-and-swap transaction loops</p></li>
+</ul>
+</section>
+<section id="qos-and-bandwidth-operational-tips">
+<h2>QoS and bandwidth operational tips<a class="headerlink" href="#qos-and-bandwidth-operational-tips" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Prefer writing fairness and shaping defaults through admin policy instead of scattering them across runtime startup commands</p></li>
+<li><p>If metadata already provides tenant-scoped QoS policy, treat that as the source of truth and use builder / Python knobs only as compatibility fallbacks</p></li>
+<li><p>Current strict quota authoritative state is visible through quota / reservation / object-accounting inspection; QoS and bandwidth shaping are request-path execution behaviors, so they do not show up as the same quota metadata</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rdma</span> <span class="pre">bandwidth</span> <span class="pre">isolation</span></code> in the e2e suite is a separate validation signal for bandwidth-isolation behavior, not a substitute for strict quota accounting checks</p></li>
+</ul>
+</section>
+<section id="operational-tips">
+<h2>Operational Tips<a class="headerlink" href="#operational-tips" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Prefer <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span> <span class="pre">policy</span> <span class="pre">...</span></code> over embedding tenant route/quota settings into every runtime startup path</p></li>
+<li><p>Keep <code class="docutils literal notranslate"><span class="pre">tenant</span></code> explicit on runtime startup so policy lookup and request builders use the intended namespace</p></li>
+<li><p>Treat local route/resource knobs as bootstrap or compatibility fallbacks only</p></li>
+<li><p>For Redis ACL deployments, prefer <code class="docutils literal notranslate"><span class="pre">MC_REDIS_USERNAME</span></code> / <code class="docutils literal notranslate"><span class="pre">MC_REDIS_PASSWORD</span></code> when passwords contain URL-reserved characters</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">cleanup-stale-segments</span></code> for dead-owner segment metadata cleanup; this is separate from tenant quota reconcile</p></li>
+</ul>
+</section>
+<section id="validation-entry-points">
+<h2>Validation Entry Points<a class="headerlink" href="#validation-entry-points" title="Link to this heading">#</a></h2>
+<p>If you want to validate the feature end-to-end:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/scripts/e2e/run-local-e2e.sh</span></code> covers multi-tenant behavior and strict tenant quota in the Rust e2e harness</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/scripts/e2e/run-python-compat-e2e.sh</span></code> covers the Python compatibility API surface</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/scripts/e2e/run-local-hot-cache-e2e.sh</span></code> validates real-mode local hot-cache reuse and dummy-mode shm-backed hot-cache reuse</p></li>
+<li><p><a class="reference internal" href="deployment.html"><span class="std std-doc">Deployment</span></a> describes the recommended operator workflow from policy authoring to local validation</p></li>
+<li><p><a class="reference internal" href="../../api-reference/python/store-rs.html"><span class="std std-doc">Python API</span></a> documents current keyspace and worker_scope behavior</p></li>
+</ul>
+</section>
+<section id="related-documents">
+<h2>Related Documents<a class="headerlink" href="#related-documents" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="deployment.html"><span class="std std-doc">Deployment</span></a> — runtime and operator workflow</p></li>
+<li><p><a class="reference internal" href="../../api-reference/python/store-rs.html"><span class="std std-doc">Python API</span></a> — real-mode and dummy-mode isolation semantics</p></li>
+<li><p><a class="reference internal" href="configuration.html"><span class="std std-doc">Configuration</span></a> — precedence and fallback behavior for tenant-scoped settings</p></li>
+<li><p><a class="reference internal" href="../../design/store/store-rs/multi-tenant-admin-control-plane.html"><span class="std std-doc">Admin control-plane design</span></a> — control-plane design and admin command model</p></li>
+<li><p><a class="reference internal" href="../../design/store/store-rs/tenant-quota-consistency.html"><span class="std std-doc">Quota design</span></a> — strict quota semantics and metadata protocol</p></li>
+<li><p><a class="reference internal" href="../../design/store/store-rs/architecture.html"><span class="std std-doc">Architecture</span></a> — metadata model and runtime integration</p></li>
+<li><p><a class="reference internal" href="../../api-reference/rust/store-rs.html"><span class="std std-doc">Rust API</span></a> — Rust client usage and tenant-scoped runtime notes</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="python.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Store-RS Python Operations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="route-migration.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Route Migration Guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-multi-tenant-isolation-covers">What Multi-Tenant Isolation Covers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-control-plane-model">Recommended Control-Plane Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility-isolation-model">Python Compatibility Isolation Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-precedence">Policy Precedence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-operator-workflow">Basic Operator Workflow</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#write-tenant-policy">1. Write tenant policy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-runtimes-with-tenant-identity">2. Start runtimes with tenant identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#placement-policy-notes">Placement policy notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-and-bandwidth-policy-notes">QoS and bandwidth policy notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-authoritative-tenant-state">3. Inspect authoritative tenant state</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-explicit-repair-when-needed">4. Run explicit repair when needed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-quota-semantics">Strict Quota Semantics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-model-summary">Metadata Model Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#qos-and-bandwidth-operational-tips">QoS and bandwidth operational tips</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operational-tips">Operational Tips</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-entry-points">Validation Entry Points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-documents">Related Documents</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

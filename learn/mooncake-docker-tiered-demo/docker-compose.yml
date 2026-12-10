@@ -1,0 +1,86 @@
+networks:
+  mooncake-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+services:
+  # 1. 模拟 Machine 1 (Node 1): 精确挂载宿主机物理 GPU 6 (Bus-Id C7:00.0)
+  node1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.node
+    image: mooncake-node:local
+    container_name: mooncake-node1
+    restart: unless-stopped
+    networks:
+      mooncake-net:
+        ipv4_address: 172.20.0.11
+    shm_size: "16gb"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      - MC_METADATA_HTTP_ALLOW_INSECURE=1
+      - MC_METADATA_SERVER=http://172.20.0.11:8005/metadata
+      - CUDA_VISIBLE_DEVICES=0 # 容器内部只有 1 张卡, 在容器内识别为 0 号设备
+      - MOONCAKE_CONFIG_PATH=/etc/mooncake/mooncake_node1.json
+    volumes:
+      - ./data/disk1:/data/mooncake_disk
+      - ./config/mooncake_node1.json:/etc/mooncake/mooncake_node1.json:ro
+      - ./scripts:/workspace/scripts
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['6'] # <--- 关键修改: 锁定宿主机物理 GPU 6
+              capabilities: [gpu]
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        echo "==> [Node 1] 正在启动 Mooncake 核心后台服务..."
+        mooncake_http_metadata_server --host 0.0.0.0 --port 8005 --log-level INFO > /tmp/metadata.log 2>&1 &
+        sleep 1
+        mooncake_master --rpc_address 172.20.0.11 --rpc_port 50051 --rpc_thread_num 8 -v=1 > /tmp/master.log 2>&1 &
+        sleep 1
+        mc_store_rest_server --config /etc/mooncake/mooncake_node1.json --port 8080 > /tmp/rest.log 2>&1 &
+        echo "==> [Node 1] 后台服务已全部启动, 转为前台守护监听."
+        tail -f /dev/null
+  # 2. 模拟 Machine 2 (Node 2): 精确挂载宿主机物理 GPU 7 (Bus-Id CA:00.0)
+  node2:
+    image: mooncake-node:local
+    container_name: mooncake-node2
+    restart: unless-stopped
+    networks:
+      mooncake-net:
+        ipv4_address: 172.20.0.12
+    shm_size: "16gb"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      - MC_METADATA_HTTP_ALLOW_INSECURE=1
+      - MC_METADATA_SERVER=http://172.20.0.11:8005/metadata
+      - CUDA_VISIBLE_DEVICES=0 # 容器内部只有 1 张卡, 在容器内识别为 0 号设备
+      - MOONCAKE_CONFIG_PATH=/etc/mooncake/mooncake_node2.json
+    volumes:
+      - ./data/disk2:/data/mooncake_disk
+      - ./config/mooncake_node2.json:/etc/mooncake/mooncake_node2.json:ro
+      - ./scripts:/workspace/scripts
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['7'] # <--- 关键修改: 锁定宿主机物理 GPU 7
+              capabilities: [gpu]
+    depends_on:
+      - node1
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |-
+        echo "==> [Node 2] 从计算/存储节点已就绪, 保持前台待命状态."
+        tail -f /dev/null

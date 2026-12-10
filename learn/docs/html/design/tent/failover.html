@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TENT 故障转移 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/tent/failover';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="TENT Testing｜TENT 测试" href="testing.html" />
+    <link rel="prev" title="TENT Deadline Scheduling｜TENT 截止时间调度" href="deadline-scheduling.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="overview.html">TENT：下一代传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">TENT 指标系统</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport-selector.html">TENT 传输选择器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hp-tcp.html">TENT 高性能 TCP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qos.html">TENT 服务质量（QoS）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slice-spraying.html">TENT 切片分发</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deadline-scheduling.html">TENT 截止时间调度</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">TENT 故障转移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">TENT 测试</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/tent/failover.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/tent/failover.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>TENT 故障转移</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-model">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state-machine">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-transport-failover">Cross-传输 故障转移</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-rail-recovery">RDMA rail 恢复</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ub-rail-recovery">UB rail 恢复</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">可观测性</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metric">指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#log-keywords">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">测试</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-gaps">相关内容</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="tent-failover">
+<span id="id1"></span><h1>TENT 故障转移<a class="headerlink" href="#tent-failover" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>TENT hides transfer 故障 从 the application by recovering inside the data 路径. 本文介绍 how 该 恢复 works, 这 knobs control it, 和 how it is tested.</p>
+<p>该设计 has two layers:</p>
+<ol class="arabic simple">
+<li><p><strong>Cross-传输 故障转移</strong> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">TransferEngineImpl</span></code>. 当 a 传输 fails a task at the completion stage, 该 引擎 moves 该 task to the 下一页 可用 传输 (例如 RDMA → TCP). Submit-stage 故障 are 不 retried today; see Known Gaps.</p></li>
+<li><p><strong>Intra-RDMA rail 恢复</strong> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">RailMonitor</span></code>. 当 a specific (本地 NIC, 远程 NIC) rail keeps failing, the monitor pauses it 使用 exponential cooldown; a successful transfer, or a probe / Half-打开 trial on the paused rail, brings it back early.</p></li>
+</ol>
+<p>Application code submits a batch 和 polls <code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> task as long as any healthy 路径 remains 和 the 故障转移 budget is 不 exhausted.</p>
+<section id="fault-model">
+<h2>相关内容<a class="headerlink" href="#fault-model" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p>恢复 action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Work 请求 completion 错误 (WC 错误)</p></td>
+<td><p>RDMA 工作线程 sees a bad completion</p></td>
+<td><p>Rail-级别 <code class="docutils literal notranslate"><span class="pre">markFailed</span></code> + task-级别 resubmit</p></td>
+</tr>
+<tr class="row-odd"><td><p>QP / endpoint 故障</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">submitTransferTasks</span></code> 返回 non-OK</p></td>
+<td><p><em>不 retried today</em>相关内容 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code> positive 和 divide 该 数量 的 键 exactly. 空 input returns []. <code class="docutils literal notranslate"><span class="pre">FAILED</span></code></p></td>
+<td><p>Cross-传输 故障转移</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Permanent or application-visible 错误 (invalid arguments, out-of-内存, segment 不 found) are <em>不</em> 相关内容</p>
+</section>
+<section id="architecture">
+<h2>架构<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                <span class="o">+-------------------------+</span>
+ <span class="n">submitTransfer</span> <span class="o">|</span>  <span class="n">TransferEngineImpl</span>     <span class="o">|</span>
+ <span class="o">---------------&gt;</span> <span class="n">classify</span> <span class="n">by</span> <span class="n">TransportType</span>
+                <span class="o">|</span>  <span class="n">submitTransferTasks</span>    <span class="o">|----</span><span class="n">failure</span><span class="o">----+</span>
+                <span class="o">+-------------------------+</span>               <span class="o">|</span>
+                      <span class="o">|</span>                                   <span class="n">v</span>
+                      <span class="o">|</span>                       <span class="n">resubmitTransferTask</span>
+                      <span class="o">|</span>                       <span class="p">(</span><span class="n">bump</span> <span class="n">priority</span><span class="p">,</span> <span class="n">pick</span> <span class="nb">next</span>
+                      <span class="o">|</span>                        <span class="n">transport</span><span class="p">,</span> <span class="n">resubmit</span><span class="p">)</span>
+                      <span class="n">v</span>
+         <span class="o">+---------------------------+</span>
+         <span class="o">|</span> <span class="n">RdmaTransport</span> <span class="o">/</span> <span class="n">workers</span>   <span class="o">|</span>
+         <span class="o">|</span>   <span class="o">+---------------------+</span> <span class="o">|</span>
+         <span class="o">|</span>   <span class="o">|</span> <span class="n">RailMonitor</span>         <span class="o">|</span> <span class="o">|</span>
+         <span class="o">|</span>   <span class="o">|</span>  <span class="n">per</span><span class="o">-</span><span class="n">rail</span> <span class="n">state</span>     <span class="o">|</span> <span class="o">|</span>
+         <span class="o">|</span>   <span class="o">|</span>  <span class="n">cooldown</span> <span class="o">/</span> <span class="n">recover</span> <span class="o">|</span> <span class="o">|</span>
+         <span class="o">|</span>   <span class="o">+---------------------+</span> <span class="o">|</span>
+         <span class="o">+---------------------------+</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>每个 请求 is owned by one <code class="docutils literal notranslate"><span class="pre">TaskInfo</span></code>. <code class="docutils literal notranslate"><span class="pre">type</span></code> 名称 该 传输 目前 executing the task; <code class="docutils literal notranslate"><span class="pre">xport_priority</span></code> is the 索引 到 the ranked fallback list; <code class="docutils literal notranslate"><span class="pre">failover_count</span></code> caps how many 时间 we may re-resolve 该 传输.</p></li>
+<li><p>The ranked fallback list comes 从 <code class="docutils literal notranslate"><span class="pre">getTransportType(req,</span> <span class="pre">priority)</span></code>. Priority 0 yields the best 可用 传输; increasing priority walks down the list; <code class="docutils literal notranslate"><span class="pre">UNSPEC</span></code> means no 传输 left.</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">RailMonitor</span></code>. Its 生命周期 is independent of the task-级别 state machine: a rail can be paused while tasks keep flowing on other rails.</p></li>
+</ul>
+</section>
+<section id="state-machine">
+<h2>相关内容<a class="headerlink" href="#state-machine" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="cross-transport-failover">
+<h3>Cross-传输 故障转移<a class="headerlink" href="#cross-transport-failover" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">resubmitTransferTask</span></code> is 该 单个 条目 point 该 promotes a failing task to the 下一页 传输:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">++</span><span class="n">task</span><span class="o">.</span><span class="n">failover_count</span>
+<span class="k">if</span> <span class="n">failover_count</span> <span class="o">&gt;</span> <span class="n">max_failover_attempts</span>  <span class="o">-&gt;</span> <span class="k">return</span> <span class="n">error</span> <span class="p">(</span><span class="n">exhausted</span><span class="p">)</span>
+
+<span class="n">task</span><span class="o">.</span><span class="n">xport_priority</span><span class="o">++</span>
+<span class="nb">type</span> <span class="o">=</span> <span class="n">resolveTransport</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">request</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">xport_priority</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">type</span> <span class="o">==</span> <span class="n">UNSPEC</span>                          <span class="o">-&gt;</span> <span class="k">return</span> <span class="n">error</span> <span class="p">(</span><span class="n">no</span> <span class="n">transport</span><span class="p">)</span>
+
+<span class="n">transport_list_</span><span class="p">[</span><span class="nb">type</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">submitTransferTasks</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It has two callers, one per recoverable 故障 surface:</p>
+<ol class="arabic simple">
+<li><p><strong>Completion-stage 故障.</strong> <code class="docutils literal notranslate"><span class="pre">getTransferStatus(batch_id,</span> <span class="pre">task_id,</span> <span class="pre">status)</span></code> 和 the batch-form overload call <code class="docutils literal notranslate"><span class="pre">resubmitTransferTask</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">PENDING</span></code> so the aggregated batch status does 不 latch to <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> because of a task 该 is actually retrying.</p></li>
+<li><p><strong>相关内容</strong> 当 the budget is hit, <code class="docutils literal notranslate"><span class="pre">resubmitTransferTask</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">InvalidEntry(&quot;Failover</span> <span class="pre">limit</span> <span class="pre">exceeded,</span> <span class="pre">all</span> <span class="pre">transports</span> <span class="pre">exhausted&quot;)</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">task.type</span></code> unchanged; the task 然后 reports <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> 通过 the normal status flow.</p></li>
+</ol>
+<p>Submit-stage 故障 (<code class="docutils literal notranslate"><span class="pre">submitTransferTasks</span></code> 相关内容 <strong>不</strong> 相关内容 <code class="docutils literal notranslate"><span class="pre">UNSPEC</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code>相关内容</p>
+</section>
+<section id="rdma-rail-recovery">
+<h3>RDMA rail 恢复<a class="headerlink" href="#rdma-rail-recovery" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">RdmaTransport</span></code>, 每个 completion drives the rail monitor:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">rail.markFailed(local_nic,</span> <span class="pre">remote_nic,</span> <span class="pre">probe_token)</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">rail.markRecovered(local_nic,</span> <span class="pre">remote_nic,</span> <span class="pre">probe_token)</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">markFailed</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">error_count</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">error_window_</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">error_threshold_</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">now</span> <span class="pre">+</span> <span class="pre">cooldown_</span></code>; the cooldown escalates 仅 当 a <em>相关内容</em> 相关内容<code class="docutils literal notranslate"><span class="pre">was_paused</span> <span class="pre">==</span> <span class="pre">false</span></code>), never 在……内 one burst — a 单个 outage of N 错误 WQEs in one window is one trip, 不 N. On a repeat 故障 across 恢复 cycles it doubles up to <code class="docutils literal notranslate"><span class="pre">kMaxCooldown</span></code> 相关内容</p>
+<p><code class="docutils literal notranslate"><span class="pre">markRecovered</span></code> clears 该 错误 count, un-pauses the rail, 和 resets the exponential-backoff 内存 so the 下一页 故障 cycle starts 从 the initial cooldown. A fast 路径 返回 无需 work 当 the rail is already healthy, 这 is the common case on the completion 热 路径.</p>
+<p>The admission gate is split 到 a pure predicate 和 a mutating admit:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">isAvailable(local,</span> <span class="pre">remote)</span> <span class="pre">const</span></code> 返回 true 仅 for a Closed/healthy rail. It never mutates state 和 never calls <code class="docutils literal notranslate"><span class="pre">updateBestMapping</span></code>, so it is 安全 to call 从 <code class="docutils literal notranslate"><span class="pre">updateBestMapping</span></code> (the mapping rebuild) 无需 the recursion the old 单个 <code class="docutils literal notranslate"><span class="pre">available()</span></code> 相关内容</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">admit(local,</span> <span class="pre">remote,</span> <span class="pre">probe_token)</span></code> is the 仅 路径 该 arms a probe/trial 和 always 写入 the token output. A healthy rail 返回 true 使用 token <code class="docutils literal notranslate"><span class="pre">0</span></code>; a paused rail 返回 a nonzero token 当 admitting a probe/trial. The owner must pass 该 token to <code class="docutils literal notranslate"><span class="pre">markFailed</span></code>, <code class="docutils literal notranslate"><span class="pre">markRecovered</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">cancelProbe</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">0</span></code>. While a rail is 打开 (cooldown running) it admits one exploratory probe 每个 <code class="docutils literal notranslate"><span class="pre">probe_interval_</span></code>; a probe success closes the rail early (transient-fault 恢复 in seconds rather than the full cooldown), a probe 故障 is a no-op for escalation (the rail was already paused, so defect A holds). 当 the cooldown expires 无需 a probe proving the rail healthy, <code class="docutils literal notranslate"><span class="pre">admit</span></code> transitions to Half-打开 和 admits exactly ONE trial — it does 不 fully reopen. Escalation happens 仅 if 该 trial fails (<code class="docutils literal notranslate"><span class="pre">markFailed</span></code> doubles the cooldown 和 re-arms); a trial success closes the rail. Elapsed 时间 alone never proves the 路径 is healthy, so clock expiry alone never escalates 和 never floods a still-dead peer 使用 每个 slice. <code class="docutils literal notranslate"><span class="pre">probe_in_flight</span></code> gates a second probe/trial 从 racing 该 首先 while it is on the wire; a pre-wire 故障 该 armed a probe 但 never reached the wire calls <code class="docutils literal notranslate"><span class="pre">cancelProbe</span></code> 相关内容</p></li>
+</ul>
+<p>此 produces two 恢复 signals — a probe/trial 结果, 和 a live success on a posted transfer — so a flaky rail 返回 to 服务 at 该 首先 good completion 而不是 waiting for the full cooldown, 和 a still-dead peer is probed at one trial per <code class="docutils literal notranslate"><span class="pre">probe_interval_</span></code> rather than slammed 每个 cycle.</p>
+</section>
+<section id="ub-rail-recovery">
+<h3>UB rail 恢复<a class="headerlink" href="#ub-rail-recovery" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">RailMonitor</span></code>相关内容<code class="docutils literal notranslate"><span class="pre">UbRailKey</span></code>: 本地 topology id, 远程 segment id, 远程 设备 id) rather than by the endpoint incarnation, so health 和 learned 带宽 survive an endpoint rebuild. Posting 路径 读取 it the 相同 way RDMA 读取 its rail state:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">recordError</span></code> / <code class="docutils literal notranslate"><span class="pre">recordTimeout</span></code>相关内容
+<code class="docutils literal notranslate"><span class="pre">recordSuccess</span></code>, 这 还 feeds the EWMA used to rank 路径.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">error_threshold</span></code> (3) 错误 inside <code class="docutils literal notranslate"><span class="pre">error_window_ns</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">cooldown_ns</span></code>, 这 is bound to <code class="docutils literal notranslate"><span class="pre">transports/ub/endpoint_cooldown_ms</span></code>
+(默认 1000 ms).</p></li>
+<li><p>路径 selection skips paused rails 和 ranks the rest by 配额 availability, topology locality 和 learned 带宽 <em>在……之前</em> resolving endpoints, so a paused or loaded rail is avoided 无需 paying a bootstrap round trip.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recordEndpointRebuild</span></code> 记录 at 大多数 one rebuild per endpoint generation per rail 和 is 安全 to call 从 converging or retried rebuild 路径. 该 首先 generation to become ready establishes the rail’s baseline, so the initial bootstrap is 不 counted as a rebuild; 仅 later generation increases advance <code class="docutils literal notranslate"><span class="pre">endpoint_rebuilds</span></code>.</p></li>
+</ul>
+<p>本地 设备 故障 is handled 分别 从 rail health. A failed 本地 设备 marks its context unavailable, 和 该 传输 然后 calls
+<code class="docutils literal notranslate"><span class="pre">EndpointStore::retireLocalDevice</span></code>, 这 unpublishes 每个 endpoint backed by 该 设备 和 quarantines any whose native cleanup has 不 completed. The context 仅 返回 to 服务 once 每个 one of them reaches <code class="docutils literal notranslate"><span class="pre">Destroyed</span></code>, because reactivating JFC health 在……之前 该 barrier would post onto Jetty sets 该 still lack their flush fence. The cache-容量 路径 重试 quarantined endpoints 仅 当 the store actually needs a slot, 和 at 大多数 once per sweep interval, so a still-failing 设备 cannot turn 每个 posting call 到 a serialized provider call. 设备-故障 cleanup 和 shutdown 重试 retirement independently of 该 cache-容量 throttle.</p>
+<p>当 UB cannot resolve or post a slice, the generic submit-stage 故障转移 described above moves the owner to the remaining candidate transports.</p>
+</section>
+</section>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>所有 knobs live in the top-级别 <code class="docutils literal notranslate"><span class="pre">transfer-engine.json</span></code>. Defaults are 安全 for production; tune 仅 if you have evidence.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>键</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_auto_failover_on_poll</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code> 自动 resubmits tasks 该 report a recoverable <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">false</span></code> to make status polling observational 仅; internal completion 路径 can still trigger 故障转移/resubmit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_failover_attempts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">resubmitTransferTask</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">0</span></code> disables cross-传输 故障转移 entirely. <code class="docutils literal notranslate"><span class="pre">1</span></code> 允许 exactly one switch.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transports/rdma/rail_error_threshold</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>数量 of 故障 inside <code class="docutils literal notranslate"><span class="pre">rail_error_window_secs</span></code> 该 trips a rail 到 the paused state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transports/rdma/rail_error_window_secs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>Sliding window for counting rail 错误. A 故障 older than the window resets <code class="docutils literal notranslate"><span class="pre">error_count</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transports/rdma/rail_cooldown_secs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+<td><p>Initial cooldown 在……之后 tripping. Escalates on a fresh pause across 恢复 cycles, capped at 300 s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transports/rdma/rail_probe_interval_secs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">admit</span></code> arms one exploratory probe / Half-打开 trial 每个 此 many seconds; <code class="docutils literal notranslate"><span class="pre">0</span></code> 相关内容</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The RDMA keys are 读取 by <code class="docutils literal notranslate"><span class="pre">RailMonitor::load</span></code>. 示例:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"enable_auto_failover_on_poll"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"max_failover_attempts"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"rdma"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"rail_error_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"rail_error_window_secs"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"rail_cooldown_secs"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="observability">
+<h2>可观测性<a class="headerlink" href="#observability" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="metric">
+<h3>指标<a class="headerlink" href="#metric" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">tent_transport_failover_total</span></code> is a counter incremented once per successful 传输 switch inside <code class="docutils literal notranslate"><span class="pre">resubmitTransferTask</span></code>. A non-zero rate means 该 引擎 is actively recovering; a sudden jump usually points at a 单个 bad link or flaky peer.</p>
+<p>The counter is 仅 built 当 TENT is compiled 使用 <code class="docutils literal notranslate"><span class="pre">-DTENT_METRICS_ENABLED=ON</span></code> 中文翻译：(see subscriber-guide <code class="docutils literal notranslate"><span class="pre">metrics.md</span></code>). 无需 该 flag the macro is a no-op.</p>
+</section>
+<section id="log-keywords">
+<h3>相关内容<a class="headerlink" href="#log-keywords" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Transport</span> <span class="pre">failover:</span> <span class="pre">X</span> <span class="pre">-&gt;</span> <span class="pre">Y</span> <span class="pre">(attempt</span> <span class="pre">N/M)</span></code></p></td>
+<td><p>A task has 成功地 switched transports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Task</span> <span class="pre">failover</span> <span class="pre">limit</span> <span class="pre">reached</span> <span class="pre">(M),</span> <span class="pre">last</span> <span class="pre">transport=X</span></code></p></td>
+<td><p>Task exhausted its budget 和 will surface <code class="docutils literal notranslate"><span class="pre">FAILED</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">more</span> <span class="pre">transports</span> <span class="pre">available</span> <span class="pre">after</span> <span class="pre">X</span> <span class="pre">failed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">resolveTransport</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">UNSPEC</span></code>; no further fallback exists for 此 请求.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Rail</span> <span class="pre">recovered:</span> <span class="pre">local_nic=...</span> <span class="pre">remote_nic=...</span> <span class="pre">(cooldown</span> <span class="pre">expired)</span></code></p></td>
+<td><p>Cooldown elapsed; the 下一页 <code class="docutils literal notranslate"><span class="pre">admit</span></code> transitions the rail to Half-打开 和 arms one trial.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Rail</span> <span class="pre">recovered:</span> <span class="pre">...</span> <span class="pre">(un-paused</span> <span class="pre">by</span> <span class="pre">successful</span> <span class="pre">transfer)</span></code></p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Rail</span> <span class="pre">half-open:</span> <span class="pre">local_nic=...</span> <span class="pre">remote_nic=...</span> <span class="pre">(cooldown=Ns</span> <span class="pre">retained,</span> <span class="pre">trial</span> <span class="pre">admitted)</span></code></p></td>
+<td><p>Cooldown expired 和 <code class="docutils literal notranslate"><span class="pre">admit</span></code> armed a 单个 Half-打开 trial; escalation occurs 仅 if the trial fails.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="testing">
+<span id="tent-failover-testing"></span><h2>测试<a class="headerlink" href="#testing" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Real hardware faults are hard to stage, so 故障转移 is tested by driving the real <code class="docutils literal notranslate"><span class="pre">TransferEngineImpl</span></code> 使用 FakeTransport 后端 和 a fault-injecting decorator. 该 引擎 is unmodified: a completion-stage <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> looks like a WC 错误 or a dropped peer, 和 <code class="docutils literal notranslate"><span class="pre">resubmitTransferTask</span></code> 相关内容</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">Transport</span></code> is enough, how fakes are swapped in, 和 what 此 can 和 cannot prove — is in <a class="reference internal" href="testing.html#tent-testing"><span class="std std-ref">TENT 测试</span></a>. 该 页面 is the mechanism; 此 section 仅 notes what 故障转移 uses it for:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> on the primary must resubmit on the 下一页 可用 传输.</p></li>
+<li><p>Submit-stage 故障: a 同步 non-OK 从 <code class="docutils literal notranslate"><span class="pre">submitTransferTasks</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">max_failover_attempts</span></code>) 而不是 terminal-failing it.</p></li>
+<li><p>Derived (merged) alias tasks must follow their owner’s recovered route 和 must 不 cause a duplicate physical submission.</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">max_failover_attempts</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">0</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">1</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> 和 must 不 touch a 传输 beyond the budget.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">failover_count</span></code> is per-task: one failing 请求 must 不 spend another 请求’s budget.</p></li>
+<li><p>与transfer_engine_bench over TCP and an <code class="docutils literal notranslate"><span class="pre">enable_auto_failover_on_poll=false</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">progressBatch</span></code> / <code class="docutils literal notranslate"><span class="pre">waitTransferCompletion</span></code> / <code class="docutils literal notranslate"><span class="pre">transferSync</span></code> 相关内容</p></li>
+</ul>
+<p>Submit-stage 恢复 is exercised 通过 the 相同 FakeTransport harness 使用 <code class="docutils literal notranslate"><span class="pre">force_submit_fail</span></code> 后端 (see <code class="docutils literal notranslate"><span class="pre">SubmitStageFailureFailsOverToSecondary</span></code> 和 friends in <code class="docutils literal notranslate"><span class="pre">engine_failover_e2e_test.cpp</span></code>).</p>
+</section>
+<section id="known-gaps">
+<h2>相关内容<a class="headerlink" href="#known-gaps" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p><strong>Submit-stage 故障 恢复 is implemented</strong> (previously a gap): a 同步 non-OK 从 <code class="docutils literal notranslate"><span class="pre">submitTransferTasks</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">max_failover_attempts</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">resubmitTransferTask</span></code>. The two hazards 该 originally made a naive 重试 unsafe are handled as follows:</p>
+<ol class="arabic simple">
+<li><p><strong>Merged 请求.</strong> 仅 the owner task of 每个 merged 请求 is resubmitted; derived aliases mirror the owner’s recovered route (传输, sub-batch slot, status) 而不是 being resubmitted themselves, preserving the merge pass’s deduplication.</p></li>
+<li><p><strong>相关内容</strong> <code class="docutils literal notranslate"><span class="pre">NVLinkTransport::submitTransferTasks</span></code> rolls back its half-appended task 条目 on 同步 故障 (no I/O has started at 该 point). Transports 该 start per-请求 work inside the submit loop (e.g. <code class="docutils literal notranslate"><span class="pre">ShmTransport</span></code>, whose copies are 同步 和 idempotent) may still cause a duplicate 相同-content transfer on the fallback; re-posting an identical 请求 is a data-级别 no-op for KV-cache-style workloads. A 故障转移 target whose own 同步 submit 还 fails is retried 在……内 the 相同 budget; a task 该 exhausts 所有 candidates surfaces <code class="docutils literal notranslate"><span class="pre">FAILED</span></code> attributed to the last attempted 传输 (never <code class="docutils literal notranslate"><span class="pre">unspec</span></code>).</p></li>
+</ol>
+</li>
+<li><p>A Closed rail resets its backoff 内存 entirely on 恢复 (<code class="docutils literal notranslate"><span class="pre">markRecovered</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">isAvailable</span></code>’s predecessor behavior). Escalation across cycles now happens via a Half-打开 trial 故障 (<code class="docutils literal notranslate"><span class="pre">markFailed</span></code> doubles the cooldown 和 re-arms), 不 via clock expiry — so a rail 该 flaps does back off harder 当 its trial probes keep failing, while a proven-healthy 恢复 starts fresh. If 此 ever proves too aggressive the fix is to decay rather than escalate on trial 故障.</p></li>
+<li><p>Cross-传输 故障转移 is driven purely by 返回 status; there is no 延迟-based “此 传输 is healthy 但 too slow, try another” signal. 该 belongs to the scheduler, 不 此 文档.</p></li>
+<li><p>运行时-layer 故障转移 is covered by FakeTransport tests in the <code class="docutils literal notranslate"><span class="pre">tent-ci</span></code> <code class="docutils literal notranslate"><span class="pre">cuda-off</span></code> legs. DMA integrity, real WC 错误, 和 staging under NVLink still need hardware runners; see <a class="reference internal" href="testing.html#tent-testing"><span class="std std-ref">TENT 测试</span></a>.</p></li>
+<li><p>UB rail health, endpoint-rebuild telemetry 和 设备-故障 cleanup are covered by fake-URMA-adapter tests (<code class="docutils literal notranslate"><span class="pre">tent_ub_core_test</span></code>, <code class="docutils literal notranslate"><span class="pre">tent_ub_teardown_test</span></code>, <code class="docutils literal notranslate"><span class="pre">tent_ub_native_data_path_test</span></code>, <code class="docutils literal notranslate"><span class="pre">tent_rail_monitor_test</span></code>). Real provider 错误, bonding-设备 故障转移 和 the bootstrap fan-out of a 冷 multi-rail peer still need Kunpeng/URMA hardware runners.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="deadline-scheduling.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">TENT 截止时间调度</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="testing.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">TENT 测试</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-model">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state-machine">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-transport-failover">Cross-传输 故障转移</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-rail-recovery">RDMA rail 恢复</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ub-rail-recovery">UB rail 恢复</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">可观测性</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metric">指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#log-keywords">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">测试</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-gaps">相关内容</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1702 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Transfer Engine C++ API Reference &#8212; Mooncake
+Transfer Engine C++ API 参考 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/cpp/transfer-engine';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="TENT C++ API Reference｜TENT C++ API 参考" href="tent.html" />
+    <link rel="prev" title="C/C++ API Reference｜C/C++ API 参考" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">C/C++ API Reference<br />
+C/C++ API 参考</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Transfer Engine C++ API Reference<br />
+Transfer Engine C++ API 参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tent.html">TENT C++ API Reference<br />
+TENT C++ API 参考</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mooncake-store.html">Mooncake Store C++ API Reference<br />
+Mooncake Store C++ API 参考</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/cpp/transfer-engine.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/cpp/transfer-engine.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Transfer Engine C++ API Reference<br />
+Transfer Engine C++ API 参考</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-apis">Core APIs<br />
+核心 API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#core-usage-path-c">Core Usage Path (C++)<br />
+核心使用路径（C++）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constructors">Constructors<br />
+Constructors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-transfer">Data Transfer<br />
+数据传输</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-transferrequest">TransferEngine::TransferRequest</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-allocatebatchid">TransferEngine::allocateBatchID</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-submittransfer">TransferEngine::submitTransfer</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-gettransferstatus">TransferEngine::getTransferStatus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getbatchtransferstatus">TransferEngine::getBatchTransferStatus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-freebatchid">TransferEngine::freeBatchID</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#space-registration">Space Registration<br />
+空间注册</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-registerlocalmemory">TransferEngine::registerLocalMemory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-unregisterlocalmemory">TransferEngine::unregisterLocalMemory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-allocatesharedmemory">TransferEngine::allocateSharedMemory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-registerlocalmemorybatch">TransferEngine::registerLocalMemoryBatch</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-unregisterlocalmemorybatch">TransferEngine::unregisterLocalMemoryBatch</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-management-and-metadata-format">Segment Management and Metadata Format<br />
+段 Management 和 元数据 格式</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getsegmentbuffers">TransferEngine::getSegmentBuffers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-removelocalsegment">TransferEngine::removeLocalSegment</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-checksegmentstatus">TransferEngine::CheckSegmentStatus</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-metadata-server">HTTP Metadata Server<br />
+HTTP 元数据 服务器</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization">Initialization</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-freeengine">TransferEngine::freeEngine</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-apis">Advanced APIs<br />
+高级 API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-transport-management">Multi-Transport Management<br />
+Multi-传输 Management</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-installtransport">TransferEngine::installTransport</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-uninstalltransport">TransferEngine::uninstallTransport</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-gettransport">TransferEngine::getTransport</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notifications">Notifications<br />
+Notifications</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-submittransferwithnotify">TransferEngine::submitTransferWithNotify</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getnotifies">TransferEngine::getNotifies</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-sendnotifybyid">TransferEngine::sendNotifyByID</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-sendnotifybyname">TransferEngine::sendNotifyByName</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-cache-and-metadata-access">Segment Cache and Metadata Access<br />
+段 Cache 和 元数据 Access</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-syncsegmentcache">TransferEngine::syncSegmentCache</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getmetadata">TransferEngine::getMetadata</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#topology-and-discovery">Topology and Discovery<br />
+Topology 和 Discovery</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-setautodiscover">TransferEngine::setAutoDiscover</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-setwhitelistfilters">TransferEngine::setWhitelistFilters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-numcontexts">TransferEngine::numContexts</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getlocaltopology">TransferEngine::getLocalTopology</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introspection-and-safety">Introspection and Safety<br />
+Introspection 和 Safety</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getlocalipandport">TransferEngine::getLocalIpAndPort</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getrpcport">TransferEngine::getRpcPort</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-checkoverlap">TransferEngine::checkOverlap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="transfer-engine-c-api-reference">
+<h1>Transfer Engine C++ API Reference<br />
+Transfer Engine C++ API 参考<a class="headerlink" href="#transfer-engine-c-api-reference" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<section id="overview">
+<h2>Overview<br />
+Overview<a class="headerlink" href="#overview" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>This page summarizes the C++ APIs in<br />
+in<code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/include/transfer_engine.h</span></code>.
+It follows the same narrative style as the design doc, while covering the full set of public C++ APIs.<br />
+.
+It follows 该 相同 narrative style 作为 该 design doc, while covering 该 full set 的 public C++ APIs.</p>
+<p>For conceptual background, see<br />
+概念背景请参见 <a class="reference internal" href="index.html"><span class="std std-doc">Transfer Engine<br />
+Transfer Engine</span></a>.</p>
+<p><strong>Core APIs vs Advanced APIs<br />
+核心 API 与高级 API</strong></p>
+<ul class="simple">
+<li><p>Core APIs form the minimal path to move data: initialize the engine, register memory, open segments, submit transfers, and query status.<br />
+Core APIs form 该 minimal path 到 move 数据： initialize 该 引擎, register 内存, open 段, submit 传输, 和 查询 状态.</p></li>
+<li><p>Advanced APIs are optional; they help with transport control, notifications, metadata/cache maintenance, topology discovery, and debugging.<br />
+Advanced APIs 是 可选; they help 与 传输 control, notifications, 元数据/cache maintenance, topology discovery, 和 debugging.</p></li>
+</ul>
+</section>
+<section id="core-apis">
+<h2>Core APIs<br />
+核心 API<a class="headerlink" href="#core-apis" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="core-usage-path-c">
+<h3>Core Usage Path (C++)<br />
+核心使用路径（C++）<a class="headerlink" href="#core-usage-path-c" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>Most integrations follow a short, repeatable path: initialize the engine, register local memory, open a target segment, submit a batch transfer, poll status, and finally free resources (batch, segment, memory). A minimal example is shown below.<br />
+大多数集成遵循 一个 short, repeatable path： initialize 该 引擎, register 本地 内存, open 一个 目标 段, submit 一个 batch 传输, poll 状态, 和 finally free resources (batch, 段, 内存). 一个 minimal example 是 shown below.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"transfer_engine.h"</span>
+
+<span class="k">using</span><span class="w"> </span><span class="n">mooncake</span><span class="o">::</span><span class="n">TransferEngine</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">mooncake</span><span class="o">::</span><span class="n">TransferRequest</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">mooncake</span><span class="o">::</span><span class="n">TransferStatus</span><span class="p">;</span>
+
+<span class="n">TransferEngine</span><span class="w"> </span><span class="nf">engine</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">init</span><span class="p">(</span><span class="s">"etcd://127.0.0.1:2379"</span><span class="p">,</span><span class="w"> </span><span class="s">"node0"</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">local_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cm">/* local buffer address */</span><span class="p">;</span>
+<span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cm">/* bytes to transfer */</span><span class="p">;</span>
+<span class="kt">uint64_t</span><span class="w"> </span><span class="n">remote_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cm">/* remote address or file offset */</span><span class="p">;</span>
+
+<span class="n">engine</span><span class="p">.</span><span class="n">registerLocalMemory</span><span class="p">(</span><span class="n">local_addr</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="s">"cpu:0"</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">segment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">.</span><span class="n">openSegment</span><span class="p">(</span><span class="s">"node1"</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">batch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">.</span><span class="n">allocateBatchID</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="n">TransferRequest</span><span class="w"> </span><span class="n">req</span><span class="p">{};</span>
+<span class="n">req</span><span class="p">.</span><span class="n">opcode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TransferRequest</span><span class="o">::</span><span class="n">WRITE</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">local_addr</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">target_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">segment</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">target_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remote_addr</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+
+<span class="n">engine</span><span class="p">.</span><span class="n">submitTransfer</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">req</span><span class="p">});</span>
+
+<span class="n">TransferStatus</span><span class="w"> </span><span class="n">status</span><span class="p">{};</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">getTransferStatus</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">);</span>
+
+<span class="n">engine</span><span class="p">.</span><span class="n">freeBatchID</span><span class="p">(</span><span class="n">batch</span><span class="p">);</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">closeSegment</span><span class="p">(</span><span class="n">segment</span><span class="p">);</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">unregisterLocalMemory</span><span class="p">(</span><span class="n">local_addr</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="constructors">
+<h3>Constructors<br />
+Constructors<a class="headerlink" href="#constructors" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TransferEngine</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">auto_discover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="n">TransferEngine</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">auto_discover</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">filter</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Constructs a Transfer Engine instance.<br />
+构造 Transfer Engine instance. <code class="docutils literal notranslate"><span class="pre">auto_discover</span></code> enables topology discovery;<br />
+启用 topology discovery;<code class="docutils literal notranslate"><span class="pre">filter</span></code> constrains discovery or device selection with a whitelist.<br />
+constrains discovery 或 设备 selection 与 一个 whitelist.</p>
+</section>
+<section id="data-transfer">
+<h3>Data Transfer<br />
+数据传输<a class="headerlink" href="#data-transfer" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="transferengine-transferrequest">
+<h4>TransferEngine::TransferRequest<a class="headerlink" href="#transferengine-transferrequest" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<p>The core API provided by Mooncake Transfer Engine is submitting a group of asynchronous<br />
+该 core API provided 由 Mooncake Transfer Engine 是 submitting 一个 group 的 asynchronous <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code> tasks through the<br />
+任务 通过 该 <code class="docutils literal notranslate"><span class="pre">submitTransfer</span></code> interface, and querying their status through the<br />
+interface, 和 querying 其 状态 通过 该 <code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code> interface. Each<br />
+interface. 每个 <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code> specifies reading or writing a continuous data space of<br />
+specifies reading 或 writing 一个 continuous 数据 space 的 <code class="docutils literal notranslate"><span class="pre">length</span></code> starting from the local starting address<br />
+starting 从 该 本地 starting 地址 <code class="docutils literal notranslate"><span class="pre">source</span></code>, to the position starting at<br />
+, 到 该 position starting 在 <code class="docutils literal notranslate"><span class="pre">target_offset</span></code> in the segment corresponding to<br />
+在 该 段 对应于 <code class="docutils literal notranslate"><span class="pre">target_id</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code> structure is defined as follows:<br />
+structure 是 defined 作为 follows：</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">TransferRequest</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="nc">OpCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">READ</span><span class="p">,</span><span class="w"> </span><span class="n">WRITE</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="nc">Priority</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PRIO_HIGH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">PRIO_MEDIUM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">PRIO_LOW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">kNoTaskGroup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">OpCode</span><span class="w"> </span><span class="n">opcode</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">source</span><span class="p">;</span>
+<span class="w">    </span><span class="n">SegmentID</span><span class="w"> </span><span class="n">target_id</span><span class="p">;</span><span class="w"> </span><span class="c1">// The ID of the target segment, which may correspond to local or remote DRAM/VRAM/NVMeof, with the specific routing logic hidden</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">target_offset</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">advise_retry_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">transport_hint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">task_group_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kNoTaskGroup</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRIO_MEDIUM</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">nic_hint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">opcode</span></code> takes the values<br />
+takes 该 值 <code class="docutils literal notranslate"><span class="pre">READ</span></code> or <code class="docutils literal notranslate"><span class="pre">WRITE</span></code>. <code class="docutils literal notranslate"><span class="pre">READ</span></code> indicates that data is copied from the target address indicated by<br />
+indicates 该 数据 是 copied 从 该 目标 地址 indicated 由 <code class="docutils literal notranslate"><span class="pre">&lt;target_id,</span> <span class="pre">target_offset&gt;</span></code> to the local starting address<br />
+到 该 本地 starting 地址 <code class="docutils literal notranslate"><span class="pre">source</span></code>; <code class="docutils literal notranslate"><span class="pre">WRITE</span></code> indicates that data is copied from<br />
+indicates 该 数据 是 copied 从 <code class="docutils literal notranslate"><span class="pre">source</span></code> to the address indicated by<br />
+到 该 地址 indicated 由 <code class="docutils literal notranslate"><span class="pre">&lt;target_id,</span> <span class="pre">target_offset&gt;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source</span></code> represents the DRAM/VRAM buffer managed by the current<br />
+represents 该 DRAM/VRAM buffer managed 由 该 当前 <code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code>, which must have been registered in advance by the<br />
+, which 必须 具有 been registered 在 advance 由 该 <code class="docutils literal notranslate"><span class="pre">registerLocalMemory</span></code> interface.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">target_id</span></code> represents the segment ID of the transfer target. The segment ID is obtained using the<br />
+represents 该 段 ID 的 该 传输 目标. 该 段 ID 是 obtained 使用 该 <code class="docutils literal notranslate"><span class="pre">openSegment</span></code> interface. Segments are divided into the following types:<br />
+interface. 段 是 divided 到 该 following 类型：</p>
+<ul>
+<li><p>RAM space type, covering DRAM/VRAM. As mentioned earlier, there is only one segment under the same process (or<br />
+or<code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code> instance), which contains various types of Buffers (DRAM/VRAM). In this case, the segment name passed to the<br />
+instance), which 包含 various 类型 的 Buffers (DRAM/VRAM). 在 此 case, 该 段 名称 passed 到 该 <code class="docutils literal notranslate"><span class="pre">openSegment</span></code> interface is equivalent to the server hostname.<br />
+interface 是 equivalent 到 该 服务器 主机名. <code class="docutils literal notranslate"><span class="pre">target_offset</span></code> is the virtual address of the target server.<br />
+是 该 virtual 地址 的 该 目标 服务器.</p></li>
+<li><p>NVMeOF space type, where each file corresponds to a segment. In this case, the segment name passed to the<br />
+NVMeOF space 类型, 其中 每个 文件 corresponds 到 一个 段. 在 此 case, 该 段 名称 passed 到 该 <code class="docutils literal notranslate"><span class="pre">openSegment</span></code> interface is equivalent to the unique identifier of the file.<br />
+interface 是 equivalent 到 该 unique identifier 的 该 文件. <code class="docutils literal notranslate"><span class="pre">target_offset</span></code> is the offset of the target file.<br />
+是 该 offset 的 该 目标 文件.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> represents the amount of data transferred. TransferEngine may further split this into multiple read/write requests internally.<br />
+represents 该 amount 的 数据 transferred. TransferEngine 可能 further split 此 到 多个 读取/写入 请求 internally.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nic_hint</span></code> optionally prefers a local RNIC by its index in<br />
+in<code class="docutils literal notranslate"><span class="pre">getLocalTopology()-&gt;getHcaList()</span></code> in the classic RDMA transport. The default<br />
+在 该 classic RDMA 传输. 该 default <code class="docutils literal notranslate"><span class="pre">-1</span></code>, an out-of-range index, or an unavailable device falls back to normal topology-based selection. The hint affects initial submission only and is not a hard pin for an in-flight slice.<br />
+, 一个 out-的-range index, 或 一个 unavailable 设备 falls back 到 normal topology-based selection. 该 hint affects initial submission only 和 是 不 一个 hard pin 用于 一个 在-flight slice.</p></li>
+</ul>
+</section>
+<section id="transferengine-allocatebatchid">
+<h4>TransferEngine::allocateBatchID<a class="headerlink" href="#transferengine-allocatebatchid" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">BatchID</span><span class="w"> </span><span class="nf">allocateBatchID</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">batch_size</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Allocates a<br />
+分配 一个 <code class="docutils literal notranslate"><span class="pre">BatchID</span></code>. A maximum of<br />
+. 一个 maximum 的 <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code>s can be submitted under the same<br />
+s 可以 是 submitted under 该 相同 <code class="docutils literal notranslate"><span class="pre">BatchID</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_size</span></code>: The maximum number of<br />
+： 该 maximum 数量 的 <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code>s that can be submitted under the same<br />
+s 该 可以 是 submitted under 该 相同 <code class="docutils literal notranslate"><span class="pre">BatchID</span></code>;</p></li>
+<li><p>Return value: If successful, returns a<br />
+Return 值： 如果成功, returns 一个 <code class="docutils literal notranslate"><span class="pre">BatchID</span></code>; on failure, returns an invalid handle (for example<br />
+; 失败时, returns 一个 invalid handle (例如 <code class="docutils literal notranslate"><span class="pre">INVALID_BATCH_ID</span></code>).</p></li>
+</ul>
+</section>
+<section id="transferengine-submittransfer">
+<h4>TransferEngine::submitTransfer<a class="headerlink" href="#transferengine-submittransfer" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Status</span><span class="w"> </span><span class="nf">submitTransfer</span><span class="p">(</span><span class="n">BatchID</span><span class="w"> </span><span class="n">batch_id</span><span class="p">,</span>
+<span class="w">                      </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">TransferRequest</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="n">entries</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Submits new<br />
+提交 新 <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code> tasks to<br />
+任务 到 <code class="docutils literal notranslate"><span class="pre">batch_id</span></code>. The task is asynchronously submitted to the background thread pool. The total number of<br />
+. 该 任务 是 asynchronously submitted 到 该 后台 线程 pool. 该 total 数量 的 <code class="docutils literal notranslate"><span class="pre">entries</span></code> accumulated under the same<br />
+accumulated under 该 相同 <code class="docutils literal notranslate"><span class="pre">batch_id</span></code> should not exceed the<br />
+应 不 exceed 该 <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> defined at creation.<br />
+defined 在 creation.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_id</span></code>: The<br />
+The<code class="docutils literal notranslate"><span class="pre">BatchID</span></code> it belongs to;<br />
+it belongs 到;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">entries</span></code>: Array of<br />
+： 数组 的 <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code>;</p></li>
+<li><p>Return value: If successful, returns an OK status; otherwise, returns a non-OK status.<br />
+Return 值： 如果成功, returns 一个 OK 状态; 否则, returns 一个 non-OK 状态.</p></li>
+</ul>
+</section>
+<section id="transferengine-gettransferstatus">
+<h4>TransferEngine::getTransferStatus<a class="headerlink" href="#transferengine-gettransferstatus" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="nc">TransferStatusEnum</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">WAITING</span><span class="p">,</span><span class="w">   </span><span class="c1">// In the transfer phase</span>
+<span class="w">  </span><span class="n">PENDING</span><span class="p">,</span><span class="w">   </span><span class="c1">// Not supported</span>
+<span class="w">  </span><span class="n">INVALID</span><span class="p">,</span><span class="w">   </span><span class="c1">// Invalid parameters</span>
+<span class="w">  </span><span class="n">CANCELED</span><span class="p">,</span><span class="w">  </span><span class="c1">// Not supported</span>
+<span class="w">  </span><span class="n">COMPLETED</span><span class="p">,</span><span class="w"> </span><span class="c1">// Transfer completed</span>
+<span class="w">  </span><span class="n">TIMEOUT</span><span class="p">,</span><span class="w">   </span><span class="c1">// Not supported</span>
+<span class="w">  </span><span class="n">FAILED</span><span class="w">     </span><span class="c1">// Transfer failed even after retries</span>
+<span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">TransferStatus</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">TransferStatusEnum</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">transferred_bytes</span><span class="p">;</span><span class="w"> </span><span class="c1">// How much data has been successfully transferred (not necessarily an accurate value, but it is a lower bound)</span>
+<span class="p">};</span>
+<span class="n">Status</span><span class="w"> </span><span class="n">getTransferStatus</span><span class="p">(</span><span class="n">BatchID</span><span class="w"> </span><span class="n">batch_id</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">task_id</span><span class="p">,</span><span class="w"> </span><span class="n">TransferStatus</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Obtains the running status of the<br />
+Obtains 该 running 状态 的 该 <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code> with <code class="docutils literal notranslate"><span class="pre">task_id</span></code> in <code class="docutils literal notranslate"><span class="pre">batch_id</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_id</span></code>: The<br />
+The<code class="docutils literal notranslate"><span class="pre">BatchID</span></code> it belongs to;<br />
+it belongs 到;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">task_id</span></code>: The sequence number of the<br />
+： 该 sequence 数量 的 该 <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code> to query;<br />
+到 查询;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code>: Output Transfer status;<br />
+： Output 传输 状态;</p></li>
+<li><p>Return value: If successful, returns an OK status; otherwise, returns a non-OK status.<br />
+Return 值： 如果成功, returns 一个 OK 状态; 否则, returns 一个 non-OK 状态.</p></li>
+</ul>
+</section>
+<section id="transferengine-getbatchtransferstatus">
+<h4>TransferEngine::getBatchTransferStatus<a class="headerlink" href="#transferengine-getbatchtransferstatus" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Status</span><span class="w"> </span><span class="nf">getBatchTransferStatus</span><span class="p">(</span><span class="n">BatchID</span><span class="w"> </span><span class="n">batch_id</span><span class="p">,</span><span class="w"> </span><span class="n">TransferStatus</span><span class="o">&amp;</span><span class="w"> </span><span class="n">status</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Obtains the aggregated status of the batch and the total transferred bytes.<br />
+Obtains 该 aggregated 状态 的 该 batch 和 该 total transferred 字节.</p>
+<p>While the batch is still<br />
+While 该 batch 是 still <code class="docutils literal notranslate"><span class="pre">WAITING</span></code>, RDMA-only batches that use the
+completion-counter fast path report<br />
+, RDMA-only batches 该 使用 该
+completion-counter fast path report <code class="docutils literal notranslate"><span class="pre">status.transferred_bytes</span> <span class="pre">=</span> <span class="pre">0</span></code>. That
+is still a valid lower bound; the accurate total is filled in when the
+batch reaches<br />
+. 该
+是 still 一个 valid lower bound; 该 accurate total 是 filled 在 当 该
+batch reaches <code class="docutils literal notranslate"><span class="pre">COMPLETED</span></code>. TCP, NVLink, mixed batches, failures, and<br />
+and
+<code class="docutils literal notranslate"><span class="pre">MC_SLICE_TIMEOUT</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> keep walking every task and still accumulate bytes
+while in flight.<br />
+keep walking 每个 任务 和 still accumulate 字节
+while 在 flight.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_id</span></code>: The<br />
+The<code class="docutils literal notranslate"><span class="pre">BatchID</span></code> it belongs to;<br />
+it belongs 到;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code>: Output Transfer status;<br />
+： Output 传输 状态;</p></li>
+<li><p>Return value: If successful, returns an OK status; otherwise, returns a non-OK status.<br />
+Return 值： 如果成功, returns 一个 OK 状态; 否则, returns 一个 non-OK 状态.</p></li>
+</ul>
+</section>
+<section id="transferengine-freebatchid">
+<h4>TransferEngine::freeBatchID<a class="headerlink" href="#transferengine-freebatchid" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Status</span><span class="w"> </span><span class="nf">freeBatchID</span><span class="p">(</span><span class="n">BatchID</span><span class="w"> </span><span class="n">batch_id</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Recycles <code class="docutils literal notranslate"><span class="pre">BatchID</span></code>, and subsequent operations on<br />
+, 和 subsequent 操作 在 <code class="docutils literal notranslate"><span class="pre">submitTransfer</span></code> and <code class="docutils literal notranslate"><span class="pre">getTransferStatus</span></code> are undefined. If there are still<br />
+是 undefined. 如果 there 是 still <code class="docutils literal notranslate"><span class="pre">TransferRequest</span></code>s pending completion in the<br />
+s pending completion 在 该 <code class="docutils literal notranslate"><span class="pre">BatchID</span></code>, the operation is refused.<br />
+, 该 操作 是 refused.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_id</span></code>: The<br />
+The<code class="docutils literal notranslate"><span class="pre">BatchID</span></code> it belongs to;<br />
+it belongs 到;</p></li>
+<li><p>Return value: If successful, returns an OK status; otherwise, returns a non-OK status.<br />
+Return 值： 如果成功, returns 一个 OK 状态; 否则, returns 一个 non-OK 状态.</p></li>
+</ul>
+</section>
+</section>
+<section id="space-registration">
+<h3>Space Registration<br />
+空间注册<a class="headerlink" href="#space-registration" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>For the RDMA transfer process, the source pointer<br />
+用于 该 RDMA 传输 进程, 该 源 pointer <code class="docutils literal notranslate"><span class="pre">TransferRequest::source</span></code> must be registered in advance as an RDMA readable/writable Memory Region space, that is, included as part of the RAM Segment of the current process. Therefore, the following functions are needed:<br />
+必须 是 registered 在 advance 作为 一个 RDMA 可读/可写 内存 Region space, 该 是, included 作为 part 的 该 RAM 段 的 该 当前 进程. Therefore, 该 following functions 是 needed：</p>
+<section id="transferengine-registerlocalmemory">
+<h4>TransferEngine::registerLocalMemory<a class="headerlink" href="#transferengine-registerlocalmemory" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">registerLocalMemory</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">addr</span><span class="p">,</span>
+<span class="w">                        </span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span>
+<span class="w">                        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kWildcardLocation</span><span class="p">,</span>
+<span class="w">                        </span><span class="kt">bool</span><span class="w"> </span><span class="n">remote_accessible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span>
+<span class="w">                        </span><span class="kt">bool</span><span class="w"> </span><span class="n">update_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Registers a space starting at address<br />
+注册 一个 space starting 在 地址 <code class="docutils literal notranslate"><span class="pre">addr</span></code> with a length of<br />
+与 一个 长度 的 <code class="docutils literal notranslate"><span class="pre">length</span></code> on the local DRAM/VRAM.<br />
+在 该 本地 DRAM/VRAM.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">addr</span></code>: The starting address of the registration space;<br />
+： 该 starting 地址 的 该 registration space;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code>: The length of the registration space;<br />
+： 该 长度 的 该 registration space;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">location</span></code>: The<br />
+The<code class="docutils literal notranslate"><span class="pre">device</span></code> corresponding to this memory segment, such as<br />
+对应于 此 内存 段, 例如 <code class="docutils literal notranslate"><span class="pre">cuda:0</span></code> indicating the GPU device,<br />
+indicating 该 GPU 设备, <code class="docutils literal notranslate"><span class="pre">cpu:0</span></code> indicating the CPU socket, by matching with the network card priority order table (see<br />
+indicating 该 CPU socket, 由 matching 与 该 网络 card priority order table (see <code class="docutils literal notranslate"><span class="pre">installTransport</span></code>), the preferred network card is identified. You can also use<br />
+), 该 preferred 网络 card 是 identified. 您 可以 also 使用 <code class="docutils literal notranslate"><span class="pre">*</span></code>, Transfer Engine will try to automatically recognize the<br />
+, Transfer Engine 将 try 到 automatically recognize 该 <code class="docutils literal notranslate"><span class="pre">device</span></code> corresponding to<br />
+对应于 <code class="docutils literal notranslate"><span class="pre">addr</span></code>, if it fails to recognize the device, it will print a<br />
+, 如果 it fails 到 recognize 该 设备, it 将 print 一个 <code class="docutils literal notranslate"><span class="pre">WARNING</span></code> level log and use all network cards, no preferred network cards.<br />
+level log 和 使用 所有 网络 cards, no preferred 网络 cards.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remote_accessible</span></code>: Indicates whether this memory can be accessed by remote nodes.
+For RDMA,<br />
+： Indicates whether 此 内存 可以 是 accessed 由 远程 节点.
+用于 RDMA, <code class="docutils literal notranslate"><span class="pre">false</span></code> registers the buffer for local transfer use only: remote
+read/write permissions are not granted and no<br />
+registers 该 buffer 用于 本地 传输 使用 only： 远程
+读取/写入 permissions 是 不 granted 和 no <code class="docutils literal notranslate"><span class="pre">rkey</span></code> is published.<br />
+是 published.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_metadata</span></code>: Whether to publish the registration to the metadata service.<br />
+： Whether 到 publish 该 registration 到 该 元数据 服务.</p></li>
+<li><p>Return value: If successful, returns 0; otherwise, returns a negative value.<br />
+Return 值： 如果成功, returns 0; 否则, returns 一个 negative 值.</p></li>
+</ul>
+</section>
+<section id="transferengine-unregisterlocalmemory">
+<h4>TransferEngine::unregisterLocalMemory<a class="headerlink" href="#transferengine-unregisterlocalmemory" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">unregisterLocalMemory</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">update_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Unregisters the region.<br />
+取消注册 该 region.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">addr</span></code>: The starting address of the registration space;<br />
+： 该 starting 地址 的 该 registration space;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_metadata</span></code>: Whether to publish the unregistration to the metadata service.<br />
+： Whether 到 publish 该 unregistration 到 该 元数据 服务.</p></li>
+<li><p>Return value: If successful, returns 0; otherwise, returns a negative value.<br />
+Return 值： 如果成功, returns 0; 否则, returns 一个 negative 值.</p></li>
+</ul>
+</section>
+<section id="transferengine-allocatesharedmemory">
+<h4>TransferEngine::allocateSharedMemory<a class="headerlink" href="#transferengine-allocatesharedmemory" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="nf">allocateSharedMemory</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+<span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="nf">allocateSharedMemory</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SharedMemoryOptions</span><span class="o">&amp;</span><span class="w"> </span><span class="n">opt</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">freeSharedMemory</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">addr</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Allocates a shared-memory region that<br />
+分配 一个 shared-内存 region 该 <code class="docutils literal notranslate"><span class="pre">ShmTransport</span></code> can export to same-host peers. Ordinary<br />
+Ordinary<code class="docutils literal notranslate"><span class="pre">malloc</span></code> cannot be advertised this way. Requires<br />
+无法 是 advertised 此 way. 需要 <code class="docutils literal notranslate"><span class="pre">ShmTransport</span></code> (<code class="docutils literal notranslate"><span class="pre">MC_FORCE_SHM=1</span></code> or <code class="docutils literal notranslate"><span class="pre">installTransport(&quot;shm&quot;)</span></code>). Call<br />
+). 调用<code class="docutils literal notranslate"><span class="pre">registerLocalMemory</span></code> on the returned pointer before remote access; a sub-range inside that allocation, or a length larger than the allocation, returns an error. Classic Transfer Engine only; TENT returns<br />
+在 该 returned pointer 之前 远程 access; 一个 sub-range inside 该 allocation, 或 一个 长度 larger 比 该 allocation, returns 一个 错误. Classic Transfer Engine only; TENT returns <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> / <code class="docutils literal notranslate"><span class="pre">ERR_NOT_IMPLEMENTED</span></code>. Combining SHM with RDMA/TCP on one engine requires<br />
+. Combining SHM 与 RDMA/TCP 在 一个 引擎 需要 <code class="docutils literal notranslate"><span class="pre">-DENABLE_MULTI_PROTOCOL=ON</span></code>. Without that flag,<br />
+. 不使用 该 flag, <code class="docutils literal notranslate"><span class="pre">installTransport(&quot;shm&quot;)</span></code> logs a WARNING if it replaces an existing rdma/tcp segment protocol.<br />
+logs 一个 警告 如果 it replaces 一个 现有 rdma/tcp 段 协议.</p>
+<p>The no-options overload (and<br />
+and<code class="docutils literal notranslate"><span class="pre">SharedMemoryOptions{}</span></code>) creates a POSIX shm object in<br />
+in<code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code> named <code class="docutils literal notranslate"><span class="pre">/mooncake_&lt;pid&gt;_xxxxxxxx</span></code>, mode<br />
+, 模式<code class="docutils literal notranslate"><span class="pre">0600</span></code> (same UID). With<br />
+(相同 UID). 与 <code class="docutils literal notranslate"><span class="pre">opt.use_hugepage</span></code> and <code class="docutils literal notranslate"><span class="pre">hugepage_size</span></code> of 2MB, 512MB, or 1GB, TE creates a file on a matching hugetlbfs mount (<br />
+的 2MB, 512MB, 或 1GB, TE creates 一个 文件 在 一个 matching hugetlbfs mount (<code class="docutils literal notranslate"><span class="pre">opt.hugetlbfs_path</span></code>, or<br />
+or<code class="docutils literal notranslate"><span class="pre">/dev/hugepages</span></code>, <code class="docutils literal notranslate"><span class="pre">/dev/hugepages-512M</span></code>, <code class="docutils literal notranslate"><span class="pre">/dev/hugepages-1G</span></code>) named<br />
+) named<code class="docutils literal notranslate"><span class="pre">&lt;mount&gt;/mooncake_&lt;pid&gt;_xxxxxxxx</span></code>. Hugepage<br />
+. Hugepage<code class="docutils literal notranslate"><span class="pre">length</span></code> must already be a multiple of that page size; TE does not round up, and it does not fall back to tmpfs if the mount is missing or the page size mismatches.<br />
+必须 already 是 一个 多个 的 该 page 大小; TE 不 round up, 和 it 不 fall back 到 tmpfs 如果 该 mount 是 missing 或 该 page 大小 mismatches. <code class="docutils literal notranslate"><span class="pre">freeSharedMemory</span></code> only accepts pointers returned by<br />
+only accepts pointers returned 由 <code class="docutils literal notranslate"><span class="pre">allocateSharedMemory</span></code>; a<br />
+; 一个 <code class="docutils literal notranslate"><span class="pre">malloc</span></code> pointer is rejected without unregistering other transports.<br />
+pointer 是 rejected 不使用 unregistering 其他 transports.</p>
+<p><code class="docutils literal notranslate"><span class="pre">freeSharedMemory</span></code> and <code class="docutils literal notranslate"><span class="pre">ShmTransport</span></code>’s destructor unlink the object. Crash or<br />
+or<code class="docutils literal notranslate"><span class="pre">SIGKILL</span></code> skips that. POSIX leftovers sit in<br />
+in<code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code> until reboot or manual<br />
+until reboot 或 manual <code class="docutils literal notranslate"><span class="pre">shm_unlink</span></code>. Hugetlbfs leftovers stay on the mount and<br />
+and<strong>keep hugepages reserved<br />
+keep hugepages reserved</strong> until the file is unlinked or the node reboots — worse than tmpfs leftovers. There is no automatic startup reaper: several processes share a mount, so deleting every<br />
+until 该 文件 是 unlinked 或 该 节点 reboots — worse 比 tmpfs leftovers. There 是 no automatic startup reaper： several processes share 一个 mount, so deleting 每个 <code class="docutils literal notranslate"><span class="pre">mooncake_*</span></code> on start would remove live peers’ files. After a crash, remove only files whose encoded pid is gone, for example<br />
+在 start would remove live peers’ 文件. 之后 一个 crash, remove only 文件 whose encoded pid 是 gone, 例如 <code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">/dev/hugepages/mooncake_&lt;dead-pid&gt;_*</span></code> (and the 512MB/1GB mounts if used). Peers detect an unlinked object on the next transfer, drop the orphaned mmap, and refetch metadata once; if realloc changes the virtual address, the initiator must use the new<br />
+(和 该 512MB/1GB mounts 如果 used). Peers detect 一个 unlinked 对象 在 该 下一页 传输, drop 该 orphaned mmap, 和 refetch 元数据 once; 如果 realloc changes 该 virtual 地址, 该 initiator 必须 使用 该 新 <code class="docutils literal notranslate"><span class="pre">BufferDesc.addr</span></code>.</p>
+</section>
+<section id="transferengine-registerlocalmemorybatch">
+<h4>TransferEngine::registerLocalMemoryBatch<a class="headerlink" href="#transferengine-registerlocalmemorybatch" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">registerLocalMemoryBatch</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">BufferEntry</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">buffer_list</span><span class="p">,</span>
+<span class="w">                             </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">location</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Registers multiple buffers in one call to reduce registration overhead.<br />
+注册 多个 buffers 在 一个 call 到 reduce registration overhead.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">buffer_list</span></code>: A list of<br />
+： 一个 列表 的 <code class="docutils literal notranslate"><span class="pre">{addr,</span> <span class="pre">length}</span></code> entries.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">location</span></code>: The<br />
+The<code class="docutils literal notranslate"><span class="pre">device</span></code> corresponding to these buffers.<br />
+对应于 这些 buffers.</p></li>
+<li><p>Return value: If successful, returns 0; otherwise, returns a negative value.<br />
+Return 值： 如果成功, returns 0; 否则, returns 一个 negative 值.</p></li>
+</ul>
+</section>
+<section id="transferengine-unregisterlocalmemorybatch">
+<h4>TransferEngine::unregisterLocalMemoryBatch<a class="headerlink" href="#transferengine-unregisterlocalmemorybatch" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">unregisterLocalMemoryBatch</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">*&gt;&amp;</span><span class="w"> </span><span class="n">addr_list</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Unregisters multiple buffers in one call.<br />
+取消注册 多个 buffers 在 一个 call.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">addr_list</span></code>: A list of buffer start addresses.<br />
+： 一个 列表 的 buffer start addresses.</p></li>
+<li><p>Return value: If successful, returns 0; otherwise, returns a negative value.<br />
+Return 值： 如果成功, returns 0; 否则, returns 一个 negative 值.</p></li>
+</ul>
+</section>
+</section>
+<section id="segment-management-and-metadata-format">
+<h3>Segment Management and Metadata Format<br />
+段 Management 和 元数据 格式<a class="headerlink" href="#segment-management-and-metadata-format" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>TransferEngine provides the<br />
+TransferEngine provides 该 <code class="docutils literal notranslate"><span class="pre">openSegment</span></code> function, which obtains a<br />
+function, which obtains 一个 <code class="docutils literal notranslate"><span class="pre">SegmentHandle</span></code> for subsequent<br />
+用于 subsequent <code class="docutils literal notranslate"><span class="pre">Transport</span></code> transfers.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">SegmentHandle</span><span class="w"> </span><span class="nf">openSegment</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">segment_name</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">segment_name</span></code>: The unique identifier of the segment. For RAM Segment, this needs to be consistent with the<br />
+： 该 unique identifier 的 该 段. 用于 RAM 段, 此 needs 到 是 consistent 与 该 <code class="docutils literal notranslate"><span class="pre">server_name</span></code> filled in by the peer process when initializing the TransferEngine object.<br />
+filled 在 由 该 peer 进程 当 initializing 该 TransferEngine 对象.</p></li>
+<li><p>Return value: If successful, returns the corresponding<br />
+Return 值： 如果成功, returns 该 corresponding <code class="docutils literal notranslate"><span class="pre">SegmentHandle</span></code>; otherwise, returns an invalid handle.<br />
+; 否则, returns 一个 invalid handle.</p></li>
+</ul>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">closeSegment</span><span class="p">(</span><span class="n">SegmentHandle</span><span class="w"> </span><span class="n">segment_id</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">segment_id</span></code>: The unique identifier of the segment.<br />
+： 该 unique identifier 的 该 段.</p></li>
+<li><p>Return value: If successful, returns 0; otherwise, returns a negative value.<br />
+Return 值： 如果成功, returns 0; 否则, returns 一个 negative 值.</p></li>
+</ul>
+<section id="transferengine-getsegmentbuffers">
+<h4>TransferEngine::getSegmentBuffers<a class="headerlink" href="#transferengine-getsegmentbuffers" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">SegmentBufferInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">addr</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">location</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">getSegmentBuffers</span><span class="p">(</span><span class="n">SegmentHandle</span><span class="w"> </span><span class="n">handle</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">SegmentBufferInfo</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">buffers</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Returns a snapshot of the memory buffers published in a segment, using the
+selected classic or TENT backend. This supports buffer inspection without
+accessing<br />
+Returns 一个 snapshot 的 该 内存 buffers published 在 一个 段, 使用 该
+selected classic 或 TENT backend. 此 支持 buffer inspection 不使用
+accessing <code class="docutils literal notranslate"><span class="pre">getMetadata()</span></code>, which is unavailable under TENT.<br />
+, which 是 unavailable under TENT.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">handle</span></code>: A segment handle returned by<br />
+： 一个 段 handle returned 由 <code class="docutils literal notranslate"><span class="pre">openSegment()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">buffers</span></code>: Replaces any existing contents with buffer addresses, lengths in
+bytes, and backend-reported location labels. Classic copies<br />
+： Replaces any 现有 contents 与 buffer addresses, lengths 在
+字节, 和 backend-reported location labels. Classic copies <code class="docutils literal notranslate"><span class="pre">BufferDesc::name</span></code>
+(some transports, such as TCP, use a server name); TENT copies the native
+location. Entries preserve the backend descriptor’s order, which is not
+guaranteed to be sorted by address. TENT internal buffers are excluded.<br />
+(some transports, 例如 TCP, 使用 一个 服务器 名称); TENT copies 该 native
+location. Entries preserve 该 backend descriptor’s order, which 是 不
+guaranteed 到 是 sorted 由 地址. TENT internal buffers 是 excluded.</p></li>
+<li><p>Return value:<br />
+返回值： <code class="docutils literal notranslate"><span class="pre">0</span></code> on success, including a segment with no memory buffers;<br />
+成功时, 包括 一个 段 与 no 内存 buffers;
+<code class="docutils literal notranslate"><span class="pre">ERR_METADATA</span></code> if the descriptor cannot be retrieved;<br />
+如果 该 descriptor 无法 是 retrieved; <code class="docutils literal notranslate"><span class="pre">ERR_NOT_IMPLEMENTED</span></code>
+for file segments. On error,<br />
+用于 文件 段. 在 错误, <code class="docutils literal notranslate"><span class="pre">buffers</span></code> is empty.<br />
+是 空.</p></li>
+<li><p>The call may fetch remote metadata and block. It does not close the handle,
+register memory, or keep the reported buffers alive; the caller must coordinate
+buffer lifetime with the owning peer.<br />
+该 call 可能 fetch 远程 元数据 和 block. It 不 close 该 handle,
+register 内存, 或 keep 该 reported buffers alive; 该 caller 必须 coordinate
+buffer lifetime 与 该 owning peer.</p></li>
+</ul>
+</section>
+<section id="transferengine-removelocalsegment">
+<h4>TransferEngine::removeLocalSegment<a class="headerlink" href="#transferengine-removelocalsegment" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">removeLocalSegment</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">segment_name</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Removes local segment metadata entries.<br />
+移除 本地 段 元数据 entries.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">segment_name</span></code>: The local segment name to remove.<br />
+： 该 本地 段 名称 到 remove.</p></li>
+<li><p>Return value: If successful, returns 0; otherwise, returns a negative value.<br />
+Return 值： 如果成功, returns 0; 否则, returns 一个 negative 值.</p></li>
+</ul>
+</section>
+<section id="transferengine-checksegmentstatus">
+<h4>TransferEngine::CheckSegmentStatus<a class="headerlink" href="#transferengine-checksegmentstatus" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Status</span><span class="w"> </span><span class="nf">CheckSegmentStatus</span><span class="p">(</span><span class="n">SegmentID</span><span class="w"> </span><span class="n">sid</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Checks whether a segment is reachable and valid.<br />
+检查是否 一个 段 是 reachable 和 valid.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sid</span></code>: The segment identifier.<br />
+： 该 段 identifier.</p></li>
+<li><p>Return value: If successful, returns an OK status; otherwise, returns a non-OK status.<br />
+Return 值： 如果成功, returns 一个 OK 状态; 否则, returns 一个 non-OK 状态.</p></li>
+</ul>
+<details>
+<summary><strong>Metadata Format<br />
+元数据 格式</strong></summary>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">Used</span> <span class="n">to</span> <span class="n">find</span> <span class="n">the</span> <span class="n">communicable</span> <span class="n">address</span> <span class="ow">and</span> <span class="n">exposed</span> <span class="n">rpc</span> <span class="n">port</span> <span class="n">based</span> <span class="n">on</span> <span class="n">server_name</span><span class="o">.</span>
+<span class="o">//</span> <span class="n">Created</span><span class="p">:</span> <span class="n">when</span> <span class="n">calling</span> <span class="n">TransferEngine</span><span class="p">::</span><span class="n">init</span><span class="p">()</span><span class="o">.</span>
+<span class="o">//</span> <span class="n">Deleted</span><span class="p">:</span> <span class="n">when</span> <span class="n">TransferEngine</span> <span class="ow">is</span> <span class="n">destructed</span><span class="o">.</span>
+<span class="n">Key</span> <span class="o">=</span> <span class="n">mooncake</span><span class="o">/</span><span class="n">rpc_meta</span><span class="o">/</span><span class="p">[</span><span class="n">server_name</span><span class="p">]</span>
+<span class="n">Value</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'ip_or_host_name'</span><span class="p">:</span> <span class="s1">'node01'</span>
+    <span class="s1">'rpc_port'</span><span class="p">:</span> <span class="mi">12345</span>
+<span class="p">}</span>
+
+<span class="o">//</span> <span class="n">For</span> <span class="n">segments</span><span class="p">,</span> <span class="n">the</span> <span class="n">key</span> <span class="n">naming</span> <span class="n">method</span> <span class="n">of</span> <span class="n">mooncake</span><span class="o">/</span><span class="p">[</span><span class="n">proto</span><span class="p">]</span><span class="o">/</span><span class="p">[</span><span class="n">segment_name</span><span class="p">]</span> <span class="ow">is</span> <span class="n">used</span><span class="p">,</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">segment</span> <span class="n">name</span> <span class="n">can</span> <span class="n">use</span> <span class="n">the</span> <span class="n">Server</span> <span class="n">Name</span><span class="o">.</span>
+<span class="o">//</span> <span class="n">A</span> <span class="n">segment</span> <span class="n">corresponds</span> <span class="n">to</span> <span class="n">a</span> <span class="n">machine</span><span class="p">,</span> <span class="ow">and</span> <span class="n">a</span> <span class="n">buffer</span> <span class="n">corresponds</span> <span class="n">to</span> <span class="n">different</span> <span class="n">segments</span> <span class="n">of</span> <span class="n">memory</span> <span class="ow">or</span> <span class="n">different</span> <span class="n">files</span> <span class="ow">or</span> <span class="n">different</span> <span class="n">disks</span> <span class="n">on</span> <span class="n">the</span> <span class="n">machine</span><span class="o">.</span> <span class="n">Different</span> <span class="n">buffers</span> <span class="n">of</span> <span class="n">the</span> <span class="n">same</span> <span class="n">segment</span> <span class="n">are</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">same</span> <span class="n">fault</span> <span class="n">domain</span><span class="o">.</span>
+
+<span class="o">//</span> <span class="n">RAM</span> <span class="n">Segment</span><span class="p">,</span> <span class="n">used</span> <span class="n">by</span> <span class="n">RDMA</span> <span class="n">Transport</span> <span class="n">to</span> <span class="n">obtain</span> <span class="n">transfer</span> <span class="n">information</span><span class="o">.</span>
+<span class="o">//</span> <span class="n">Created</span><span class="p">:</span> <span class="n">command</span> <span class="n">line</span> <span class="n">tool</span> <span class="n">register</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">at</span> <span class="n">this</span> <span class="n">time</span> <span class="n">buffers</span> <span class="n">are</span> <span class="n">empty</span><span class="p">,</span> <span class="n">only</span> <span class="n">fill</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">information</span> <span class="n">that</span> <span class="n">can</span> <span class="n">be</span> <span class="n">known</span> <span class="ow">in</span> <span class="n">advance</span><span class="o">.</span>
+<span class="o">//</span> <span class="n">Modified</span><span class="p">:</span> <span class="n">TransferEngine</span> <span class="n">at</span> <span class="n">runtime</span> <span class="n">through</span> <span class="n">register</span> <span class="o">/</span> <span class="n">unregister</span> <span class="n">to</span> <span class="n">add</span> <span class="ow">or</span> <span class="n">delete</span> <span class="n">Buffer</span><span class="o">.</span>
+<span class="n">Key</span> <span class="o">=</span> <span class="n">mooncake</span><span class="o">/</span><span class="n">ram</span><span class="o">/</span><span class="p">[</span><span class="n">segment_name</span><span class="p">]</span>
+<span class="n">Value</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'server_name'</span><span class="p">:</span> <span class="n">server_name</span><span class="p">,</span>
+    <span class="s1">'protocol'</span><span class="p">:</span> <span class="n">rdma</span><span class="p">,</span>
+    <span class="s1">'devices'</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span> <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'mlx5_2'</span><span class="p">,</span> <span class="s1">'lid'</span><span class="p">:</span> <span class="mi">17</span><span class="p">,</span> <span class="s1">'gid'</span><span class="p">:</span> <span class="s1">'fe:00:...'</span> <span class="p">},</span>
+        <span class="p">{</span> <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'mlx5_3'</span><span class="p">,</span> <span class="s1">'lid'</span><span class="p">:</span> <span class="mi">22</span><span class="p">,</span> <span class="s1">'gid'</span><span class="p">:</span> <span class="s1">'fe:00:...'</span> <span class="p">}</span>
+    <span class="p">],</span>
+    <span class="s1">'priority_matrix'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"cpu:0"</span><span class="p">:</span> <span class="p">[[</span><span class="s2">"mlx5_2"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"mlx5_3"</span><span class="p">]],</span>
+        <span class="s2">"cpu:1"</span><span class="p">:</span> <span class="p">[[</span><span class="s2">"mlx5_3"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"mlx5_2"</span><span class="p">]],</span>
+        <span class="s2">"cuda:0"</span><span class="p">:</span> <span class="p">[[</span><span class="s2">"mlx5_2"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"mlx5_3"</span><span class="p">]],</span>
+    <span class="p">},</span>
+    <span class="s1">'buffers'</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'cpu:0'</span><span class="p">,</span>
+            <span class="s1">'addr'</span><span class="p">:</span> <span class="mh">0x7fa16bdf5000</span><span class="p">,</span>
+            <span class="s1">'length'</span><span class="p">:</span> <span class="mi">1073741824</span><span class="p">,</span>
+            <span class="s1">'rkey'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="n">fe000</span><span class="p">,</span> <span class="mi">1</span><span class="n">fdf00</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">//</span> <span class="n">The</span> <span class="n">length</span> <span class="ow">is</span> <span class="n">the</span> <span class="n">same</span> <span class="k">as</span> <span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">elements</span> <span class="ow">in</span> <span class="n">the</span> <span class="s1">'devices'</span> <span class="n">field</span>
+        <span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">}</span>
+
+<span class="o">//</span> <span class="n">Created</span><span class="p">:</span> <span class="n">command</span> <span class="n">line</span> <span class="n">tool</span> <span class="n">register</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">determine</span> <span class="n">the</span> <span class="n">file</span> <span class="n">path</span> <span class="n">that</span> <span class="n">can</span> <span class="n">be</span> <span class="n">mounted</span><span class="o">.</span>
+<span class="o">//</span> <span class="n">Modified</span><span class="p">:</span> <span class="n">command</span> <span class="n">line</span> <span class="n">tool</span> <span class="n">mount</span><span class="o">.</span><span class="n">py</span><span class="p">,</span> <span class="n">add</span> <span class="n">a</span> <span class="n">mapping</span> <span class="n">of</span> <span class="n">the</span> <span class="n">machine</span> <span class="n">mounting</span> <span class="n">the</span> <span class="n">file</span> <span class="n">to</span> <span class="n">the</span> <span class="n">file</span> <span class="n">path</span> <span class="n">on</span> <span class="n">the</span> <span class="n">mounting</span> <span class="n">machine</span> <span class="n">to</span> <span class="n">the</span> <span class="n">buffers</span><span class="o">.</span><span class="n">local_path_map</span><span class="o">.</span>
+<span class="n">Key</span> <span class="o">=</span> <span class="n">mooncake</span><span class="o">/</span><span class="n">nvmeof</span><span class="o">/</span><span class="p">[</span><span class="n">segment_name</span><span class="p">]</span>
+<span class="n">Value</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'server_name'</span><span class="p">:</span> <span class="n">server_name</span><span class="p">,</span>
+    <span class="s1">'protocol'</span><span class="p">:</span> <span class="n">nvmeof</span><span class="p">,</span>
+    <span class="s1">'buffers'</span><span class="p">:[{</span>
+        <span class="s1">'length'</span><span class="p">:</span> <span class="mi">1073741824</span><span class="p">,</span>
+        <span class="s1">'file_path'</span><span class="p">:</span> <span class="s2">"/mnt/nvme0"</span> <span class="o">//</span> <span class="n">The</span> <span class="n">file</span> <span class="n">path</span> <span class="n">on</span> <span class="n">this</span> <span class="n">machine</span>
+        <span class="s1">'local_path_map'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"node01"</span><span class="p">:</span> <span class="s2">"/mnt/transfer_engine/node01/nvme0"</span><span class="p">,</span> <span class="o">//</span> <span class="n">The</span> <span class="n">machine</span> <span class="n">mounting</span> <span class="n">the</span> <span class="n">file</span> <span class="o">-&gt;</span> <span class="n">The</span> <span class="n">file</span> <span class="n">path</span> <span class="n">on</span> <span class="n">the</span> <span class="n">mounting</span> <span class="n">machine</span>
+            <span class="o">...</span>
+        <span class="p">},</span>
+     <span class="p">},</span>
+     <span class="p">{</span>
+        <span class="s1">'length'</span><span class="p">:</span> <span class="mi">1073741824</span><span class="p">,</span>
+        <span class="s1">'file_path'</span><span class="p">:</span> <span class="s2">"/mnt/nvme1"</span><span class="p">,</span>
+        <span class="s1">'local_path_map'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"node02"</span><span class="p">:</span> <span class="s2">"/mnt/transfer_engine/node02/nvme1"</span><span class="p">,</span>
+            <span class="o">...</span>
+        <span class="p">},</span>
+     <span class="p">}</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</details>
+</section>
+</section>
+<section id="http-metadata-server">
+<h3>HTTP Metadata Server<br />
+HTTP 元数据 服务器<a class="headerlink" href="#http-metadata-server" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>The HTTP server should implement three following RESTful APIs, while the metadata server configured to<br />
+该 HTTP 服务器 应 implement three following RESTful APIs, while 该 元数据 服务器 configured 到 <code class="docutils literal notranslate"><span class="pre">http://host:port/metadata</span></code> as an example:<br />
+作为 一个 example：</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/metadata?key=$KEY</span></code>: Get the metadata corresponding to<br />
+： Get 该 元数据 对应于 <code class="docutils literal notranslate"><span class="pre">$KEY</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/metadata?key=$KEY</span></code>: Update the metadata corresponding to<br />
+： Update 该 元数据 对应于 <code class="docutils literal notranslate"><span class="pre">$KEY</span></code> to the value of the request body.<br />
+到 该 值 的 该 请求 正文.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/metadata?key=$KEY</span></code>: Delete the metadata corresponding to<br />
+： Delete 该 元数据 对应于 <code class="docutils literal notranslate"><span class="pre">$KEY</span></code>.</p></li>
+</ol>
+<p>For specific implementation, refer to the demo service implemented in Golang at<br />
+用于 specific implementation, refer 到 该 demo 服务 implemented 在 Golang 在 <a class="github reference external" href="https://github.com/kvcache-ai/Mooncake/tree/main/mooncake-transfer-engine/example/http-metadata-server">mooncake-transfer-engine/example/http-metadata-server</a>.</p>
+</section>
+<section id="initialization">
+<h3>Initialization<a class="headerlink" href="#initialization" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>TransferEngine needs to be initialized by calling the<br />
+TransferEngine needs 到 是 initialized 由 calling 该 <code class="docutils literal notranslate"><span class="pre">init</span></code> method before further actions:<br />
+方法 之前 further actions：</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TransferEngine</span><span class="p">();</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">metadata_conn_string</span><span class="p">,</span>
+<span class="w">         </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">local_server_name</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>There is also an extended form to override RPC binding:<br />
+There 是 also 一个 extended form 到 override RPC binding：</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">metadata_conn_string</span><span class="p">,</span>
+<span class="w">         </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">local_server_name</span><span class="p">,</span>
+<span class="w">         </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ip_or_host_name</span><span class="p">,</span>
+<span class="w">         </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">rpc_port</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">metadata_conn_string</span></code>: Connecting string of metadata storage servers, i.e., the IP address/hostname of<br />
+： Connecting 字符串 的 元数据 存储 servers, i.e., 该 IP 地址/主机名 的 <code class="docutils literal notranslate"><span class="pre">etcd</span></code>/<code class="docutils literal notranslate"><span class="pre">redis</span></code> or the URI of the http service.
+The general form is<br />
+或 该 URI 的 该 http 服务.
+该 general form 是 <code class="docutils literal notranslate"><span class="pre">[proto]://[hostname:port]</span></code>. For example, the following metadata server addresses are legal:<br />
+. 例如, 该 following 元数据 服务器 addresses 是 legal：</p>
+<ul>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">etcd</span></code> as a metadata storage service:<br />
+作为 一个 元数据 存储 服务： <code class="docutils literal notranslate"><span class="pre">&quot;10.0.0.1:2379&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;etcd://10.0.0.1:2379&quot;</span></code>.</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">redis</span></code> as a metadata storage service:<br />
+作为 一个 元数据 存储 服务： <code class="docutils literal notranslate"><span class="pre">&quot;redis://10.0.0.1:6379&quot;</span></code></p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">http</span></code> as a metadata storage service:<br />
+作为 一个 元数据 存储 服务： <code class="docutils literal notranslate"><span class="pre">&quot;http://10.0.0.1:8080/metadata&quot;</span></code></p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">local_server_name</span></code>: The local server name, ensuring uniqueness within the cluster. It also serves as the name of the RAM Segment that other nodes refer to the current instance (i.e., Segment Name).<br />
+： 该 本地 服务器 名称, ensuring uniqueness within 该 集群. It also serves 作为 该 名称 的 该 RAM 段 该 其他 节点 refer 到 该 当前 instance (i.e., 段 名称).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ip_or_host_name</span></code>: Optional explicit bind address or hostname for the RPC service.<br />
+： 可选 explicit bind 地址 或 主机名 用于 该 RPC 服务.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rpc_port</span></code>: Optional explicit RPC port.<br />
+： 可选 explicit RPC 端口.</p></li>
+</ul>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="o">~</span><span class="n">TransferEngine</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Reclaims all allocated resources and also deletes the global metadata server information.<br />
+Reclaims 所有 allocated resources 和 also deletes 该 global 元数据 服务器 信息.</p>
+<section id="transferengine-freeengine">
+<h4>TransferEngine::freeEngine<a class="headerlink" href="#transferengine-freeengine" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">freeEngine</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Releases resources early without waiting for destruction.<br />
+Releases resources early 不使用 waiting 用于 destruction.</p>
+</section>
+</section>
+</section>
+<section id="advanced-apis">
+<h2>Advanced APIs<br />
+高级 API<a class="headerlink" href="#advanced-apis" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>These APIs are optional; use them when you need manual transport control, coordination notifications, metadata/cache refresh, topology discovery, or debugging. They are not required for the basic data path.<br />
+这些 APIs 是 可选; 使用 them 当 您 need manual 传输 control, coordination notifications, 元数据/cache refresh, topology discovery, 或 debugging. They 是 不 必需 用于 该 basic 数据 path.</p>
+<section id="multi-transport-management">
+<h3>Multi-Transport Management<br />
+Multi-传输 Management<a class="headerlink" href="#multi-transport-management" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">TransferEngine</span></code> class internally manages multiple backend<br />
+class internally manages 多个 backend <code class="docutils literal notranslate"><span class="pre">Transport</span></code> classes.
+And it will discover the topology between CPU/CUDA and RDMA devices automatically
+(more device types are working in progress, feedbacks are welcome when the automatic discovery mechanism is not accurate),
+and it will install<br />
+classes.
+和 it 将 discover 该 topology between CPU/CUDA 和 RDMA 设备 automatically
+(more 设备 类型 是 working 在 进度, feedbacks 是 welcome 当 该 automatic discovery mechanism 是 不 accurate),
+和 it 将 install <code class="docutils literal notranslate"><span class="pre">Transport</span></code> automatically based on the topology.<br />
+automatically 基于 该 topology.</p>
+<section id="transferengine-installtransport">
+<h4>TransferEngine::installTransport<a class="headerlink" href="#transferengine-installtransport" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Transport</span><span class="o">*</span><span class="w"> </span><span class="nf">installTransport</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">proto</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="o">**</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Installs a transport backend explicitly.<br />
+Installs 一个 传输 backend explicitly.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">proto</span></code>: Transport protocol name, such as<br />
+： 传输 协议 名称, 例如 <code class="docutils literal notranslate"><span class="pre">rdma</span></code>, <code class="docutils literal notranslate"><span class="pre">tcp</span></code>, <code class="docutils literal notranslate"><span class="pre">nvmeof</span></code>, or<br />
+or<code class="docutils literal notranslate"><span class="pre">shm</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">args</span></code>: Transport-specific arguments.<br />
+： 传输-specific arguments.</p></li>
+</ul>
+<blockquote>
+<div><p>Note: In TENT, this method is a compatibility no-op and returns a non-null
+handle for callers that check the classic success contract. The handle cannot
+submit or query transfers; TENT selects transports internally from its
+configuration.<br />
+Note： 在 TENT, 此 方法 是 一个 compatibility no-op 和 returns 一个 non-null
+handle 用于 callers 该 check 该 classic 成功 contract. 该 handle 无法
+submit 或 查询 传输; TENT selects transports internally 从 其
+配置.</p>
+</div></blockquote>
+</section>
+<section id="transferengine-uninstalltransport">
+<h4>TransferEngine::uninstallTransport<a class="headerlink" href="#transferengine-uninstalltransport" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">uninstallTransport</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">proto</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Uninstalls a transport backend.<br />
+Uninstalls 一个 传输 backend.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">proto</span></code>: Transport protocol name.<br />
+： 传输 协议 名称.</p></li>
+<li><p>Return value: If successful, returns 0; otherwise, returns a negative value.<br />
+Return 值： 如果成功, returns 0; 否则, returns 一个 negative 值.</p></li>
+</ul>
+</section>
+<section id="transferengine-gettransport">
+<h4>TransferEngine::getTransport<a class="headerlink" href="#transferengine-gettransport" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Transport</span><span class="o">*</span><span class="w"> </span><span class="nf">getTransport</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">proto</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Returns a transport instance by protocol name, mainly for advanced inspection or debugging.<br />
+Returns 一个 传输 instance 由 协议 名称, mainly 用于 advanced inspection 或 debugging.</p>
+</section>
+</section>
+<section id="notifications">
+<h3>Notifications<br />
+Notifications<a class="headerlink" href="#notifications" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<p>TransferEngine can send and receive lightweight notifications across segments to coordinate data movement.<br />
+TransferEngine 可以 send 和 receive lightweight notifications across 段 到 coordinate 数据 movement.</p>
+<p>Notifications are sent only when requested through the APIs below. For classic TE:<br />
+Notifications 是 sent only 当 requested 通过 该 APIs below. 用于 classic TE：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_RDMA_NOTIFY_ENABLED=1</span></code> (default) enables RDMA notifications for both<br />
+(default) enables RDMA notifications 用于 both <code class="docutils literal notranslate"><span class="pre">rdma</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rdma_twosided</span></code>; set it to<br />
+; set it 到 <code class="docutils literal notranslate"><span class="pre">0</span></code> before initialization to use TCP.<br />
+之前 initialization 到 使用 TCP.</p></li>
+<li><p>Ordinary <code class="docutils literal notranslate"><span class="pre">rdma</span></code> supports up to 65528 combined bytes of<br />
+支持 up 到 65528 combined 字节 的 <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">msg</span></code>. Unsupported
+peers or larger messages fall back to TCP when<br />
+. Unsupported
+peers 或 larger messages fall back 到 TCP 当 <code class="docutils literal notranslate"><span class="pre">MC_RDMA_NOTIFY_OOB_FALLBACK=1</span></code>
+(default); set it to<br />
+(default); set it 到 <code class="docutils literal notranslate"><span class="pre">0</span></code> to return an error instead.<br />
+到 return 一个 错误 instead.</p></li>
+<li><p>A successful ordinary RDMA send indicates local submission, without confirming
+remote receipt. Connection setup or backpressure may block; applications must
+ensure delivery before shutting down either engine.<br />
+一个 successful ordinary RDMA send indicates 本地 submission, 不使用 confirming
+远程 receipt. Connection setup 或 backpressure 可能 block; applications 必须
+ensure delivery 之前 shutting down either 引擎.</p></li>
+<li><p>Ordinary RDMA notifications use 32 MiB of registered host memory per endpoint.<br />
+Ordinary RDMA notifications 使用 32 MiB 的 registered 主机 内存 per 端点.</p></li>
+</ul>
+<section id="transferengine-submittransferwithnotify">
+<h4>TransferEngine::submitTransferWithNotify<a class="headerlink" href="#transferengine-submittransferwithnotify" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Status</span><span class="w"> </span><span class="nf">submitTransferWithNotify</span><span class="p">(</span><span class="n">BatchID</span><span class="w"> </span><span class="n">batch_id</span><span class="p">,</span>
+<span class="w">                                </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">TransferRequest</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">entries</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">TransferMetadata</span><span class="o">::</span><span class="n">NotifyDesc</span><span class="w"> </span><span class="n">notify_msg</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Submits a batch transfer and delivers a notification upon completion.<br />
+提交 一个 batch 传输 和 delivers 一个 notification upon completion.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">notify_msg</span></code>: A<br />
+： 一个 <code class="docutils literal notranslate"><span class="pre">{name,</span> <span class="pre">msg}</span></code> payload delivered to the receiver.<br />
+payload delivered 到 该 receiver.</p></li>
+<li><p>Typical use: signal that a transferred buffer or KV-cache slice is ready to consume on the receiver side.<br />
+Typical 使用： signal 该 一个 transferred buffer 或 KV-cache slice 是 ready 到 consume 在 该 receiver side.</p></li>
+</ul>
+</section>
+<section id="transferengine-getnotifies">
+<h4>TransferEngine::getNotifies<a class="headerlink" href="#transferengine-getnotifies" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">getNotifies</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">TransferMetadata</span><span class="o">::</span><span class="n">NotifyDesc</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">notifies</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Gets pending notifications from peers.<br />
+获取 pending notifications 从 peers.</p>
+<ul class="simple">
+<li><p>Return value: If successful, returns 0; otherwise, returns a negative value.<br />
+Return 值： 如果成功, returns 0; 否则, returns 一个 negative 值.</p></li>
+<li><p>Typical use: receiver-side polling loop to trigger follow-up actions (e.g., attaching the transferred buffer to a scheduler or cache).<br />
+Typical 使用： receiver-side polling loop 到 trigger follow-up actions (例如, attaching 该 transferred buffer 到 一个 scheduler 或 cache).</p></li>
+</ul>
+</section>
+<section id="transferengine-sendnotifybyid">
+<h4>TransferEngine::sendNotifyByID<a class="headerlink" href="#transferengine-sendnotifybyid" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">sendNotifyByID</span><span class="p">(</span><span class="n">SegmentID</span><span class="w"> </span><span class="n">target_id</span><span class="p">,</span><span class="w"> </span><span class="n">TransferMetadata</span><span class="o">::</span><span class="n">NotifyDesc</span><span class="w"> </span><span class="n">notify_msg</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Sends a notification to a specific segment by ID.<br />
+发送 一个 notification 到 一个 specific 段 由 ID.</p>
+<ul class="simple">
+<li><p>Typical use: control-plane message such as “ready”, “invalidate”, or “retry” tied to a known segment handle.<br />
+Typical 使用： control-plane message 例如 “ready”, “invalidate”, 或 “retry” tied 到 一个 known 段 handle.</p></li>
+</ul>
+</section>
+<section id="transferengine-sendnotifybyname">
+<h4>TransferEngine::sendNotifyByName<a class="headerlink" href="#transferengine-sendnotifybyname" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">sendNotifyByName</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">remote_agent</span><span class="p">,</span><span class="w"> </span><span class="n">TransferMetadata</span><span class="o">::</span><span class="n">NotifyDesc</span><span class="w"> </span><span class="n">notify_msg</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Sends a notification to a remote agent by name.<br />
+发送 一个 notification 到 一个 远程 agent 由 名称.</p>
+<ul class="simple">
+<li><p>Typical use: best-effort coordination when you only know the peer’s name (segment name), not the handle.<br />
+Typical 使用： best-effort coordination 当 您 only know 该 peer’s 名称 (段 名称), 不 该 handle.</p></li>
+</ul>
+</section>
+</section>
+<section id="segment-cache-and-metadata-access">
+<h3>Segment Cache and Metadata Access<br />
+段 Cache 和 元数据 Access<a class="headerlink" href="#segment-cache-and-metadata-access" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="transferengine-syncsegmentcache">
+<h4>TransferEngine::syncSegmentCache<a class="headerlink" href="#transferengine-syncsegmentcache" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">syncSegmentCache</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">segment_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Synchronizes local segment cache from the metadata service.<br />
+同步 本地 段 cache 从 该 元数据 服务.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">segment_name</span></code>: If empty, refreshes all segments; otherwise, refreshes the specified segment.<br />
+： 如果 空, refreshes 所有 段; 否则, refreshes 该 specified 段.</p></li>
+<li><p>Typical use: when peers dynamically register/unregister buffers and you need to refresh before opening or submitting transfers.<br />
+Typical 使用： 当 peers dynamically register/unregister buffers 和 您 need 到 refresh 之前 opening 或 submitting 传输.</p></li>
+</ul>
+</section>
+<section id="transferengine-getmetadata">
+<h4>TransferEngine::getMetadata<a class="headerlink" href="#transferengine-getmetadata" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">TransferMetadata</span><span class="o">&gt;</span><span class="w"> </span><span class="n">getMetadata</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Returns the metadata subsystem instance for advanced workflows.<br />
+返回 元数据 subsystem instance 用于 advanced workflows.</p>
+<ul class="simple">
+<li><p>Typical use: advanced integration or debugging of metadata content beyond the standard APIs.<br />
+Typical 使用： advanced integration 或 debugging 的 元数据 内容 beyond 该 standard APIs.</p></li>
+</ul>
+</section>
+</section>
+<section id="topology-and-discovery">
+<h3>Topology and Discovery<br />
+Topology 和 Discovery<a class="headerlink" href="#topology-and-discovery" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="transferengine-setautodiscover">
+<h4>TransferEngine::setAutoDiscover<a class="headerlink" href="#transferengine-setautodiscover" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">setAutoDiscover</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">auto_discover</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Enables or disables topology discovery.<br />
+启用 或 disables topology discovery.</p>
+<ul class="simple">
+<li><p>Typical use: controlled environments or debugging where auto discovery is not desired.<br />
+Typical 使用： controlled environments 或 debugging 其中 auto discovery 是 不 desired.</p></li>
+</ul>
+</section>
+<section id="transferengine-setwhitelistfilters">
+<h4>TransferEngine::setWhitelistFilters<a class="headerlink" href="#transferengine-setwhitelistfilters" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">setWhitelistFilters</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;&amp;&amp;</span><span class="w"> </span><span class="n">filters</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Sets the device whitelist used during topology discovery.<br />
+设置 该 设备 whitelist used 期间 topology discovery.</p>
+<ul class="simple">
+<li><p>Typical use: restrict transfers to a subset of NICs or GPUs for performance isolation or testing.<br />
+Typical 使用： restrict 传输 到 一个 subset 的 NICs 或 GPUs 用于 performance isolation 或 testing.</p></li>
+</ul>
+<p>In classic Transfer Engine, a non-empty whitelist also filters the topology
+loaded from<br />
+在 classic Transfer Engine, 一个 non-空 whitelist also filters 该 topology
+loaded 从 <code class="docutils literal notranslate"><span class="pre">MC_CUSTOM_TOPO_JSON</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">init()</span></code> fails if none of its HCAs is
+listed.<br />
+fails 如果 none 的 其 HCAs 是
+listed.</p>
+</section>
+<section id="transferengine-numcontexts">
+<h4>TransferEngine::numContexts<a class="headerlink" href="#transferengine-numcontexts" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">numContexts</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Returns the number of active transport contexts.<br />
+返回 数量 的 active 传输 contexts.</p>
+<ul class="simple">
+<li><p>Typical use: introspection and resource monitoring.<br />
+Typical 使用： introspection 和 resource monitoring.</p></li>
+</ul>
+</section>
+<section id="transferengine-getlocaltopology">
+<h4>TransferEngine::getLocalTopology<a class="headerlink" href="#transferengine-getlocaltopology" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Topology</span><span class="o">&gt;</span><span class="w"> </span><span class="n">getLocalTopology</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Returns the local topology model used for path selection.<br />
+返回 本地 topology 模型 用于 path selection.</p>
+<ul class="simple">
+<li><p>Typical use: diagnose path selection or export topology to a scheduler.<br />
+Typical 使用： diagnose path selection 或 export topology 到 一个 scheduler.</p></li>
+</ul>
+</section>
+</section>
+<section id="introspection-and-safety">
+<h3>Introspection and Safety<br />
+Introspection 和 Safety<a class="headerlink" href="#introspection-and-safety" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="transferengine-getlocalipandport">
+<h4>TransferEngine::getLocalIpAndPort<a class="headerlink" href="#transferengine-getlocalipandport" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">getLocalIpAndPort</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Returns the resolved local RPC address.<br />
+返回 resolved 本地 RPC 地址.</p>
+<ul class="simple">
+<li><p>Typical use: publish the resolved address to external components or logs.<br />
+Typical 使用： publish 该 resolved 地址 到 external components 或 logs.</p></li>
+</ul>
+</section>
+<section id="transferengine-getrpcport">
+<h4>TransferEngine::getRpcPort<a class="headerlink" href="#transferengine-getrpcport" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">getRpcPort</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Returns the active RPC port.<br />
+返回 active RPC 端口.</p>
+<ul class="simple">
+<li><p>Typical use: verify port binding when dynamic ports are used.<br />
+Typical 使用： verify 端口 binding 当 dynamic ports 是 used.</p></li>
+</ul>
+</section>
+<section id="transferengine-checkoverlap">
+<h4>TransferEngine::checkOverlap<a class="headerlink" href="#transferengine-checkoverlap" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">bool</span><span class="w"> </span><span class="nf">checkOverlap</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Checks whether a given address range overlaps with existing registered buffers.<br />
+检查是否 一个 given 地址 range overlaps 与 现有 registered buffers.</p>
+<ul class="simple">
+<li><p>Typical use: validate registration plans before calling<br />
+Typical 使用： validate registration plans 调用前 <code class="docutils literal notranslate"><span class="pre">registerLocalMemory</span></code> in complex buffer managers.<br />
+在 complex buffer managers.</p></li>
+</ul>
+</section>
+</section>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">C/C++ API Reference<br />
+C/C++ API 参考</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tent.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">TENT C++ API Reference<br />
+TENT C++ API 参考</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-apis">Core APIs<br />
+核心 API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#core-usage-path-c">Core Usage Path (C++)<br />
+核心使用路径（C++）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constructors">Constructors<br />
+Constructors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-transfer">Data Transfer<br />
+数据传输</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-transferrequest">TransferEngine::TransferRequest</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-allocatebatchid">TransferEngine::allocateBatchID</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-submittransfer">TransferEngine::submitTransfer</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-gettransferstatus">TransferEngine::getTransferStatus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getbatchtransferstatus">TransferEngine::getBatchTransferStatus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-freebatchid">TransferEngine::freeBatchID</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#space-registration">Space Registration<br />
+空间注册</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-registerlocalmemory">TransferEngine::registerLocalMemory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-unregisterlocalmemory">TransferEngine::unregisterLocalMemory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-allocatesharedmemory">TransferEngine::allocateSharedMemory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-registerlocalmemorybatch">TransferEngine::registerLocalMemoryBatch</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-unregisterlocalmemorybatch">TransferEngine::unregisterLocalMemoryBatch</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-management-and-metadata-format">Segment Management and Metadata Format<br />
+段 Management 和 元数据 格式</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getsegmentbuffers">TransferEngine::getSegmentBuffers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-removelocalsegment">TransferEngine::removeLocalSegment</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-checksegmentstatus">TransferEngine::CheckSegmentStatus</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-metadata-server">HTTP Metadata Server<br />
+HTTP 元数据 服务器</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization">Initialization</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-freeengine">TransferEngine::freeEngine</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-apis">Advanced APIs<br />
+高级 API</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-transport-management">Multi-Transport Management<br />
+Multi-传输 Management</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-installtransport">TransferEngine::installTransport</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-uninstalltransport">TransferEngine::uninstallTransport</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-gettransport">TransferEngine::getTransport</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notifications">Notifications<br />
+Notifications</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-submittransferwithnotify">TransferEngine::submitTransferWithNotify</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getnotifies">TransferEngine::getNotifies</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-sendnotifybyid">TransferEngine::sendNotifyByID</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-sendnotifybyname">TransferEngine::sendNotifyByName</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segment-cache-and-metadata-access">Segment Cache and Metadata Access<br />
+段 Cache 和 元数据 Access</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-syncsegmentcache">TransferEngine::syncSegmentCache</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getmetadata">TransferEngine::getMetadata</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#topology-and-discovery">Topology and Discovery<br />
+Topology 和 Discovery</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-setautodiscover">TransferEngine::setAutoDiscover</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-setwhitelistfilters">TransferEngine::setWhitelistFilters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-numcontexts">TransferEngine::numContexts</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getlocaltopology">TransferEngine::getLocalTopology</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introspection-and-safety">Introspection and Safety<br />
+Introspection 和 Safety</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getlocalipandport">TransferEngine::getLocalIpAndPort</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-getrpcport">TransferEngine::getRpcPort</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transferengine-checkoverlap">TransferEngine::checkOverlap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

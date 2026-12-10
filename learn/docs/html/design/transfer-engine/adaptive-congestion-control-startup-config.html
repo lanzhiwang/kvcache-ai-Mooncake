@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Adaptive Congestion Control: Shared Core and Startup Configuration &#8212; Mooncake
+自适应拥塞控制：共享核心与启动配置 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/transfer-engine/adaptive-congestion-control-startup-config';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl<br />
+Ctrl（术语）</kbd>+<kbd>K<br />
+K（术语）</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署 &amp; 调优 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake x SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake x vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake x LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake x LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Transfer Engine<br />
+传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store<br />
+P2P Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python<br />
+Python（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP<br />
+HTTP（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust<br />
+Rust（术语）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态系统 PR 仪表板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/transfer-engine/adaptive-congestion-control-startup-config.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/transfer-engine/adaptive-congestion-control-startup-config.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md<br />
+.md（术语）</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf<br />
+.pdf（术语）</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Adaptive Congestion Control: Shared Core and Startup Configuration<br />
+自适应拥塞控制：共享核心与启动配置</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents <br />
+ 目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modes-and-configuration">Modes and configuration<br />
+模式 和 配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classic-rdma-integration">Classic RDMA integration<br />
+Classic RDMA integration（术语）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#health-ownership-and-draft-migration">Health ownership and draft migration<br />
+健康状态 ownership 和 draft migration</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="adaptive-congestion-control-shared-core-and-startup-configuration">
+<h1>Adaptive Congestion Control: Shared Core and Startup Configuration<br />
+自适应拥塞控制：共享核心与启动配置<a class="headerlink" href="#adaptive-congestion-control-shared-core-and-startup-configuration" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>Classic TE RDMA connects the shared pressure/window controller to worker
+admission and completion feedback. TENT transport integration remains a separate
+follow-up. The build option and runtime mode both default to <br />
+Classic TE RDMA connects 该 shared pressure/window 控制器 到 工作线程
+admission 和 完成 feedback. TENT 传输 integration 保持 一个 独立的
+follow-up. 该 构建 选项 和 runtime 模式 两者 默认值 到<code class="docutils literal notranslate"><span class="pre">off</span></code>.</p>
+<p>The core tracks in-flight bytes, adapts byte windows using completion feedback,
+and fences permits by generation. It does not own failure detection,
+quarantine, cooldowns, or recovery probes. Those decisions remain with the
+existing transport health mechanisms. Error classification describes evidence;
+it does not create a second health/recovery state machine.<br />
+该 核心 tracks in-flight bytes, adapts byte 窗口 使用 完成 反馈,
+和 fences permits 由 generation. It 执行 不 own 失败 detection,
+quarantine, cooldowns, 或 恢复 probes. 那些 decisions 保持 与 该
+现有的 传输 健康状态 mechanisms. 错误 classification describes evidence;
+it 执行 不 创建 一个 second health/recovery state machine.</p>
+<section id="modes-and-configuration">
+<h2>Modes and configuration<br />
+模式 和 配置<a class="headerlink" href="#modes-and-configuration" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_ENABLE_ADAPTIVE_CONGESTION_CONTROL</span></code> defaults to <br />
+ defaults 到<code class="docutils literal notranslate"><span class="pre">OFF</span></code>. When enabled,
+the shared core target is available to Classic TE and TENT builds. Each Classic
+RDMA worker pool snapshots the environment during construction.<br />
+. 当 已启用,
+该 shared 核心 目标端 是 可用的 到 Classic TE 和 TENT builds. 每个 Classic
+RDMA 工作线程 pool snapshots 该 环境 在……期间 construction.</p>
+<p>Installed headers read this build setting from <br />
+Installed headers 读取 此 构建 setting 从<code class="docutils literal notranslate"><span class="pre">mooncake_te_build_config.h</span></code> so
+their public layouts match the library. Consumers do not need to define the
+macro themselves; the generated header overrides conflicting definitions.<br />
+ so
+their public layouts match 该 library. Consumers 执行 不 需要 到 define 该
+macro themselves; 该 已生成 header overrides conflicting definitions.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable<br />
+变量</p></th>
+<th class="head text-right"><p>Default<br />
+默认值</p></th>
+<th class="head"><p>Description<br />
+描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_MODE</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">off</span></code> bypasses core accounting and admission; <br />
+ bypasses 核心 accounting 和 admission;<code class="docutils literal notranslate"><span class="pre">observe</span></code> records pressure without deferring transfers; <br />
+ records 压力 不使用 deferring transfers;<code class="docutils literal notranslate"><span class="pre">enforce</span></code> applies byte-window admission.<br />
+ applies byte-window admission.（术语）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_MIN_WINDOW_BYTES</span></code></p></td>
+<td class="text-right"><p>4194304</p></td>
+<td><p>Minimum byte window.<br />
+Minimum byte window.（术语）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_MAX_WINDOW_BYTES</span></code></p></td>
+<td class="text-right"><p>67108864</p></td>
+<td><p>Maximum byte window; must be at least the minimum.<br />
+Maximum byte 窗口; 必须 为 at least 该 minimum.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_TARGET_DRAIN_US</span></code></p></td>
+<td class="text-right"><p>2000</p></td>
+<td><p>Retained and validated for configuration compatibility; not used by window decisions.<br />
+Retained 和 validated 用于 配置 compatibility; 不 使用 由 窗口 decisions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_HIGH_PRESSURE_EPOCHS</span></code></p></td>
+<td class="text-right"><p>2</p></td>
+<td><p>Retained and validated for configuration compatibility; explicit receiver pressure reduces the window in the current epoch.<br />
+Retained 和 validated 用于 配置 compatibility; explicit receiver 压力 reduces 该 窗口 在 该 当前的 epoch.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_LOW_PRESSURE_EPOCHS</span></code></p></td>
+<td class="text-right"><p>3</p></td>
+<td><p>Retained and validated for configuration compatibility; clean completions allow growth in the current epoch.<br />
+Retained 和 validated 用于 配置 compatibility; clean 完成 允许 growth 在 该 当前的 epoch.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Numeric variables accept positive decimal integers only. Epoch counts must fit
+in an unsigned 32-bit integer. Invalid input returns an invalid result with
+adaptive control disabled. Classic RDMA logs the initialization error once and
+preserves its original transfer behavior.<br />
+Numeric 变量 accept positive decimal integers only. Epoch counts 必须 fit
+在 一个 unsigned 32-bit integer. 无效的 input 返回 一个 无效的 结果 与
+adaptive 控制 禁用. Classic RDMA logs 该 initialization 错误 once 和
+preserves its 原始的 传输 behavior.</p>
+</section>
+<section id="classic-rdma-integration">
+<h2>Classic RDMA integration<br />
+Classic RDMA integration（术语）<a class="headerlink" href="#classic-rdma-integration" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Each worker pool owns a device window and a window for each peer NIC path.
+<br />
+每个 工作线程 pool owns 一个 设备 窗口 和 一个 窗口 用于 每个 peer NIC path.<code class="docutils literal notranslate"><span class="pre">observe</span></code> accounts admitted bytes and updates pressure windows without limiting
+posts. <br />
+ accounts admitted bytes 和 updates 压力 窗口 不使用 limiting
+posts.<code class="docutils literal notranslate"><span class="pre">enforce</span></code> admits a queue prefix that fits both windows; the remaining
+slices stay queued on their existing posting owner. At most the admitted prefix
+is submitted to the endpoint.<br />
+ admits 一个 队列 prefix 该 fits 两者 窗口; 该 remaining
+slices stay queued 在 their 现有的 posting owner. At most 该 admitted prefix
+是 已提交 到 该 endpoint.</p>
+<p>In enforce mode, a partially admitted queue on an already-active single route
+replenishes in groups bounded by the configured minimum window, without
+splitting slices. Unsubmitted permits are returned. Idle routes, fully admitted
+tails, mixed-route queues, and off/observe modes do not wait for a group. This
+only changes posting granularity; it adds no configuration or recovery gate.<br />
+在 enforce 模式, 一个 partially admitted 队列 在 一个 already-active 单个 route
+replenishes 在 groups bounded 由 该 配置 minimum 窗口, 不使用
+splitting slices. Unsubmitted permits 是 returned. Idle routes, fully admitted
+tails, mixed-route 队列, 和 off/observe 模式 执行 不 等待 用于 一个 group. 此
+仅 changes posting granularity; it adds no 配置 或 恢复 gate.</p>
+<p>Successful and failed completions release permits. Unposted work also releases
+its permit before retry or local-worker handoff. Endpoint and device generations
+fence feedback from retired attempts. Window updates run in the existing monitor
+worker. Existing rail/context health continues to control failure recovery.<br />
+成功的 和 失败的 完成 释放 permits. Unposted work 还 释放
+its permit 在……之前 retry 或 local-worker handoff. 端点 和 设备 generations
+fence 反馈 从 retired attempts. 窗口 updates 运行 在 该 现有的 monitor
+worker. 现有的 rail/context 健康状态 continues 到 控制 失败 recovery.</p>
+<p>Ordinary backlog and estimated drain time do not reduce windows or veto growth.
+Each monitor epoch with successful completions and no explicit error grows the
+window by one quarter of the configured minimum, up to the configured maximum.
+Explicit receiver pressure halves it, bounded by the minimum. Root errors veto
+growth for the addressed domain in that epoch; peer-local errors do not veto
+healthy sibling routes on the device. Errors do not create another recovery
+state machine. Idle epochs do not grow the window.<br />
+Ordinary backlog 和 estimated drain 时间 执行 不 reduce 窗口 或 veto growth.
+每个 monitor epoch 与 成功的 完成 和 no explicit 错误 grows 该
+窗口 由 一个 quarter 的 该 配置 minimum, 上 到 该 配置 maximum.
+Explicit receiver 压力 halves it, bounded 由 该 minimum. Root 错误 veto
+growth 用于 该 addressed domain 在 该 epoch; peer-local 错误 执行 不 veto
+healthy sibling routes 在 该 device. 错误 执行 不 创建 另一个 恢复
+state machine. Idle epochs 执行 不 grow 该 window.</p>
+<p>With the build option disabled, adapter state and branches are compiled out.
+With runtime mode <br />
+与 该 构建 选项 禁用, adapter state 和 branches 是 已编译 out.
+与 runtime 模式<code class="docutils literal notranslate"><span class="pre">off</span></code>, workers use the original posting path. No task-status
+API or TENT admission behavior is added by this integration.<br />
+, 工作线程 使用 该 原始的 posting path. No task-status
+API 或 TENT admission behavior 是 added 由 此 integration.</p>
+</section>
+<section id="health-ownership-and-draft-migration">
+<h2>Health ownership and draft migration<br />
+健康状态 ownership 和 draft migration<a class="headerlink" href="#health-ownership-and-draft-migration" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The earlier draft’s <br />
+该 earlier draft’s<code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_HARD_ERROR_THRESHOLD</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_COOLDOWN_MS</span></code>, and
+<br />
+, 和<code class="docutils literal notranslate"><span class="pre">MC_ADAPTIVE_CONGESTION_CONTROL_PROBE_WINDOW_BYTES</span></code> are no longer read. Use the
+existing transport’s health/recovery configuration instead. Legacy health
+signal fields and path-state enum values remain source-compatible, but the
+shared controller does not use them to quarantine, probe, or recover a path.<br />
+ 是 no longer 读取. 使用 该
+现有的 传输’s health/recovery 配置 instead. Legacy 健康状态
+signal fields 和 path-state enum 值 保持 source-compatible, 但 该
+shared 控制器 执行 不 使用 them 到 quarantine, probe, 或 recover 一个 path.</p>
+<p>TENT integration, task-scoped status APIs, and physical congestion-benefit
+validation are separate follow-ups. The core microbenchmark measures only
+controller overhead and is not evidence of end-to-end RDMA performance.<br />
+TENT integration, task-scoped 状态 APIs, 和 physical congestion-benefit
+validation 是 独立的 follow-ups. 该 核心 microbenchmark 测量 仅
+控制器 overhead 和 是 不 evidence 的 end-to-end RDMA 性能.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  <br />
+ 目录</div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modes-and-configuration">Modes and configuration<br />
+模式 和 配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classic-rdma-integration">Classic RDMA integration<br />
+Classic RDMA integration（术语）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#health-ownership-and-draft-migration">Health ownership and draft migration<br />
+健康状态 ownership 和 draft migration</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+<br />
+
+由 该 Mooncake Team</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br />
+
+
+      © Copyright 2026, Mooncake Team.（术语）<br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

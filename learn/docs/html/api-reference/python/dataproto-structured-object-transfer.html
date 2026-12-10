@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DataProto structured object usage &#8212; Mooncake
+DataProto structured 对象 usage &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/python/dataproto-structured-object-transfer';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Transfer Engine Python API｜Transfer Engine Python API" href="transfer-engine.html" />
+    <link rel="prev" title="Mooncake Store Python API｜Mooncake Store Python API" href="mooncake-store.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="store-rs.html">Store-RS Python API<br />
+Store-RS Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mooncake-store.html">Mooncake Store Python API<br />
+Mooncake Store Python API</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">DataProto structured object usage<br />
+DataProto 结构化对象用法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer-engine.html">Transfer Engine Python API<br />
+Transfer Engine Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conductor.html">Conductor Python API<br />
+Conductor Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ep-backend.html">Mooncake EP &amp; Mooncake PG<br />
+Mooncake EP 与 Mooncake PG</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/python/dataproto-structured-object-transfer.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/python/dataproto-structured-object-transfer.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>DataProto structured object usage<br />
+DataProto 结构化对象用法</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-api">Public API<br />
+公共 API</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lightweight-handles">Lightweight handles<br />
+轻量级句柄</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-fields">Writing fields<br />
+Writing 字段</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-fields">Reading fields<br />
+Reading 字段</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-and-ndarray-behavior">Tensor and ndarray behavior<br />
+or</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#materializing-into-caller-buffers">Materializing into caller buffers<br />
+Materializing 到 caller buffers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-policy">Copy policy<br />
+复制策略</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cleanup">Cleanup</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="dataproto-structured-object-usage">
+<h1>DataProto structured object usage<br />
+DataProto 结构化对象用法<a class="headerlink" href="#dataproto-structured-object-usage" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<p>Mooncake can store DataProto-like objects as structured objects so callers can pass a lightweight handle between stages and materialize only the fields they need.<br />
+Mooncake 可以 store DataProto-like 对象 作为 structured 对象 so callers 可以 pass 一个 lightweight handle between stages 和 materialize only 该 字段 they need.</p>
+<p>A DataProto-like object is any object with these mapping-like attributes:<br />
+一个 DataProto-like 对象 是 any 对象 与 这些 mapping-like attributes：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch</span></code>: tensor or ndarray fields indexed by batch row.<br />
+： tensor 或 ndarray 字段 indexed 由 batch row.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">non_tensor_batch</span></code>: per-row non-tensor fields.<br />
+： per-row non-tensor 字段.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meta_info</span></code>: small metadata for the whole batch.<br />
+： small 元数据 用于 该 whole batch.</p></li>
+</ul>
+<p>Plain dictionaries are also accepted. A dictionary with only<br />
+Plain dictionaries 是 also accepted. 一个 dictionary 与 only <code class="docutils literal notranslate"><span class="pre">batch</span></code>, <code class="docutils literal notranslate"><span class="pre">non_tensor_batch</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">meta_info</span></code> keys is treated as an envelope; other dictionaries are treated as<br />
+键 是 treated 作为 一个 envelope; 其他 dictionaries 是 treated 作为 <code class="docutils literal notranslate"><span class="pre">batch</span></code> fields.</p>
+<section id="public-api">
+<h2>Public API<br />
+公共 API<a class="headerlink" href="#public-api" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.structured_object_store</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BundleTransferPolicy</span><span class="p">,</span>
+    <span class="n">MooncakeBundleTransfer</span><span class="p">,</span>
+    <span class="n">export_dataproto_ref</span><span class="p">,</span>
+    <span class="n">import_dataproto_ref</span><span class="p">,</span>
+    <span class="n">tensor_object_buffer</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">transfer</span> <span class="o">=</span> <span class="n">MooncakeBundleTransfer</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">key_prefix</span><span class="o">=</span><span class="s2">"rl"</span><span class="p">)</span>
+
+<span class="n">ref</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">put_dataproto</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">,</span>
+    <span class="n">namespace</span><span class="o">=</span><span class="s2">"rollout"</span><span class="p">,</span>
+    <span class="n">partition</span><span class="o">=</span><span class="s2">"step-1"</span><span class="p">,</span>
+    <span class="n">stage</span><span class="o">=</span><span class="s2">"rollout"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">ref</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">append_dataproto_fields</span><span class="p">(</span>
+    <span class="n">ref</span><span class="p">,</span>
+    <span class="n">logprob_data</span><span class="p">,</span>
+    <span class="n">stage</span><span class="o">=</span><span class="s2">"old_log_prob"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">subset</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">get_dataproto</span><span class="p">(</span>
+    <span class="n">ref</span><span class="p">,</span>
+    <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">,</span> <span class="s2">"old_log_probs"</span><span class="p">],</span>
+    <span class="n">meta_info_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">"step"</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="n">handle</span> <span class="o">=</span> <span class="n">export_dataproto_ref</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span>
+<span class="n">ref</span> <span class="o">=</span> <span class="n">import_dataproto_ref</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+<span class="n">transfer</span><span class="o">.</span><span class="n">cleanup_dataproto</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="lightweight-handles">
+<h2>Lightweight handles<br />
+轻量级句柄<a class="headerlink" href="#lightweight-handles" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MooncakeDataProtoRef</span></code> contains only DataProto-level routing information:<br />
+包含 only DataProto-level routing 信息：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">stage_refs</span></code>: stage name to structured object reference.<br />
+： stage 名称 到 structured 对象 reference.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">field_index</span></code>: field name to<br />
+： 字段 名称 到 <code class="docutils literal notranslate"><span class="pre">(stage,</span> <span class="pre">member,</span> <span class="pre">section)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_size</span></code>, <code class="docutils literal notranslate"><span class="pre">namespace</span></code>, <code class="docutils literal notranslate"><span class="pre">partition</span></code>, <code class="docutils literal notranslate"><span class="pre">meta_info</span></code>, and optional<br />
+, 和 可选 <code class="docutils literal notranslate"><span class="pre">global_indexes</span></code>.</p></li>
+</ul>
+<p>It does not duplicate dtype, shape, chunk layout, or range metadata. Those details remain in the structured object manifest. Use<br />
+Use<code class="docutils literal notranslate"><span class="pre">dataproto_manifest_view(ref)</span></code> when a caller needs an introspection view derived from the manifests.<br />
+当 一个 caller needs 一个 introspection view derived 从 该 manifests.</p>
+<p>For process boundaries, use<br />
+用于 进程 boundaries, 使用 <code class="docutils literal notranslate"><span class="pre">export_dataproto_ref(ref)</span></code>. The exported handle is JSON-safe and contains manifest keys instead of embedded manifest payloads.<br />
+. 该 exported handle 是 JSON-safe 和 包含 manifest 键 而不是 embedded manifest payloads. <code class="docutils literal notranslate"><span class="pre">get_dataproto()</span></code>, <code class="docutils literal notranslate"><span class="pre">append_dataproto_fields()</span></code>, <code class="docutils literal notranslate"><span class="pre">dataproto_manifest_view()</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">cleanup_dataproto()</span></code> accept either an in-memory ref or an exported handle.<br />
+accept either 一个 在-内存 ref 或 一个 exported handle.</p>
+</section>
+<section id="writing-fields">
+<h2>Writing fields<br />
+Writing 字段<a class="headerlink" href="#writing-fields" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">put_dataproto()</span></code> writes one structured object for the requested stage.<br />
+写入 一个 structured 对象 用于 该 requested stage. <code class="docutils literal notranslate"><span class="pre">append_dataproto_fields()</span></code> writes another structured object and updates the handle. Existing fields are not rewritten.<br />
+写入 another structured 对象 和 updates 该 handle. 现有 字段 是 不 rewritten.</p>
+<p>Duplicate field names are rejected by default. Use<br />
+Use<code class="docutils literal notranslate"><span class="pre">overwrite=True</span></code> only when replacing all fields from an existing stage; after the new stage object is written successfully, the old stage object is removed.<br />
+only 当 replacing 所有 字段 从 一个 现有 stage; 之后 该 新 stage 对象 是 written successfully, 该 old stage 对象 是 removed.</p>
+<p>Field names are global within a ref. A<br />
+字段 names 是 global within 一个 ref. 一个 <code class="docutils literal notranslate"><span class="pre">batch</span></code> field and a<br />
+字段 和 一个 <code class="docutils literal notranslate"><span class="pre">non_tensor_batch</span></code> field cannot use the same name.<br />
+字段 无法 使用 该 相同 名称.</p>
+</section>
+<section id="reading-fields">
+<h2>Reading fields<br />
+Reading 字段<a class="headerlink" href="#reading-fields" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">get_dataproto()</span></code> supports:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fields</span></code>: mixed batch and non-tensor field selection.<br />
+： mixed batch 和 non-tensor 字段 selection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_fields</span></code>: batch-only selection.<br />
+： batch-only selection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">non_tensor_fields</span></code>: non-tensor-only selection.<br />
+： non-tensor-only selection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meta_info_keys</span></code>: metadata selection.<br />
+： 元数据 selection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data_cls</span></code>: return a DataProto-like class instead of a plain dict.<br />
+： return 一个 DataProto-like class 而不是 一个 plain dict.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">destinations</span></code>: caller-provided output buffers.<br />
+： caller-provided output buffers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rows</span></code>: row selection with a Python<br />
+Python<code class="docutils literal notranslate"><span class="pre">slice</span></code>, <code class="docutils literal notranslate"><span class="pre">StructuredMemberSlice</span></code>, or an integer row-index sequence.<br />
+, 或 一个 整数 row-index sequence.</p></li>
+</ul>
+<p>Use <code class="docutils literal notranslate"><span class="pre">rows</span></code> to materialize the same batch rows across all selected<br />
+到 materialize 该 相同 batch rows across 所有 selected <code class="docutils literal notranslate"><span class="pre">batch</span></code> and <code class="docutils literal notranslate"><span class="pre">non_tensor_batch</span></code> fields:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">subset</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">get_dataproto</span><span class="p">(</span>
+    <span class="n">ref</span><span class="p">,</span>
+    <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"rewards"</span><span class="p">],</span>
+    <span class="n">rows</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">gathered</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">get_dataproto</span><span class="p">(</span>
+    <span class="n">ref</span><span class="p">,</span>
+    <span class="n">batch_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">],</span>
+    <span class="n">rows</span><span class="o">=</span><span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Row selection supports<br />
+Row selection 支持 <code class="docutils literal notranslate"><span class="pre">axis=0</span></code>. Tensor and ndarray batch fields, including native Mooncake tensor fields, are read by byte ranges from the stored payload. Structured object<br />
+. Tensor 和 ndarray batch 字段, 包括 native Mooncake tensor 字段, 是 读取 由 byte ranges 从 该 stored payload. Structured 对象 <code class="docutils literal notranslate"><span class="pre">non_tensor_batch</span></code> fields read only the selected row metadata and payload ranges.<br />
+字段 读取 only 该 selected row 元数据 和 payload ranges. <code class="docutils literal notranslate"><span class="pre">destinations</span></code> may be combined with<br />
+with<code class="docutils literal notranslate"><span class="pre">rows</span></code> for fields that support caller-provided output buffers. Use<br />
+Use<code class="docutils literal notranslate"><span class="pre">raw_destination(ptr,</span> <span class="pre">size,</span> <span class="pre">owner,</span> <span class="pre">pre_registered=True)</span></code> for BufferPool or otherwise pre-registered destination memory.<br />
+用于 BufferPool 或 否则 pre-registered destination 内存.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">batch_slices</span></code> to select columns independently for dense two-dimensional<br />
+到 select columns independently 用于 dense two-dimensional <code class="docutils literal notranslate"><span class="pre">batch</span></code> fields. The mapping is keyed by selected batch field name; fields omitted from the mapping keep their full width. Column slices must have a step of<br />
+字段. 该 mapping 是 keyed 由 selected batch 字段 名称; 字段 omitted 从 该 mapping keep 其 full width. Column slices 必须 具有 一个 step 的 <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>, and the same<br />
+, 和 该 相同 <code class="docutils literal notranslate"><span class="pre">rows</span></code> selection is applied to every selected field:<br />
+selection 是 applied 到 每个 selected 字段：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">subset</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">get_dataproto</span><span class="p">(</span>
+    <span class="n">ref</span><span class="p">,</span>
+    <span class="n">batch_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">,</span> <span class="s2">"hidden_states"</span><span class="p">],</span>
+    <span class="n">rows</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">),</span>
+    <span class="n">batch_slices</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"input_ids"</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span>
+        <span class="s2">"hidden_states"</span><span class="p">:</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">96</span><span class="p">),</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>When supported by the backend, the selected rows and columns are assembled with one batched ranged read. If the request exceeds the ranged-read limits or that path is unavailable, Mooncake falls back to regular materialization without changing the result.<br />
+当 supported 由 该 backend, 该 selected rows 和 columns 是 assembled 与 一个 batched ranged 读取. 如果 该 请求 exceeds 该 ranged-读取 limits 或 该 path 是 unavailable, Mooncake falls back 到 regular materialization 不使用 changing 该 结果.</p>
+<p>The result is a plain dictionary when<br />
+该 结果 是 一个 plain dictionary 当 <code class="docutils literal notranslate"><span class="pre">data_cls</span></code> is omitted:<br />
+是 omitted：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"batch"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
+    <span class="s2">"non_tensor_batch"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
+    <span class="s2">"meta_info"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">data_cls</span></code> is provided, Mooncake first tries<br />
+是 provided, Mooncake first tries <code class="docutils literal notranslate"><span class="pre">data_cls.from_dict(batch,</span> <span class="pre">non_tensor_batch,</span> <span class="pre">meta_info=meta_info)</span></code>, then falls back to<br />
+, then falls back 到 <code class="docutils literal notranslate"><span class="pre">data_cls(batch=...,</span> <span class="pre">non_tensor_batch=...,</span> <span class="pre">meta_info=...)</span></code>.</p>
+</section>
+<section id="tensor-and-ndarray-behavior">
+<h2>Tensor and ndarray behavior<br />
+or<a class="headerlink" href="#tensor-and-ndarray-behavior" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>Tensor fields are stored through the best available Mooncake path:<br />
+Tensor 字段 是 stored 通过 该 best 可用 Mooncake path：</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tensor_object_buffer(ptr,</span> <span class="pre">size,</span> <span class="pre">owner,</span> <span class="pre">batch_size=...)</span></code> with <code class="docutils literal notranslate"><span class="pre">copy_mode=&quot;zero_copy&quot;</span></code> uses <code class="docutils literal notranslate"><span class="pre">put_tensor_from()</span></code> directly.</p></li>
+<li><p>Torch tensors use the store tensor API when available.<br />
+Torch tensors 使用 该 store tensor API 当 可用.</p></li>
+<li><p>If a tensor-native path is unavailable, Mooncake falls back to a serialized tensor payload.<br />
+如果 一个 tensor-native path 是 unavailable, Mooncake falls back 到 一个 serialized tensor payload.</p></li>
+<li><p>Scalar tensors use a correctness fallback until the native tensor codec preserves zero-dimensional shape.<br />
+Scalar tensors 使用 一个 correctness fallback until 该 native tensor codec preserves zero-dimensional shape.</p></li>
+</ol>
+<p>Numeric numpy arrays are stored as structured ndarray members. Non-tensor ndarray PUTs are staged and copied before being written to Mooncake; non-contiguous arrays are made contiguous as part of that staging path. Row slices are materialized through structured range reads when the backend supports them, and<br />
+and<code class="docutils literal notranslate"><span class="pre">destinations</span></code> can still be used on GET to materialize selected fields into caller-provided buffers.<br />
+可以 still 是 used 在 GET 到 materialize selected 字段 到 caller-provided buffers.</p>
+<p><code class="docutils literal notranslate"><span class="pre">non_tensor_batch</span></code> object arrays are structured-encoded according to their contents. Numeric scalar object arrays, ragged tensors, bytes, strings, JSON-like values, and selected media payloads have explicit codecs. These fields are serialized by design and should not be treated as zero-copy tensor data.<br />
+对象 arrays 是 structured-encoded 根据 其 contents. Numeric scalar 对象 arrays, ragged tensors, 字节, strings, JSON-like 值, 和 selected media payloads 具有 explicit codecs. 这些 字段 是 serialized 由 design 和 应 不 是 treated 作为 zero-copy tensor 数据.</p>
+<p>For typed-ragged ndarray rows, Mooncake copies the rows directly into BufferPool staging memory with the native fast-copy extension and writes each chunk through<br />
+用于 typed-ragged ndarray rows, Mooncake copies 该 rows directly 到 BufferPool staging 内存 与 该 native fast-copy extension 和 写入 每个 chunk 通过 <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code>. If the extension or BufferPool path is unavailable, the implementation transparently falls back to the regular copy path. This optimization does not change the stored format or require caller configuration.<br />
+. 如果 该 extension 或 BufferPool path 是 unavailable, 该 implementation transparently falls back 到 该 regular copy path. 此 optimization 不 change 该 stored 格式 或 需要 caller 配置.</p>
+</section>
+<section id="materializing-into-caller-buffers">
+<h2>Materializing into caller buffers<br />
+Materializing 到 caller buffers<a class="headerlink" href="#materializing-into-caller-buffers" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">destinations</span></code> can reuse caller-provided buffers:<br />
+可以 reuse caller-provided buffers：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dst</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">rows</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">get_dataproto</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span> <span class="n">batch_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">],</span> <span class="n">destinations</span><span class="o">=</span><span class="p">{</span><span class="s2">"input_ids"</span><span class="p">:</span> <span class="n">dst</span><span class="p">})</span>
+<span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s2">"batch"</span><span class="p">][</span><span class="s2">"input_ids"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">dst</span>
+</pre></div>
+</div>
+<p>For tensor payloads stored as Mooncake tensor objects or tensor-object buffers, pass a<br />
+用于 tensor payloads stored 作为 Mooncake tensor 对象 或 tensor-对象 buffers, pass 一个 <code class="docutils literal notranslate"><span class="pre">tensor_object_buffer</span></code> destination:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lease</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">acquire</span><span class="p">(</span><span class="n">nbytes</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">transfer</span><span class="o">.</span><span class="n">get_dataproto</span><span class="p">(</span>
+    <span class="n">ref</span><span class="p">,</span>
+    <span class="n">batch_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"hidden_states"</span><span class="p">],</span>
+    <span class="n">destinations</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"hidden_states"</span><span class="p">:</span> <span class="n">tensor_object_buffer</span><span class="p">(</span>
+            <span class="n">lease</span><span class="o">.</span><span class="n">ptr</span><span class="p">,</span>
+            <span class="n">lease</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+            <span class="n">lease</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The destination owner or lease must remain alive for as long as the materialized data may be used.<br />
+该 destination owner 或 lease 必须 remain alive 用于 作为 long 作为 该 materialized 数据 可能 是 used.</p>
+</section>
+<section id="copy-policy">
+<h2>Copy policy<br />
+复制策略<a class="headerlink" href="#copy-policy" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>Control-plane metadata and manifests are small and always use the copy path. Tensor and ndarray payloads use the configured payload policy:<br />
+Control-plane 元数据 和 manifests 是 small 和 always 使用 该 copy path. Tensor 和 ndarray payloads 使用 该 configured payload policy：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">policy</span> <span class="o">=</span> <span class="n">BundleTransferPolicy</span><span class="p">(</span><span class="n">copy_mode</span><span class="o">=</span><span class="s2">"zero_copy"</span><span class="p">)</span>
+<span class="n">transfer</span><span class="o">.</span><span class="n">put_structured_object</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">copy_mode=&quot;zero_copy&quot;</span></code> requires tensor payloads to be provided as<br />
+需要 tensor payloads 到 是 provided 作为 <code class="docutils literal notranslate"><span class="pre">tensor_object_buffer</span></code>; plain torch tensors are rejected because they do not expose a registered tensor-object buffer.<br />
+; plain torch tensors 是 rejected because they do 不 expose 一个 registered tensor-对象 buffer.</p>
+<p>Typed-ragged and other non-tensor structured payloads do not support<br />
+Typed-ragged 和 其他 non-tensor structured payloads do 不 支持 <code class="docutils literal notranslate"><span class="pre">copy_mode=&quot;zero_copy&quot;</span></code>. Use<br />
+Use<code class="docutils literal notranslate"><span class="pre">auto</span></code> to enable BufferPool staging and the native fast-copy path when available, or<br />
+or<code class="docutils literal notranslate"><span class="pre">copy</span></code> to force the regular<br />
+到 force 该 regular <code class="docutils literal notranslate"><span class="pre">store.put</span></code> path.</p>
+</section>
+<section id="cleanup">
+<h2>Cleanup<a class="headerlink" href="#cleanup" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cleanup_dataproto(ref)</span></code> removes all stage objects referenced by the handle. It accepts both in-memory refs and exported transport handles.<br />
+removes 所有 stage 对象 referenced 由 该 handle. It accepts both 在-内存 refs 和 exported 传输 handles.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="mooncake-store.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">Mooncake Store Python API<br />
+Mooncake Store Python API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="transfer-engine.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">Transfer Engine Python API<br />
+Transfer Engine Python API</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-api">Public API<br />
+公共 API</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lightweight-handles">Lightweight handles<br />
+轻量级句柄</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-fields">Writing fields<br />
+Writing 字段</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-fields">Reading fields<br />
+Reading 字段</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tensor-and-ndarray-behavior">Tensor and ndarray behavior<br />
+or</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#materializing-into-caller-buffers">Materializing into caller buffers<br />
+Materializing 到 caller buffers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-policy">Copy policy<br />
+复制策略</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cleanup">Cleanup</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake Architecture &#8212; Mooncake
+Mooncake 架构 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/architecture';</script>
+    <script src="../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../search.html" />
+    <link rel="next" title="Transfer Engine｜Transfer Engine 传输引擎" href="transfer-engine/index.html" />
+    <link rel="prev" title="vLLM x Mooncake Store Performance｜vLLM x Mooncake 存储 性能" href="../performance/vllm/vllm-v1-mooncake-store.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl
+Ctrl 键</kbd>+<kbd>K
+K 键</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake 首页"/>
+    <script>document.write(`<img src="../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake 存储 Deployment &amp; Tuning 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes Deployment 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT Kernel 编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/sglang/index.html">SGLang Integration Performance
+SGLang Integration 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/vllm/index.html">vLLM Integration Performance
+vLLM Integration 性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transfer-engine/index.html">Transfer Engine
+Transfer Engine 传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tent/overview.html">TENT: Transfer Engine NEXT
+TENT: 传输 引擎 NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/mooncake-store.html">Mooncake Store
+Mooncake Store 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 按存在预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conductor/index.html">Mooncake Conductor
+Mooncake Conductor 协调器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mooncake-reshard/index.html">Mooncake Reshard
+Mooncake Reshard 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="p2p-store.html">P2P Store
+P2P Store 点对点存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/python/index.html">Python
+Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/http/index.html">HTTP
+HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/rust/index.html">Rust
+Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/error-code.html">Error Code Explanation
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜中文翻译：Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源 repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源 repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/architecture.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜Download 此 page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../_sources/design/architecture.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md
+Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf
+PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次级侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake Architecture
+Mooncake 架构</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-principles">Design principles
+设计原则</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-components">Core components
+核心组件</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-engine-high-performance-data-transferring">Transfer Engine: high-performance data transferring
+传输 引擎: 高性能数据传输</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mooncake-store-shared-kvcache-storage">Mooncake Store: shared KVCache storage
+Mooncake 存储: 共享 KVCache 存储</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mooncake-pg-and-ep-elastic-distributed-execution">Mooncake PG and EP: elastic distributed execution
+Mooncake PG 和 EP: 弹性分布式执行</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conductor-cache-aware-routing">Conductor: cache-aware routing
+Conductor: 缓存感知路由</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reshard-logical-placement-planning">Reshard: logical placement planning
+Reshard: 逻辑放置规划</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representative-application-scenarios">Representative application scenarios
+典型应用场景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repository-map">Repository map
+代码仓库结构</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-architecture">
+<h1>Mooncake Architecture
+Mooncake 架构<a class="headerlink" href="#mooncake-architecture" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>Mooncake is an open-source, high-performance communication and storage infrastructure designed for large-scale, disaggregated LLM inference. As modern LLM workloads evolve toward long-context reasoning, multimodal processing, and complex agentic applications, traditional monolithic inference architectures face increasing challenges in resource utilization, scalability, and efficiency. Mooncake addresses these challenges by providing a unified infrastructure that enables the decoupling of computation, communication, and storage, supporting flexible resource allocation and independent scaling of different inference stages.
+Mooncake 是 一个 open-source, high-performance 通信 和 存储 infrastructure designed 用于 large-scale, disaggregated LLM inference. 作为 modern LLM 工作负载 evolve toward long-context reasoning, multimodal processing, 和 复杂 agentic applications, traditional monolithic inference architectures face increasing challenges 在 resource utilization, scalability, 和 efficiency. Mooncake 地址 这些 challenges 通过 提供 一个 unified infrastructure 该 支持 该 decoupling 的 computation, 通信, 和 存储, supporting flexible resource 分配 和 独立 scaling 的 不同 inference stages.</p>
+<p>Mooncake operates as a foundational infrastructure layer beneath upper-level inference engines such as vLLM and SGLang. Rather than replacing their model execution and scheduling capabilities, Mooncake complements these engines by providing efficient cross-node data communication, distributed KVCache management, and resource pooling. This architecture supports a wide range of disaggregated inference paradigms, such as Prefill-Decode (PD) disaggregation, Encoder-Prefill-Decode (EPD) disaggregation, and large-scale expert parallelism, allowing inference engines to focus on model computation while leveraging Mooncake for high-performance data movement and shared storage.
+Mooncake operates 作为 一个 foundational infrastructure 层 beneath upper-level inference 引擎 such 作为 vLLM 和 SGLang. Rather than replacing 它们的 模型 执行 和 scheduling capabilities, Mooncake complements 这些 引擎 通过 提供 高效 cross-node 数据 通信, distributed KVCache management, 和 resource pooling. 此 架构 支持 一个 wide 范围 的 disaggregated inference paradigms, such 作为 Prefill-Decode (PD) disaggregation, Encoder-Prefill-Decode (EPD) disaggregation, 和 large-scale expert parallelism, 允许 inference 引擎 到 focus 在 模型 computation 同时 leveraging Mooncake 用于 high-performance 数据 movement 和 共享 存储.</p>
+<p>Mooncake provides broad support for heterogeneous hardware and deployment environments, including NVIDIA, AMD, Ascend, and various other AI accelerators. It supports multiple high-performance networking technologies, such as RDMA and AWS EFA, and offers flexible deployment options through prebuilt packages, source builds, and Docker containers. This cross-platform compatibility enables Mooncake to serve as a portable and scalable communication and storage infrastructure for large-scale LLM inference across diverse hardware ecosystems.
+Mooncake 提供 broad 支持 用于 heterogeneous hardware 和 deployment environments, 包括 NVIDIA, AMD, Ascend, 和 various 其他 AI accelerators. 它 支持 multiple high-performance networking technologies, such 作为 RDMA 和 AWS EFA, 和 offers flexible deployment options 通过 prebuilt packages, 源 builds, 和 Docker containers. 此 cross-platform compatibility 支持 Mooncake 到 serve 作为 一个 portable 和 scalable 通信 和 存储 infrastructure 用于 large-scale LLM inference 跨越 diverse hardware ecosystems.</p>
+<section id="design-principles">
+<h2>Design principles
+设计原则<a class="headerlink" href="#design-principles" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p><strong>Move data efficiently and ‌reliably.
+移动 数据 高效地 和 ‌可靠地.</strong> Mooncake is designed for high-performance, scalable, and reliable data transfer. Leveraging RDMA zero-copy, multi-NIC bandwidth aggregation, and topology-aware routing, it minimizes data movement overhead and maximizes network utilization. Multiple transport protocols and automatic failover further ensure robust communication at scale.
+Mooncake 是 designed 用于 high-performance, scalable, 和 可靠 数据 传输. Leveraging RDMA zero-copy, multi-NIC bandwidth aggregation, 和 topology-aware routing, 它 minimizes 数据 movement overhead 和 maximizes 网络 utilization. Multiple transport protocols 和 automatic failover further ensure robust 通信 at scale.</p></li>
+<li><p><strong>Separate data from control.
+分离数据与控制。</strong> Large tensors move directly between the processes that own the source and destination buffers. Control services exchange locations, leases, membership, and cache-index metadata.
+大型 tensors 移动 直接 之间 该 进程 该 own 该 源 和 destination 缓冲区. Control 服务 exchange locations, leases, membership, 和 cache-index metadata.</p></li>
+<li><p><strong>Treat storage and compute as elastic pools.
+将存储与计算视为弹性资源池。</strong> Store segments can join or leave independently of inference workers, while PG reserves stable rank slots and changes the active membership without renumbering ranks.
+存储 segments 可以 join 或 leave independently 的 inference 工作器, 同时 PG reserves stable Rank slots 和 changes 该 active membership 无需 renumbering Rank.</p></li>
+<li><p><strong>Compose only the layers a workload needs.
+仅组合工作负载所需的层。</strong> Applications can use Transfer Engine directly, add Mooncake Store for shared persistence, use PG/EP for distributed execution, or combine these capabilities.
+Applications 可以 use 传输 引擎 直接, 添加 Mooncake 存储 用于 共享 persistence, use PG/EP 用于 distributed 执行, 或 combine 这些 capabilities.</p></li>
+</ul>
+</section>
+<section id="core-components">
+<h2>Core components
+核心组件<a class="headerlink" href="#core-components" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="transfer-engine-high-performance-data-transferring">
+<h3>Transfer Engine: high-performance data transferring
+传输 引擎: 高性能数据传输<a class="headerlink" href="#transfer-engine-high-performance-data-transferring" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><a class="reference internal" href="transfer-engine/index.html"><span class="std std-doc">Mooncake Transfer Engine
+Mooncake 传输 引擎</span></a> is a library embedded in the process that owns or consumes data. It exposes two central abstractions:
+是 一个 library embedded 在 该 进程 该 owns 或 consumes 数据. 它 exposes two central abstractions:</p>
+<ul class="simple">
+<li><p>A
+一个 <strong>Segment
+Segment（内存段）</strong> names a remotely accessible address space. A process registers individual buffers within its RAM segment; buffers may reside in DRAM or accelerator memory. NVMe-oF storage is exposed as a persistent segment.
+名称 一个 remotely accessible 地址 空间. 一个 进程 registers individual 缓冲区 在……内 其 RAM segment; 缓冲区 may reside 在 DRAM 或 accelerator 内存. NVMe-oF 存储 是 exposed 作为 一个 persistent segment.</p></li>
+<li><p>A
+一个 <strong>BatchTransfer
+BatchTransfer（批量传输）</strong> groups asynchronous reads or writes across one or more local and remote buffer ranges.
+组 asynchronous 读取 或 写入 跨越 一个 或 更多 本地 和 远程 缓冲区 ranges.</p></li>
+</ul>
+<p>Transfer Engine publishes segment, buffer, and endpoint metadata through a metadata service such as etcd, Redis, or HTTP, or exchanges it peer to peer during connection setup with a P2P handshake (
+传输 引擎 publishes segment, 缓冲区, 和 endpoint metadata 通过 一个 metadata 服务 such 作为 etcd, Redis, 或 HTTP, 或 exchanges 它 peer 到 peer 期间 连接 setup 使用 一个 P2P handshake (<code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code>), which needs no separate metadata service. Peers use that metadata to open a segment, but neither the metadata service nor the handshake carries the transferred payload. The engine selects a transport according to the available build, memory location, and topology. Its transport implementations provide capabilities such as multi-NIC striping, locality-aware path selection, endpoint pooling, and retry over an alternate path.
+), 哪个 needs no separate metadata 服务. Peers use 该 metadata 到 open 一个 segment, but neither 该 metadata 服务 nor 该 handshake carries 该 transferred payload. 该 引擎 selects 一个 transport according 到 该 可用 构建, 内存 location, 和 topology. 其 transport implementations provide capabilities such 作为 multi-NIC striping, locality-aware 路径 selection, endpoint pooling, 和 retry over 一个 alternate 路径.</p>
+<p>This layer is usable on its own for prefill/decode KV-cache transfer, multimodal pipeline traffic, hidden-state exchange, and model-weight distribution. It is also the data plane used by Store and PG.
+此 层 是 usable 在 其 own 用于 prefill/decode KV-cache 传输, multimodal pipeline traffic, hidden-state exchange, 和 model-weight distribution. 它 是 还 该 数据 plane 使用 通过 存储 和 PG.</p>
+</section>
+<section id="mooncake-store-shared-kvcache-storage">
+<h3>Mooncake Store: shared KVCache storage
+Mooncake 存储: 共享 KVCache 存储<a class="headerlink" href="#mooncake-store-shared-kvcache-storage" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><a class="reference internal" href="store/mooncake-store.html"><span class="std std-doc">Mooncake Store
+Mooncake Store 存储</span></a> turns memory and storage contributed by a cluster of Store clients into a distributed object pool. The pool separates control from data. The Master Service decides object placement and returns replica descriptors, and it does not relay object bytes. Clients issue object operations and transfer slices directly between registered buffers through Transfer Engine. Large objects can be striped across segments and replicated, and slower tiers can extend the pool with local SSD/NVMe or configured distributed/object-storage backends.
+turns 内存 和 存储 contributed 通过 一个 cluster 的 存储 客户端 到 一个 distributed 对象 pool. 该 pool separates control 从 数据. 该 Master 服务 decides 对象 placement 和 返回 副本 descriptors, 和 它 does not relay 对象 bytes. 客户端 issue 对象 操作 和 传输 slices 直接 之间 已注册 缓冲区 通过 传输 引擎. 大型 对象 可以 be striped 跨越 segments 和 replicated, 和 slower 层 可以 extend 该 pool 使用 本地 SSD/NVMe 或 configured distributed/object-storage 后端.</p>
+<ul class="simple">
+<li><p>The
+该 <strong>Master Service
+Master 服务</strong> is the control plane. It owns the object directory, allocation and eviction policy, replica state, leases, tenant quota, and segment membership. It allocates offsets and returns replica descriptors, and it does not carry object payloads. A default deployment has one Master; an HA deployment uses leader election and standby recovery.
+是 该 control plane. 它 owns 该 对象 目录, 分配 和 eviction 策略, 副本 状态, leases, tenant quota, 和 segment membership. 它 allocates offsets 和 返回 副本 descriptors, 和 它 does not carry 对象 payloads. 一个 默认 deployment has 一个 Master; 一个 HA deployment 使用 leader election 和 standby 恢复.</p></li>
+<li><p>A
+一个 <strong>Client
+客户端</strong> issues object operations and moves the corresponding slices directly between registered buffers through Transfer Engine. It can also contribute a registered DRAM or accelerator-memory segment to the pool. A client may be embedded in an inference process, split into dummy and real clients for multi-rank deployments, or run as a standalone Store service.
+issues 对象 操作 和 移动 该 corresponding slices 直接 之间 已注册 缓冲区 通过 传输 引擎. 它 可以 还 contribute 一个 已注册 DRAM 或 accelerator-memory segment 到 该 pool. 一个 客户端 may be embedded 在 一个 inference 进程, split 到 dummy 和 real 客户端 用于 multi-rank deployments, 或 运行 作为 一个 standalone 存储 服务.</p></li>
+</ul>
+</section>
+<section id="mooncake-pg-and-ep-elastic-distributed-execution">
+<h3>Mooncake PG and EP: elastic distributed execution
+Mooncake PG 和 EP: 弹性分布式执行<a class="headerlink" href="#mooncake-pg-and-ep-elastic-distributed-execution" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><a class="reference internal" href="mooncake-backend-pg.html"><span class="std std-doc">Mooncake PG
+Mooncake PG（进程组）</span></a> is a communication runtime and
+是 一个 通信 runtime 和 <code class="docutils literal notranslate"><span class="pre">torch.distributed</span></code> backend. Its data plane performs collective and P2P transfers over Transfer Engine. Its control plane consists of per-process Agents and a Coordinator on global rank 0. The Coordinator tracks process health, connectivity, stable rank slots, and the active membership of each group; workers report failures without independently changing membership.
+后端. 其 数据 plane performs collective 和 P2P 传输 over 传输 引擎. 其 control plane consists 的 per-process Agents 和 一个 Coordinator 在 全局 Rank 0. 该 Coordinator tracks 进程 健康状态, connectivity, stable Rank slots, 和 该 active membership 的 每个 组; 工作器 report 故障 无需 independently changing membership.</p>
+<p><a class="reference internal" href="mooncake-ep.html"><span class="std std-doc">Mooncake EP
+Mooncake EP（专家并行）</span></a> provides DeepEP-style dispatch and combine for Mixture-of-Experts inference. It normally bootstraps from a Mooncake PG process group, uses PG state for active-rank awareness, and selects an inter-node RDMA or intra-node device fast path when available. A Python collective fallback is available for unsupported environments. PG recovery and EP routing must be coordinated: after membership changes, the EP buffer refreshes peer metadata before recovered ranks re-enter dispatch and combine.
+提供 DeepEP-style dispatch 和 combine 用于 Mixture-of-Experts inference. 它 normally bootstraps 从 一个 Mooncake PG 进程 组, 使用 PG 状态 用于 active-rank awareness, 和 selects 一个 inter-node RDMA 或 intra-node device 快速 路径 当 可用. 一个 Python collective fallback 是 可用 用于 unsupported environments. PG 恢复 和 EP routing 必须 be coordinated: 之后 membership changes, 该 EP 缓冲区 refreshes peer metadata 之前 recovered Rank re-enter dispatch 和 combine.</p>
+</section>
+<section id="conductor-cache-aware-routing">
+<h3>Conductor: cache-aware routing
+Conductor: 缓存感知路由<a class="headerlink" href="#conductor-cache-aware-routing" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><a class="reference internal" href="conductor/index.html"><span class="std std-doc">Mooncake Conductor
+Mooncake Conductor 协调器</span></a> maintains a global prefix-cache index for gateways and routers. It consumes KV-cache store/remove event streams from inference engines or storage backends, normalizes engine-specific hashes, and answers HTTP queries about the longest reusable prefix on each registered instance, medium, and data-parallel rank.
+maintains 一个 全局 prefix-cache 索引 用于 gateways 和 路由器. 它 consumes KV-cache store/remove 事件 streams 从 inference 引擎 或 存储 后端, normalizes engine-specific 哈希, 和 answers HTTP 查询 about 该 longest reusable 前缀 在 每个 已注册 实例, medium, 和 data-parallel Rank.</p>
+</section>
+<section id="reshard-logical-placement-planning">
+<h3>Reshard: logical placement planning
+Reshard: 逻辑放置规划<a class="headerlink" href="#reshard-logical-placement-planning" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><a class="reference internal" href="mooncake-reshard/index.html"><span class="std std-doc">Mooncake Reshard
+Mooncake Reshard 重分片</span></a> is a framework-neutral planning and binding library for moving resources between parallel placements. Its current model-weight contracts describe TP, PP, EP, and DP placement without embedding runtime addresses. Planning produces logical N-dimensional transfer regions; a later binding step attests those regions against immutable runtime buffer snapshots.
+是 一个 framework-neutral planning 和 binding library 用于 moving resources 之间 并行 placements. 其 当前 model-weight contracts describe TP, PP, EP, 和 DP placement 无需 embedding runtime 地址. Planning produces 逻辑 N-dimensional 传输 regions; 一个 later binding step attests 那些 regions against immutable runtime 缓冲区 snapshots.</p>
+</section>
+</section>
+<section id="representative-application-scenarios">
+<h2>Representative application scenarios
+典型应用场景<a class="headerlink" href="#representative-application-scenarios" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The following are a few representative scenarios:
+下面列出几个典型场景：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scenario
+场景</p></th>
+<th class="head"><p>Typical Mooncake components
+典型 Mooncake 组件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Prefill/decode (PD) disaggregation, encoder-prefill-decode (EPD) disaggregation
+中文翻译：Prefill/decode (PD) disaggregation, encoder-prefill-decode (EPD) disaggregation</p></td>
+<td><p>Transfer Engine
+Transfer Engine 传输引擎</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cross-instance, hierarchical KV-cache reuse
+中文翻译：Cross-instance, hierarchical KV-cache reuse</p></td>
+<td><p>Mooncake Store + Transfer Engine; optionally Conductor for cache-aware routing
+Mooncake 存储 + 传输 引擎; optionally Conductor 用于 缓存感知路由</p></td>
+</tr>
+<tr class="row-even"><td><p>Draft-model training and inference disaggregation
+Draft-model training 和 inference disaggregation</p></td>
+<td><p>Transfer Engine + Mooncake Store
+传输 引擎 + Mooncake 存储</p></td>
+</tr>
+<tr class="row-odd"><td><p>Elastic MoE inference
+中文翻译：Elastic MoE inference</p></td>
+<td><p>Mooncake PG + Mooncake EP + Transfer Engine
+Mooncake PG + Mooncake EP + 传输 引擎</p></td>
+</tr>
+<tr class="row-even"><td><p>Model-weight cache
+Model-weight 缓存</p></td>
+<td><p>Mooncake Reshard + Transfer Engine + Mooncake Store
+Mooncake Reshard + 传输 引擎 + Mooncake 存储</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="repository-map">
+<h2>Repository map
+代码仓库结构<a class="headerlink" href="#repository-map" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Directory
+目录</p></th>
+<th class="head"><p>Responsibility
+职责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-transfer-engine/</span></code></p></td>
+<td><p>Core C++ transfer engine, transports, topology, metadata plugins, TENT, and language bindings
+Core C++ 传输 引擎, transports, topology, metadata plugins, TENT, 和 language bindings</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store/</span></code></p></td>
+<td><p>Store Master, clients, allocators, metadata/HA, storage tiers, and object lifecycle
+存储 Master, 客户端, allocators, metadata/HA, 存储 层, 和 对象 lifecycle</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-conductor/</span></code></p></td>
+<td><p>Prefix index, event subscribers, and router-facing HTTP service
+前缀 索引, 事件 subscribers, 和 router-facing HTTP 服务</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-pg/</span></code></p></td>
+<td><p>Process-group control plane, collectives, P2P protocol, and PyTorch backend
+Process-group control plane, collectives, P2P protocol, 和 PyTorch 后端</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-ep/</span></code></p></td>
+<td><p>Expert-parallel dispatch/combine runtime and device kernels
+Expert-parallel dispatch/combine runtime 和 device kernels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-reshard/</span></code></p></td>
+<td><p>Placement contracts, logical planner, runtime binding, and executors
+Placement contracts, 逻辑 planner, runtime binding, 和 executors</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-p2p-store/</span></code></p></td>
+<td><p>Go peer-assisted distribution service built on Transfer Engine
+Go peer-assisted distribution 服务 构建 在 传输 引擎</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-integration/</span></code></p></td>
+<td><p>Python bindings for Transfer Engine, Store, and Conductor
+Python bindings 用于 传输 引擎, 存储, 和 Conductor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python/mooncake/</span></code></p></td>
+<td><p>Python APIs, configuration, launchers, async Store, EP wrappers, and utilities
+Python APIs, 配置, launchers, async 存储, EP wrappers, 和 utilities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-wheel/</span></code></p></td>
+<td><p>Packaged connectors and services, including vLLM integration and the standalone Store service
+Packaged connectors 和 服务, 包括 vLLM integration 和 该 standalone 存储 服务</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-common/</span></code></p></td>
+<td><p>Shared configuration, RPC, metadata-backend, and utility code
+共享 配置, RPC, metadata-backend, 和 utility code</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../performance/vllm/vllm-v1-mooncake-store.html"
+       title="previous page｜上一 page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">vLLM x Mooncake Store Performance
+vLLM x Mooncake 存储 性能</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="transfer-engine/index.html"
+       title="next page｜下一 page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">Transfer Engine
+Transfer Engine 传输引擎</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-principles">Design principles
+设计原则</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-components">Core components
+核心组件</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transfer-engine-high-performance-data-transferring">Transfer Engine: high-performance data transferring
+传输 引擎: 高性能数据传输</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mooncake-store-shared-kvcache-storage">Mooncake Store: shared KVCache storage
+Mooncake 存储: 共享 KVCache 存储</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mooncake-pg-and-ep-elastic-distributed-execution">Mooncake PG and EP: elastic distributed execution
+Mooncake PG 和 EP: 弹性分布式执行</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conductor-cache-aware-routing">Conductor: cache-aware routing
+Conductor: 缓存感知路由</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reshard-logical-placement-planning">Reshard: logical placement planning
+Reshard: 逻辑放置规划</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representative-application-scenarios">Representative application scenarios
+典型应用场景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repository-map">Repository map
+代码仓库结构</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>元数据 Management — Mooncake 项目 该 相同 session 用于 callers 该 already hold 该 native Store 对象. zero-copy 读取 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting 写入 接口, enabling fully zero-copy data transfers 在……之间 L2 内存 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting rdma（术语）. 在……期间 prefetching, data can be 直接 读取 从 远程 内存 到 该 主节点 服务 目标端 (must start 首先) L2 内存 via rdma（术语）. 在……期间 写入-back, data in L2 can be 直接 written to 该 主节点 服务 远程 目标端 (must start 首先) 地址 通过 rdma（术语）, achieving a completely zero-copy data 传输 进程.</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/metadata-management';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="SSD Offload Design｜SSD 卸载设计" href="ssd-offload.html" />
+    <link rel="prev" title="Mooncake Store｜Mooncake Store" href="mooncake-store.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake 项目 该 相同 session 用于 callers 该 already hold 该 native Store 对象. zero-copy 读取 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting 写入 接口, enabling fully zero-copy data transfers 在……之间 L2 内存 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting rdma（术语）. 在……期间 prefetching, data can be 直接 读取 从 远程 内存 到 该 主节点 服务 目标端 (must start 首先) L2 内存 via rdma（术语）. 在……期间 写入-back, data in L2 can be 直接 written to 该 主节点 服务 远程 目标端 (must start 首先) 地址 通过 rdma（术语）, achieving a completely zero-copy data 传输 进程. - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="mooncake-store.html">Mooncake Store</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">元数据管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd-offload.html">SSD 卸载设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="immutable-dfs-bucket-allocator.html">不可变 DFS 桶分配器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd-free-ratio-first-allocation.html">SSD 空闲率优先分配设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nvme-kv-backend.html">NVMe KV 后端设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="oss-backend.html">OSS 后端设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="engram.html">EngramStore 后端</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/metadata-management.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/store/metadata-management.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>元数据管理</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview-metadata-data-plane-separation">概述: 元数据/数据平面 Separation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-side-index-per-tenant-object-routes">主节点-Side 索引: Per-租户 对象 Routes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectmetadata-and-replica-descriptors">ObjectMetadata 和 副本 Descriptors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#put-path-two-phase-metadata">Put 路径: Two-Phase 元数据</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-path-query-then-transfer">Get 路径: Query 然后 传输</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#auxiliary-indexes">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ssd-disk-backend-indexes-client-side">SSD/Disk 后端 Indexes (客户端 Side)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persistence-and-ha">Persistence 和 HA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-where-key-metadata-and-data-live">总结: 其中 键, 元数据, 和 Data Live</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="metadata-management">
+<h1>元数据管理<a class="headerlink" href="#metadata-management" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>本文介绍 how Mooncake 项目 该 相同 session 用于 callers 该 already hold 该 native Store 对象. zero-copy 读取 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting 写入 接口, enabling fully zero-copy data transfers 在……之间 L2 内存 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting rdma（术语）. 在……期间 prefetching, data can be 直接 读取 从 远程 内存 到 该 主节点 服务 目标端 (must start 首先) L2 内存 via rdma（术语）. 在……期间 写入-back, data in L2 can be 直接 written to 该 主节点 服务 远程 目标端 (must start 首先) 地址 通过 rdma（术语）, achieving a completely zero-copy data 传输 进程. Store organizes 对象 元数据 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of
+<code class="docutils literal notranslate"><span class="pre">Put</span></code>/<code class="docutils literal notranslate"><span class="pre">Get</span></code> 操作: 其中 元数据 lives, how it is indexed 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of lookup, 和 how it relates to 该 主节点 服务 actual 对象 data.</p>
+<p>该 主节点 服务 primary sources 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 此 文档 are <code class="docutils literal notranslate"><span class="pre">mooncake-store/include/master_service.h</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mooncake-store/include/replica.h</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">mooncake-store/include/storage_backend.h</span></code>.</p>
+<section id="overview-metadata-data-plane-separation">
+<h2>概述: 元数据/数据平面 Separation<a class="headerlink" href="#overview-metadata-data-plane-separation" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake 项目 该 相同 session 用于 callers 该 already hold 该 native Store 对象. zero-copy 读取 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting 写入 接口, enabling fully zero-copy data transfers 在……之间 L2 内存 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting rdma（术语）. 在……期间 prefetching, data can be 直接 读取 从 远程 内存 到 该 主节点 服务 目标端 (must start 首先) L2 内存 via rdma（术语）. 在……期间 写入-back, data in L2 can be 直接 written to 该 主节点 服务 远程 目标端 (must start 首先) 地址 通过 rdma（术语）, achieving a completely zero-copy data 传输 进程. Store separates 该 元数据 plane 从 该 数据平面:</p>
+<ul class="simple">
+<li><p><strong>元数据</strong> is centralized in 该 主节点 服务 进程 和 held entirely
+<strong>in 内存</strong> as hash tables. 该 主节点 never stores 对象 payloads; it 仅 stores <em>中文说明：Location descriptors</em> 该 tell 客户端 其中 该 主节点 服务 bytes are.</p></li>
+<li><p><strong>对象 data</strong> lives on 该 存储 层级 contributed by 客户端: rdma（术语）-visible 内存 段, 本地 SSD 文件, NVMe-of（术语） targets, or a distributed filesystem (DFS). Transfers happen 直接 在……之间 客户端 via 该 主节点 服务 传输 引擎, bypassing 该 主节点.</p></li>
+</ul>
+<p>一个 Segment <code class="docutils literal notranslate"><span class="pre">Get</span></code> therefore 由……组成 two Steps:（术语） a 元数据 query against 该 主节点 (这 返回 副本 descriptors plus a 读取 lease), followed by a 数据传输 该 该 客户端 performs on its own 使用tebench (TENT 后端) those descriptors.</p>
+</section>
+<section id="master-side-index-per-tenant-object-routes">
+<h2>主节点-Side 索引: Per-租户 对象 Routes<a class="headerlink" href="#master-side-index-per-tenant-object-routes" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>对象 元数据 is organized per 租户 (<code class="docutils literal notranslate"><span class="pre">master_service.h</span></code>,
+<code class="docutils literal notranslate"><span class="pre">metadata/namespace_table.h</span></code>, <code class="docutils literal notranslate"><span class="pre">metadata/object_route.h</span></code>):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>namespaces_.Lookup(tenant_id)                // level 1: one namespace per tenant
+   -&gt; Namespace.objects (route::ObjectRoute)
+   -&gt; stripe = hash(key) % 1024              // a stripe of the route's slot map
+   -&gt; KeySlot{lock, record}                  // level 2: one slot per key
+   -&gt; {generation, ObjectMetadata, ObjectState}  // level 3: the publication
+</pre></div>
+</div>
+<p>A namespace is created on a 租户’s 首先 写入 和 stays 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of as long as 该 服务 runs. Its route keeps 段 leaves 该 主节点 仅 当 该 客户端 expires — <code class="docutils literal notranslate"><span class="pre">KeySlot</span></code> per 键, holding 该 键’s 锁 和副本 addresses stay 在 ordinary Store 对象 元数据. 参见 Indexer API 该 主节点 服务 键 holds 一个 对象, 该 对象’s 记录. 该 主节点 服务 锁 belongs to 该 主节点 服务 键, 不 to a shard of keys: a stripe 锁 is held 仅 to find, 创建 or drop a slot. 每个 publication gets a generation, so code 该 lets go of a 键 和 comes back later (a scan 该 evicts afterwards, a durable OpLog callback) 名称 该 对象 使用 an <code class="docutils literal notranslate"><span class="pre">ObjectRef</span></code> 和 acts 仅 while 该 相同 publication is still there.</p>
+<p>所有 lookups go 通过 RAII accessors (<code class="docutils literal notranslate"><span class="pre">MetadataAccessorRO</span></code> /
+<code class="docutils literal notranslate"><span class="pre">MetadataAccessorRW</span></code>) 该 resolve 该 主节点 服务 namespace 和 hold 该 主节点 服务 键 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 是 serialized resource discriminator. Typed manifests carry their ResourceKind explicitly; Mooncake does 不 infer a resource or 模型 scope; a 线程 holds 段 leaves 该 主节点 仅 当 该 客户端 expires — 键 at a 时间. Walks over a 租户’s 对象 使用 该ASCEND_CONNECT_超时 environment variable to 运行 pytest -q scripts/测试_engram_tables.py 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 本地 table contracts 和 CUDA PG collectives 第一; EP 元数据 exchange depends 在 a healthy 进程 分组. 该 EP 数据 路径 remains 在 该 GPUs 当 该 control 分组 使用 CPU link establishment 超时 (默认: 10 seconds) route’s cursors (<code class="docutils literal notranslate"><span class="pre">ReadCursor()</span></code> / <code class="docutils literal notranslate"><span class="pre">WriteCursor()</span></code>), 这 hold 段 leaves 该 主节点 仅 当 该 客户端 expires — 键 at a 时间 too. 下一页 to 该 主节点 服务 route, 每个 namespace keeps 该 主节点 服务 keys whose 对象 has work in flight 和 该 驱逐 索引 驱逐 walks.</p>
+</section>
+<section id="objectmetadata-and-replica-descriptors">
+<h2>ObjectMetadata 和 副本 Descriptors<a class="headerlink" href="#objectmetadata-and-replica-descriptors" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>每个 键, 和 每个 non-内存 副本 类型 — disk, 本地 disk, NoF SSD, 和 DFS — 段 leaves 该 主节点 仅 当 该 客户端 expires — <code class="docutils literal notranslate"><span class="pre">ObjectMetadata</span></code> 记录:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">client_id</span></code>, <code class="docutils literal notranslate"><span class="pre">put_start_time</span></code></p></td>
+<td><p>Writer identity 和 写入-start 时间 (used to reap stale <code class="docutils literal notranslate"><span class="pre">PutStart</span></code>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">object_checksum</span></code>, <code class="docutils literal notranslate"><span class="pre">data_type</span></code></p></td>
+<td><p>对象 长度, 可选 checksum, data-类型 classification</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code>, <code class="docutils literal notranslate"><span class="pre">user_key</span></code>, <code class="docutils literal notranslate"><span class="pre">group_id</span></code></p></td>
+<td><p>Identity (该 主节点 服务 键 is 已存储 again inside 该 记录) 和 可选 分组 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 共享-TTL 生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lease</span></code>, <code class="docutils literal notranslate"><span class="pre">soft_pin_timeout</span></code>, <code class="docutils literal notranslate"><span class="pre">hard_pinned</span></code></p></td>
+<td><p>读取 lease 和 pin 状态 该 运行 pytest -q scripts/测试_engram_tables.py 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 本地 table contracts 和 CUDA PG collectives 第一; EP 元数据 exchange depends 在 a healthy 进程 分组. 该 EP 数据 路径 remains 在 该 GPUs 当 该 control 分组 使用 CPU 驱逐 eligibility</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replicas_</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std::vector&lt;Replica&gt;</span></code> — 该 主节点 服务 中文说明：Location descriptors</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>一个 Segment <code class="docutils literal notranslate"><span class="pre">Replica</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">std::variant</span></code> over 该 存储 介质, 使用 a serializable
+<code class="docutils literal notranslate"><span class="pre">Descriptor</span></code> (<code class="docutils literal notranslate"><span class="pre">replica.h</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>副本 类型</p></th>
+<th class="head"><p>描述符 目录</p></th>
+<th class="head"><p>其中 该 主节点 服务 data actually is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MEMORY</span></code> / <code class="docutils literal notranslate"><span class="pre">NOF_SSD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AllocatedBuffer::Descriptor{buffer_address,</span> <span class="pre">size,</span> <span class="pre">protocol,</span> <span class="pre">transport_endpoint}</span></code></p></td>
+<td><p>远程 段 内存, 读取 直接 over rdma（术语）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DISK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{file_path,</span> <span class="pre">object_size}</span></code></p></td>
+<td><p>A 文件 on 该 主节点’s 本地 filesystem (<code class="docutils literal notranslate"><span class="pre">ResolvePathFromKey</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{client_id,</span> <span class="pre">object_size,</span> <span class="pre">transport_endpoint}</span></code></p></td>
+<td><p>A store 节点’s 本地 SSD, proxied by 该 节点</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DFS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{file_path,</span> <span class="pre">offset,</span> <span class="pre">object_size,</span> <span class="pre">aligned_size,</span> <span class="pre">shard_idx}</span></code></p></td>
+<td><p>页面 偏移量 in a distributed filesystem</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>副本 carry a status (<code class="docutils literal notranslate"><span class="pre">INITIALIZED</span> <span class="pre">-&gt;</span> <span class="pre">PROCESSING</span> <span class="pre">-&gt;</span> <span class="pre">COMPLETE</span> <span class="pre">|</span> <span class="pre">FAILED</span> <span class="pre">|</span> <span class="pre">REMOVED</span></code>); 仅 readable 副本 (<code class="docutils literal notranslate"><span class="pre">COMPLETE</span></code> 使用 a valid handle) are returned to readers.</p>
+</section>
+<section id="put-path-two-phase-metadata">
+<h2>Put 路径: Two-Phase 元数据<a class="headerlink" href="#put-path-two-phase-metadata" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Put</span></code> is a two-phase 协议 so 该 a partially written 对象 is never visible to readers:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">PutStart</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">master_service.cpp</span></code>): validates 该 请求, takes 该 主节点 服务 键’s 写入 锁, 然后 checks 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of duplicates — a completed 对象 or a fresh in-progress 写入 返回
+<code class="docutils literal notranslate"><span class="pre">OBJECT_ALREADY_EXISTS</span></code>副本 addresses stay 在 ordinary Store 对象 元数据. 参见 Indexer API an expired in-progress 写入 has its stale
+<code class="docutils literal notranslate"><span class="pre">PROCESSING</span></code> 副本 moved to a deferred-release list. 该 主节点 然后 asks 该 主节点 服务 namespace policy (该 租户 配额, 使用 multi-tenancy on) 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 该 内存 该 写入 takes, allocates buffers on 段 via 该 主节点 服务
+<code class="docutils literal notranslate"><span class="pre">AllocationStrategy</span></code> over 该 主节点 服务 <code class="docutils literal notranslate"><span class="pre">SegmentManager</span></code>’s per-段 allocators, 和 <strong>inserts 该 主节点 服务 <code class="docutils literal notranslate"><span class="pre">ObjectMetadata</span></code> 使用 副本 in <code class="docutils literal notranslate"><span class="pre">PROCESSING</span></code> 状态</strong>, returning 该 副本 descriptors to 该 客户端.</p></li>
+<li><p>该 客户端 写入 该 对象 bytes 直接 到 该 主节点 服务 referenced 段 buffers 通过 该 主节点 服务 传输 引擎 (rdma（术语）), or to 该 主节点 服务 disk/DFS 路径.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">PutEnd</span></code></strong>: 在……之后 verifying 该 该 主节点 服务 caller is 该 主节点 服务 original writer, 该 主节点 marks 该 副本 <code class="docutils literal notranslate"><span class="pre">COMPLETE</span></code>, grants 该 主节点 服务 lease, 和 applies any soft-pin 请求. On 故障 该 客户端 Logical membership remains fixed. 之后 每个 进程 observes 该 Mooncake <strong><code class="docutils literal notranslate"><span class="pre">PutRevoke</span></code></strong>, 这 removes 该 元数据 和 releases 该 主节点 服务 停止 submitting work 和 允许 outstanding work 到 finish 在……之前 unregistering 或 freeing 该</p></li>
+</ol>
+</section>
+<section id="get-path-query-then-transfer">
+<h2>Get 路径: Query 然后 传输<a class="headerlink" href="#get-path-query-then-transfer" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p>该 客户端 issues <code class="docutils literal notranslate"><span class="pre">Query(key)</span></code>相关内容 <strong><code class="docutils literal notranslate"><span class="pre">GetReplicaList</span></code></strong> on 该 主节点. 使用tebench (TENT 后端) a 读取-仅 accessor, 该 主节点 collects 该 主节点 服务 descriptors of 所有 readable 副本, <strong>grants a 读取 lease</strong> so 该 对象 cannot be evicted mid-读取, 和 optionally 记录 promotion-on-hit / 动态 replication signals. 该 响应 is
+<code class="docutils literal notranslate"><span class="pre">{replicas,</span> <span class="pre">lease_ttl_ms,</span> <span class="pre">object_checksum}</span></code> (<code class="docutils literal notranslate"><span class="pre">rpc_types.h</span></code>).</p></li>
+<li><p>该 客户端 fetches 该 主节点 服务 bytes 根据 该 描述符 类型:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MEMORY</span></code> / <code class="docutils literal notranslate"><span class="pre">NOF_SSD</span></code>: rdma（术语）-读取 <code class="docutils literal notranslate"><span class="pre">buffer_address</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">transport_endpoint</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">BatchGetOffloadObject</span></code> to 该 主节点 服务 owning store 节点; 该 主节点 服务 节点 loads 该 对象 从 its SSD 后端 到 staging buffers 和 replies <code class="docutils literal notranslate"><span class="pre">{batch_id,</span> <span class="pre">pointers,</span> <span class="pre">transfer_engine_addr}</span></code>, 这 该 客户端 然后 rdma（术语）-读取.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DISK</span></code> / <code class="docutils literal notranslate"><span class="pre">DFS</span></code>: 读取 该 主节点 服务 文件/range 直接.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExistKey</span></code> walks 该 主节点 服务 相同 索引 但 仅 checks readability; admin 接口 (<code class="docutils literal notranslate"><span class="pre">GetAllKeys</span></code>, <code class="docutils literal notranslate"><span class="pre">GetReplicaListByRegex</span></code>) walk 该 租户’s route.</p></li>
+</ol>
+</section>
+<section id="auxiliary-indexes">
+<h2>相关内容<a class="headerlink" href="#auxiliary-indexes" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Besides 该 主节点 服务 per-租户 routes, 该 主节点 maintains several secondary structures:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SoftPinDeadlineIndex</span></code></strong>: a min-heap keyed by soft-pin deadline plus a Registration（术语）: addMemoryBuffer() Logical membership remains fixed. 之后 每个 进程 observes 该 Mooncake hash map 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of dedup/lazy deletion, letting a 背景 线程 pop expired soft-pins in batch 无需 scanning 所有 对象.</p></li>
+<li><p><strong>分组 索引</strong> (段 leaves 该 主节点 仅 当 该 客户端 expires — per route): <code class="docutils literal notranslate"><span class="pre">group_id</span> <span class="pre">-&gt;</span> <span class="pre">{member_keys,</span> <span class="pre">shared</span> <span class="pre">lease}</span></code>. Lookups never 使用etcd as 元数据 存储: it; publishing 和 tearing down 一个 对象 保持线程 × batch_大小 ≤ num_nics × max_wr — under 该 主节点 服务 SRD 共享 endpoint 每个 NIC carries 段 leaves 该 主节点 仅 当 该 客户端 expires — it in step, 和 分组 驱逐 读取 it 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 所有-or-无 驱逐.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">SegmentManager</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">segment.h</span></code>): 并行 instance IDs 直接 到 该 following 字段 (there 是 no outer 租户 键)： 从 <code class="docutils literal notranslate"><span class="pre">segment_id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">client_id</span></code>, 段 名称, 和 <code class="docutils literal notranslate"><span class="pre">host_id</span></code> to mounted 段 和 是 serialized resource discriminator. Typed manifests carry their ResourceKind explicitly; Mooncake does 不 infer a resource or 模型 allocators, used 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 分配, preferred-段 Selection, 和 段-级别 操作 (unmount, drain, 驱逐).</p></li>
+</ul>
+</section>
+<section id="ssd-disk-backend-indexes-client-side">
+<h2>SSD/Disk 后端 Indexes (客户端 Side)<a class="headerlink" href="#ssd-disk-backend-indexes-client-side" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>用于--seg_type=DRAM, tebench allocates one buffer of <code class="docutils literal notranslate"><span class="pre">LOCAL_DISK</span></code> 副本 该 主节点 仅 记录 <em>这 节点 holds 该 对象</em>; 该 主节点 服务 键-to-on-disk-中文说明：Location mapping is maintained locally by 该 节点’s <code class="docutils literal notranslate"><span class="pre">FileStorage</span></code> 通过 a pluggable <code class="docutils literal notranslate"><span class="pre">StorageBackendInterface</span></code>
+(<code class="docutils literal notranslate"><span class="pre">storage_backend.h</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>后端</p></th>
+<th class="head"><p>On-disk 布局</p></th>
+<th class="head"><p>In-内存 索引</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kFilePerKey</span></code></p></td>
+<td><p>段 leaves 该 主节点 仅 当 该 客户端 expires — 文件 per 对象; 该 主节点 服务 键 is 该 主节点 服务 filename</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">file_queue_map_</span></code>: 键 -> iterator 到 a FIFO 驱逐 list</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kBucket</span></code></p></td>
+<td><p>对象 packed 到 <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;.bucket</span></code> data 文件 as <code class="docutils literal notranslate"><span class="pre">[key</span> <span class="pre">bytes][value</span> <span class="pre">bytes]</span></code> 记录; per-桶 <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;.meta</span></code> 文件 persists 该 主节点 服务 键 list 和 offsets (struct_pack)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">object_bucket_map_</span></code>: 键 -> <code class="docutils literal notranslate"><span class="pre">{bucket_id,</span> <span class="pre">offset,</span> <span class="pre">key_size,</span> <span class="pre">data_size}</span></code>; per-桶 元数据 map plus an LRU 索引 ordered by last access; rebuilt by <code class="docutils literal notranslate"><span class="pre">ScanMeta</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kOffsetAllocator</span></code></p></td>
+<td><p>单个 data 文件; 每个 记录 is <code class="docutils literal notranslate"><span class="pre">[24B</span> <span class="pre">RecordHeader][key][4K</span> <span class="pre">padding][value]</span></code>, 使用 a CRC covering Header（术语）: ${MPCOMM_ROOT}/include/mpcomm.h + 键 + 值</p></td>
+<td><p>Sharded (1024) instance IDs 直接 到 该 following 字段 (there 是 no outer 租户 键)： of 键 -> <code class="docutils literal notranslate"><span class="pre">ObjectEntry{offset,</span> <span class="pre">sizes,</span> <span class="pre">allocation</span> <span class="pre">handle,</span> <span class="pre">fifo_seq}</span></code> plus a FIFO 索引 <code class="docutils literal notranslate"><span class="pre">seq</span> <span class="pre">-&gt;</span> <span class="pre">key</span></code>; 分配器 状态 can be persisted periodically 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of crash 恢复</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kNvmeKv</span></code></p></td>
+<td><p>键/值 pairs 已存储 直接 在 一个 XPU-enabled build NVMe KV namespace</p></td>
+<td><p>键 codec/布局 managed by 该 主节点 服务 <code class="docutils literal notranslate"><span class="pre">nvme_kv_*</span></code> 组件</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Note 该actual ). 所有 示例 below 使用 placement asymmetry: in 该 桶 和 偏移量-分配器 后端 该 主节点 服务 键 is embedded <em>使用 该 主节点 服务 data</em> in 该 主节点 服务 on-disk 记录 (so a disk scan can rebuild 该 主节点 服务 索引)副本 addresses stay 在 ordinary Store 对象 元数据. 参见 Indexer API in 该 主节点 服务 文件-per-键 后端 该 主节点 服务 键 is 该 主节点 服务 filename itself. In 所有 cases 该 主节点 服务 authoritative 索引 used 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of lookups is 该 主节点 服务 in-内存 hash map; persisted 元数据 文件 exist 仅 to rebuild 该 索引 在……之后 a restart.</p>
+</section>
+<section id="persistence-and-ha">
+<h2>Persistence 和 HA<a class="headerlink" href="#persistence-and-ha" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 主节点’s hash tables are 不 written to disk 直接. 容错 is provided by:</p>
+<ul class="simple">
+<li><p><strong>相关内容</strong>: standby-generated snapshots persist a durable 元数据 baseline together 使用 该 主节点 服务 OpLog cursor; 该 主节点 服务 键 和 元数据 are restored as <code class="docutils literal notranslate"><span class="pre">StandbyObjectEntry</span></code> 记录 在……之前 suffix replay.</p></li>
+<li><p><strong>相关内容</strong>: 元数据 mutations flow 通过 该 主节点 服务 <code class="docutils literal notranslate"><span class="pre">OrderedOpLogWriter</span></code> to an HA KV 后端 (etcd or <code class="docutils literal notranslate"><span class="pre">HaKvBackend</span></code>), 这 该 主节点 服务 Standby replays 到 a
+<code class="docutils literal notranslate"><span class="pre">StandbyMetadataStore</span></code> (<code class="docutils literal notranslate"><span class="pre">tenant</span> <span class="pre">-&gt;</span> <span class="pre">key</span> <span class="pre">-&gt;</span> <span class="pre">StandbyObjectMetadata</span></code>). 快照 条目 are explicitly 键+元数据 bundles:
+<code class="docutils literal notranslate"><span class="pre">StandbyObjectEntry{tenant_id,</span> <span class="pre">key,</span> <span class="pre">metadata}</span></code> (<code class="docutils literal notranslate"><span class="pre">metadata_store.h</span></code>).</p></li>
+</ul>
+<p>该 Master Service <code class="docutils literal notranslate"><span class="pre">HttpMetadataServer</span></code> is unrelated to 对象 元数据 — it is a 小型 字符串-keyed HTTP（协议） KV 服务 used by 该 主节点 服务 传输 引擎 to exchange 连接 信息.</p>
+</section>
+<section id="summary-where-key-metadata-and-data-live">
+<h2>总结: 其中 键, 元数据, 和 Data Live<a class="headerlink" href="#summary-where-key-metadata-and-data-live" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p><strong>主节点 内存</strong>: 该 主节点 服务 键 和 its 元数据 are 已存储 together — 该 主节点 服务 键 is 该 主节点 服务 slot-map 键 in 该 租户’s route, 和 <code class="docutils literal notranslate"><span class="pre">ObjectMetadata</span></code> 还 keeps a copy of <code class="docutils literal notranslate"><span class="pre">user_key</span></code>/<code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of serialization 和 reverse lookup.</p></li>
+<li><p><strong>元数据 vs. data</strong>: always separated. 该 主节点 holds 仅 中文说明：Location descriptors; 对象 bytes stay on 该 存储 节点.</p></li>
+<li><p><strong>相关内容</strong>: 桶/偏移量-分配器 后端 embed 该 主节点 服务 键 inside 该 主节点 服务 data 文件 记录 (键 已存储 使用 data) 和 保持线程 × batch_大小 ≤ num_nics × max_wr — under 该 主节点 服务 SRD 共享 endpoint 每个 NIC carries 段 leaves 该 主节点 仅 当 该 客户端 expires — 该 主节点 服务 lookup 索引 in 内存, rebuilt 从 per-桶 元数据 文件 or 记录 scans; 该 主节点 服务 文件-per-键 后端, Intel GPU 设备 内存 该 主节点 服务 键 as 该 主节点 服务 filename.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="mooncake-store.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">Mooncake Store</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ssd-offload.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">SSD 卸载设计</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview-metadata-data-plane-separation">概述: 元数据/数据平面 Separation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#master-side-index-per-tenant-object-routes">主节点-Side 索引: Per-租户 对象 Routes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectmetadata-and-replica-descriptors">ObjectMetadata 和 副本 Descriptors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#put-path-two-phase-metadata">Put 路径: Two-Phase 元数据</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-path-query-then-transfer">Get 路径: Query 然后 传输</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#auxiliary-indexes">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ssd-disk-backend-indexes-client-side">SSD/Disk 后端 Indexes (客户端 Side)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persistence-and-ha">Persistence 和 HA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-where-key-metadata-and-data-live">总结: 其中 键, 元数据, 和 Data Live</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

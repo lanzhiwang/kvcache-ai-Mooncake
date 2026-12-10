@@ -1,0 +1,1695 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>架构 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/store-rs/architecture';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="Components｜组件" href="components.html" />
+    <link rel="prev" title="Store-RS Design｜Store-RS 设计" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS 设计</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">组件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier-design.html">Store-RS 冷-Tier 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant-admin-control-plane.html">Multi-租户 Admin Control-Plane 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tenant-quota-consistency.html">租户 配额 一致性 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">特性</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/store-rs/architecture.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/store/store-rs/architecture.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>架构</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-goals">设计 Goals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hot-path-invariant">热-路径 Invariant</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-model">组件 Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-control">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-mode-embeddedwrh">默认 模式: <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-mode-metadataonly">Alternative 模式: <code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membership-snapshot-model">Membership 快照 Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-path">写入 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#placement-rules">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remote-storage-owner-tracking">远程 存储-owner tracking</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-path">读取 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-hit-reporting">读取-hit reporting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#allocation-and-reclaim">分配 和 Reclaim</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-owner-clock-with-route-owner-cas">存储-owner CLOCK 使用 route-owner CAS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#background-watermarks-plus-synchronous-fallback">Background watermarks plus 同步 fallback</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-plane">控制平面</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-model">元数据 Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-support">后端 support</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-and-elasticity">Lifecycle 和 Elasticity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">可观测性</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracing">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility-architecture">Python Compatibility 架构</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-path">Real 路径</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dummy-path">Dummy 路径</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-map">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-read-which-document">当 to 读取 这 文档</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="architecture">
+<h1>架构<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>本文介绍 该 运行时 架构 implemented in <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs</span></code>.</p>
+<section id="design-goals">
+<h2>设计 Goals<a class="headerlink" href="#design-goals" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>Keep the public store programming model 关闭 to Mooncake</p></li>
+<li><p>Reuse Mooncake TE/TENT for the data 路径</p></li>
+<li><p>Avoid a dedicated 主节点 on the route 热 路径</p></li>
+<li><p>Keep 元数据 后端 responsible for leases, segments, route policy, handoff, 和 <code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code> 相关内容</p></li>
+<li><p>Make 生命周期 changes, reclaim, 和 routing explicit in 该 客户端</p></li>
+</ul>
+</section>
+<section id="hot-path-invariant">
+<h2>热-路径 Invariant<a class="headerlink" href="#hot-path-invariant" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Steady-state 请求 热 路径 must 不 depend on 后端 round trips.</p>
+<ul class="simple">
+<li><p>Redis, etcd, admin RPC, 和 other 后端-owned control surfaces must stay off normal per-请求 读取 和 写入 延迟 路径</p></li>
+<li><p>热 路径 may use 本地 snapshots, maintained caches, authority indirection, or exact maintained indexes instead</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code> remains a bring-up 和 debugging 模式 rather than the normal 性能 target</p></li>
+<li><p>if a 功能 proposal would reintroduce direct 后端 读取 or 写入 on 每个 请求, 该设计 is wrong until the 热-路径 dependency is removed</p></li>
+</ul>
+</section>
+<section id="component-model">
+<h2>组件 Model<a class="headerlink" href="#component-model" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>组件</p></th>
+<th class="head"><p>职责</p></th>
+<th class="head"><p>热 路径</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StoreClient</span></code></p></td>
+<td><p>User-facing API, 本地 state, batching, reclaim scheduling</p></td>
+<td><p>Yes（术语）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RouteOperations</span></code> / <code class="docutils literal notranslate"><span class="pre">RouteDirectory</span></code></p></td>
+<td><p>操作-级别 route table facade plus lookup/CAS 实现</p></td>
+<td><p>Yes（术语）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ControlPlaneClient</span></code></p></td>
+<td><p>Peer-to-peer control 传输 for route, 分配器, 驱逐, 和 migration RPC</p></td>
+<td><p>Yes（术语）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StorageOwnerState</span></code></p></td>
+<td><p>本地 副本 tracking, CLOCK 驱逐, route-aware reclaim</p></td>
+<td><p>Yes on 存储 节点</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MetadataBackend</span></code></p></td>
+<td><p>Leases, segments, route policy, handoff, 和 <code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code> 相关内容</p></td>
+<td><p>No for 默认 <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TentEngine</span></code> / <code class="docutils literal notranslate"><span class="pre">TentTransportFactory</span></code></p></td>
+<td><p>数据传输 和 远程 segment access</p></td>
+<td><p>Yes（术语）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LocalAllocatorState</span></code></p></td>
+<td><p>本地 segment reservation 和 release</p></td>
+<td><p>Yes for 本地 存储</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre  class="mermaid">
+        graph LR
+    A[&quot;Store API&quot;] --&gt; B[&quot;StoreClient&quot;]
+    B --&gt; C[&quot;RouteOperations / RouteDirectory&quot;]
+    B --&gt; D[&quot;Allocator&quot;]
+    B --&gt; E[&quot;ControlPlaneClient&quot;]
+    B --&gt; J[&quot;StorageOwnerState&quot;]
+    B --&gt; F[&quot;TentEngine / Transport&quot;]
+    C --&gt; G[&quot;MetadataBackend&quot;]
+    D --&gt; G
+    J --&gt; C
+    J --&gt; D
+    E --&gt; H[&quot;Peer client control plane&quot;]
+    E --&gt; J
+    F --&gt; I[&quot;Peer client segment&quot;]
+
+    style B fill:#e3f2fd
+    style C fill:#e8f5e9
+    style D fill:#fff3e0
+    style E fill:#ede7f6
+    style J fill:#fce4ec
+    style G fill:#f3e5f5
+    </pre></section>
+<section id="route-control">
+<h2>相关内容<a class="headerlink" href="#route-control" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="default-mode-embeddedwrh">
+<h3>默认 模式: <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code><a class="headerlink" href="#default-mode-embeddedwrh" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>In 该 默认 route 模式, 该 客户端 chooses route authorities 使用 embedded weighted rendezvous hashing.</p>
+<ul class="simple">
+<li><p>candidates come 从 live 客户端 leases</p></li>
+<li><p>仅 compatible, route-capable 客户端 are considered</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">route_topk</span></code> authorities are 已选择 per key</p></li>
+<li><p>相关内容</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">route_topk</span> <span class="pre">-</span> <span class="pre">1</span></code> 相关内容</p></li>
+<li><p>route 读取 和 route CAS go to authorities 通过 该 客户端-owned control-plane 传输</p></li>
+<li><p>if the mirrored set does 不 resolve a key, lower-ranked authorities in the 相同 WRH ordering can still be queried</p></li>
+</ul>
+<p>此 keeps 对象 route lookups on the authority mesh 和 off 该 元数据 热 路径 in normal <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code> 相关内容</p>
+<p><code class="docutils literal notranslate"><span class="pre">mooncake-store-route</span></code> owns the route-control 请求 semantics. It defines the route control 请求/响应 envelope, dispatches inbound route-authority 请求 to 该 本地 authority 服务, 和 turns outbound 传输 replies back 到 route lookup/CAS/list 结果. <code class="docutils literal notranslate"><span class="pre">mooncake-store-client</span></code> owns the control-plane 传输 实现: tonic channels, control streams, unary fallback, 超时, 和 protobuf encoding. Non-route control 服务 such as 分配器, 驱逐, 和 migration remain in <code class="docutils literal notranslate"><span class="pre">mooncake-store-client</span></code>. 客户端 maintenance flows 该 already know the affected 对象 key, including drain, migration, 和 shrink, 更新 对象 routes 通过 the 相同
+<code class="docutils literal notranslate"><span class="pre">RouteOperations</span></code> CRUD/CAS facade as put, get, 删除, 和 exist 路径. They do 不 写入 直接 to 已选择 route authorities.</p>
+<p>The route crate is split 到 three route-specific layers:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">shim</span></code>: public 对象 route 操作 和 integration shim, including <code class="docutils literal notranslate"><span class="pre">RouteOperations</span></code>, <code class="docutils literal notranslate"><span class="pre">build_route_directory</span></code>, hit reporting, 和 authority/membership contracts</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">table</span></code>: 单个-authority 本地 route table 存储, CAS, 和 indexes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mesh</span></code>: distributed route-authority protocol, including Embedded WRH selection, primary CAS, mirror/repair/fallback, 本地 authority binding, 和 per-authority table registration</p></li>
+</ul>
+<p>每个 route authority maintains an exact <code class="docutils literal notranslate"><span class="pre">replica</span> <span class="pre">owner</span> <span class="pre">-&gt;</span> <span class="pre">ordered</span> <span class="pre">object</span> <span class="pre">key</span></code> 索引. Owner maintenance queries use cursor pagination 使用 a fixed 256-route 默认 和 最大 页面 大小; compatibility maintenance visitors consume 这些 bounded pages until 该 响应 omits <code class="docutils literal notranslate"><span class="pre">next_cursor</span></code>.</p>
+<p>Owner maintenance consumes pages 通过 a visitor 和 retains 仅 the current authority pages. The compatibility <code class="docutils literal notranslate"><span class="pre">Vec</span></code> API has a fixed 256-route total 限制 和 返回 an explicit 错误 当 a continuation exists. Custom authority 服务 keep source compatibility 和 fail closed until they implement the paginated 服务 方法. <code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code> applies the 相同 fixed compatibility 限制.</p>
+<p>Route authority policy is bootstrap-validated 通过 元数据:</p>
+<ul class="simple">
+<li><p>每个 客户端 starts 使用 a 本地 <code class="docutils literal notranslate"><span class="pre">route_control</span></code> (集群-级别, fixed at startup) 和 <code class="docutils literal notranslate"><span class="pre">route_topk</span></code> (fallback, overridable via 租户 policy)</p></li>
+<li><p>该 首先 客户端 in a 元数据 keyspace 写入 该 默认 集群 route policy 使用 创建-if-absent semantics</p></li>
+<li><p>runtimes 然后 resolve the effective route policy 从 the stored 元数据 key for their 默认 租户, otherwise 该 默认 集群 policy</p></li>
+<li><p>later 客户端 must match 该 effective policy or startup fails</p></li>
+</ul>
+<p>此 keeps route-authority fanout deterministic across 该 集群 而不是 letting 每个 客户端 silently pick a 不同 authority set 大小.</p>
+</section>
+<section id="alternative-mode-metadataonly">
+<h3>Alternative 模式: <code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code><a class="headerlink" href="#alternative-mode-metadataonly" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code> bypasses 客户端 authorities 和 stores 对象 routes 直接 in 该 元数据 后端.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Route 模式</p></th>
+<th class="head"><p>Route 读取 路径</p></th>
+<th class="head"><p>Route 写入 路径</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p>Authority CAS 使用 mirrored top-k publication</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code></p></td>
+<td><p>元数据 后端</p></td>
+<td><p>元数据 后端</p></td>
+<td><p>Simpler debugging 和 bring-up</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="membership-snapshot-model">
+<h2>Membership 快照 Model<a class="headerlink" href="#membership-snapshot-model" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">StoreClientBuilder::build(...)</span></code> publishes 该 客户端 lease, prewarms a live-客户端 快照, 和 然后 starts a background membership sync 工作线程.</p>
+<p>该 共享 快照 is the membership truth used by the 热 请求 路径.</p>
+<ul class="simple">
+<li><p>route-authority selection 读取 the cached 快照</p></li>
+<li><p>routed placement 读取 the 相同 cached 快照</p></li>
+<li><p>运行时 lease lookup 和 preferred-存储 resolution 读取 the 相同 cached 快照</p></li>
+<li><p>successful background refresh replaces the whole 快照</p></li>
+<li><p>failed refresh keeps the last successful 快照 可用</p></li>
+</ul>
+<p>此 keeps <code class="docutils literal notranslate"><span class="pre">list_live_clients()</span></code> off the normal 请求 路径. 元数据 still owns the durable lease set, 但 请求-路径 consumers 读取 a locally cached view 该 is refreshed asynchronously.</p>
+<p>The 相同 background 工作线程 now 还 maintains 该 租户-root 配额-policy 热 cache used by 写入 admission:</p>
+<ul class="simple">
+<li><p>租户 配额 policy is cached per 租户 root 而不是 being re-读取 从 元数据 for 每个 对象 写入</p></li>
+<li><p>该 默认 租户’s root 配额 policy or cached absence is seeded 在……期间 客户端 build, so 该 首先 steady-state 请求 does 不 need a 后端 lookup just to learn 该 默认-租户 policy state</p></li>
+<li><p>the cache shares the 相同 工作线程 线程 和 timer as membership refresh</p></li>
+<li><p>该 工作线程 prunes idle 租户-policy 条目 和 opportunistically refreshes recently used stale 条目</p></li>
+<li><p>热 写入 still refresh a missing or stale 租户 policy on demand 当 needed</p></li>
+</ul>
+<p>此 keeps membership 和 租户-policy maintenance on one 元数据-cache loop 无需 turning 租户 policy 到 a 全局 full-scan 快照.</p>
+<p>The membership 快照 is 运行时 cache, 不 protocol 配置:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>route policy is durable 集群 配置 stored in 元数据</p></li>
+<li><p>请求-级别 租户 affect scoped 对象 keys, 不 该 集群-wide route-authority policy</p></li>
+</ul>
+</section>
+<section id="write-path">
+<h2>写入 路径<a class="headerlink" href="#write-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>A 写入 is split 到 route resolution, 分配, transfer, 和 route publication.</p>
+<p>For routed batch 写入, 远程 副本 transfers are coalesced by 租户 和 scratch-window 容量 在……之前 route publication. 大型 相同-租户 batches therefore pay one transfer-completion wait per chunk 而不是 one wait per 对象.</p>
+<p>If a routed 写入 fails 在……期间 远程 transfer 在……之前 该 对象 route is published, 该 客户端 releases the prepared allocations, quarantines the failed 远程 存储 运行时, refreshes its membership 快照, 和 重试 placement 当 该 请求 is 不 pinned to a hard 所需 segment. 此 keeps transient 存储-owner 传输 故障 从 escaping 到 Python backup 线程 as fatal exceptions.</p>
+<p>For routed batch 写入, 重试 placement re-ranks candidates 在……之后 每个 membership refresh 而不是 reusing 仅 the pre-故障 ranking. 当 a rollout removes one 运行时 和 introduces a successor 在……之间 attempts, the retried batch can move onto the newly visible live 运行时 而不是 exhausting 仅 the stale pre-refresh owner list. The reserve stage now uses the 相同 重试 envelope: transient <code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">placement</span> <span class="pre">candidates</span></code> / <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">enough</span> <span class="pre">writable</span> <span class="pre">owners</span></code> windows back off briefly, refresh membership again, 和 wait for a standby successor to become active 在……之前 the batch gives up.</p>
+<p>删除 follows a rollout-era convergence rule now. If a route 删除 CAS loses to a fresher still-active route 版本 在……期间 cleanup or handoff, 该 客户端 仅 重试 当 元数据 can prove 该 the fresher route is a targeted 热-upgrade or standby-promotion successor for the 相同 副本 lineage. Ordinary 删除-versus-rewrite races, including 相同-payload rewrites, still surface a conflict 而不是 deleting the fresher rewrite.</p>
+<p>Segment-announcement 元数据 faults such as missing or non-contiguous published 存储 target chunks are treated as stale segment state 首先. 该 客户端 invalidates cached segment state 和 may 重试 该 写入, 但 it does 不 quarantine the touched 存储 runtimes on 该 signal alone. 远程 transfer planning splits 每个 请求 at both 本地 registration 限制 和 该 存储 target chunks published in the target segment announcement. The route still 记录 one logical 副本, 但 该 传输 仅 receives slices 该 fit inside one registered 存储 target chunk, matching classic RDMA transfer-引擎 requirements 当 a segment is backed by 多个 contiguous registrations.</p>
+<p>Classic TE P2P deployments 还 publish the TE segment 描述符 in the Store-RS segment announcement. The logical <code class="docutils literal notranslate"><span class="pre">segment_name</span></code> remains 该 分配器 和 route identity, while
+<code class="docutils literal notranslate"><span class="pre">transport_endpoint</span></code> 名称 the peer RPC endpoint 和 <code class="docutils literal notranslate"><span class="pre">transport_segment_descriptor</span></code> carries the full TE RAM 描述符 该 Redis-backed TE 元数据 would otherwise store under
+<code class="docutils literal notranslate"><span class="pre">mooncake/ram/[segment_name]</span></code>. 在……之前 <code class="docutils literal notranslate"><span class="pre">openSegment</span></code>, Store-RS preloads 该 描述符 到 该 本地 TE cache so P2P opens have the 相同 设备/GID/buffer view as Redis 元数据 opens 无需 adding a 后端 lookup to 该 请求 路径.</p>
+<p>副本 routes keep two separate coordinates. <code class="docutils literal notranslate"><span class="pre">ReplicaRoute::offset</span></code> is the actual 传输 target 地址 used by TE/TENT 和 is the byte location of the stored payload in the segment 存储 target map. <code class="docutils literal notranslate"><span class="pre">segment_offset</span></code> belongs to 该 本地 分配器 和 reclaim 路径. Segment announcements publish the exact <code class="docutils literal notranslate"><span class="pre">logical_offset</span> <span class="pre">-&gt;</span> <span class="pre">target_offset</span></code> 存储 chunks derived 在……期间 本地 registration; writers use those chunks as the 仅 分配器-to-传输 mapping source. Scratch buffers are registered for staging 仅 和 are never published as 对象-addressable 存储. 本地 direct 读取, batch 读取, 和 drain migration translate <code class="docutils literal notranslate"><span class="pre">offset</span></code> 通过 该 已选择 segment’s 存储 target map 在……之前 copying 从 本地 存储, so 本地 和 远程 读取 observe the 相同 bytes even 当 该 传输 target coordinate is 不 该 进程 virtual 地址.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant App
+    participant Client as StoreClient
+    participant Route as RouteOperations
+    participant Alloc as Allocator/ControlPlane
+    participant Evict as Storage Owner State
+    participant Peer as Remote Storage Client
+    participant TE as TE/TENT
+
+    App-&gt;&gt;Client: put / batch_put
+    Client-&gt;&gt;Client: resolve replication policy
+    Client-&gt;&gt;Alloc: reserve local or remote segment space
+    Alloc--&gt;&gt;Client: reservations
+    Client-&gt;&gt;TE: write buffers into chosen segments
+    TE--&gt;&gt;Peer: transfer payload
+    Client-&gt;&gt;Route: publish ObjectRoute
+    Route--&gt;&gt;Client: route version / CAS result
+    Client-&gt;&gt;Evict: track local replicas
+    Client-&gt;&gt;Peer: batch track remote replica routes (best effort)
+    </pre><section id="placement-rules">
+<h3>相关内容<a class="headerlink" href="#placement-rules" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The current 实现 支持:</p>
+<ul class="simple">
+<li><p>本地-仅 写入</p></li>
+<li><p>routed 写入 to 远程 存储 节点</p></li>
+<li><p>本地-首先 placement 使用 远程 spillover</p></li>
+<li><p>相关内容</p></li>
+<li><p>explicit preferred 存储 owner hints</p></li>
+<li><p>multi-副本 placement</p></li>
+</ul>
+<p>该 默认 请求 policy prefers 本地 存储 当 可用. 当 本地 容量 is insufficient, 该 客户端 allocates on 远程 存储 节点 已选择 by the planner 和 the replication policy.</p>
+</section>
+<section id="remote-storage-owner-tracking">
+<h3>远程 存储-owner tracking<a class="headerlink" href="#remote-storage-owner-tracking" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Route publication 和 驱逐 are intentionally decoupled across two owners:</p>
+<ul class="simple">
+<li><p>the route owner 负责 the authoritative 对象 route 版本</p></li>
+<li><p>该 存储 owner 负责 the actual bytes 和 本地 容量</p></li>
+</ul>
+<p>在……之后 a 写入 publishes a route, the writer groups 副本 by 远程 存储 owner 和 sends the published routes 通过 <code class="docutils literal notranslate"><span class="pre">BatchTrackReplicaRoutes</span></code>.</p>
+<p>此 lets 每个 存储 owner 更新 its 本地 驱逐 clock 从 the published route 直接, 而不是 rebuilding state 从 元数据 在……期间 normal 写入 traffic. Newly published 副本 enter 该 存储-owner clock 使用 one 写入-fresh grace pass. Real 读取 和 route-query hits still use the 读取-热 路径, so 热 data outlives merely fresh 写入 无需 coupling boolean existence probes to 驱逐 accounting.</p>
+</section>
+</section>
+<section id="read-path">
+<h2>读取 路径<a class="headerlink" href="#read-path" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>For 读取, 该 客户端 首先 resolves 该 对象 route, 然后 groups 读取 by 远程 segment 和 submits transfer 请求 通过 TE/TENT. 当 该 已选择 副本 is 本地, 该 客户端 still resolves the 相同 <code class="docutils literal notranslate"><span class="pre">ReplicaRoute::offset</span></code> target coordinate 该 远程 TE 读取 use, 然后 maps 该 coordinate back to 该 本地 存储 registration. Successful route lookup APIs are 还 access signals: <code class="docutils literal notranslate"><span class="pre">query_route</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">get_size</span></code> report active route hits to 该 存储 owners best-effort, using the 相同 本地/CLOCK 和 control-plane hit-report 路径 as completed 读取. Existence checks stay boolean probes 和 do 不 report hits.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant App
+    participant Client as StoreClient
+    participant Route as RouteOperations
+    participant Evict as Storage Owner State
+    participant TE as TE/TENT
+    participant Peer as Remote Storage Client
+
+    App-&gt;&gt;Client: get / batch_get
+    Client-&gt;&gt;Route: lookup route
+    Route--&gt;&gt;Client: ObjectRoute
+    Client-&gt;&gt;Evict: report active route hit
+    Client-&gt;&gt;TE: open segment and submit read batch
+    TE--&gt;&gt;Peer: fetch bytes
+    TE--&gt;&gt;Client: completion status
+    Client-&gt;&gt;Evict: mark local hits
+    Client-&gt;&gt;Peer: batch report remote hits (best effort)
+    Client--&gt;&gt;App: value or copied buffer
+    </pre><p>The 读取 路径 支持:</p>
+<ul class="simple">
+<li><p>单个 get 和 batch get</p></li>
+<li><p>direct copy 到 caller buffers</p></li>
+<li><p>multi-buffer 读取 for fragmented targets</p></li>
+<li><p>registered-buffer 读取 for reduced copy overhead</p></li>
+</ul>
+<section id="read-hit-reporting">
+<h3>读取-hit reporting<a class="headerlink" href="#read-hit-reporting" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Successful 读取 更新 驱逐 heat at 该 存储 owner:</p>
+<ul class="simple">
+<li><p>本地 hits are reported 直接 到 该 本地 <code class="docutils literal notranslate"><span class="pre">StorageOwnerState</span></code></p></li>
+<li><p>远程 hits are grouped by 副本 owner 和 sent 通过 <code class="docutils literal notranslate"><span class="pre">BatchReportRouteHits</span></code></p></li>
+</ul>
+<p>Hit reporting is best-effort. It improves 驱逐 quality 但 is 不 part of correctness.</p>
+</section>
+</section>
+<section id="allocation-and-reclaim">
+<h2>分配 和 Reclaim<a class="headerlink" href="#allocation-and-reclaim" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>分配 is split by 存储 ownership.</p>
+<ul class="simple">
+<li><p>本地 allocations use <code class="docutils literal notranslate"><span class="pre">LocalAllocatorState</span></code></p></li>
+<li><p>远程 allocations use control-plane RPC to the owning 客户端</p></li>
+<li><p>远程 分配器 容量 错误 remain owner-本地 结果; 传输 or protocol 故障 quarantine 该 owner 和 let placement move on</p></li>
+</ul>
+<p>本地 内存 支持 two backing strategies:</p>
+<ul class="simple">
+<li><p>传输-managed 内存 通过 the TE/TENT 传输</p></li>
+<li><p>hugepage-backed native 内存 allocated 直接 by store-rs 和 然后 registered 到 该 传输</p></li>
+</ul>
+<p>The Python host 分配器 uses 共享 <code class="docutils literal notranslate"><span class="pre">memfd</span></code> + <code class="docutils literal notranslate"><span class="pre">mmap</span></code>, 和 can 还 请求 hugepage-backed shm regions 当 the host kernel is configured for hugepages.</p>
+<p>Reclaim is explicit 和 route-aware.</p>
+<ul class="simple">
+<li><p>overwrites schedule release for the old 副本</p></li>
+<li><p>deletes schedule reclaim 在……之后 route removal</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reclaim_grace_ms</span></code> 相关内容</p></li>
+<li><p>远程 release uses batched 分配器 RPC</p></li>
+<li><p>queued reclaim cleanup is idempotent for duplicate 本地 or 远程 release, 但 direct non-cleanup release still surfaces 分配器 错误</p></li>
+</ul>
+<section id="storage-owner-clock-with-route-owner-cas">
+<h3>存储-owner CLOCK 使用 route-owner CAS<a class="headerlink" href="#storage-owner-clock-with-route-owner-cas" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>容量 pressure is resolved by 该 存储 owner, 但 correctness is still enforced by the route owner.</p>
+<pre  class="mermaid">
+        sequenceDiagram
+    participant Client as StoreClient
+    participant Alloc as LocalAllocatorState
+    participant Evict as StorageOwnerState
+    participant Route as RouteOperations
+
+    Client-&gt;&gt;Alloc: reserve local space
+    Alloc--&gt;&gt;Client: Allocator error
+    Client-&gt;&gt;Evict: evict_one(preferred_segment?)
+    Evict-&gt;&gt;Evict: stale/orphan pre-pass over tracked local replicas
+    Evict-&gt;&gt;Evict: pick CLOCK victim
+    Evict-&gt;&gt;Route: CAS route without victim replica
+    Route--&gt;&gt;Evict: applied / current route
+    Evict-&gt;&gt;Alloc: release victim bytes after CAS success
+    Evict--&gt;&gt;Client: reclaimed or exhausted
+    Client-&gt;&gt;Alloc: retry reservation
+    </pre><p>相关内容</p>
+<ul class="simple">
+<li><p>a stale/orphan pre-pass runs 在……之前 live CLOCK 驱逐 和 can reclaim tracked 本地 allocations whose authoritative route already moved away 从 此 运行时</p></li>
+<li><p>每个 stale/orphan pre-pass checks 仅 a bounded cursor slice of tracked keys; eligible stale/orphan allocations found in 该 slice are reclaimed 在……之前 live CLOCK victims, while later cursor slices are left for subsequent attempts</p></li>
+<li><p>tight 驱逐 重试 loops are rate-limited so one 分配器 miss cannot turn 到 repeated full route sweeps</p></li>
+<li><p>pending 本地 reservations are still protected until publish or 超时, even 在……期间 驱逐 pressure</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reclaim_grace_ms</span></code> delays scheduled cleanup, 但 存储-owner 驱逐 pressure can reclaim stale/orphan 本地 allocations earlier once the authoritative route no longer references them</p></li>
+<li><p>a 本地 副本 is never released 在……之前 the authoritative active route no longer references 该 本地 分配</p></li>
+<li><p>a route-missing lookup is treated as inconclusive for 分配器 release; reclaiming confirmed-deleted ghost allocations requires a separate confirmed-absent proof 路径</p></li>
+<li><p>a failed CAS refreshes 本地 驱逐 state 而不是 guessing</p></li>
+<li><p>a 存储 owner can rebuild its CLOCK 从 route state if best-effort tracking falls behind</p></li>
+<li><p>本地 CLOCK 驱逐 is enabled 仅 on 客户端 labeled <code class="docutils literal notranslate"><span class="pre">storage=true</span></code></p></li>
+<li><p>routed writers 无需 本地 存储 keep the spill-远程 behavior</p></li>
+</ul>
+<p>远程 分配器 RPC follows the 相同 pattern on 该 存储 owner side. A live 远程 存储 owner 返回 a real 分配器 错误 当 it still cannot free 容量. The caller does 不 silently downgrade 该 case to 元数据 分配.</p>
+</section>
+<section id="background-watermarks-plus-synchronous-fallback">
+<h3>Background watermarks plus 同步 fallback<a class="headerlink" href="#background-watermarks-plus-synchronous-fallback" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>该 本地 存储 owner now has two reclaim modes:</p>
+<ul class="simple">
+<li><p>background 模式: poll 本地 分配器 usage 和 reclaim 从 the 高 watermark down to the 低 watermark</p></li>
+<li><p>同步 模式: 当 a reserve still fails, evict immediately 和 重试 该 分配</p></li>
+</ul>
+<p>此 keeps steady-state pressure off the front 路径 while still preserving a deterministic fallback under bursty 写入.</p>
+<p>默认 本地-内存 thresholds are:</p>
+<ul class="simple">
+<li><p>高 watermark: <code class="docutils literal notranslate"><span class="pre">90%</span></code></p></li>
+<li><p>低 watermark: <code class="docutils literal notranslate"><span class="pre">80%</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">100ms</span></code></p></li>
+</ul>
+<p>Startup 还 normalizes 该 存储 role:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">storage=true</span></code> is rejected 当 <code class="docutils literal notranslate"><span class="pre">storage_bytes=0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">storage_bytes=0</span></code> 无需 an explicit 存储 label is normalized to <code class="docutils literal notranslate"><span class="pre">storage=false</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="control-plane">
+<h2>控制平面<a class="headerlink" href="#control-plane" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 控制平面 is implemented 使用 protobuf 和 tonic.</p>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>route RPC: batch get, compare-和-swap, replace</p></li>
+<li><p>分配器 RPC: batch reserve any, reserve specific, release</p></li>
+<li><p>驱逐 RPC: batch report route hits, batch track 副本 routes</p></li>
+</ul>
+<p>单个-item calls are intentionally folded 到 the batch 路径 so 该 该 实现 can reuse streaming sessions 和 keep the control-plane logic uniform.</p>
+<p>For route control, 该 batch substrate serves both the CAS primary 和 the mirrored remainder of the <code class="docutils literal notranslate"><span class="pre">route_topk</span></code> 相关内容</p>
+</section>
+<section id="metadata-model">
+<h2>元数据 Model<a class="headerlink" href="#metadata-model" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>元数据 后端 store four 持久化 categories of data:</p>
+<ul class="simple">
+<li><p>客户端 leases</p></li>
+<li><p>segment announcements 和 segment 生命周期 state</p></li>
+<li><p>对象 routes, 当 元数据 persistence is needed</p></li>
+<li><p>租户 policy 和 strict-配额 元数据</p></li>
+</ul>
+<p>For membership specifically, 元数据 is the authoritative lease store, while 该 客户端 运行时 keeps a prewarmed 和 background-refreshed 快照 for 请求-路径 读取.</p>
+<p>客户端-lease registration uses <code class="docutils literal notranslate"><span class="pre">allocate_client_lease</span></code>: 该 元数据 后端 atomically derives the 下一页 epoch 从 <code class="docutils literal notranslate"><span class="pre">max(active</span> <span class="pre">epochs</span> <span class="pre">for</span> <span class="pre">stable_id,</span> <span class="pre">persistent</span> <span class="pre">HWM)</span> <span class="pre">+</span> <span class="pre">1</span></code>, 写入 the lease under 该 epoch, 和 返回 the assigned <code class="docutils literal notranslate"><span class="pre">ClientRuntimeId</span></code>. Republishing the 相同 <code class="docutils literal notranslate"><span class="pre">(stable_id,</span> <span class="pre">epoch)</span></code> 通过 <code class="docutils literal notranslate"><span class="pre">upsert_client_lease</span></code> is a refresh 和 extends the lease TTL in place — heartbeat 和 生命周期-state updates use 该 路径. 该 后端 implement 该 分配 differently: the in-内存 后端 holds the active-epoch set 和 HWM under its 写入 锁, Redis uses a dedicated Lua script over a <code class="docutils literal notranslate"><span class="pre">by-stable</span></code> set 和 an HWM key, 和 etcd uses a txn loop over per-epoch marker keys 和 the HWM key. Callers never supply an epoch; the <code class="docutils literal notranslate"><span class="pre">ClientEpoch</span></code> 类型 remains internal to serialization, handoff plans, 和 元数据 keys.</p>
+<p>For strict 配额 rollout, 该 元数据 model now 还 包括 租户-root 配额 primitives:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantQuotaState</span></code> for committed 和 pending usage</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantObjectAccounting</span></code> for authoritative committed 对象 大小/版本</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TenantQuotaReservation</span></code> 相关内容</p></li>
+</ul>
+<p>In Phase 1, 这些 primitives exist in 该 共享 contracts 和 所有 three 元数据 后端. The in-内存 后端 applies them under one 写入 锁, Redis uses 后端-atomic Lua reserve/finalize/abort scripts, 和 etcd uses multi-key compare-和-swap txn loops.</p>
+<p>Phase 3 now wires those primitives 到 该 单个-对象 客户端 路径: <code class="docutils literal notranslate"><span class="pre">put</span></code> reserves 租户 配额 在……之前 分配/写入, publishes the route, 然后 finalizes 配额 在……之前 returning success. <code class="docutils literal notranslate"><span class="pre">remove</span></code> now reserves 和 finalizes the negative delta at 删除 CAS 时间, so 配额/accounting state tracks authoritative 对象 visibility rather than delayed 存储 reclaim.</p>
+<p>Phase 4 extends the 相同 model to routed <code class="docutils literal notranslate"><span class="pre">batch_put</span></code>: 该 客户端 sorts 条目 by scoped key 在……之前 配额 admission, reserves 配额 for 每个 item 在……之前 存储 reservation proceeds, aborts already-acquired reservations if later admission fails, 和 finalizes 配额 仅 在……之后 每个 route CAS is authoritative. 该 keeps routed batch admission deterministic 和 prevents partial 故障 从 leaving pending 配额 behind.</p>
+<section id="backend-support">
+<h3>后端 support<a class="headerlink" href="#backend-support" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>后端</p></th>
+<th class="head"><p>使用场景</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>本地 development, e2e, route 和 segment persistence</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>store 元数据 for distributed deployments</p></td>
+</tr>
+<tr class="row-even"><td><p>in-内存</p></td>
+<td><p>相关内容</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="lifecycle-and-elasticity">
+<h2>Lifecycle 和 Elasticity<a class="headerlink" href="#lifecycle-and-elasticity" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">StoreClient</span></code> 还 exposes 生命周期 操作 该 are used by the compatibility facade.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">activate</span></code> / <code class="docutils literal notranslate"><span class="pre">enter_standby</span></code> / <code class="docutils literal notranslate"><span class="pre">enter_draining</span></code></p></td>
+<td><p>Drive 客户端 生命周期 state</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plan_handoff</span></code></p></td>
+<td><p>Prepare successor handoff 元数据</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expand_local_memory</span></code></p></td>
+<td><p>Add 新 本地 存储 容量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drain_segment</span></code> / <code class="docutils literal notranslate"><span class="pre">retire_segment</span></code></p></td>
+<td><p>Drain 和 retire individual 本地 segments</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">evacuate_owned_replicas</span></code> / <code class="docutils literal notranslate"><span class="pre">evacuate_owned_replicas_via</span></code></p></td>
+<td><p>Rewrite live routes away 从 a draining 客户端 和 retire emptied segments</p></td>
+</tr>
+<tr class="row-odd"><td><p>移除 + reclaim</p></td>
+<td><p>删除 route state 和 release segment space</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这些 APIs are what the e2e suite uses to validate 动态 membership, elastic expansion, true 客户端 shrink, 和 热-upgrade handoff.</p>
+<p>在……期间 full 客户端 shrink, route changes for known keys are published 通过 the 相同 对象 route CRUD/CAS facade as normal 客户端 操作. 该 客户端 does 不 perform a separate route-authority mirror pass 在……之前 shutdown.</p>
+</section>
+<section id="observability">
+<h2>可观测性<a class="headerlink" href="#observability" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 客户端 包含 a built-in typed 指标 registry 和 a lightweight HTTP exporter.</p>
+<p>Observability is split 到 three stages:</p>
+<ul class="simple">
+<li><p>请求-路径 code 记录 facts 到 typed families 关闭 to the state transition</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">snapshot_metrics()</span></code> builds one 不可变 view of registry + 进程 facts</p></li>
+<li><p>the exporter renders Prometheus text 从 该 快照 无需 mutating state</p></li>
+</ul>
+<p>此 avoids continuing to grow one branchy <code class="docutils literal notranslate"><span class="pre">operation</span> <span class="pre">-&gt;</span> <span class="pre">counters</span></code> map 和 keeps <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> deterministic under concurrent 请求 traffic.</p>
+<section id="metrics">
+<h3>指标<a class="headerlink" href="#metrics" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>指标 are recorded per 操作 和 status.</p>
+<p>示例 include:</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>本地 copy 和 远程 transfer work</p></li>
+<li><p>control-plane batch 操作</p></li>
+<li><p>bytes in 和 bytes out</p></li>
+<li><p>accumulated 延迟 和 max 延迟</p></li>
+<li><p>元数据 后端 操作 延迟, inflight calls, 和 typed outcomes for Redis, etcd, or another <code class="docutils literal notranslate"><span class="pre">MetadataBackend</span></code></p></li>
+<li><p>租户 配额 reservation / finalize / abort / reconcile outcomes</p></li>
+<li><p>route-authority publish 延迟 和 存储-owner 读取/写入 traffic observed 从 control-plane route CAS, route-hit, 和 副本-track handlers</p></li>
+</ul>
+<p>The 相同 tracker framework 还 covers 驱逐-related work such as:</p>
+<ul class="simple">
+<li><p>存储-owner 驱逐 attempts</p></li>
+<li><p>相关内容</p></li>
+<li><p>副本-route tracking RPC</p></li>
+<li><p>strict 租户 配额 protocol transitions</p></li>
+</ul>
+</section>
+<section id="tracing">
+<h3>相关内容<a class="headerlink" href="#tracing" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">tracing</span></code> + <code class="docutils literal notranslate"><span class="pre">tracing-subscriber</span></code> 和 can be enabled 从 code or by 环境变量.</p>
+<p>Jaeger profiling uses the 相同 操作 boundaries as 该 指标 registry:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">OperationTracker</span></code> creates semantic profiling spans for 请求 APIs 和 internal stages 当 profiling is enabled; spans can go to OTLP/Jaeger, a 本地 JSONL 文件, or both</p></li>
+<li><p>请求 API spans such as <code class="docutils literal notranslate"><span class="pre">store.put</span></code>, <code class="docutils literal notranslate"><span class="pre">store.batch_put_from</span></code>, <code class="docutils literal notranslate"><span class="pre">store.get</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">store.batch_get_into</span></code> become the root of the in-进程 waterfall</p></li>
+<li><p>本地 JSONL profiling can 还 emit <code class="docutils literal notranslate"><span class="pre">store.api_items.v1</span></code> 记录 for <code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code> 和 advertises 该 GPU capabilities 仅 <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_ITEM_METADATA=1</span></code>; 这些 记录 keep per-item key hash/prefix, namespace, 运行时 id, SGLang TP rank, KV kind, byte count, 和 status in the offline artifact 而不是 高-cardinality 指标 labels</p></li>
+<li><p>control-plane stages use 名称 such as <code class="docutils literal notranslate"><span class="pre">control.route_lookup</span></code>, <code class="docutils literal notranslate"><span class="pre">control.allocate</span></code>, <code class="docutils literal notranslate"><span class="pre">control.route_publish</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">control.replica_track</span></code></p></li>
+<li><p>data-plane stages use 名称 such as <code class="docutils literal notranslate"><span class="pre">data.transfer_write</span></code>, <code class="docutils literal notranslate"><span class="pre">data.transfer_read</span></code>, <code class="docutils literal notranslate"><span class="pre">data.local_write</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">data.local_read</span></code></p></li>
+<li><p>该 元数据 后端 wrapper creates child spans for Redis, etcd, or another <code class="docutils literal notranslate"><span class="pre">MetadataBackend</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">mooncake.phase</span></code>, <code class="docutils literal notranslate"><span class="pre">mooncake.flow</span></code>, <code class="docutils literal notranslate"><span class="pre">mooncake.request_id</span></code>, <code class="docutils literal notranslate"><span class="pre">mooncake.item_count</span></code>, byte counts, 和 target-count attributes so Jaeger traces can be correlated 使用 指标 时间 series</p></li>
+<li><p>disabled profiling is an atomic fast 路径 和 does 不 build spans or touch the exporter</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/tracing</span></code> on 该 指标 HTTP 服务器 can turn profiling on or off dynamically 在……之后 an OTLP endpoint or JSONL 文件 is configured</p></li>
+<li><p>高-吞吐量 profiling can set a sample ratio 在……之前 exporter initialization to keep the collector 从 becoming the bottleneck</p></li>
+</ul>
+</section>
+</section>
+<section id="python-compatibility-architecture">
+<h2>Python Compatibility 架构<a class="headerlink" href="#python-compatibility-architecture" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The Python package exposes two 运行时 路径 over the 相同 Rust 实现.</p>
+<section id="real-path">
+<h3>Real 路径<a class="headerlink" href="#real-path" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MooncakeDistributedStore.setup(...)</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">StoreClient</span></code>.</p>
+<p>该 means:</p>
+<ul class="simple">
+<li><p>route lookups use the 相同 <code class="docutils literal notranslate"><span class="pre">RouteOperations</span></code> facade 和 <code class="docutils literal notranslate"><span class="pre">RouteDirectory</span></code> 实现</p></li>
+<li><p>分配 uses the 相同 本地 / 远程 分配器 logic</p></li>
+<li><p>数据传输 uses the 相同 TE/TENT 传输 路径</p></li>
+<li><p>生命周期, reclaim, tracing, 和 指标 share the 相同 实现 as Rust callers</p></li>
+</ul>
+</section>
+<section id="dummy-path">
+<h3>Dummy 路径<a class="headerlink" href="#dummy-path" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MooncakeDistributedStore.setup_dummy(...)</span></code> connects 到 一个 standalone mooncake-store-rs-client process over gRPC <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span></code> 进程.</p>
+<p>该 路径 is split as follows:</p>
+<ul class="simple">
+<li><p>gRPC carries compatibility 操作 such as put/get/batch RPCs</p></li>
+<li><p>a Unix-domain side channel passes shm 文件 descriptors for registered buffers</p></li>
+<li><p>the standalone 服务器 resolves those shm registrations 和 forwards 操作 到 the native store 运行时</p></li>
+</ul>
+<p>此 preserves compatibility for integrations 该 expect a dummy 客户端 / external 服务器 split while keeping the real store logic inside the Rust 运行时.</p>
+</section>
+</section>
+<section id="code-map">
+<h2>相关内容<a class="headerlink" href="#code-map" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>路径</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-core</span></code></p></td>
+<td><p>共享 contracts 和 store model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-metadata</span></code></p></td>
+<td><p>后端 实现 for 元数据</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-route</span></code></p></td>
+<td><p>对象 route table 组件 split 到 <code class="docutils literal notranslate"><span class="pre">shim</span></code> for public 操作/integration facade 和 元数据 adapter, <code class="docutils literal notranslate"><span class="pre">table</span></code> for 单个-authority 本地 route tables, <code class="docutils literal notranslate"><span class="pre">mesh</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">control</span></code>, <code class="docutils literal notranslate"><span class="pre">metrics</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">util</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/mod.rs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StoreClient</span></code> assembly 和 module composition</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/builder.rs</span></code></p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/runtime_core.rs</span></code></p></td>
+<td><p>运行时 lookup, placement, 生命周期, 分配器 helpers</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/runtime_io.rs</span></code></p></td>
+<td><p>get/batch-get, route scans, migration 读取</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/runtime_write.rs</span></code></p></td>
+<td><p>put/batch-put 和 route publication</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/runtime_alloc.rs</span></code></p></td>
+<td><p>本地 和 远程 分配 helpers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/membership_sync.rs</span></code></p></td>
+<td><p>background live-客户端 快照 refresh</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/facade.rs</span></code></p></td>
+<td><p>Mooncake-compatible surface 方法</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/route_directory.rs</span></code></p></td>
+<td><p>route crate adapters for membership snapshots, 本地 authority binding, 和 指标</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/control_plane/mod.rs</span></code></p></td>
+<td><p>control-plane module 条目 和 exports</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/control_plane/client.rs</span></code></p></td>
+<td><p>protobuf RPC 客户端 和 stream-session reuse</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/control_plane/server.rs</span></code></p></td>
+<td><p>protobuf RPC 服务器 和 dispatch</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/memory.rs</span></code></p></td>
+<td><p>本地 内存 和 segment tracking</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/transport.rs</span></code></p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-runtime/src/config.rs</span></code></p></td>
+<td><p>compatibility setup 配置 共享 by the Python 运行时 和 CLI</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-runtime/src/runtime.rs</span></code></p></td>
+<td><p>real compatibility 运行时 construction</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-runtime/src/dispatcher.rs</span></code></p></td>
+<td><p>Python-compatible 操作 dispatch</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-runtime/src/dummy_client.rs</span></code></p></td>
+<td><p>dummy compatibility 客户端 和 shm registration RPC</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-runtime/src/dummy_service.rs</span></code></p></td>
+<td><p>standalone dummy compatibility 服务</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-runtime/src/shm.rs</span></code></p></td>
+<td><p>shm region ownership, fd passing, 共享 mapping helpers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-admin/src/admin/</span></code></p></td>
+<td><p>admin 服务, HTTP surface, 和 maintenance 操作</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-admin/src/bin/mooncake-store-rs-admin.rs</span></code></p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-cli/src/bin/mooncake-store-rs-client.rs</span></code></p></td>
+<td><p>fixed Store-RS standalone 运行时 command</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-cli/src/bin/mooncake-store-rs-bench/</span></code></p></td>
+<td><p>Store-RS verification 和 benchmark command</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-py/src/lib.rs</span></code></p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">mooncake._store_rs</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p>top-级别 <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/CMakeLists.txt</span></code></p></td>
+<td><p>CMake-owned TE/TENT shim targets 和 Python 组件 installation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-e2e</span></code></p></td>
+<td><p>runnable 系统 validation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-test-utils</span></code></p></td>
+<td><p>测试-仅 fixtures, counting / faulty 后端 decorators, <code class="docutils literal notranslate"><span class="pre">TestTransport</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">FaultyTransport</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="when-to-read-which-document">
+<h2>当 to 读取 这 文档<a class="headerlink" href="#when-to-read-which-document" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>Start 使用 <code class="docutils literal notranslate"><span class="pre">README.md</span></code> for setup 和 a 首先 run</p></li>
+<li><p>读取 the <a class="reference internal" href="../../../deployment/store-rs/deployment.html"><span class="std std-doc">部署 指南</span></a> for scenarios 和 部署 roles</p></li>
+<li><p>读取 the <a class="reference internal" href="../../../api-reference/rust/store-rs.html"><span class="std std-doc">相关内容</span></a> 相关内容</p></li>
+<li><p>读取 <a class="reference internal" href="../../../deployment/store-rs/configuration.html"><span class="std std-doc">--qos_output_jsonl : append one schema-versioned JSON 对象 每 基准测试 配置</span></a> for defaults 和 tuning knobs</p></li>
+<li><p>读取 the <a class="reference internal" href="../../../api-reference/python/store-rs.html"><span class="std std-doc">Python API（术语）</span></a> 相关内容</p></li>
+<li><p>读取 <a class="reference internal" href="../../../deployment/store-rs/testing.html"><span class="std std-doc">测试 和 validation</span></a> for scenarios 和 fault-injection coverage</p></li>
+<li><p>读取 <code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-e2e/src/main.rs</span></code> for a complete runnable 示例</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">Store-RS 设计</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="components.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">组件</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-goals">设计 Goals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hot-path-invariant">热-路径 Invariant</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#component-model">组件 Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-control">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-mode-embeddedwrh">默认 模式: <code class="docutils literal notranslate"><span class="pre">EmbeddedWrh</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-mode-metadataonly">Alternative 模式: <code class="docutils literal notranslate"><span class="pre">MetadataOnly</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membership-snapshot-model">Membership 快照 Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-path">写入 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#placement-rules">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remote-storage-owner-tracking">远程 存储-owner tracking</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-path">读取 路径</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-hit-reporting">读取-hit reporting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#allocation-and-reclaim">分配 和 Reclaim</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#storage-owner-clock-with-route-owner-cas">存储-owner CLOCK 使用 route-owner CAS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#background-watermarks-plus-synchronous-fallback">Background watermarks plus 同步 fallback</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-plane">控制平面</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metadata-model">元数据 Model</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-support">后端 support</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-and-elasticity">Lifecycle 和 Elasticity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">可观测性</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">指标</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracing">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility-architecture">Python Compatibility 架构</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-path">Real 路径</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dummy-path">Dummy 路径</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-map">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-read-which-document">当 to 读取 这 文档</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

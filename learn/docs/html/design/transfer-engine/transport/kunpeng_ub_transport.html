@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Kunpeng UB Transport for Mooncake &#8212; Mooncake
+鲲鹏 UB 传输 用于 Mooncake &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/transfer-engine/transport/kunpeng_ub_transport';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="Sunrise Link Transport｜Sunrise Link 传输" href="sunrise_link_transport.html" />
+    <link rel="prev" title="Heterogeneous Ascend Transport｜异构 Ascend 传输" href="heterogeneous_ascend.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl<br />
+Ctrl（术语）</kbd>+<kbd>K<br />
+K（术语）</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署 &amp; 调优 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake x SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake x vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake x LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake x LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake Performance<br />
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang Integration Performance<br />
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM Integration Performance<br />
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Transfer Engine<br />
+传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../getting_started/supported-protocols.html">Supported Communication Protocols<br />
+支持的通信协议</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="efa_transport.html">AWS EFA Transport for Mooncake<br />
+Mooncake 的 AWS EFA 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_direct_transport.html">Ascend Direct Transport<br />
+Ascend 直连传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ascend_transport.html">Ascend Transport<br />
+Ascend 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="heterogeneous_ascend.html">Heterogeneous Ascend Transport<br />
+异构 Ascend 传输</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Kunpeng UB Transport for Mooncake<br />
+鲲鹏 UB 传输 用于 Mooncake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sunrise_link_transport.html">Sunrise Link Transport<br />
+Sunrise Link 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="flagcx_transport.html">FlagOS FlagCX Transport<br />
+FlagOS FlagCX 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mpcomm_transport.html">MPComm Transport<br />
+MPComm 传输</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memfabric_transport.html">MemFabric Transport<br />
+MemFabric 传输</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../transfer-engine-bench-tuning.html">Transfer Engine Benchmarking &amp; Tuning Guide<br />
+传输引擎 基准测试 &amp; 调优 指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store<br />
+P2P Store（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python<br />
+Python（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP<br />
+HTTP（术语）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust<br />
+Rust（术语）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">Governance<br />
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态系统 PR 仪表板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/transfer-engine/transport/kunpeng_ub_transport.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/transfer-engine/transport/kunpeng_ub_transport.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md<br />
+.md（术语）</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf<br />
+.pdf（术语）</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Kunpeng UB Transport for Mooncake<br />
+鲲鹏 UB 传输 用于 Mooncake</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents <br />
+ 目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites<br />
+先决条件</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hardware-and-operating-system">1. Hardware and Operating System<br />
+1. Hardware 和 Operating System</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#urma-dependencies">2. URMA Dependencies<br />
+2. URMA 依赖</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-dependencies">3. Build Dependencies<br />
+3. 构建 依赖</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-mooncake-with-ub-support">Building Mooncake with UB Support<br />
+Building Mooncake 与 UB 支持</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clone-the-repository">1. Clone the Repository<br />
+1. Clone 该 代码仓库</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-with-ub-enabled">2. Build with UB Enabled<br />
+2. 构建 与 UB 已启用</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-python-package">3. Install Python Package<br />
+3. 安装 Python Package</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification">Verification<br />
+Verification（术语）</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-ub-transport-registration">Check UB Transport Registration<br />
+Check UB 传输 Registration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-ub-transport-initialization">Test UB Transport Initialization<br />
+测试 UB 传输 Initialization</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage<br />
+用法</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-node-benchmark-test">Single Node Benchmark Test<br />
+单个 节点 Benchmark 测试</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-device-benchmark-test">Multi-device Benchmark Test<br />
+Multi-device Benchmark 测试</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-tests">Unit Tests<br />
+单元 测试</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#technical-details">Technical Details<br />
+Technical 详细信息</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ub-transport-architecture">UB Transport Architecture<br />
+UB 传输 架构</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-components">Key Components<br />
+Key Components（术语）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#protocol-advantages">Protocol Advantages<br />
+协议 Advantages</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting<br />
+故障排查</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#no-urma-devices-found">No URMA devices found<br />
+No URMA 设备 found</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#urma-initialization-failed">URMA initialization failed<br />
+URMA initialization 失败的</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device-port-inactive">Device port inactive<br />
+设备 端口 inactive</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-liburma-so">Missing liburma.so<br />
+Missing liburma.so（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">Conclusion<br />
+Conclusion（术语）</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="kunpeng-ub-transport-for-mooncake">
+<h1>Kunpeng UB Transport for Mooncake<br />
+鲲鹏 UB 传输 用于 Mooncake<a class="headerlink" href="#kunpeng-ub-transport-for-mooncake" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>This document describes how to build and use Mooncake with Kunpeng UB (Unified Bus) transport support using URMA (Unified Remote Memory Access).<br />
+此 document describes how 到 构建 和 使用 Mooncake 与 Kunpeng UB (Unified Bus) 传输 支持 使用 URMA (Unified 远程 内存 访问).</p>
+<section id="overview">
+<h2>Overview<br />
+概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>UB (Unified Bus) is a transport protocol at the same abstraction layer as RDMA, CXL, NVLink, and TCP, providing a flexible transport solution that can be selected at the application layer. Currently, UB protocol has two open-source implementations:<br />
+UB (Unified Bus) 是 一个 传输 协议 at 该 相同的 抽象 layer 作为 RDMA, CXL, NVLink, 和 TCP, 提供 一个 flexible 传输 solution 该 可以 为 已选择 at 该 应用程序 layer. 目前, UB 协议 has 两个 open-source implementations:</p>
+<ul class="simple">
+<li><p><strong>URMA (Unified Remote Memory Access)<br />
+URMA (Unified 远程 内存 访问)</strong>: Provides a unified programming abstraction and core semantic layer for upper-layer applications. It offers unified APIs and semantic interfaces for remote shared memory access and operations, leveraging the low-latency, high-bandwidth characteristics of the UB protocol.<br />
+: 提供 一个 unified programming 抽象 和 核心 semantic layer 用于 upper-layer applications. It offers unified APIs 和 semantic 接口 用于 远程 shared 内存 访问 和 操作, leveraging 该 low-latency, high-bandwidth characteristics 的 该 UB 协议.</p>
+<ul>
+<li><p>URMA open-source repository: https://atomgit.com/openeuler/umdk<br />
+URMA open-源代码仓库: https://atomgit.com/openeuler/umdk</p></li>
+</ul>
+</li>
+<li><p><strong>OBMM (Ownership Based Memory Management)<br />
+OBMM (Ownership Based 内存 管理)</strong>: A kernel memory management system for supernode environments, supporting cross-node physical memory sharing. It provides efficient remote memory access capabilities through a kernel module (obmm.ko) and a user-space library (libobmm.so).<br />
+: 一个 内核 内存 管理 system 用于 supernode environments, 支持 cross-node physical 内存 sharing. It 提供 efficient 远程 内存 访问 capabilities 通过 一个 内核 module (obmm.ko) 和 一个 user-space 库 (libobmm.so).</p>
+<ul>
+<li><p>OBMM open-source repository: https://atomgit.com/openeuler/obmm<br />
+OBMM open-源代码仓库: https://atomgit.com/openeuler/obmm</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<br />
+先决条件<a class="headerlink" href="#prerequisites" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="hardware-and-operating-system">
+<h3>1. Hardware and Operating System<br />
+1. Hardware 和 Operating System<a class="headerlink" href="#hardware-and-operating-system" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong>Hardware Platform<br />
+Hardware Platform（术语）</strong>: Kunpeng 950 CPU with native UB interconnect architecture<br />
+: Kunpeng 950 CPU 与 native UB interconnect 架构</p></li>
+<li><p><strong>OS Version<br />
+OS Version（术语）</strong>: openEuler 24.03 (LTS-SP3) <br />
+: openEuler 24.03 (LTS-SP3)（术语）<a class="reference external" href="https://www.openeuler.openatom.cn/zh/download/#openEuler%2024.03%20LTS%20SP3">Download link<br />
+下载 链接</a></p></li>
+</ul>
+</section>
+<section id="urma-dependencies">
+<h3>2. URMA Dependencies<br />
+2. URMA 依赖<a class="headerlink" href="#urma-dependencies" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Install UMDK (URMA development package):<br />
+安装 UMDK (URMA development package):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install via yum</span>
+yum<span class="w"> </span>install<span class="w"> </span>umdk-urma-devel
+
+<span class="c1"># Or build from source</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://atomgit.com/openeuler/umdk.git
+<span class="nb">cd</span><span class="w"> </span>umdk
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>..
+make<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span>
+sudo<span class="w"> </span>make<span class="w"> </span>install
+</pre></div>
+</div>
+</section>
+<section id="build-dependencies">
+<h3>3. Build Dependencies<br />
+3. 构建 依赖<a class="headerlink" href="#build-dependencies" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ubuntu/Debian</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>build-essential<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>cmake<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>git<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libgflags-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libgoogle-glog-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libjsoncpp-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libnuma-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libibverbs-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libboost-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libcurl4-openssl-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libgtest-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libmsgpack-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libxxhash-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libyaml-cpp-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pybind11-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python3-dev
+</pre></div>
+</div>
+</section>
+</section>
+<section id="building-mooncake-with-ub-support">
+<h2>Building Mooncake with UB Support<br />
+Building Mooncake 与 UB 支持<a class="headerlink" href="#building-mooncake-with-ub-support" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="clone-the-repository">
+<h3>1. Clone the Repository<br />
+1. Clone 该 代码仓库<a class="headerlink" href="#clone-the-repository" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/kvcache-ai/Mooncake.git
+<span class="nb">cd</span><span class="w"> </span>Mooncake
+git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
+</pre></div>
+</div>
+</section>
+<section id="build-with-ub-enabled">
+<h3>2. Build with UB Enabled<br />
+2. 构建 与 UB 已启用<a class="headerlink" href="#build-with-ub-enabled" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+
+cmake<span class="w"> </span>..<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DUSE_UB<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DURMA_INCLUDE_DIR<span class="o">=</span>/usr/include<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DURMA_LIBRARY<span class="o">=</span>/usr/lib64/liburma.so<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>RelWithDebInfo
+
+make<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span>
+</pre></div>
+</div>
+</section>
+<section id="install-python-package">
+<h3>3. Install Python Package<br />
+3. 安装 Python Package<a class="headerlink" href="#install-python-package" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Copy built modules to wheel directory</span>
+cp<span class="w"> </span>mooncake-integration/engine.cpython-*.so<span class="w"> </span>../mooncake-wheel/mooncake/
+cp<span class="w"> </span>mooncake-integration/store.cpython-*.so<span class="w"> </span>../mooncake-wheel/mooncake/
+cp<span class="w"> </span>mooncake-common/libasio.so<span class="w"> </span>../mooncake-wheel/mooncake/
+
+<span class="c1"># Install with pip</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>../mooncake-wheel<span class="w"> </span>--no-build-isolation
+</pre></div>
+</div>
+</section>
+</section>
+<section id="verification">
+<h2>Verification<br />
+Verification（术语）<a class="headerlink" href="#verification" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="check-ub-transport-registration">
+<h3>Check UB Transport Registration<br />
+Check UB 传输 Registration<a class="headerlink" href="#check-ub-transport-registration" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check if UB transport is registered</span>
+./mooncake_server<span class="w"> </span>--list-transports
+<span class="c1"># Expected output: rdma, tcp, nvlink, ub</span>
+</pre></div>
+</div>
+</section>
+<section id="test-ub-transport-initialization">
+<h3>Test UB Transport Initialization<br />
+测试 UB 传输 Initialization<a class="headerlink" href="#test-ub-transport-initialization" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransferEngine</span>
+
+<span class="n">te</span> <span class="o">=</span> <span class="n">TransferEngine</span><span class="p">()</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">te</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="s1">'127.0.0.1'</span><span class="p">,</span> <span class="s1">'P2PHANDSHAKE'</span><span class="p">,</span> <span class="s1">'ub'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Initialize result: </span><span class="si">{</span><span class="n">result</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>  <span class="c1"># Should be 0</span>
+
+<span class="c1"># You should see logs like:</span>
+<span class="c1"># URMA module init success</span>
+<span class="c1"># found 1 devices.</span>
+<span class="c1"># device_name : urma0 EID : 01:02:03:04:05:06:07:08:09:0a:0b:0c:0d:0e:0f:10</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="usage">
+<h2>Usage<br />
+用法<a class="headerlink" href="#usage" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="single-node-benchmark-test">
+<h3>Single Node Benchmark Test<br />
+单个 节点 Benchmark 测试<a class="headerlink" href="#single-node-benchmark-test" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Terminal 1: Target (receiver)</span>
+./transfer_engine_bench<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--mode<span class="o">=</span>target<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--protocol<span class="o">=</span>ub<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--device_name<span class="o">=</span>urma0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--local_server_name<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--metadata_server<span class="o">=</span>P2PHANDSHAKE
+
+<span class="c1"># Terminal 2: Initiator (sender)</span>
+./transfer_engine_bench<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--mode<span class="o">=</span>initiator<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--protocol<span class="o">=</span>ub<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--device_name<span class="o">=</span>urma0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--metadata_server<span class="o">=</span>P2PHANDSHAKE<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--segment_size<span class="o">=</span><span class="m">8388608</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--batch_size<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--segment_id<span class="o">=</span><span class="m">127</span>.0.0.1:<span class="nv">$PORT</span>
+</pre></div>
+</div>
+</section>
+<section id="multi-device-benchmark-test">
+<h3>Multi-device Benchmark Test<br />
+Multi-device Benchmark 测试<a class="headerlink" href="#multi-device-benchmark-test" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Auto-discovery of multiple URMA devices</span>
+./transfer_engine_bench<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--protocol<span class="o">=</span>ub<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--device_name<span class="o">=</span>urma0,urma1,urma2,urma3
+</pre></div>
+</div>
+</section>
+</section>
+<section id="unit-tests">
+<h2>Unit Tests<br />
+单元 测试<a class="headerlink" href="#unit-tests" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Run the UB transport unit tests:<br />
+运行 该 UB 传输 单元 tests:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/mooncake-transfer-engine/tests/ub_transport_test
+</pre></div>
+</div>
+<p>The test suite includes:<br />
+该 测试 suite includes:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Test<br />
+测试</p></th>
+<th class="head"><p>Description<br />
+描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MultiWrite</span></code></p></td>
+<td><p>Multiple write operations<br />
+多个 写入 操作</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MultipleRead</span></code></p></td>
+<td><p>Multiple read operations with data integrity check<br />
+多个 读取 操作 与 数据 integrity check</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You can also run all unit tests via CTest:<br />
+You 可以 还 运行 所有 单元 测试 通过 CTest:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ctest<span class="w"> </span>--output-on-failure
+</pre></div>
+</div>
+<p>Environment variables for test configuration:<br />
+环境变量 用于 测试 配置:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MC_METADATA_SERVER</span><span class="o">=</span>P2PHANDSHAKE<span class="w">     </span><span class="c1"># default</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MC_LOCAL_SERVER_NAME</span><span class="o">=</span><span class="m">127</span>.0.0.1:12345<span class="w">  </span><span class="c1"># default</span>
+</pre></div>
+</div>
+</section>
+<section id="technical-details">
+<h2>Technical Details<br />
+Technical 详细信息<a class="headerlink" href="#technical-details" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="ub-transport-architecture">
+<h3>UB Transport Architecture<br />
+UB 传输 架构<a class="headerlink" href="#ub-transport-architecture" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────────────────────┐
+│                   UbTransport                       │
+├─────────────────────────────────────────────────────┤
+│  UrmaContext (per device)                          │
+│  ├── urma_device   (URMA device handle)            │
+│  ├── urma_context  (URMA context)                 │
+│  ├── urma_jfce     (URMA jetty factory create)     │
+│  ├── urma_jfc      (URMA jetty factory send)       │
+│  └── urma_jfr      (URMA jetty factory receive)    │
+├─────────────────────────────────────────────────────┤
+│  UrmaEndpoint (per connection)                     │
+│  ├── urma_jetty    (URMA jetty for communication)  │
+│  ├── local_jetty   (local jetty ID)                │
+│  └── remote_jetty  (remote jetty ID)               │
+└─────────────────────────────────────────────────────┘
+</pre></div>
+</div>
+</section>
+<section id="key-components">
+<h3>Key Components<br />
+Key Components（术语）<a class="headerlink" href="#key-components" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>UbTransport<br />
+UbTransport（术语）</strong>: The main transport class that manages URMA resources and endpoints<br />
+: 该 主导航 传输 类 该 manages URMA resources 和 端点</p></li>
+<li><p><strong>UrmaContext<br />
+UrmaContext（术语）</strong>: Represents a URMA device context, handling device initialization and resource management<br />
+: 表示 一个 URMA 设备 context, 处理 设备 initialization 和 resource 管理</p></li>
+<li><p><strong>UrmaEndpoint<br />
+UrmaEndpoint（术语）</strong>: Represents a connection to a remote peer, handling data transfer operations<br />
+: 表示 一个 连接 到 一个 远程 peer, 处理 数据传输 操作</p></li>
+<li><p><strong>mock_urma_api.cpp<br />
+mock_urma_api.cpp（术语）</strong>: Mock implementation of URMA API for testing without real URMA hardware<br />
+: Mock implementation 的 URMA API 用于 testing 不使用 实际的 URMA hardware</p></li>
+</ol>
+</section>
+<section id="protocol-advantages">
+<h3>Protocol Advantages<br />
+协议 Advantages<a class="headerlink" href="#protocol-advantages" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p><strong>Optimized for Kunpeng<br />
+Optimized 用于 Kunpeng</strong>: URMA is specifically optimized for Kunpeng chip on-chip interconnect<br />
+: URMA 是 specifically optimized 用于 Kunpeng chip on-chip interconnect</p></li>
+<li><p><strong>RDMA-like Semantics<br />
+RDMA-like Semantics（术语）</strong>: Provides similar memory semantics to RDMA<br />
+: 提供 similar 内存 semantics 到 RDMA</p></li>
+<li><p><strong>High Performance<br />
+高 性能</strong>: Leverages UB’s low-latency, high-bandwidth characteristics<br />
+: Leverages UB’s low-latency, high-bandwidth characteristics（术语）</p></li>
+<li><p><strong>Unified Abstraction<br />
+Unified 抽象</strong>: Offers a unified programming model for remote memory access<br />
+: Offers 一个 unified programming model 用于 远程 内存 访问</p></li>
+</ul>
+</section>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<br />
+故障排查<a class="headerlink" href="#troubleshooting" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="no-urma-devices-found">
+<h3>No URMA devices found<br />
+No URMA 设备 found<a class="headerlink" href="#no-urma-devices-found" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">UbTransport</span><span class="p">:</span> <span class="n">No</span> <span class="n">URMA</span> <span class="n">devices</span> <span class="n">found</span>
+</pre></div>
+</div>
+<p>Solution: Verify URMA is properly installed and devices are available:<br />
+Solution: 验证 URMA 是 properly installed 和 设备 是 available:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check URMA installation</span>
+ls<span class="w"> </span>/usr/lib64/liburma.so
+ls<span class="w"> </span>/usr/include/ub/umdk/urma/urma_api.h
+
+<span class="c1"># Check for URMA devices</span>
+urma_admin<span class="w"> </span>-l
+</pre></div>
+</div>
+</section>
+<section id="urma-initialization-failed">
+<h3>URMA initialization failed<br />
+URMA initialization 失败的<a class="headerlink" href="#urma-initialization-failed" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">URMA</span> <span class="n">module</span> <span class="n">init</span> <span class="n">failed</span>
+</pre></div>
+</div>
+<p>Solution: Ensure the URMA kernel module is loaded and the device is properly configured:<br />
+Solution: Ensure 该 URMA 内核 module 是 loaded 和 该 设备 是 properly configured:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load URMA module</span>
+sudo<span class="w"> </span>modprobe<span class="w"> </span>urma
+
+<span class="c1"># Check module status</span>
+sudo<span class="w"> </span>lsmod<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>urma
+
+<span class="c1"># Check device status</span>
+urma_admin<span class="w"> </span>-l
+</pre></div>
+</div>
+</section>
+<section id="device-port-inactive">
+<h3>Device port inactive<br />
+设备 端口 inactive<a class="headerlink" href="#device-port-inactive" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Device</span> <span class="n">urma0</span> <span class="n">port</span> <span class="ow">not</span> <span class="n">active</span>
+</pre></div>
+</div>
+<p>Solution: Ensure the UB port is properly configured and active:<br />
+Solution: Ensure 该 UB 端口 是 properly 配置 和 active:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check port status</span>
+urma_admin<span class="w"> </span>-p<span class="w"> </span>urma0
+</pre></div>
+</div>
+</section>
+<section id="missing-liburma-so">
+<h3>Missing liburma.so<br />
+Missing liburma.so（术语）<a class="headerlink" href="#missing-liburma-so" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cannot</span> <span class="n">find</span> <span class="o">-</span><span class="n">lurma</span>
+</pre></div>
+</div>
+<p>Solution: Verify URMA library is installed and in the library path:<br />
+Solution: 验证 URMA 库 是 installed 和 在 该 库 path:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/usr/lib64:<span class="nv">$LD_LIBRARY_PATH</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="conclusion">
+<h2>Conclusion<br />
+Conclusion（术语）<a class="headerlink" href="#conclusion" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Kunpeng UB Transport provides a high-performance, optimized transport solution for Mooncake on Kunpeng 950 CPU platforms. By leveraging the UB protocol’s low-latency and high-bandwidth characteristics, it offers comparable performance to RDMA while being specifically tailored for Kunpeng chip architectures.<br />
+鲲鹏 UB 传输 提供 一个 high-性能, optimized 传输 solution 用于 Mooncake 在 Kunpeng 950 CPU platforms. 由 leveraging 该 UB 协议’s low-latency 和 high-bandwidth characteristics, it offers comparable 性能 到 RDMA 而 being specifically tailored 用于 Kunpeng chip architectures.</p>
+<p>With proper configuration and tuning, UB Transport can significantly improve the performance of distributed AI workloads, particularly for scenarios involving large-scale parameter transfers and distributed training.<br />
+与 proper 配置 和 调优, UB 传输 可以 significantly 改进 该 性能 的 distributed AI workloads, particularly 用于 scenarios involving large-scale parameter transfers 和 distributed training.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="heterogeneous_ascend.html"
+       title="previous page｜上一页 页面">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+上一页</p>
+        <p class="prev-next-title">Heterogeneous Ascend Transport<br />
+异构 Ascend 传输</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sunrise_link_transport.html"
+       title="next page｜下一页 页面">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+下一页</p>
+        <p class="prev-next-title">Sunrise Link Transport<br />
+Sunrise Link 传输</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  <br />
+ 目录</div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites<br />
+先决条件</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hardware-and-operating-system">1. Hardware and Operating System<br />
+1. Hardware 和 Operating System</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#urma-dependencies">2. URMA Dependencies<br />
+2. URMA 依赖</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-dependencies">3. Build Dependencies<br />
+3. 构建 依赖</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-mooncake-with-ub-support">Building Mooncake with UB Support<br />
+Building Mooncake 与 UB 支持</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clone-the-repository">1. Clone the Repository<br />
+1. Clone 该 代码仓库</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-with-ub-enabled">2. Build with UB Enabled<br />
+2. 构建 与 UB 已启用</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-python-package">3. Install Python Package<br />
+3. 安装 Python Package</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verification">Verification<br />
+Verification（术语）</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-ub-transport-registration">Check UB Transport Registration<br />
+Check UB 传输 Registration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-ub-transport-initialization">Test UB Transport Initialization<br />
+测试 UB 传输 Initialization</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage<br />
+用法</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-node-benchmark-test">Single Node Benchmark Test<br />
+单个 节点 Benchmark 测试</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-device-benchmark-test">Multi-device Benchmark Test<br />
+Multi-device Benchmark 测试</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-tests">Unit Tests<br />
+单元 测试</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#technical-details">Technical Details<br />
+Technical 详细信息</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ub-transport-architecture">UB Transport Architecture<br />
+UB 传输 架构</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-components">Key Components<br />
+Key Components（术语）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#protocol-advantages">Protocol Advantages<br />
+协议 Advantages</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting<br />
+故障排查</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#no-urma-devices-found">No URMA devices found<br />
+No URMA 设备 found</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#urma-initialization-failed">URMA initialization failed<br />
+URMA initialization 失败的</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device-port-inactive">Device port inactive<br />
+设备 端口 inactive</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-liburma-so">Missing liburma.so<br />
+Missing liburma.so（术语）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">Conclusion<br />
+Conclusion（术语）</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+<br />
+
+由 该 Mooncake Team</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br />
+
+
+      © Copyright 2026, Mooncake Team.（术语）<br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

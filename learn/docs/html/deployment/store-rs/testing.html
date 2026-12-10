@@ -1,0 +1,2250 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Store-RS Test and Validation Guide &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'deployment/store-rs/testing';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Kubernetes Deployment Guide" href="../kubernetes-deployment-guide/index.html" />
+    <link rel="prev" title="Store-RS Cold-Tier Validation" href="cold-tier.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS Deployment and Operations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Store-RS Deployment Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python.html">Store-RS Python Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant.html">Multi-Tenant Isolation User Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="route-migration.html">Route Migration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quota-validation.html">Strict Tenant Quota E2E Test Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rolling-upgrade.html">Mooncake Store Rolling Upgrade Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cold-tier.html">Store-RS Cold-Tier Validation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Store-RS Test and Validation Guide</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/sglang/index.html">Mooncake x SGLang Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/vllm/index.html">Mooncake x vLLM Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep-jit.html">JIT Kernel Compilation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmcache/index.html">Mooncake x LMCache Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../integrations/lmdeploy.html">Mooncake x LMDeploy Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/deployment/store-rs/testing.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/deployment/store-rs/testing.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Store-RS Test and Validation Guide</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-validation">Local Validation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#root-store-rs-smoke">Root Store-RS smoke</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rust-e2e">Rust e2e</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility-e2e">Python compatibility e2e</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-hot-cache-e2e">Local hot-cache e2e</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-mode-read-write-validation">Real-mode read/write validation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#same-binary-hot-upgrade-validation">Same-binary hot-upgrade validation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#versioned-v1-to-v2-rolling-upgrade">Versioned V1-to-V2 rolling upgrade</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eviction-validation">Eviction validation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hicache-compatibility-validation">HiCache compatibility validation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sglang-hicache-integration">SGLang HiCache integration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-client-stress-benchmark">Multi-client stress benchmark</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-coverage">Validation Coverage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-inventory-and-harness">Test inventory and harness</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-goals">Design Goals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-inventory">Test Inventory</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#per-file-breakdown-client-tests">Per-file breakdown — client tests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-module-tests">Inline module tests</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-categories">Test Categories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-round-trip">1. Functional round-trip</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-and-equivalence-class">2. Boundary and equivalence-class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adversarial">3. Adversarial</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concurrency">4. Concurrency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-injection">5. Fault injection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#property-based">6. Property-based</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration">7. Integration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-infrastructure-mooncake-store-test-utils">Test Infrastructure: <code class="docutils literal notranslate"><span class="pre">mooncake-store-test-utils</span></code></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#faultconfig-fault-injection-state"><code class="docutils literal notranslate"><span class="pre">FaultConfig</span></code> — fault injection state</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-migration-layered-e2e">Route Migration Layered E2E</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-control-plane-layer">Runtime / control-plane layer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#admin-operator-layer">Admin / operator layer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-and-in-process-integration">Unit and in-process integration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scripted-e2e">Scripted E2E</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dual-node-fault-injection-topology">Dual-node fault-injection topology</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#redis-backed-integration-conditional-skip">Redis-backed Integration: Conditional Skip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#etcd-backed-integration-conditional-skip">Etcd-backed Integration: Conditional Skip</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transient-error-classifier">Transient-error classifier</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-coverage-matrix">Module Coverage Matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-tests">Running Tests</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-lib-suite">Full lib suite</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-crate">Single crate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-test-file-or-pattern">Single test file or pattern</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#property-test-case-count">Property-test case count</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-tests">Adding Tests</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-put-a-new-test">Where to put a new test</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#avoiding-common-pitfalls">Avoiding common pitfalls</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-read-which-document">When to Read Which Document</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cold-tier-validation-scenarios">Cold Tier Validation Scenarios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-validation-scenarios">Python Validation Scenarios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installed-package-read-write-scenario">Installed Package Read/Write Scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-hot-cache-validation">Local Hot-Cache Validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#real-mode-validation-script">Real-Mode Validation Script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dummy-mode-validation-script">Dummy-Mode Validation Script</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">SGLang HiCache integration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-entry-point">Regression Entry Point</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Cold-Tier Validation Scenarios</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="store-rs-test-and-validation-guide">
+<h1>Store-RS Test and Validation Guide<a class="headerlink" href="#store-rs-test-and-validation-guide" title="Link to this heading">#</a></h1>
+<p>Run Store-RS validation from the Mooncake repository root unless a procedure
+says otherwise. Each scenario lists its required CMake artifacts, Python
+environment, and services. Hardware-specific procedures state their topology
+requirements.</p>
+<section id="local-validation">
+<h2>Local Validation<a class="headerlink" href="#local-validation" title="Link to this heading">#</a></h2>
+<section id="root-store-rs-smoke">
+<h3>Root Store-RS smoke<a class="headerlink" href="#root-store-rs-smoke" title="Link to this heading">#</a></h3>
+<p>Use the root smoke entry point for workspace unit tests and installed-package
+validation. It checks the default C++ facade and the Store-RS facade, exercises
+all three installed Store-RS commands, then runs dummy and routed TCP/classic-TE
+single and batch read/write assertions.</p>
+<p>The smoke consumes an existing root CMake build and its Python component
+install prefix. Configure the root CMake build with the options below. <code class="docutils literal notranslate"><span class="pre">SKBUILD</span></code>
+selects the <code class="docutils literal notranslate"><span class="pre">mooncake</span></code> package install layout, and <code class="docutils literal notranslate"><span class="pre">USE_REDIS</span></code> enables the
+Transfer Engine metadata used by the TCP/classic-TE scenario:</p>
+<p>Use a CPython environment with NumPy and pybind11 installed. CMake uses that
+environment’s pybind11 CMake package and NumPy headers while building the
+Python component.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_ROOT_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_STORE_RS_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MOONCAKE_ROOT_DIR</span><span class="s2">/mooncake-store-rs"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_BUILD_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MOONCAKE_ROOT_DIR</span><span class="s2">/build/store-rs-smoke"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_PYTHON_PREFIX</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MOONCAKE_ROOT_DIR</span><span class="s2">/build/store-rs-python-prefix"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_CLASSIC_SHIM_LIB_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MOONCAKE_BUILD_DIR</span><span class="s2">/mooncake-store-rs/native-shims/libmooncake_classic_shim.so"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_TENT_SHIM_LIB_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$MOONCAKE_BUILD_DIR</span><span class="s2">/mooncake-store-rs/native-shims/libmooncake_tent_shim.so"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_PYTHON_BIN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python3<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="c1"># optional venv creator</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYBIND11_CMAKE_DIR</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>pybind11<span class="w"> </span>--cmakedir<span class="k">)</span><span class="s2">"</span>
+
+cmake<span class="w"> </span>-S<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_ROOT_DIR</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_BUILD_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DSKBUILD<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DPython3_EXECUTABLE<span class="o">=</span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-Dpybind11_DIR<span class="o">=</span><span class="s2">"</span><span class="nv">$PYBIND11_CMAKE_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DWITH_STORE<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DWITH_STORE_RUST<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DWITH_STORE_RS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DWITH_TE<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DUSE_TENT<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DUSE_REDIS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DBUILD_EXAMPLES<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DBUILD_UNIT_TESTS<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DBUILD_SHARED_LIBS<span class="o">=</span>ON<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
+cmake<span class="w"> </span>--build<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_BUILD_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target<span class="w"> </span>_fast_copy<span class="w"> </span>engine<span class="w"> </span>store<span class="w"> </span>transfer_engine<span class="w"> </span>mooncake_store<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mooncake_master<span class="w"> </span>mooncake_client<span class="w"> </span>build_store_rs<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--parallel
+cmake<span class="w"> </span>--install<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_BUILD_DIR</span><span class="s2">"</span><span class="w"> </span>--component<span class="w"> </span>python<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prefix<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_PREFIX</span><span class="s2">"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_PREFIX</span><span class="s2">/mooncake"</span>
+cp<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_ROOT_DIR</span><span class="s2">/python/mooncake/."</span><span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_PREFIX</span><span class="s2">/mooncake/"</span>
+scripts/ci/run_store_rs_smoke.sh
+</pre></div>
+</div>
+<p>The command runs <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--workspace</span> <span class="pre">--lib</span> <span class="pre">--bins</span> <span class="pre">--release</span></code>, creates a
+temporary clean virtual environment from the assembled prefix, and consumes
+the exact CMake-installed Store-RS client for its data-path checks. CMake
+installs native artifacts and legacy modules; the <code class="docutils literal notranslate"><span class="pre">cp</span></code> command adds the
+root-owned Python package, including <code class="docutils literal notranslate"><span class="pre">mooncake.store</span></code> and the Store-RS facade.
+Set <code class="docutils literal notranslate"><span class="pre">MOONCAKE_PYTHON_BIN</span></code> to the configured CPython interpreter.</p>
+</section>
+<section id="rust-e2e">
+<h3>Rust e2e<a class="headerlink" href="#rust-e2e" title="Link to this heading">#</a></h3>
+<p>Run the full Rust end-to-end suite and the built-in batch benchmark:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs/scripts/e2e/run-local-e2e.sh
+</pre></div>
+</div>
+<p>What the script does:</p>
+<ul class="simple">
+<li><p>requires the three explicit absolute path variables from the prepare step</p></li>
+<li><p>starts a local Redis instance on port <code class="docutils literal notranslate"><span class="pre">6380</span></code> when needed</p></li>
+<li><p>sets <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code> from <code class="docutils literal notranslate"><span class="pre">MOONCAKE_BUILD_DIR</span></code></p></li>
+<li><p>runs <code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">run</span> <span class="pre">--release</span> <span class="pre">-p</span> <span class="pre">mooncake-store-e2e</span></code></p></li>
+</ul>
+<p>Supported script inputs:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Used By</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_REDIS_PORT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">6380</span></code></p></td>
+<td><p>local Redis port</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_BENCH_ITERS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+<td><p>batch benchmark loop count passed into the local Rust e2e</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_VALUE_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4096</span></code></p></td>
+<td><p>payload size used by e2e</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_STORE_RS_DIR</span></code></p></td>
+<td><p>required absolute path</p></td>
+<td><p>Store-RS source location</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_ROOT_DIR</span></code></p></td>
+<td><p>required absolute path</p></td>
+<td><p>Mooncake source location</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_BUILD_DIR</span></code></p></td>
+<td><p>required absolute path</p></td>
+<td><p>Mooncake CMake build output</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_PYTHON_BIN</span></code></p></td>
+<td><p>required for Python e2e</p></td>
+<td><p>virtualenv interpreter with the root wheel built using <code class="docutils literal notranslate"><span class="pre">WITH_STORE_RS=ON</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="python-compatibility-e2e">
+<h3>Python compatibility e2e<a class="headerlink" href="#python-compatibility-e2e" title="Link to this heading">#</a></h3>
+<p>Run the Python compatibility validation with a root wheel installed in a
+virtualenv. Set <code class="docutils literal notranslate"><span class="pre">MOONCAKE_PYTHON_BIN</span></code> to that environment’s interpreter; the
+script selects <code class="docutils literal notranslate"><span class="pre">MOONCAKE_STORE_BACKEND=rs</span></code> and imports the installed package.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_RS_DIR</span><span class="o">=</span>/path/to/Mooncake/mooncake-store-rs<span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_PYTHON_BIN</span><span class="o">=</span>/path/to/venv/bin/python<span class="w"> </span><span class="se">\</span>
+mooncake-store-rs/scripts/e2e/run-python-compat-e2e.sh
+</pre></div>
+</div>
+<p>What the script does:</p>
+<ul class="simple">
+<li><p>requires a root wheel built with <code class="docutils literal notranslate"><span class="pre">WITH_STORE_RS=ON</span></code></p></li>
+<li><p>creates two Python clients</p></li>
+<li><p>validates single-object, batch, zero-copy, multi-buffer, route, and metrics paths</p></li>
+</ul>
+</section>
+<section id="local-hot-cache-e2e">
+<h3>Local hot-cache e2e<a class="headerlink" href="#local-hot-cache-e2e" title="Link to this heading">#</a></h3>
+<p>Run the daemon-local hot-cache validation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_RS_DIR</span><span class="o">=</span>/path/to/Mooncake/mooncake-store-rs<span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_PYTHON_BIN</span><span class="o">=</span>/path/to/venv/bin/python<span class="w"> </span><span class="se">\</span>
+mooncake-store-rs/scripts/e2e/run-local-hot-cache-e2e.sh
+</pre></div>
+</div>
+<p>The script selects Store-RS from the installed root wheel.</p>
+<p>What the script does:</p>
+<ul class="simple">
+<li><p>runs the installed Store-RS Python extension and standalone client command</p></li>
+<li><p>Phase A validates that a real-mode reader reuses daemon-local cached bytes after the origin key is removed remotely</p></li>
+<li><p>Phase B validates that two dummy clients attached to one standalone daemon reuse a shm-backed hot-cache hit</p></li>
+<li><p>starts a temporary Redis instance automatically and tears it down after the run</p></li>
+</ul>
+<p>Important inputs:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Used By</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_REDIS_PORT</span></code></p></td>
+<td><p>auto</p></td>
+<td><p>temporary Redis port</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_STORAGE_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span> <span class="pre">MiB</span></code></p></td>
+<td><p>storage bytes for the local standalone daemon</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_SCRATCH_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span> <span class="pre">MiB</span></code></p></td>
+<td><p>scratch bytes per local client</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_CACHE_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">MiB</span></code></p></td>
+<td><p>hot-cache capacity under test</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_BLOCK_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8192</span></code></p></td>
+<td><p>hot-cache block size under test</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_PYTHON_BIN</span></code></p></td>
+<td><p>required</p></td>
+<td><p>virtualenv interpreter with a root wheel built with <code class="docutils literal notranslate"><span class="pre">WITH_STORE_RS=ON</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="real-mode-read-write-validation">
+<h3>Real-mode read/write validation<a class="headerlink" href="#real-mode-read-write-validation" title="Link to this heading">#</a></h3>
+<p>Run the real-mode black-box validator:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_BACKEND</span><span class="o">=</span>rs<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./python/tests/store/rs/clients/real_client_rw.py<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>What the script does:</p>
+<ul class="simple">
+<li><p>validates the current store-rs compatibility path instead of an upstream master-based path</p></li>
+<li><p>accepts <code class="docutils literal notranslate"><span class="pre">--local_host</span> <span class="pre">host:port</span></code> and normalizes the embedded port into <code class="docutils literal notranslate"><span class="pre">transport_rpc_port</span></code></p></li>
+<li><p>can act as a storage process with <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">idle</span></code></p></li>
+<li><p>can validate routed rw-only write and read flows with <code class="docutils literal notranslate"><span class="pre">--storage-bytes</span> <span class="pre">0</span> <span class="pre">--routed-writes</span></code></p></li>
+<li><p>supports single-op and batch put/get validation through <code class="docutils literal notranslate"><span class="pre">--batch_size</span></code></p></li>
+</ul>
+<p>Recommended split-deployment pattern:</p>
+<ul class="simple">
+<li><p>storage node: <code class="docutils literal notranslate"><span class="pre">--storage-bytes</span> <span class="pre">&gt;</span> <span class="pre">0</span> <span class="pre">--mode</span> <span class="pre">idle</span></code></p></li>
+<li><p>routed writer: <code class="docutils literal notranslate"><span class="pre">--storage-bytes</span> <span class="pre">0</span> <span class="pre">--routed-writes</span> <span class="pre">--mode</span> <span class="pre">write</span></code></p></li>
+<li><p>reader: <code class="docutils literal notranslate"><span class="pre">--storage-bytes</span> <span class="pre">0</span> <span class="pre">--routed-writes</span> <span class="pre">--mode</span> <span class="pre">read</span></code></p></li>
+</ul>
+</section>
+<section id="same-binary-hot-upgrade-validation">
+<h3>Same-binary hot-upgrade validation<a class="headerlink" href="#same-binary-hot-upgrade-validation" title="Link to this heading">#</a></h3>
+<p>Native CLI hot-upgrade validation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs/scripts/tests/client/test-client-hot-upgrade-cli.sh
+</pre></div>
+</div>
+<p>What the script does:</p>
+<ul class="simple">
+<li><p>builds the standalone <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span></code> binary</p></li>
+<li><p>starts an active predecessor and a standby successor with the same <code class="docutils literal notranslate"><span class="pre">stable_id</span></code></p></li>
+<li><p>writes a real payload through an external routed client</p></li>
+<li><p>sends <code class="docutils literal notranslate"><span class="pre">SIGTERM</span></code> to trigger graceful handoff</p></li>
+<li><p>verifies that the successor promotes itself and can still read the original payload</p></li>
+</ul>
+<p>Python hot-upgrade argument and wrapper compatibility validation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs/scripts/tests/client/test-python-client-hot-upgrade-args.sh
+</pre></div>
+</div>
+<p>What the script verifies:</p>
+<ul class="simple">
+<li><p>PyO3 native <code class="docutils literal notranslate"><span class="pre">setup(...,</span> <span class="pre">stable_id,</span> <span class="pre">initial_state)</span></code> argument parsing; the metadata backend assigns the epoch</p></li>
+<li><p>Python wrapper forwarding of hot-upgrade startup arguments into the Rust runtime</p></li>
+</ul>
+</section>
+<section id="versioned-v1-to-v2-rolling-upgrade">
+<h3>Versioned V1-to-V2 rolling upgrade<a class="headerlink" href="#versioned-v1-to-v2-rolling-upgrade" title="Link to this heading">#</a></h3>
+<p>Run <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/scripts/tests/rolling/test-rolling-upgrade-e2e.sh</span></code> from
+the repository root. The script temporarily patches Store-RS source and the
+protobuf definition, builds V1 and V2 client binaries in the checkout’s
+<code class="docutils literal notranslate"><span class="pre">target</span></code> directory, and verifies data preservation through rolling handoff.
+Its exit cleanup restores the modified source files.</p>
+<p>The test requires an existing root CMake build and an installed root-package
+Python environment:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Required value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MOONCAKE_ROOT_DIR</p></td>
+<td><p>Absolute Mooncake repository root</p></td>
+</tr>
+<tr class="row-odd"><td><p>MOONCAKE_STORE_RS_DIR</p></td>
+<td><p>Absolute path to the repository’s mooncake-store-rs directory</p></td>
+</tr>
+<tr class="row-even"><td><p>MOONCAKE_BUILD_DIR</p></td>
+<td><p>Existing root CMake build with TE and TENT</p></td>
+</tr>
+<tr class="row-odd"><td><p>MOONCAKE_CLASSIC_SHIM_LIB_PATH</p></td>
+<td><p>Existing classic-TE shim library</p></td>
+</tr>
+<tr class="row-even"><td><p>MOONCAKE_TENT_SHIM_LIB_PATH</p></td>
+<td><p>Existing TENT shim library</p></td>
+</tr>
+<tr class="row-odd"><td><p>MOONCAKE_PYTHON_BIN</p></td>
+<td><p>Python interpreter with the root package installed</p></td>
+</tr>
+<tr class="row-even"><td><p>MC_STORE_RS_REDIS_PORT</p></td>
+<td><p>Dedicated local Redis port; defaults to 6380</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Run it from the repository root with those paths exported and a dedicated local
+Redis port available:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs/scripts/tests/rolling/test-rolling-upgrade-e2e.sh
+</pre></div>
+</div>
+<p>The procedure in <a class="reference internal" href="rolling-upgrade.html"><span class="std std-doc">Rolling upgrades</span></a> describes the operator
+handoff; this component script exercises the versioned V1/V2 path.</p>
+</section>
+<section id="eviction-validation">
+<h3>Eviction validation<a class="headerlink" href="#eviction-validation" title="Link to this heading">#</a></h3>
+<p>Native CLI eviction validation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs/scripts/tests/client/test-client-eviction-cli.sh
+</pre></div>
+</div>
+<p>What the script does:</p>
+<ul class="simple">
+<li><p>builds the standalone <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span></code> binary</p></li>
+<li><p>starts a storage client with <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> enabled</p></li>
+<li><p>uses an external routed Python client to issue <code class="docutils literal notranslate"><span class="pre">put</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span></code>, and <code class="docutils literal notranslate"><span class="pre">batch_get</span></code></p></li>
+<li><p>warms one key, then waits for background storage-owner eviction to reclaim the cold replica</p></li>
+<li><p>verifies both Prometheus metrics and tracing logs for the eviction path</p></li>
+</ul>
+<p>For production dashboards, pair the in-process exporter with infrastructure exporters:</p>
+<ul class="simple">
+<li><p>use Mooncake Store RS for request, lease, route, capacity, lifecycle, and process metrics</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">node_exporter</span></code> or <code class="docutils literal notranslate"><span class="pre">cAdvisor</span></code> for host CPU, disk, filesystem, and network saturation</p></li>
+</ul>
+</section>
+<section id="hicache-compatibility-validation">
+<h3>HiCache compatibility validation<a class="headerlink" href="#hicache-compatibility-validation" title="Link to this heading">#</a></h3>
+<p>Run the compatibility checks for both Python execution modes:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<p>What they validate:</p>
+<ul class="simple">
+<li><p>dummy path through the standalone compatibility server plus shm registration</p></li>
+<li><p>real path through the native distributed store runtime plus registered-buffer I/O</p></li>
+</ul>
+<p>Deployment note:</p>
+<ul class="simple">
+<li><p>dummy mode needs a reachable <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code></p></li>
+<li><p>real mode needs a reachable <code class="docutils literal notranslate"><span class="pre">local_hostname</span> <span class="pre">+</span> <span class="pre">transport_rpc_port</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">client_server_address</span></code> does not carry real-mode TENT traffic</p></li>
+<li><p>Python real-mode validation can provide <code class="docutils literal notranslate"><span class="pre">local_hostname</span> <span class="pre">+</span> <span class="pre">transport_rpc_port</span></code> either explicitly or through <code class="docutils literal notranslate"><span class="pre">--local_host</span> <span class="pre">host:port</span></code></p></li>
+</ul>
+</section>
+<section id="sglang-hicache-integration">
+<h3>SGLang HiCache integration<a class="headerlink" href="#sglang-hicache-integration" title="Link to this heading">#</a></h3>
+<p>Example launch patterns:</p>
+<ul class="simple">
+<li><p>real-mode SGLang with an in-process rw-only client (<code class="docutils literal notranslate"><span class="pre">global_segment_size=0</span></code>)</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MC_STORE_RS_TRANSPORT_BACKEND</span><span class="o">=</span>classic_te<span class="w"> </span><span class="se">\</span>
+<span class="nv">SGLANG_HICACHE_MOONCAKE_REUSE_TE</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>/models/Qwen3-0.6B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">30000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-hierarchical-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-size<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-write-policy<span class="w"> </span>write_through<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-io-backend<span class="w"> </span>direct<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-mem-layout<span class="w"> </span>page_first_direct<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-backend<span class="w"> </span>mooncake<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-prefetch-policy<span class="w"> </span>wait_complete<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-backend-extra-config<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "local_hostname": "10.0.0.21:17121",</span>
+<span class="s1">    "metadata_server": "P2PHANDSHAKE",</span>
+<span class="s1">    "master_server_address": "redis://10.0.0.10:6379/0",</span>
+<span class="s1">    "global_segment_size": 0,</span>
+<span class="s1">    "protocol": "tcp",</span>
+<span class="s1">    "device_name": "",</span>
+<span class="s1">    "check_server": false</span>
+<span class="s1">  }'</span>
+</pre></div>
+</div>
+<p>The upstream sglang JSON keys <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code> and <code class="docutils literal notranslate"><span class="pre">master_server_address</span></code> are accepted as aliases that map to <code class="docutils literal notranslate"><span class="pre">transport_metadata_url</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata_url</span></code> respectively. <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code> is forwarded to the Transfer Engine only (defaults to <code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code>; omitting the key from the JSON has the same effect). <code class="docutils literal notranslate"><span class="pre">master_server_address</span></code> carries the Store-RS metadata URL (<code class="docutils literal notranslate"><span class="pre">redis://...</span></code> or <code class="docutils literal notranslate"><span class="pre">etcd://...</span></code>, required); <code class="docutils literal notranslate"><span class="pre">master_server</span></code> and <code class="docutils literal notranslate"><span class="pre">master_server_addr</span></code> are equivalent aliases. <code class="docutils literal notranslate"><span class="pre">setup()</span></code> raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> when no metadata URL is supplied.</p>
+<p>Current upstream SGLang only forwards the legacy Mooncake fields from <code class="docutils literal notranslate"><span class="pre">--hicache-storage-backend-extra-config</span></code>: <code class="docutils literal notranslate"><span class="pre">local_hostname</span></code>, <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code>, <code class="docutils literal notranslate"><span class="pre">global_segment_size</span></code>, <code class="docutils literal notranslate"><span class="pre">protocol</span></code>, <code class="docutils literal notranslate"><span class="pre">device_name</span></code>, <code class="docutils literal notranslate"><span class="pre">master_server_address</span></code>, <code class="docutils literal notranslate"><span class="pre">check_server</span></code>, <code class="docutils literal notranslate"><span class="pre">standalone_storage</span></code>, and <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code>.</p>
+<p>Store-RS compatibility extensions such as <code class="docutils literal notranslate"><span class="pre">transport_backend</span></code>, <code class="docutils literal notranslate"><span class="pre">keyspace</span></code>, <code class="docutils literal notranslate"><span class="pre">stable_id</span></code>, <code class="docutils literal notranslate"><span class="pre">tenant</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code>, <code class="docutils literal notranslate"><span class="pre">object_set</span></code>, <code class="docutils literal notranslate"><span class="pre">labels</span></code>, <code class="docutils literal notranslate"><span class="pre">routed_writes</span></code>, <code class="docutils literal notranslate"><span class="pre">replica_count</span></code>, and <code class="docutils literal notranslate"><span class="pre">route_topk</span></code> are not forwarded by the current SGLang parser. The Python compatibility layer therefore treats environment variables as setup fallbacks when SGLang does not pass the new fields. Explicit Python <code class="docutils literal notranslate"><span class="pre">setup(...)</span></code> arguments still win over environment values.</p>
+<p>Use these environment variables for SGLang real mode:</p>
+<p>These are compatibility bridges because current upstream SGLang does not forward the full Store-RS setup surface. Prefer admin-managed tenant policy in metadata whenever the integration path allows it.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_METADATA_URL</span></code> (dict-form <code class="docutils literal notranslate"><span class="pre">metadata_url</span></code> fallback) and <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRANSPORT_METADATA_URL</span></code> (dict-form <code class="docutils literal notranslate"><span class="pre">transport_metadata_url</span></code> fallback; defaults to <code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRANSPORT_BACKEND=tent|classic_te</span></code>; default <code class="docutils literal notranslate"><span class="pre">classic_te</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_KEYSPACE</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STABLE_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TENANT</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_DOMAIN</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_OBJECT_SET</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LABELS</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ROUTED_WRITES=1</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_REPLICA_COUNT=&lt;n&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ROUTE_TOPK=&lt;n&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ROUTE_CONTROL=embedded_wrh|metadata_only</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRANSPORT_RPC_PORT</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_SEGMENT_NAME</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_INITIAL_STATE</span></code>, <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_EXPIRES_AT_MS</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_METRICS_ADDR=host:port</span></code> to auto-start the Python real-client <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> endpoint</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRACE_FILE=/path/to/real-client.log</span></code> to append real-client Rust logs to a dedicated file instead of the SGLang process stream</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_CONTROL_PLANE_THREADS=&lt;n&gt;</span></code> to tune concurrent control-plane RPC client capacity; default <code class="docutils literal notranslate"><span class="pre">2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_CONTROL_PLANE_SERVER_THREADS=&lt;n&gt;</span></code> to tune embedded control-plane gRPC server capacity; default <code class="docutils literal notranslate"><span class="pre">4</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_OBJECT_SET</span></code> is treated as an opaque namespace component. For model-serving deployments it can carry the active weight-version boundary, and compatibility reads/writes, including KVCache keys, will use that object set until the process is restarted or a future runtime hot-update API changes it. <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LABELS</span></code> accepts either a JSON object or comma-separated <code class="docutils literal notranslate"><span class="pre">key=value</span></code> pairs, for example <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LABELS='storage=false,pool=rw'</span></code>.</p>
+<ul class="simple">
+<li><p>dummy-mode SGLang through a standalone routed gateway</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local-hostname<span class="w"> </span><span class="m">10</span>.0.0.21<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://10.0.0.10:6379/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--storage-bytes<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scratch-bytes<span class="w"> </span><span class="m">16777216</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--protocol<span class="w"> </span>tcp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--transport-rpc-port<span class="w"> </span><span class="m">17121</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--stable-id<span class="w"> </span>sglang-gateway<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>default<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--label<span class="w"> </span><span class="nv">pool</span><span class="o">=</span>pool-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--label<span class="w"> </span><span class="nv">storage</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--routed-writes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--replica-count<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--route-topk<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--client-server-address<span class="w"> </span><span class="m">0</span>.0.0.0:16590<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metrics-addr<span class="w"> </span><span class="m">0</span>.0.0.0:19101
+
+<span class="nv">SGLANG_HICACHE_MOONCAKE_REUSE_TE</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>/models/Qwen3-0.6B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">30000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-hierarchical-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-size<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-write-policy<span class="w"> </span>write_through<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-io-backend<span class="w"> </span>direct<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-mem-layout<span class="w"> </span>page_first_direct<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-backend<span class="w"> </span>mooncake<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-prefetch-policy<span class="w"> </span>wait_complete<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-backend-extra-config<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "standalone_storage": true,</span>
+<span class="s1">    "client_server_address": "10.0.0.21:16590",</span>
+<span class="s1">    "check_server": false,</span>
+<span class="s1">    "prefetch_threshold": 32</span>
+<span class="s1">  }'</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>real mode uses <code class="docutils literal notranslate"><span class="pre">setup(...)</span></code> and does not use <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code></p></li>
+<li><p>dummy mode uses <code class="docutils literal notranslate"><span class="pre">setup_dummy(...)</span></code> and only needs <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code></p></li>
+<li><p>dummy mode also consumes <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_KEYSPACE</span></code> as a Python wrapper fallback when <code class="docutils literal notranslate"><span class="pre">setup_dummy(...)</span></code> does not pass <code class="docutils literal notranslate"><span class="pre">keyspace</span></code>, aligning the dummy side-channel namespace with the routed gateway</p></li>
+</ul>
+</section>
+<section id="multi-client-stress-benchmark">
+<h3>Multi-client stress benchmark<a class="headerlink" href="#multi-client-stress-benchmark" title="Link to this heading">#</a></h3>
+<p>Run the process-per-client stress benchmark:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs/scripts/e2e/run-multi-client-stress.sh
+</pre></div>
+</div>
+<p>What the script does:</p>
+<ul class="simple">
+<li><p>auto-starts local Redis when needed</p></li>
+<li><p>builds the release Python compatibility runtime</p></li>
+<li><p>starts dedicated storage processes</p></li>
+<li><p>starts dedicated rw processes</p></li>
+<li><p>runs <code class="docutils literal notranslate"><span class="pre">put</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">batch-put</span></code>, and <code class="docutils literal notranslate"><span class="pre">batch-get</span></code> phases</p></li>
+<li><p>prints a final steady-state bandwidth summary</p></li>
+</ul>
+<p>Example summary:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>steady-state bandwidth:
+- put: 24.82 MiB/s
+- get: 27.22 MiB/s
+- batch-put: 45.31 MiB/s
+- batch-get: 109.52 MiB/s
+</pre></div>
+</div>
+<p>Use this summary as the primary throughput readout. The longer <code class="docutils literal notranslate"><span class="pre">stress</span> <span class="pre">phase=...</span></code> lines still include setup and prepare timing for debugging, but they are not the main throughput signal.</p>
+<p>Important stress-benchmark inputs:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_STORAGE_CLIENTS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>number of dedicated storage processes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_WRITER_CLIENTS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>number of concurrent rw worker processes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_WRITER_STORAGE_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>local storage bytes owned by rw workers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_VALUE_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4096</span></code></p></td>
+<td><p>payload size per object</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_BATCH_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>objects per batch request</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_SINGLE_ITERS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">256</span></code></p></td>
+<td><p>steady-state single-request iterations per worker</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_BATCH_ITERS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">128</span></code></p></td>
+<td><p>steady-state batch iterations per worker</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_WARMUP_ITERS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>pre-measurement warmup iterations per worker</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_PHASES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">put,get,batch-put,batch-get</span></code></p></td>
+<td><p>comma-separated phase list</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_STRESS_ROUTE_CONTROL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">metadata_only</span></code></p></td>
+<td><p>route mode used by the benchmark</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For the shipped operator-facing benchmark, correctness checker, and soak runner,
+use mooncake-store-rs-bench; see the <a class="reference internal" href="../../performance/mooncake/store-rs-benchmark.html"><span class="std std-doc">benchmark guide</span></a>. Its default mode is scratch-only
+RW benchmarking (<code class="docutils literal notranslate"><span class="pre">MC_BENCH_STORAGE_BYTES=0</span></code>) against separate <code class="docutils literal notranslate"><span class="pre">storage=true</span></code>
+daemons, and it joins <code class="docutils literal notranslate"><span class="pre">mc/store-rs/v2</span></code> when no explicit keyspace is provided.</p>
+</section>
+</section>
+<section id="validation-coverage">
+<h2>Validation Coverage<a class="headerlink" href="#validation-coverage" title="Link to this heading">#</a></h2>
+<p>The current end-to-end binary covers:</p>
+<ul class="simple">
+<li><p>single and batch put/get</p></li>
+<li><p>registered-buffer and multi-buffer paths</p></li>
+<li><p>request-level replication policy</p></li>
+<li><p>overwrite reclaim and delete reclaim</p></li>
+<li><p>routed writes and multi-replica publication</p></li>
+<li><p>multi-tenant access</p></li>
+<li><p>dynamic expansion, true client shrink, and hot-upgrade handoff</p></li>
+</ul>
+<p>Additional dedicated validation scripts cover:</p>
+<ul class="simple">
+<li><p>CLI-driven real/dummy read-write validation against standalone daemons</p></li>
+<li><p>CLI-driven hot-upgrade handoff with payload preservation</p></li>
+<li><p>CLI-driven eviction with metrics and tracing validation</p></li>
+<li><p>Python hot-upgrade startup argument parsing and wrapper forwarding</p></li>
+</ul>
+<p>The entry point is <code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-e2e/src/main.rs</span></code>.</p>
+</section>
+<section id="test-inventory-and-harness">
+<h2>Test inventory and harness<a class="headerlink" href="#test-inventory-and-harness" title="Link to this heading">#</a></h2>
+<p>This document describes the test suite that ships with <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs</span></code>:
+what it covers, how it is organised, and how to run it.</p>
+<p>Everything in this document reflects the state of the current tree. Absolute
+test counts are a point-in-time snapshot; the categorisation, infrastructure,
+and conventions are the contract.</p>
+</section>
+<section id="design-goals">
+<h2>Design Goals<a class="headerlink" href="#design-goals" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Prove that every public surface has at least one round-trip assertion, and
+that every known failure path is exercised as a negative test.</p></li>
+<li><p>Keep the hot code paths covered by property-based tests where a meaningful
+invariant exists, not just by hand-written cases.</p></li>
+<li><p>Simulate distributed-inference failure modes — transport disconnect,
+metadata unavailability, concurrent CAS, segment exhaustion — in-process
+rather than relying on external fault injectors.</p></li>
+<li><p>Keep the default test path hermetic: no real network, no stray files, and
+live Redis / etcd only in explicitly scoped integration tests that skip
+cleanly when the required binary or service is absent.</p></li>
+</ul>
+</section>
+<section id="test-inventory">
+<h2>Test Inventory<a class="headerlink" href="#test-inventory" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">--lib</span></code> runs the workspace library tests. Redis-backed integration
+tests in the metadata and admin crates skip when <code class="docutils literal notranslate"><span class="pre">redis-server</span></code> is unavailable;
+etcd-backed tests skip when local <code class="docutils literal notranslate"><span class="pre">etcd</span></code> is unavailable. Unit tests in the
+runtime, CLI, and Python-binding crates remain in their owning packages.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Crate</p></th>
+<th class="head"><p>Test ownership</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client</span></code></p></td>
+<td><p>Store SDK runtime, routing, allocator, and fault-injection/property tests</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-runtime</span></code></p></td>
+<td><p>Python compatibility configuration, dispatcher, dummy service, and shared-memory runtime tests</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code></p></td>
+<td><p>Admin service, HTTP queue, maintenance, and admin command tests</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-cli</span></code></p></td>
+<td><p>Standalone client and benchmark command tests</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-py</span></code></p></td>
+<td><p>PyO3 bindings and Python-facing buffer/tensor wrapper tests</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-core</span></code></p></td>
+<td><p>Pure-type contracts: identity, route, compat, error, codec</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata</span></code></p></td>
+<td><p>In-memory backend, keyspace, segment state, and Redis / etcd integration</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-transport</span></code></p></td>
+<td><p>Transport-core trait behaviour</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-transport-sys</span></code></p></td>
+<td><p>Rust FFI boundary checks for CMake-built shims</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-test-utils</span></code></p></td>
+<td><p>Test-only fixtures and decorators</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-transport-core</span></code></p></td>
+<td><p>Trait definitions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="per-file-breakdown-client-tests">
+<h3>Per-file breakdown — client tests<a class="headerlink" href="#per-file-breakdown-client-tests" title="Link to this heading">#</a></h3>
+<p>The client test suite is split across ten files under
+<code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/tests/</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">#[test]</span></code> fns</p></th>
+<th class="head text-right"><p>proptest fns</p></th>
+<th class="head"><p>Focus</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mod.rs</span></code></p></td>
+<td class="text-right"><p>118</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>Large multi-client integration scenarios (membership, drain, hot-upgrade, evacuation, metrics)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">unit_tests.rs</span></code></p></td>
+<td class="text-right"><p>101</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>Pure-type contracts: <code class="docutils literal notranslate"><span class="pre">ObjectRef</span></code>/<code class="docutils literal notranslate"><span class="pre">PutRequest</span></code>/<code class="docutils literal notranslate"><span class="pre">ReplicationPolicy</span></code> builder chains, <code class="docutils literal notranslate"><span class="pre">flatten_slices</span></code> / <code class="docutils literal notranslate"><span class="pre">scatter_into_buffers</span></code>, zero-clamp, payload-checksum invariants, error display</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">store_client_tests.rs</span></code></p></td>
+<td class="text-right"><p>47</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StoreClient</span></code> lifecycle (put/get/remove), batch APIs, dual-node read path, <code class="docutils literal notranslate"><span class="pre">FaultyTransport</span></code> integration, boundary inputs, benchmark logging</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">adversarial.rs</span></code></p></td>
+<td class="text-right"><p>35</p></td>
+<td class="text-right"><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">align_up_u64</span></code> property tests, metadata-failure data-integrity scenarios</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fault_injection_prop.rs</span></code></p></td>
+<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FaultConfig</span></code> state machine + <code class="docutils literal notranslate"><span class="pre">FaultyTransport</span></code> contract (disconnect priority, counter semantics, injection roundtrip)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lifecycle_tests.rs</span></code></p></td>
+<td class="text-right"><p>34</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>Hot-upgrade handoff flow, lifecycle state machine, segment drain/retire/expand, evacuation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">routing_tests.rs</span></code></p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>CAS route conflicts, query_route tenant scope, RouteVersion monotonicity, <code class="docutils literal notranslate"><span class="pre">get_into</span></code>/<code class="docutils literal notranslate"><span class="pre">get_size</span></code> buffer sizing, placement validation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">routing_prop.rs</span></code></p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>6</p></td>
+<td><p>Route CAS/get property tests against counting and faulty backends</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transport_prop.rs</span></code></p></td>
+<td class="text-right"><p>26</p></td>
+<td class="text-right"><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTransport</span></code> batch-id monotonicity, memory-registration idempotence, payload roundtrip</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quota_prop.rs</span></code></p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>Tenant quota state machine property tests</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Property tests run 32 / 64 / 512 cases depending on per-file
+<code class="docutils literal notranslate"><span class="pre">ProptestConfig::with_cases(...)</span></code>.</p>
+</section>
+<section id="inline-module-tests">
+<h3>Inline module tests<a class="headerlink" href="#inline-module-tests" title="Link to this heading">#</a></h3>
+<p>Some <code class="docutils literal notranslate"><span class="pre">src/</span></code> modules carry <code class="docutils literal notranslate"><span class="pre">#[cfg(test)]</span> <span class="pre">mod</span> <span class="pre">tests</span></code> directly:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head text-right"><p>Tests</p></th>
+<th class="head"><p>Focus</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/memory.rs</span></code></p></td>
+<td class="text-right"><p>23</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LocalMemoryConfig</span></code> validation, watermark matrix, NUMA region distribution, startup registration hook coverage</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/route_directory.rs</span></code></p></td>
+<td class="text-right"><p>14</p></td>
+<td><p>Embedded-WRH route selection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/transport.rs</span></code></p></td>
+<td class="text-right"><p>12</p></td>
+<td><p>Transfer request assembly and registration chunk boundaries</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/observability/mod.rs</span></code></p></td>
+<td class="text-right"><p>12</p></td>
+<td><p>Metrics rendering, prometheus / stats JSON snapshots</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/control_plane/tests.rs</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p>Control-plane RPC dispatch and stream-session reuse</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/placement.rs</span></code></p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>Placement planner deterministic ranking</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/client/runtime_io.rs</span></code></p></td>
+<td class="text-right"><p>3</p></td>
+<td><p>Local I/O helpers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/client/membership_sync.rs</span></code></p></td>
+<td class="text-right"><p>1</p></td>
+<td><p>Background cache refresh</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="test-categories">
+<h2>Test Categories<a class="headerlink" href="#test-categories" title="Link to this heading">#</a></h2>
+<p>Seven cross-cutting categories describe how a given test exercises the code
+under test. A single file often mixes several categories.</p>
+<section id="functional-round-trip">
+<h3>1. Functional round-trip<a class="headerlink" href="#functional-round-trip" title="Link to this heading">#</a></h3>
+<p>Straightforward “set up → call → assert” tests that prove a single API
+contract. Covers construction, CRUD, and basic error translation. Forms the
+bulk of <code class="docutils literal notranslate"><span class="pre">unit_tests.rs</span></code> and the <code class="docutils literal notranslate"><span class="pre">mod.rs</span></code> integration scenarios.</p>
+</section>
+<section id="boundary-and-equivalence-class">
+<h3>2. Boundary and equivalence-class<a class="headerlink" href="#boundary-and-equivalence-class" title="Link to this heading">#</a></h3>
+<p>Empty / zero / extreme / Unicode / truncated inputs. Examples:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">payload_checksum(...)</span></code> remains deterministic and distinguishes order/length changes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BandwidthShaping::max_remote_batch_bytes(0)</span></code> clamps to <code class="docutils literal notranslate"><span class="pre">Some(1)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parse_legacy_scoped_key</span></code> handles 10 000-character logical keys.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">release_at_u64_max_offset_overflows_gracefully</span></code> rejects without panic.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">encode_decode_round_trip_unicode</span></code> and <code class="docutils literal notranslate"><span class="pre">_all_bytes</span></code> cover percent encoding.</p></li>
+</ul>
+</section>
+<section id="adversarial">
+<h3>3. Adversarial<a class="headerlink" href="#adversarial" title="Link to this heading">#</a></h3>
+<p>Crafted inputs that attack parser, codec, or validator paths:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">decode_rejects_truncated_percent_at_end</span></code>, <code class="docutils literal notranslate"><span class="pre">decode_rejects_non_hex_after_percent</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_policy_scope_rejects_object_set_without_domain</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_quota_finalize_request_validates_state_length_combinations</span></code>
+(full state × length matrix).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reserve_on_retired_segment_is_rejected</span></code>.</p></li>
+</ul>
+</section>
+<section id="concurrency">
+<h3>4. Concurrency<a class="headerlink" href="#concurrency" title="Link to this heading">#</a></h3>
+<p>Multi-thread races against shared state. <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata::in_memory</span></code>
+carries three of these; <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata::redis_backend</span></code> has one more
+(skipped without <code class="docutils literal notranslate"><span class="pre">redis-server</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>What it stresses</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">concurrent_lease_upserts_for_distinct_stable_ids_all_land</span></code></p></td>
+<td><p>20 threads upsert distinct <code class="docutils literal notranslate"><span class="pre">stable_id</span></code> leases; all 20 must be visible</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">concurrent_cas_insert_on_same_key_exactly_one_winner</span></code></p></td>
+<td><p>10 threads race <code class="docutils literal notranslate"><span class="pre">compare_and_swap_object_route(key,</span> <span class="pre">None,</span> <span class="pre">Some(route))</span></code>; exactly one winner, nine conflicts</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">concurrent_segment_reserves_are_serialized_without_oversubscribing</span></code></p></td>
+<td><p>10 threads × 64-byte reserve against a 640-byte segment; all succeed, the 641st byte fails with <code class="docutils literal notranslate"><span class="pre">Allocator</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis_backend_concurrent_route_cas_only_one_wins</span></code></p></td>
+<td><p>Same 5-thread race as above, but against real Redis Lua scripts</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fault-injection">
+<h3>5. Fault injection<a class="headerlink" href="#fault-injection" title="Link to this heading">#</a></h3>
+<p>Tests that drive code paths through injected failures. Three layers of
+injection, all provided by <code class="docutils literal notranslate"><span class="pre">mooncake-store-test-utils</span></code>:</p>
+<ol class="arabic simple">
+<li><p><strong>Transport layer</strong> — <code class="docutils literal notranslate"><span class="pre">FaultyTransport</span></code> wraps a <code class="docutils literal notranslate"><span class="pre">TestTransport</span></code> and lets
+a test disconnect the wire, fail the next N <code class="docutils literal notranslate"><span class="pre">open_segment</span></code> calls, fail
+the next N <code class="docutils literal notranslate"><span class="pre">submit_with_hints</span></code> calls, or add latency / jitter. Used by
+<code class="docutils literal notranslate"><span class="pre">fault_injection_prop.rs</span></code> (42 tests + 8 proptests) and the Phase-6 tests
+in <code class="docutils literal notranslate"><span class="pre">store_client_tests.rs</span></code>.</p></li>
+<li><p><strong>Metadata layer</strong> — <code class="docutils literal notranslate"><span class="pre">FaultyMetadataBackend</span></code> wraps any backend and
+returns a configured error after N successful calls. Used by
+<code class="docutils literal notranslate"><span class="pre">routing_prop.rs</span></code> and <code class="docutils literal notranslate"><span class="pre">quota_prop.rs</span></code> property tests.</p></li>
+<li><p><strong>Observation layer</strong> — <code class="docutils literal notranslate"><span class="pre">CountingMetadataBackend</span></code> records per-method
+call counts so tests can assert “we did not do two roundtrips”.</p></li>
+</ol>
+</section>
+<section id="property-based">
+<h3>6. Property-based<a class="headerlink" href="#property-based" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">proptest</span></code> generates inputs across a domain; the test asserts the
+invariant must hold for every generated case.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">align_up_u64</span></code> — result is a multiple of alignment, ≥ input, overshoot &lt; one
+alignment unit, idempotent (512 cases).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FaultConfig::fail_next_opens(n)</span></code> — subsequent open calls fail exactly n
+times, then succeed (64 cases).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TestTransport</span></code> batch IDs are strictly increasing for every batch sequence
+length (32 cases).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compare_and_swap_object_route</span></code> — stale version always rejects (64 cases).</p></li>
+<li><p>Tenant policy version increments on every update (64 cases).</p></li>
+</ul>
+</section>
+<section id="integration">
+<h3>7. Integration<a class="headerlink" href="#integration" title="Link to this heading">#</a></h3>
+<p>End-to-end flows that compose ≥2 real components without mocks.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata::redis_backend::tests::redis_backend_*</span></code> — 35+ tests
+spin up a local <code class="docutils literal notranslate"><span class="pre">redis-server</span></code> (falling back to no-op if absent), exercise
+the full metadata surface, Lua-script atomicity, transient-error retry, and
+TTL-backed client resource hashes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata::etcd_backend::tests::etcd_backend_*</span></code> — 7 tests gated
+on a local <code class="docutils literal notranslate"><span class="pre">etcd</span></code> binary, covering round-trip metadata behavior plus expiry
+work-index and owner-scoped cleanup semantics.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin::admin::service::tests::*stale_segments*</span></code> — 4 backend-integrated
+admin-maintenance scenarios verify dead-owner cleanup and live-owner skip
+semantics against both Redis and etcd metadata backends.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-client::client::tests::mod.rs</span></code> — 116 scenarios build
+multi-client topologies sharing an <code class="docutils literal notranslate"><span class="pre">InMemoryMetadataBackend</span></code> and verify
+cross-client handoff, drain, evacuation, metrics rendering.
+Restart-recovery regressions now also pin the stale cached remote-segment
+path: cached-handle reads must reopen by segment name, remote writes must
+refresh a stale cached handle once, and transport submit/open failures must
+still bubble into the outer soft-pin retry path instead of being mistaken
+for recoverable stale-cache noise.
+Registered-buffer regressions also pin the zero-copy data path: remote
+<code class="docutils literal notranslate"><span class="pre">batch_put_from</span></code> must submit caller buffer addresses directly, while
+registered-buffer <code class="docutils literal notranslate"><span class="pre">batch_get_into</span></code> must issue remote reads directly into
+the destination buffers instead of staging through scratch.</p></li>
+</ul>
+</section>
+</section>
+<section id="test-infrastructure-mooncake-store-test-utils">
+<h2>Test Infrastructure: <code class="docutils literal notranslate"><span class="pre">mooncake-store-test-utils</span></code><a class="headerlink" href="#test-infrastructure-mooncake-store-test-utils" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">dev-dependencies</span></code>-only crate providing the shared primitives that let
+integration and adversarial tests stay hermetic. It is consumed only by
+<code class="docutils literal notranslate"><span class="pre">mooncake-store-client</span></code> today.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Provides</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transport</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TestTransport</span></code>, <code class="docutils literal notranslate"><span class="pre">TestTransportFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">TestSegment</span></code>, <code class="docutils literal notranslate"><span class="pre">FaultConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">FaultyTransport</span></code></p></td>
+<td><p>In-memory <code class="docutils literal notranslate"><span class="pre">StoreTransport</span></code> implementation so the client never needs real RDMA or TCP; fault-injection decorator on top</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">metadata</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CountingMetadataBackend</span></code>, <code class="docutils literal notranslate"><span class="pre">FaultyMetadataBackend</span></code>, <code class="docutils literal notranslate"><span class="pre">OperationCounts</span></code></p></td>
+<td><p>Observation and fault-injection decorators around any <code class="docutils literal notranslate"><span class="pre">MetadataBackend</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fixtures</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">now_ms()</span></code>, <code class="docutils literal notranslate"><span class="pre">test_future_expiry_ms()</span></code></p></td>
+<td><p>Deterministic time helpers (lease expiry 30 s in the future)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assertions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wait_for(timeout,</span> <span class="pre">interval,</span> <span class="pre">predicate)</span></code></p></td>
+<td><p>Polling assertion for async events (membership convergence, background sync)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="faultconfig-fault-injection-state">
+<h3><code class="docutils literal notranslate"><span class="pre">FaultConfig</span></code> — fault injection state<a class="headerlink" href="#faultconfig-fault-injection-state" title="Link to this heading">#</a></h3>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">FaultConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">disconnected</span><span class="p">:</span><span class="w"> </span><span class="nc">AtomicBool</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">submit_failures_remaining</span><span class="p">:</span><span class="w"> </span><span class="nc">AtomicU64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">open_failures_remaining</span><span class="p">:</span><span class="w"> </span><span class="nc">AtomicU64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">submit_call_count</span><span class="p">:</span><span class="w"> </span><span class="nc">AtomicU64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">open_call_count</span><span class="p">:</span><span class="w"> </span><span class="nc">AtomicU64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">jitter_ms</span><span class="p">:</span><span class="w"> </span><span class="nc">AtomicU64</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// submit_latency, open_latency: parking_lot::Mutex&lt;Duration&gt;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Semantics:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">disconnect()</span></code> sets <code class="docutils literal notranslate"><span class="pre">disconnected</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code>; while disconnected, every
+<code class="docutils literal notranslate"><span class="pre">open_segment</span></code> and <code class="docutils literal notranslate"><span class="pre">submit_with_hints</span></code> returns <code class="docutils literal notranslate"><span class="pre">Transport(...)</span></code>.</p></li>
+<li><p>Disconnect takes priority over counters — a disconnected transport
+does not consume <code class="docutils literal notranslate"><span class="pre">fail_next_opens</span></code> / <code class="docutils literal notranslate"><span class="pre">fail_next_submits</span></code> credits.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fail_next_opens(n)</span></code> overwrites the counter (does not add). Each call
+decrements until zero, then subsequent calls succeed.</p></li>
+<li><p>Jitter is deterministic: <code class="docutils literal notranslate"><span class="pre">(call_count</span> <span class="pre">*</span> <span class="pre">7</span> <span class="pre">+</span> <span class="pre">13)</span> <span class="pre">%</span> <span class="pre">jitter_ms</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reset_counters()</span></code> zeros call counts but preserves injection state;
+<code class="docutils literal notranslate"><span class="pre">reset_all()</span></code> clears everything back to default.</p></li>
+</ul>
+</section>
+</section>
+<section id="route-migration-layered-e2e">
+<h2>Route Migration Layered E2E<a class="headerlink" href="#route-migration-layered-e2e" title="Link to this heading">#</a></h2>
+<p>Route-migration verification is split across three layers so that runtime,
+control-plane, and operator regressions are caught at the narrowest possible
+scope first.</p>
+<section id="runtime-control-plane-layer">
+<h3>Runtime / control-plane layer<a class="headerlink" href="#runtime-control-plane-layer" title="Link to this heading">#</a></h3>
+<p>Use
+<a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/scripts/tests/route-migration/test-route-migration-runtime-e2e.sh">mooncake-store-rs/scripts/tests/route-migration/test-route-migration-runtime-e2e.sh</a>
+for the runtime PR layer.</p>
+<p>It validates:</p>
+<ul class="simple">
+<li><p>control-plane submit -&gt; executor worker -&gt; explicit move completion</p></li>
+<li><p>worker panic recovery without involving the admin queue</p></li>
+</ul>
+</section>
+<section id="admin-operator-layer">
+<h3>Admin / operator layer<a class="headerlink" href="#admin-operator-layer" title="Link to this heading">#</a></h3>
+<p>Use
+<a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/scripts/tests/route-migration/test-route-migration-admin-e2e.sh">mooncake-store-rs/scripts/tests/route-migration/test-route-migration-admin-e2e.sh</a>
+for the admin PR layer.</p>
+<p>It validates:</p>
+<ul class="simple">
+<li><p>admin HTTP submit -&gt; list -&gt; status transitions</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code> as the operator-side HTTP client for route migration</p></li>
+</ul>
+</section>
+<section id="unit-and-in-process-integration">
+<h3>Unit and in-process integration<a class="headerlink" href="#unit-and-in-process-integration" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/client/tests/route_migration_tests.rs</span></code>
+covers explicit <code class="docutils literal notranslate"><span class="pre">copy</span></code> / <code class="docutils literal notranslate"><span class="pre">move</span></code> route transitions, CAS conflict handling,
+worker-failure recovery, and the main control-plane request / reply contracts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-client/src/control_plane/tests.rs</span></code>
+covers migration RPC validation and client-side decoding failures.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-admin/src/admin/*.rs</span></code>
+keeps admin HTTP / queue / CLI behaviour under in-process tests.</p></li>
+</ul>
+</section>
+<section id="scripted-e2e">
+<h3>Scripted E2E<a class="headerlink" href="#scripted-e2e" title="Link to this heading">#</a></h3>
+<p>Use <a class="reference external" href="https://github.com/kvcache-ai/Mooncake/blob/main/mooncake-store-rs/scripts/e2e/run-route-migration-e2e.sh">mooncake-store-rs/scripts/e2e/run-route-migration-e2e.sh</a>
+when the host already has a usable <code class="docutils literal notranslate"><span class="pre">cargo</span></code>, Python, Redis, and upstream build
+environment.</p>
+<p>Supported scenarios:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">move</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">copy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">copy-multi</span></code></p></li>
+</ul>
+<p>Important knobs:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ROUTE_MIGRATION_SUBMITTER=http|cli</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ROUTE_MIGRATION_SEQUENCE=copy-then-move|move-then-copy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ROUTE_MIGRATION_REPEAT=&lt;n&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_ROUTE_MIGRATION_KILL_EXECUTOR_AT=dispatching|running</span></code></p></li>
+</ul>
+<p>This script is the canonical black-box entry point for route-migration E2E in
+this repository. It validates the full operator path: admin server, executor
+selection, control-plane RPC, route publication, and post-migration readback.</p>
+</section>
+<section id="dual-node-fault-injection-topology">
+<h3>Dual-node fault-injection topology<a class="headerlink" href="#dual-node-fault-injection-topology" title="Link to this heading">#</a></h3>
+<p>Transport faults only affect the remote path (<code class="docutils literal notranslate"><span class="pre">open_segment</span></code> + <code class="docutils literal notranslate"><span class="pre">submit</span></code>).
+Local <code class="docutils literal notranslate"><span class="pre">put()</span></code> writes to local memory and never touches the transport. Tests
+that want to prove a transport fault actually blocks reads therefore use a
+two-client topology:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>┌──────────────────┐                 ┌───────────────────┐
+│ Writer           │  shared state   │ Reader            │
+│ TestTransport    │◀───────────────▶│ FaultyTransport   │
+│ local_memory=64K │                 │ storage_bytes=0   │
+│ → put(k, v)      │                 │ → get(k) reads    │
+│                  │                 │   remotely, hits  │
+│                  │                 │   injected faults │
+└──────────────────┘                 └───────────────────┘
+</pre></div>
+</div>
+<p>See <code class="docutils literal notranslate"><span class="pre">store_client_tests::make_faulty_reader</span></code> for the pattern.</p>
+</section>
+</section>
+<section id="redis-backed-integration-conditional-skip">
+<h2>Redis-backed Integration: Conditional Skip<a class="headerlink" href="#redis-backed-integration-conditional-skip" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RedisTestServer::start()</span></code> in both <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata/src/redis_backend.rs</span></code>
+and <code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-admin/src/admin/service.rs</span></code> spawns a local
+<code class="docutils literal notranslate"><span class="pre">redis-server</span></code> child process on an ephemeral port. Every Redis-backed
+integration test begins with:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">server</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RedisTestServer</span><span class="p">::</span><span class="n">start</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</pre></div>
+</div>
+<p>When the binary is absent the test returns <code class="docutils literal notranslate"><span class="pre">Ok(())</span></code> silently. This lets
+the suite run on a laptop without Redis, while still exercising the
+Redis paths on any CI image that includes it.</p>
+<p>Metadata backend scenarios covered (9 new + 26 pre-existing):</p>
+<ul class="simple">
+<li><p>Backend round-trip for the full metadata surface.</p></li>
+<li><p>Concurrent route CAS — 5-thread race yields exactly one winner.</p></li>
+<li><p>Route CAS delete with wrong version is rejected.</p></li>
+<li><p>Route CAS version chain 1 → 2 → 3 via <code class="docutils literal notranslate"><span class="pre">expected-version</span></code> CAS.</p></li>
+<li><p>Multi-keyspace isolation (two backends sharing a URL but different
+prefixes see only their own leases).</p></li>
+<li><p>Handoff <code class="docutils literal notranslate"><span class="pre">put</span></code> / <code class="docutils literal notranslate"><span class="pre">get</span></code> roundtrip preserving all <code class="docutils literal notranslate"><span class="pre">HandoffPlan</span></code> fields.</p></li>
+<li><p>Segment lifecycle: draining segments reject new reservations; exhausted
+segments return <code class="docutils literal notranslate"><span class="pre">Allocator</span></code>; unpublish / republish cycle preserves state.</p></li>
+<li><p>Idempotent-write retry on transient connection loss.</p></li>
+<li><p>Stale lease expiry enforcement via TTL.</p></li>
+<li><p>Redis hash-tag slot verification (all keyspace-derived keys map to the
+same cluster slot — critical for Redis Cluster Lua scripts).</p></li>
+</ul>
+<p>Admin service scenarios covered:</p>
+<ul class="simple">
+<li><p>due stale-owner entries remove orphaned segment metadata through the owner
+resource namespace and clear the consumed expiry-queue entries</p></li>
+<li><p>live owners that happen to appear in the expiry queue are re-checked and
+skipped instead of being cleaned speculatively</p></li>
+</ul>
+</section>
+<section id="etcd-backed-integration-conditional-skip">
+<h2>Etcd-backed Integration: Conditional Skip<a class="headerlink" href="#etcd-backed-integration-conditional-skip" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">EtcdTestServer::start()</span></code> in <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata/src/etcd_backend.rs</span></code> and
+<code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-rs-admin/src/admin/service.rs</span></code> spawns a local single-node
+<code class="docutils literal notranslate"><span class="pre">etcd</span></code> child process on ephemeral client/peer ports. The readiness probe waits
+for the server to accept traffic before the test continues.</p>
+<p>When the binary is absent the test returns early. This keeps developer laptops
+usable while still exercising the etcd-specific maintenance path anywhere the
+binary is installed.</p>
+<p>Etcd scenarios covered:</p>
+<ul class="simple">
+<li><p>same-epoch reclaim after a missing lease key</p></li>
+<li><p>backend-native due-expiry work indexing via <code class="docutils literal notranslate"><span class="pre">by-runtime</span></code> + <code class="docutils literal notranslate"><span class="pre">by-time</span></code> keys</p></li>
+<li><p>owner-scoped stale-segment cleanup without a steady-state full scan</p></li>
+<li><p>admin reconcile against real etcd metadata for both dead-owner cleanup and
+live-owner skip behavior</p></li>
+</ul>
+<p>Redis scenarios covered:</p>
+<ul class="simple">
+<li><p>client leases and owned segment records share one TTL-backed resource hash</p></li>
+<li><p>owner-scoped cleanup deletes abnormal resource hashes whose lease field is gone</p></li>
+</ul>
+<section id="transient-error-classifier">
+<h3>Transient-error classifier<a class="headerlink" href="#transient-error-classifier" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">should_retry_transient_redis_error</span></code> classifies connection-level failures
+as retryable. The classifier is unit-tested without a live server:</p>
+<ul class="simple">
+<li><p>Every <code class="docutils literal notranslate"><span class="pre">std::io::ErrorKind</span></code> that represents a transport failure
+(<code class="docutils literal notranslate"><span class="pre">Interrupted</span></code>, <code class="docutils literal notranslate"><span class="pre">TimedOut</span></code>, <code class="docutils literal notranslate"><span class="pre">BrokenPipe</span></code>, <code class="docutils literal notranslate"><span class="pre">ConnectionRefused</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ConnectionReset</span></code>, <code class="docutils literal notranslate"><span class="pre">ConnectionAborted</span></code>, <code class="docutils literal notranslate"><span class="pre">NotConnected</span></code>) classifies as
+transient.</p></li>
+<li><p>Message-pattern matching covers variants that do not travel through
+<code class="docutils literal notranslate"><span class="pre">io::ErrorKind</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;connection</span> <span class="pre">refused&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;broken</span> <span class="pre">pipe&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;resource</span> <span class="pre">temporarily</span> <span class="pre">unavailable&quot;</span></code>, etc.).</p></li>
+<li><p>Authentication, protocol, and read-only errors do NOT retry.</p></li>
+</ul>
+</section>
+</section>
+<section id="module-coverage-matrix">
+<h2>Module Coverage Matrix<a class="headerlink" href="#module-coverage-matrix" title="Link to this heading">#</a></h2>
+<p>A qualitative view of which testing dimensions each module carries.
+“✓” means at least one dedicated test; blank means coverage relies on
+dependents.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head text-center"><p>Functional</p></th>
+<th class="head text-center"><p>Boundary</p></th>
+<th class="head text-center"><p>Adversarial</p></th>
+<th class="head text-center"><p>Concurrency</p></th>
+<th class="head text-center"><p>Fault</p></th>
+<th class="head text-center"><p>Property</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">store-core::identity</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">store-core::identity_codec</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">store-core::compat</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">store-core::route</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">store-core::error</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">store-core::lifecycle</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">metadata::in_memory</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p>via client</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">metadata::redis_backend</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">metadata::keyspace</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">metadata::segment_state</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">client::helpers</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p>✓</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">client::types</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">client::memory</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">client::facade</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">client::runtime_*</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">client::route_directory</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p></p></td>
+<td class="text-center"><p>✓</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="running-tests">
+<h2>Running Tests<a class="headerlink" href="#running-tests" title="Link to this heading">#</a></h2>
+<section id="full-lib-suite">
+<h3>Full lib suite<a class="headerlink" href="#full-lib-suite" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--lib<span class="w"> </span>--<span class="w"> </span>--test-threads<span class="o">=</span><span class="m">4</span>
+</pre></div>
+</div>
+<p>Matches the command CI runs. Completes in ≈17 s on a warm cache.</p>
+</section>
+<section id="single-crate">
+<h3>Single crate<a class="headerlink" href="#single-crate" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--lib
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-rs-metadata<span class="w"> </span>--lib
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-core<span class="w"> </span>--lib
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-rs-runtime<span class="w"> </span>--lib
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-rs-admin<span class="w"> </span>--lib
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-rs-cli<span class="w"> </span>--bins
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-py<span class="w"> </span>--lib
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-rs-admin<span class="w"> </span>--bin<span class="w"> </span>mooncake-store-rs-admin
+</pre></div>
+</div>
+</section>
+<section id="single-test-file-or-pattern">
+<h3>Single test file or pattern<a class="headerlink" href="#single-test-file-or-pattern" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--lib<span class="w"> </span>lifecycle_tests
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--lib<span class="w"> </span>faulty_transport
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-rs-metadata<span class="w"> </span>--lib<span class="w"> </span>transient_error
+</pre></div>
+</div>
+</section>
+<section id="property-test-case-count">
+<h3>Property-test case count<a class="headerlink" href="#property-test-case-count" title="Link to this heading">#</a></h3>
+<p>Override the default case count for a one-off deep-dive:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PROPTEST_CASES</span><span class="o">=</span><span class="m">5000</span><span class="w"> </span>cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-p<span class="w"> </span>mooncake-store-client<span class="w"> </span>--lib<span class="w"> </span>prop_align_up
+</pre></div>
+</div>
+<p>Redis-backed lib tests inside <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata</span></code> and <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-admin</span></code>
+run only if the CI image has a <code class="docutils literal notranslate"><span class="pre">redis-server</span></code> binary. Etcd-backed tests run
+only if the image also includes a local <code class="docutils literal notranslate"><span class="pre">etcd</span></code> binary. Redis coverage runs on
+the current CI image; etcd coverage depends on the builder image contents.</p>
+<p>Property-test case budgets (32 / 64 / 512) are the per-file defaults; they
+do not expand under CI.</p>
+</section>
+</section>
+<section id="adding-tests">
+<h2>Adding Tests<a class="headerlink" href="#adding-tests" title="Link to this heading">#</a></h2>
+<section id="where-to-put-a-new-test">
+<h3>Where to put a new test<a class="headerlink" href="#where-to-put-a-new-test" title="Link to this heading">#</a></h3>
+<p>Decision tree:</p>
+<ol class="arabic simple">
+<li><p><strong>Pure type construction / ordering / serde?</strong> → inline test module in
+the file that defines the type (<code class="docutils literal notranslate"><span class="pre">mooncake-store-core/src/identity.rs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">route.rs</span></code>, <code class="docutils literal notranslate"><span class="pre">error.rs</span></code>, …).</p></li>
+<li><p><strong>Single-module internal helper?</strong> → inline test module in the module
+file (<code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/memory.rs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-metadata/src/segment_state.rs</span></code>).</p></li>
+<li><p><strong>Client builder / API surface contract?</strong> →
+<code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/client/tests/unit_tests.rs</span></code>.</p></li>
+<li><p><strong>Client + metadata integration scenario?</strong> →
+<code class="docutils literal notranslate"><span class="pre">mooncake-store-client/src/client/tests/mod.rs</span></code> if it needs ≥2 clients,
+otherwise <code class="docutils literal notranslate"><span class="pre">store_client_tests.rs</span></code>.</p></li>
+<li><p><strong>New adversarial boundary for an existing module?</strong> → append to the
+matching <code class="docutils literal notranslate"><span class="pre">*_tests.rs</span></code> file under <code class="docutils literal notranslate"><span class="pre">client/tests/</span></code>.</p></li>
+<li><p><strong>Property invariant?</strong> → add to the nearest <code class="docutils literal notranslate"><span class="pre">*_prop.rs</span></code> file. Keep
+proptest case counts reasonable: 32 for expensive setups, 512 for
+cheap arithmetic.</p></li>
+<li><p><strong>Metadata-backend scenario?</strong> → inline test module in the backend
+file (<code class="docutils literal notranslate"><span class="pre">in_memory.rs</span></code> / <code class="docutils literal notranslate"><span class="pre">redis_backend.rs</span></code> / <code class="docutils literal notranslate"><span class="pre">etcd_backend.rs</span></code>). Use
+<code class="docutils literal notranslate"><span class="pre">RedisTestServer::start()</span></code> and the <code class="docutils literal notranslate"><span class="pre">Some(...)</span> <span class="pre">else</span> <span class="pre">{</span> <span class="pre">return;</span> <span class="pre">}</span></code>
+skip pattern for integration cases.</p></li>
+</ol>
+</section>
+<section id="avoiding-common-pitfalls">
+<h3>Avoiding common pitfalls<a class="headerlink" href="#avoiding-common-pitfalls" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Do not assert <code class="docutils literal notranslate"><span class="pre">is_ok()</span> <span class="pre">||</span> <span class="pre">matches!(err,</span> <span class="pre">...)</span></code> as a hedge.</strong> If the
+contract is “must succeed”, assert success. If the contract is “two
+shapes are both valid”, say so in the test name (see
+<code class="docutils literal notranslate"><span class="pre">remove_nonexistent_returns_not_found_or_ok</span></code> for the documented-ambiguity
+pattern).</p></li>
+<li><p><strong>Do not test a default value with <code class="docutils literal notranslate"><span class="pre">is_none()</span> <span class="pre">||</span> <span class="pre">==</span> <span class="pre">Some(N)</span></code>.</strong> Pin the
+default with <code class="docutils literal notranslate"><span class="pre">assert_eq!(x,</span> <span class="pre">expected)</span></code>.</p></li>
+<li><p><strong>Local <code class="docutils literal notranslate"><span class="pre">put()</span></code> does not hit the transport.</strong> Tests that want to prove
+a transport fault blocks a write must use the dual-node topology with
+a remote reader holding the <code class="docutils literal notranslate"><span class="pre">FaultyTransport</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">InMemoryMetadataBackend::upsert_client_lease</span></code> enforces strictly-
+increasing epoch per <code class="docutils literal notranslate"><span class="pre">stable_id</span></code>.</strong> When a test needs to seed an
+arbitrary epoch, call it in insertion order or use
+<code class="docutils literal notranslate"><span class="pre">allocate_client_lease</span></code> which auto-allocates.</p></li>
+<li><p><strong>Never add <code class="docutils literal notranslate"><span class="pre">#[ignore]</span></code> to make a flaky test pass.</strong> Diagnose the race
+or remove the test.</p></li>
+</ul>
+</section>
+</section>
+<section id="when-to-read-which-document">
+<h2>When to Read Which Document<a class="headerlink" href="#when-to-read-which-document" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>This file if you are adding tests or reviewing a test-heavy PR.</p></li>
+<li><p><a class="reference internal" href="../../design/store/store-rs/architecture.html"><span class="std std-doc">Architecture</span></a> for the runtime architecture under test.</p></li>
+<li><p><a class="reference internal" href="../../api-reference/rust/store-rs.html"><span class="std std-doc">Rust API</span></a> for the public API that tests exercise.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crates/mooncake-store-test-utils/src/</span></code> for the injection primitives.</p></li>
+</ul>
+</section>
+<section id="cold-tier-validation-scenarios">
+<h2>Cold Tier Validation Scenarios<a class="headerlink" href="#cold-tier-validation-scenarios" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>write returns after DRAM publish even before backend materialization</p></li>
+<li><p>successful offload marks <code class="docutils literal notranslate"><span class="pre">cold_backing</span> <span class="pre">=</span> <span class="pre">Materialized</span></code></p></li>
+<li><p>eviction never removes a hot replica without materialized cold backing</p></li>
+<li><p>last-hot eviction produces a cold-only route instead of dropping the object</p></li>
+<li><p>read miss restores from backend and can return data even if promotion fails</p></li>
+<li><p>two-client remote restore covers an embedded storage client that writes, evicts to a materialized cold-only route, reads back from cold tier, and allows a second client to trigger owner-side cold read</p></li>
+<li><p>owner-side staging ACK releases read pins and recycles staging slots without leaking or prematurely reusing memory</p></li>
+<li><p>batch cold restore uses backend batch read/read-into paths when objects share a backend/device</p></li>
+<li><p>overwrite/delete clean up old cold objects</p></li>
+<li><p>startup/heartbeat rebuild can materialize pending offloads from persisted pending source</p></li>
+<li><p>a full e2e flow covers write -&gt; materialize -&gt; cold-only eviction -&gt; backend restore -&gt; overwrite -&gt; delete</p></li>
+<li><p>legacy backend-object routes remain readable during migration</p></li>
+</ul>
+<p>The scenarios above describe correctness coverage for the cold-tier design. Use the root Store-RS smoke entry and the scenario-specific commands in this guide to run validation.</p>
+</section>
+<section id="python-validation-scenarios">
+<h2>Python Validation Scenarios<a class="headerlink" href="#python-validation-scenarios" title="Link to this heading">#</a></h2>
+</section>
+<section id="installed-package-read-write-scenario">
+<h2>Installed Package Read/Write Scenario<a class="headerlink" href="#installed-package-read-write-scenario" title="Link to this heading">#</a></h2>
+<p>Run the installed-package read/write scenario directly when only the dummy and
+routed TCP/classic-TE data paths need validation. Provide the CMake-installed
+client binary and a clean Python environment containing the installed root
+package:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_ROOT_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_STORE_RS_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/mooncake-store-rs"</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_PYTHON_BIN</span><span class="o">=</span>/path/to/installed-package-venv/bin/python<span class="w"> </span><span class="se">\</span>
+<span class="nv">MC_STORE_RS_CLIENT_RW_BIN</span><span class="o">=</span>/path/to/python-component-prefix/mooncake/mooncake-store-rs-client<span class="w"> </span><span class="se">\</span>
+mooncake-store-rs/scripts/tests/client/test-client-rw-cli.sh<span class="w"> </span>all
+</pre></div>
+</div>
+<p>This script:</p>
+<ul class="simple">
+<li><p>consumes the explicitly selected installed <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span></code> binary</p></li>
+<li><p>starts two storage daemons against a temporary Redis metadata backend</p></li>
+<li><p>validates dummy single-item, shm batch, and shm multi-buffer byte round trips</p></li>
+<li><p>validates real routed TCP/classic-TE single and batch byte round trips across separate clients</p></li>
+</ul>
+<p>For path-specific manual checks, keep using the paired helper scripts below.</p>
+</section>
+<section id="local-hot-cache-validation">
+<h2>Local Hot-Cache Validation<a class="headerlink" href="#local-hot-cache-validation" title="Link to this heading">#</a></h2>
+<p>Run the dedicated local hot-cache e2e:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_RS_DIR</span><span class="o">=</span>/path/to/Mooncake/mooncake-store-rs<span class="w"> </span><span class="se">\</span>
+<span class="nv">MOONCAKE_PYTHON_BIN</span><span class="o">=</span>/path/to/venv/bin/python<span class="w"> </span><span class="se">\</span>
+mooncake-store-rs/scripts/e2e/run-local-hot-cache-e2e.sh
+</pre></div>
+</div>
+<p>This script validates two phases:</p>
+<ul class="simple">
+<li><p>Phase A: a real-mode reader reuses daemon-local cached bytes after the origin key is removed remotely</p></li>
+<li><p>Phase B: two dummy clients attached to one standalone daemon reuse a shm-backed hot-cache hit</p></li>
+</ul>
+<p>Useful inputs:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_REDIS_PORT</span></code> to pin the temporary Redis port</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_STORAGE_BYTES</span></code> and <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_SCRATCH_BYTES</span></code> to size the local runtime</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_CACHE_BYTES</span></code> and <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_LOCAL_HOT_CACHE_E2E_BLOCK_BYTES</span></code> to tune the cache under test</p></li>
+</ul>
+</section>
+<section id="real-mode-validation-script">
+<h2>Real-Mode Validation Script<a class="headerlink" href="#real-mode-validation-script" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">python/tests/store/rs/clients/real_client_rw.py</span></code> for black-box real-mode validation against the current store-rs compatibility stack.</p>
+<p>Storage node:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_BACKEND</span><span class="o">=</span>rs<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span>./python/tests/store/rs/clients/real_client_rw.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local_host<span class="w"> </span><span class="m">10</span>.0.0.11:17111<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_url<span class="w"> </span>redis://10.0.0.10:6379/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--storage-bytes<span class="w"> </span><span class="k">$((</span><span class="m">128</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">1024</span><span class="k">))</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>idle<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hold-seconds<span class="w"> </span><span class="m">600</span>
+</pre></div>
+</div>
+<p>RW-only writer:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_BACKEND</span><span class="o">=</span>rs<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span>./python/tests/store/rs/clients/real_client_rw.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local_host<span class="w"> </span><span class="m">10</span>.0.0.21:17121<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_url<span class="w"> </span>redis://10.0.0.10:6379/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--storage-bytes<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--routed-writes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>write<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key_prefix<span class="w"> </span>smoke
+</pre></div>
+</div>
+<p>RW-only reader:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_BACKEND</span><span class="o">=</span>rs<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span>./python/tests/store/rs/clients/real_client_rw.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local_host<span class="w"> </span><span class="m">10</span>.0.0.22:17122<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata_url<span class="w"> </span>redis://10.0.0.10:6379/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--storage-bytes<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--routed-writes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span><span class="nb">read</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key_prefix<span class="w"> </span>smoke
+</pre></div>
+</div>
+<p>Current script behavior:</p>
+<ul class="simple">
+<li><p>validates only the current <code class="docutils literal notranslate"><span class="pre">redis://...</span></code> and <code class="docutils literal notranslate"><span class="pre">etcd://...</span></code> metadata modes</p></li>
+<li><p>accepts <code class="docutils literal notranslate"><span class="pre">host:port</span></code> in <code class="docutils literal notranslate"><span class="pre">--local_host</span></code> and normalizes that port into the real-mode backend config</p></li>
+<li><p>supports <code class="docutils literal notranslate"><span class="pre">idle</span></code>, <code class="docutils literal notranslate"><span class="pre">write</span></code>, <code class="docutils literal notranslate"><span class="pre">read</span></code>, and <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
+<li><p>supports batch put/get validation through <code class="docutils literal notranslate"><span class="pre">--batch_size</span></code></p></li>
+<li><p>supports <code class="docutils literal notranslate"><span class="pre">--route-control</span></code>, <code class="docutils literal notranslate"><span class="pre">--route-topk</span></code>, and <code class="docutils literal notranslate"><span class="pre">--transport-backend</span></code></p></li>
+<li><p>treats <code class="docutils literal notranslate"><span class="pre">--master_addr</span></code> as a deprecated compatibility alias and ignores it</p></li>
+<li><p>exits with a regular error code on validation failure</p></li>
+</ul>
+</section>
+<section id="dummy-mode-validation-script">
+<h2>Dummy-Mode Validation Script<a class="headerlink" href="#dummy-mode-validation-script" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">python/tests/store/rs/clients/dummy_client_rw.py</span></code> for black-box dummy-mode validation against a standalone compatibility daemon.</p>
+<p>Single-item mode:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_BACKEND</span><span class="o">=</span>rs<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span>./python/tests/store/rs/clients/dummy_client_rw.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--daemon_addr<span class="w"> </span><span class="m">127</span>.0.0.1:16590<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key_prefix<span class="w"> </span>dummy-smoke
+</pre></div>
+</div>
+<p>Shared-memory batch mode:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_BACKEND</span><span class="o">=</span>rs<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span>./python/tests/store/rs/clients/dummy_client_rw.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--daemon_addr<span class="w"> </span><span class="m">127</span>.0.0.1:16590<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key_prefix<span class="w"> </span>dummy-batch<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--batch_size<span class="w"> </span><span class="m">8</span>
+</pre></div>
+</div>
+<p>Shared-memory multi-buffer mode:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_STORE_BACKEND</span><span class="o">=</span>rs<span class="w"> </span><span class="s2">"</span><span class="nv">$MOONCAKE_PYTHON_BIN</span><span class="s2">"</span><span class="w"> </span>./python/tests/store/rs/clients/dummy_client_rw.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--daemon_addr<span class="w"> </span><span class="m">127</span>.0.0.1:16590<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key_prefix<span class="w"> </span>dummy-multi<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--batch_size<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--batch_api<span class="w"> </span>multi_buffer
+</pre></div>
+</div>
+<p>Current script behavior:</p>
+<ul class="simple">
+<li><p>waits for <code class="docutils literal notranslate"><span class="pre">health_check()</span></code> before issuing traffic</p></li>
+<li><p>uses high-level <code class="docutils literal notranslate"><span class="pre">put</span></code> / <code class="docutils literal notranslate"><span class="pre">get</span></code> in single-item mode</p></li>
+<li><p>uses registered-buffer shm APIs in batched mode</p></li>
+<li><p>can validate raw multi-buffer shm get/put with <code class="docutils literal notranslate"><span class="pre">--batch_api</span> <span class="pre">multi_buffer</span></code></p></li>
+<li><p>uses <code class="docutils literal notranslate"><span class="pre">remove_all()</span></code> for cleanup because dummy mode does not expose per-key delete parity</p></li>
+</ul>
+<section id="id1">
+<h3>SGLang HiCache integration<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>Example <code class="docutils literal notranslate"><span class="pre">sglang.launch_server</span></code> patterns:</p>
+<ul class="simple">
+<li><p>real-mode SGLang with an in-process rw-only client (<code class="docutils literal notranslate"><span class="pre">global_segment_size=0</span></code>)</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MC_STORE_RS_TRANSPORT_BACKEND</span><span class="o">=</span>classic_te<span class="w"> </span><span class="se">\</span>
+<span class="nv">SGLANG_HICACHE_MOONCAKE_REUSE_TE</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>/models/Qwen3-0.6B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">30000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-hierarchical-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-size<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-write-policy<span class="w"> </span>write_through<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-io-backend<span class="w"> </span>direct<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-mem-layout<span class="w"> </span>page_first_direct<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-backend<span class="w"> </span>mooncake<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-prefetch-policy<span class="w"> </span>wait_complete<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-backend-extra-config<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "local_hostname": "10.0.0.21:17121",</span>
+<span class="s1">    "metadata_server": "P2PHANDSHAKE",</span>
+<span class="s1">    "master_server_address": "redis://10.0.0.10:6379/0",</span>
+<span class="s1">    "global_segment_size": 0,</span>
+<span class="s1">    "protocol": "tcp",</span>
+<span class="s1">    "device_name": "",</span>
+<span class="s1">    "check_server": false</span>
+<span class="s1">  }'</span>
+</pre></div>
+</div>
+<p>Use this when SGLang should build the real store runtime directly inside the serving process. The <code class="docutils literal notranslate"><span class="pre">global_segment_size:</span> <span class="pre">0</span></code> setting keeps the process rw-only while still allowing remote storage placement through the current compatibility path.
+The upstream sglang JSON keys <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code> and <code class="docutils literal notranslate"><span class="pre">master_server_address</span></code> are accepted as aliases that map to <code class="docutils literal notranslate"><span class="pre">transport_metadata_url</span></code> and <code class="docutils literal notranslate"><span class="pre">metadata_url</span></code> respectively. <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code> is forwarded to the Transfer Engine only (defaults to <code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code>; omitting the key from the JSON has the same effect). <code class="docutils literal notranslate"><span class="pre">master_server_address</span></code> carries the Store-RS metadata URL (<code class="docutils literal notranslate"><span class="pre">redis://...</span></code> or <code class="docutils literal notranslate"><span class="pre">etcd://...</span></code>, required); <code class="docutils literal notranslate"><span class="pre">master_server</span></code> and <code class="docutils literal notranslate"><span class="pre">master_server_addr</span></code> are equivalent aliases. <code class="docutils literal notranslate"><span class="pre">setup()</span></code> rejects the call if no metadata URL is provided.</p>
+<p>Current upstream SGLang only forwards the legacy Mooncake fields from <code class="docutils literal notranslate"><span class="pre">--hicache-storage-backend-extra-config</span></code>: <code class="docutils literal notranslate"><span class="pre">local_hostname</span></code>, <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code>, <code class="docutils literal notranslate"><span class="pre">global_segment_size</span></code>, <code class="docutils literal notranslate"><span class="pre">protocol</span></code>, <code class="docutils literal notranslate"><span class="pre">device_name</span></code>, <code class="docutils literal notranslate"><span class="pre">master_server_address</span></code>, <code class="docutils literal notranslate"><span class="pre">check_server</span></code>, <code class="docutils literal notranslate"><span class="pre">standalone_storage</span></code>, and <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code>.</p>
+<p>Store-RS compatibility extensions such as <code class="docutils literal notranslate"><span class="pre">transport_backend</span></code>, <code class="docutils literal notranslate"><span class="pre">keyspace</span></code>, <code class="docutils literal notranslate"><span class="pre">stable_id</span></code>, <code class="docutils literal notranslate"><span class="pre">tenant</span></code>, <code class="docutils literal notranslate"><span class="pre">labels</span></code>, <code class="docutils literal notranslate"><span class="pre">routed_writes</span></code>, <code class="docutils literal notranslate"><span class="pre">replica_count</span></code>, and <code class="docutils literal notranslate"><span class="pre">route_topk</span></code> are not forwarded by the current SGLang parser. For real-mode compatibility today:</p>
+<ul class="simple">
+<li><p>use <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRANSPORT_BACKEND=tent|classic_te</span></code> to override the backend; the default is <code class="docutils literal notranslate"><span class="pre">classic_te</span></code></p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_TRANSPORT_METADATA_URL=P2PHANDSHAKE</span></code> only with <code class="docutils literal notranslate"><span class="pre">classic_te</span></code> when the transfer engine should use peer handshake instead of Redis-backed transport metadata; or set <code class="docutils literal notranslate"><span class="pre">transport_metadata_url</span></code> / <code class="docutils literal notranslate"><span class="pre">metadata_server</span></code> in the JSON dict to <code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code> (default for <code class="docutils literal notranslate"><span class="pre">classic_te</span></code>) or <code class="docutils literal notranslate"><span class="pre">redis://...</span></code> (required for <code class="docutils literal notranslate"><span class="pre">tent</span></code>)</p></li>
+<li><p>with <code class="docutils literal notranslate"><span class="pre">P2PHANDSHAKE</span></code>, Store-RS keeps the logical segment name in route metadata and publishes a separate <code class="docutils literal notranslate"><span class="pre">transport_endpoint</span></code> (<code class="docutils literal notranslate"><span class="pre">ip:rpc_port</span></code>) so peer opens do not depend on DNS resolution of that logical segment name</p></li>
+<li><p>keep SGLang real clients and storage peers on the default metadata keyspace <code class="docutils literal notranslate"><span class="pre">mc/store-rs/v2</span></code></p></li>
+<li><p>treat <code class="docutils literal notranslate"><span class="pre">--hicache-storage-backend-extra-config</span></code> as a legacy field bridge, not a full Store-RS setup dictionary</p></li>
+<li><p>if a deployment needs custom <code class="docutils literal notranslate"><span class="pre">keyspace</span></code>, explicit <code class="docutils literal notranslate"><span class="pre">stable_id</span></code>, or per-process route labels, use the dummy gateway path or a patched SGLang fork</p></li>
+<li><p>dummy-mode SGLang through a standalone routed gateway</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mooncake-store-rs-client<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--local-hostname<span class="w"> </span><span class="m">10</span>.0.0.21<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metadata-url<span class="w"> </span>redis://10.0.0.10:6379/0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--storage-bytes<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scratch-bytes<span class="w"> </span><span class="m">16777216</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--protocol<span class="w"> </span>tcp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--transport-rpc-port<span class="w"> </span><span class="m">17121</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--stable-id<span class="w"> </span>sglang-gateway<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tenant<span class="w"> </span>default<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--label<span class="w"> </span><span class="nv">pool</span><span class="o">=</span>pool-a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--label<span class="w"> </span><span class="nv">storage</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--routed-writes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--replica-count<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--route-topk<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--client-server-address<span class="w"> </span><span class="m">0</span>.0.0.0:16590<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--metrics-addr<span class="w"> </span><span class="m">0</span>.0.0.0:19101
+
+<span class="nv">SGLANG_HICACHE_MOONCAKE_REUSE_TE</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>-m<span class="w"> </span>sglang.launch_server<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-path<span class="w"> </span>/models/Qwen3-0.6B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--port<span class="w"> </span><span class="m">30000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--enable-hierarchical-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-size<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-write-policy<span class="w"> </span>write_through<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-io-backend<span class="w"> </span>direct<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-mem-layout<span class="w"> </span>page_first_direct<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-backend<span class="w"> </span>mooncake<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-prefetch-policy<span class="w"> </span>wait_complete<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hicache-storage-backend-extra-config<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "standalone_storage": true,</span>
+<span class="s1">    "client_server_address": "10.0.0.21:16590",</span>
+<span class="s1">    "check_server": false,</span>
+<span class="s1">    "prefetch_threshold": 32</span>
+<span class="s1">  }'</span>
+</pre></div>
+</div>
+<p>Use this when SGLang should behave like the upstream dummy client. The standalone <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span></code> process owns the real runtime and exposes a dummy-compatible gRPC endpoint through <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code>.
+Because upstream SGLang still does not forward <code class="docutils literal notranslate"><span class="pre">worker_scope</span></code>, the standalone <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs-client</span> <span class="pre">--client-server-address</span></code> path now defaults its dummy side-channel scope to <code class="docutils literal notranslate"><span class="pre">worker-1</span></code> when <code class="docutils literal notranslate"><span class="pre">keyspace</span></code> is absent. That matches omitted-scope <code class="docutils literal notranslate"><span class="pre">setup_dummy(...)</span></code> clients in the serving process, so the default SGLang gateway topology can register shared-memory buffers without requiring a patched SGLang fork.
+The standalone gateway may still bind <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code> on <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code> while dummy clients dial a concrete service IP. The dummy side channels now publish matching aliases for that concrete host string, so this wildcard-bind topology keeps working for registered-buffer and hot-cache paths.</p>
+<p>Port role summary:</p>
+<ul class="simple">
+<li><p>real mode publishes <code class="docutils literal notranslate"><span class="pre">local_hostname[:transport_rpc_port]</span></code> to peers and does not use <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code></p></li>
+<li><p>dummy mode only needs <code class="docutils literal notranslate"><span class="pre">client_server_address</span></code></p></li>
+</ul>
+<p>Current coverage includes:</p>
+<ul class="simple">
+<li><p>setup and native loading</p></li>
+<li><p>single-key and batch operations</p></li>
+<li><p>registered-buffer and multi-buffer paths</p></li>
+<li><p>dummy-path shm registration</p></li>
+<li><p>real-path registered-buffer reads and writes</p></li>
+<li><p>hot-upgrade startup argument parsing and wrapper forwarding</p></li>
+<li><p>CLI-driven hot-upgrade handoff with payload preservation</p></li>
+<li><p>CLI-driven eviction with metrics and tracing validation</p></li>
+<li><p>route query behavior</p></li>
+<li><p>replication policy handling</p></li>
+<li><p>metrics exposure</p></li>
+</ul>
+</section>
+</section>
+<section id="regression-entry-point">
+<h2>Regression Entry Point<a class="headerlink" href="#regression-entry-point" title="Link to this heading">#</a></h2>
+<p>See <a class="reference internal" href="#local-validation">Local Validation</a> for the installed-wheel
+compatibility entry and scenario-specific framework and hardware checks.</p>
+</section>
+<section id="id2">
+<h2>Cold-Tier Validation Scenarios<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>write returns after DRAM publish even before backend materialization</p></li>
+<li><p>successful offload marks <code class="docutils literal notranslate"><span class="pre">cold_backing</span> <span class="pre">=</span> <span class="pre">Materialized</span></code></p></li>
+<li><p>eviction never removes a hot replica without materialized cold backing</p></li>
+<li><p>last-hot eviction produces a cold-only route instead of dropping the object</p></li>
+<li><p>read miss restores from backend and can return data even if promotion fails</p></li>
+<li><p>two-client remote restore covers an embedded storage client that writes, evicts to a materialized cold-only route, reads back from cold tier, and allows a second client to trigger owner-side cold read</p></li>
+<li><p>owner-side staging ACK releases read pins and recycles staging slots without leaking or prematurely reusing memory</p></li>
+<li><p>batch cold restore uses backend batch read/read-into paths when objects share a backend/device</p></li>
+<li><p>overwrite/delete clean up old cold objects</p></li>
+<li><p>startup/heartbeat rebuild can materialize pending offloads from persisted pending source</p></li>
+<li><p>a full e2e flow covers write -&gt; materialize -&gt; cold-only eviction -&gt; backend restore -&gt; overwrite -&gt; delete</p></li>
+<li><p>legacy backend-object routes remain readable during migration</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cold-tier.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Store-RS Cold-Tier Validation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../kubernetes-deployment-guide/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Kubernetes Deployment Guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-validation">Local Validation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#root-store-rs-smoke">Root Store-RS smoke</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rust-e2e">Rust e2e</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-compatibility-e2e">Python compatibility e2e</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-hot-cache-e2e">Local hot-cache e2e</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-mode-read-write-validation">Real-mode read/write validation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#same-binary-hot-upgrade-validation">Same-binary hot-upgrade validation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#versioned-v1-to-v2-rolling-upgrade">Versioned V1-to-V2 rolling upgrade</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eviction-validation">Eviction validation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hicache-compatibility-validation">HiCache compatibility validation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sglang-hicache-integration">SGLang HiCache integration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-client-stress-benchmark">Multi-client stress benchmark</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-coverage">Validation Coverage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-inventory-and-harness">Test inventory and harness</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-goals">Design Goals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-inventory">Test Inventory</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#per-file-breakdown-client-tests">Per-file breakdown — client tests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-module-tests">Inline module tests</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-categories">Test Categories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-round-trip">1. Functional round-trip</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-and-equivalence-class">2. Boundary and equivalence-class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adversarial">3. Adversarial</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concurrency">4. Concurrency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fault-injection">5. Fault injection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#property-based">6. Property-based</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#integration">7. Integration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-infrastructure-mooncake-store-test-utils">Test Infrastructure: <code class="docutils literal notranslate"><span class="pre">mooncake-store-test-utils</span></code></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#faultconfig-fault-injection-state"><code class="docutils literal notranslate"><span class="pre">FaultConfig</span></code> — fault injection state</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#route-migration-layered-e2e">Route Migration Layered E2E</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-control-plane-layer">Runtime / control-plane layer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#admin-operator-layer">Admin / operator layer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unit-and-in-process-integration">Unit and in-process integration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scripted-e2e">Scripted E2E</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dual-node-fault-injection-topology">Dual-node fault-injection topology</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#redis-backed-integration-conditional-skip">Redis-backed Integration: Conditional Skip</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#etcd-backed-integration-conditional-skip">Etcd-backed Integration: Conditional Skip</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transient-error-classifier">Transient-error classifier</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-coverage-matrix">Module Coverage Matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-tests">Running Tests</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-lib-suite">Full lib suite</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-crate">Single crate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-test-file-or-pattern">Single test file or pattern</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#property-test-case-count">Property-test case count</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-tests">Adding Tests</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-put-a-new-test">Where to put a new test</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#avoiding-common-pitfalls">Avoiding common pitfalls</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-to-read-which-document">When to Read Which Document</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cold-tier-validation-scenarios">Cold Tier Validation Scenarios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-validation-scenarios">Python Validation Scenarios</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installed-package-read-write-scenario">Installed Package Read/Write Scenario</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-hot-cache-validation">Local Hot-Cache Validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#real-mode-validation-script">Real-Mode Validation Script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dummy-mode-validation-script">Dummy-Mode Validation Script</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">SGLang HiCache integration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-entry-point">Regression Entry Point</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Cold-Tier Validation Scenarios</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

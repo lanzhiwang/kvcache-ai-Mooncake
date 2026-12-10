@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>KV Event Subscriber Guide &#8212; Mooncake
+KV 事件 订阅者 指南 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/conductor/subscriber-guide';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Mooncake Reshard｜Mooncake Reshard 重分片" href="../mooncake-reshard/index.html" />
+    <link rel="prev" title="KV Event Publisher Design｜KV 事件发布器设计" href="publisher-design.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl
+Ctrl 键</kbd>+<kbd>K
+K 键</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake 存储 Deployment &amp; Tuning 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes Deployment 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT Kernel 编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance
+SGLang Integration 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance
+vLLM Integration 性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">Transfer Engine
+Transfer Engine 传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT: Transfer Engine NEXT
+TENT: 传输 引擎 NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store
+Mooncake Store 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 按存在预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Mooncake Conductor
+Mooncake Conductor 协调器</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="conductor-architecture-design.html">Conductor Architecture
+Conductor 架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publisher-design.html">KV Event Publisher Design
+KV 事件发布器设计</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">KV Event Subscriber Guide
+KV 事件订阅者指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake Reshard
+Mooncake Reshard 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store
+P2P Store 点对点存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python
+Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP
+HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust
+Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜中文翻译：Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源 repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源 repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/conductor/subscriber-guide.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜Download 此 page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/conductor/subscriber-guide.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md
+Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf
+PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次级侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>KV Event Subscriber Guide
+KV 事件订阅者指南</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transport">Transport
+传输</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#event-envelope">Event envelope
+事件信封</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keys-are-not-interpreted">Keys are not interpreted
+不解析键</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#media">Media
+介质</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stored">Stored
+已存储</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed
+已移除</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cleared">Cleared
+已清除</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-compatibility">Legacy compatibility
+旧版兼容性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ordering-loss-and-recovery">Ordering, loss, and recovery
+排序、丢失与恢复</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">Observability
+可观测性</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="kv-event-subscriber-guide">
+<h1>KV Event Subscriber Guide
+KV 事件订阅者指南<a class="headerlink" href="#kv-event-subscriber-guide" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>How to consume the Mooncake Store KV event stream. For why the publisher is
+built the way it is, see
+如何消费 Mooncake 存储 KV 事件流。 用于 为什么 该 发布器 是
+构建 该 way 它 是, see <a class="reference internal" href="publisher-design.html"><span class="std std-doc">publisher-design
+publisher-design（发布器设计）</span></a>.</p>
+<section id="transport">
+<h2>Transport
+传输<a class="headerlink" href="#transport" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Events arrive on a ZMQ
+事件 arrive 在 一个 ZMQ <code class="docutils literal notranslate"><span class="pre">PUB</span></code> socket as a three-frame multipart message:
+socket 作为 一个 three-frame multipart 消息:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Frame
+帧</p></th>
+<th class="head"><p>Contents
+目录</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>Topic. Always empty, but always present.
+Topic. 始终 empty, but 始终 present.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Unsigned 64-bit big-endian sequence number, 8 bytes.
+Unsigned 64-bit big-endian 序列 数量, 8 bytes.</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>MessagePack payload.
+MessagePack 载荷。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The payload is a 3-element array:
+载荷是一个包含 3 个元素的数组： <code class="docutils literal notranslate"><span class="pre">[timestamp_ms,</span> <span class="pre">[event_map,</span> <span class="pre">...],</span> <span class="pre">dp_rank]</span></code>.
+One message carries up to 64 events, so a subscriber must iterate the middle
+element rather than assuming one event per message.
+.
+一个 消息 carries 向上 到 64 事件, so 一个 订阅者 必须 iterate 该 middle
+element rather than assuming 一个 事件 每 消息.</p>
+</section>
+<section id="event-envelope">
+<h2>Event envelope
+事件信封<a class="headerlink" href="#event-envelope" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Every event map contains these fields:
+每个 事件 map 包含 这些 字段:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field
+字段</p></th>
+<th class="head"><p>Type
+类型</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">event_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u64</span></code>, monotonic per publisher process
+, monotonic 每 发布器 进程</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timestamp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">i64</span></code> milliseconds
+毫秒</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">event_type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stored</span></code>, <code class="docutils literal notranslate"><span class="pre">removed</span></code>, or
+, 或 <code class="docutils literal notranslate"><span class="pre">cleared</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model_name</span></code></p></td>
+<td><p>string or nil
+string 或 nil</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">block_size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u32</span></code>, nil when configured as 0
+, nil 当 configured 作为 0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">additional_salt</span></code></p></td>
+<td><p>string or nil
+string 或 nil</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lora_name</span></code></p></td>
+<td><p>string or nil
+string 或 nil</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code></p></td>
+<td><p>string
+字符串</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">backend_id</span></code></p></td>
+<td><p>string
+字符串</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">medium</span></code></p></td>
+<td><p>string or nil
+string 或 nil</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dp_rank</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u32</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">stored</span></code> and
+和 <code class="docutils literal notranslate"><span class="pre">removed</span></code> add
+添加 <code class="docutils literal notranslate"><span class="pre">group_id</span></code>, <code class="docutils literal notranslate"><span class="pre">object_key</span></code> (unless
+中文翻译：(unless
+<code class="docutils literal notranslate"><span class="pre">kv_events_emit_object_key=false</span></code>), <code class="docutils literal notranslate"><span class="pre">seq_hashes</span></code>, and
+, 和 <code class="docutils literal notranslate"><span class="pre">base_block_idx</span></code>. <code class="docutils literal notranslate"><span class="pre">stored</span></code>
+additionally carries
+中文翻译：additionally carries <code class="docutils literal notranslate"><span class="pre">parent_hash</span></code>, <code class="docutils literal notranslate"><span class="pre">token_ids</span></code>, and
+, 和 <code class="docutils literal notranslate"><span class="pre">session_id</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">session_id</span></code> is the write attribution committed with the object, or nil when
+the object is untagged. It names a single session and does not enumerate every
+session that reused the object.
+是 该 写入 attribution committed 使用 该 对象, 或 nil 当
+该 对象 是 untagged. 它 名称 一个 single session 和 does not enumerate 每个
+session 该 reused 该 对象. <code class="docutils literal notranslate"><span class="pre">removed</span></code> and
+和 <code class="docutils literal notranslate"><span class="pre">cleared</span></code> carry no
+中文翻译：carry no <code class="docutils literal notranslate"><span class="pre">session_id</span></code>.</p>
+</section>
+<section id="keys-are-not-interpreted">
+<h2>Keys are not interpreted
+不解析键<a class="headerlink" href="#keys-are-not-interpreted" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Store never parses, splits, or interprets an object key. The raw Store key is
+forwarded verbatim as
+存储 从不 parses, splits, 或 interprets 一个 对象 键. 该 raw 存储 键 是
+forwarded verbatim 作为 <code class="docutils literal notranslate"><span class="pre">object_key</span></code>, and every field that would require
+interpreting it is empty or nil:
+, 和 每个 字段 该 would require
+interpreting 它 是 empty 或 nil:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">seq_hashes</span></code> and the legacy
+和 该 legacy <code class="docutils literal notranslate"><span class="pre">block_hashes</span></code> are always empty arrays;
+是 始终 empty arrays;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">token_ids</span></code> and
+和 <code class="docutils literal notranslate"><span class="pre">parent_hash</span></code> are always nil on
+是 始终 nil 在 <code class="docutils literal notranslate"><span class="pre">stored</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base_block_idx</span></code> is always nil.
+是 始终 nil.</p></li>
+</ul>
+<p>A subscriber that needs block-level identity must derive it from
+一个 订阅者 该 needs block-level identity 必须 derive 它 从 <code class="docutils literal notranslate"><span class="pre">object_key</span></code>
+itself using whatever convention the producer applied. Do not expect Mooncake to
+supply block hashes, token ids, or block depth.
+itself 使用 whatever convention 该 producer applied. Do not expect Mooncake 到
+supply 块 哈希, Token ids, 或 块 depth.</p>
+</section>
+<section id="media">
+<h2>Media
+介质<a class="headerlink" href="#media" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">medium</span></code> is normalized to exactly two logical tiers:
+是 normalized 到 exactly two 逻辑 层: <code class="docutils literal notranslate"><span class="pre">cpu</span></code> for memory replicas,
+用于 内存 副本,
+<code class="docutils literal notranslate"><span class="pre">disk</span></code> for every non-memory class (local disk, NVMe-oF, DFS). One event names one
+medium.
+用于 每个 non-memory class (本地 disk, NVMe-oF, DFS). 一个 事件 名称 一个
+medium.</p>
+</section>
+<section id="stored">
+<h2>Stored
+已存储<a class="headerlink" href="#stored" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">stored</span></code> announces that the object is readable on the event’s medium. Treat
+repeated
+announces 该 该 对象 是 readable 在 该 事件’s medium. Treat
+repeated <code class="docutils literal notranslate"><span class="pre">stored</span></code> for the same object/backend/medium as idempotent, and do not
+infer physical replica count from event count.
+用于 该 相同 object/backend/medium 作为 idempotent, 和 do not
+infer 物理 副本 计数 从 事件 计数.</p>
+<p>An Upsert of an existing object publishes
+一个 Upsert 的 一个 existing 对象 publishes <code class="docutils literal notranslate"><span class="pre">removed</span></code> for the old value and
+用于 该 旧 值 和
+<code class="docutils literal notranslate"><span class="pre">stored</span></code> for the replacement, in that order. There is no separate update event.
+用于 该 replacement, 在 该 order. There 是 no separate update 事件.</p>
+</section>
+<section id="removed">
+<h2>Removed
+已移除<a class="headerlink" href="#removed" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">removed</span></code> retracts availability for the event’s medium only. Other media for the
+same object may remain valid, so drop the object entirely only once no medium
+remains.
+retracts availability 用于 该 事件’s medium 仅. 其他 media 用于 该
+相同 对象 may remain valid, so 丢弃 该 对象 entirely 仅 once no medium
+remains.</p>
+<p>Treat repeated
+中文翻译：Treat repeated <code class="docutils literal notranslate"><span class="pre">removed</span></code> for the same object/backend/medium as idempotent. The
+publisher does not deduplicate retractions, so a subscriber that reference-counts
+media instead of storing a set can decrement past zero.
+用于 该 相同 object/backend/medium 作为 idempotent. 该
+发布器 does not deduplicate retractions, so 一个 订阅者 该 reference-counts
+media instead 的 storing 一个 set 可以 decrement past zero.</p>
+</section>
+<section id="cleared">
+<h2>Cleared
+已清除<a class="headerlink" href="#cleared" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cleared</span></code> is envelope-only. It omits
+是 envelope-only. 它 omits <code class="docutils literal notranslate"><span class="pre">object_key</span></code>, <code class="docutils literal notranslate"><span class="pre">group_id</span></code>, <code class="docutils literal notranslate"><span class="pre">seq_hashes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">block_hashes</span></code>, and
+, 和 <code class="docutils literal notranslate"><span class="pre">base_block_idx</span></code> entirely rather than emitting them as nil,
+and carries
+entirely rather than emitting them 作为 nil,
+和 carries <code class="docutils literal notranslate"><span class="pre">medium=nil</span></code>. It means every object under the event’s
+. 它 means 每个 对象 under 该 事件’s
+<code class="docutils literal notranslate"><span class="pre">backend_id</span> <span class="pre">+</span> <span class="pre">tenant_id</span></code> is gone.
+是 gone.</p>
+<p>Mooncake emits
+中文翻译：Mooncake emits <code class="docutils literal notranslate"><span class="pre">cleared</span></code> when a
+当 一个 <code class="docutils literal notranslate"><span class="pre">RemoveAll</span></code> actually empties a tenant. It is not
+emitted for a tenant that held no objects, and it is not emitted when any object
+was skipped (for example a still-leased object without
+actually empties 一个 tenant. 它 是 not
+emitted 用于 一个 tenant 该 held no 对象, 和 它 是 not emitted 当 any 对象
+was skipped (用于 示例 一个 still-leased 对象 无需 <code class="docutils literal notranslate"><span class="pre">force</span></code>).</p>
+</section>
+<section id="legacy-compatibility">
+<h2>Legacy compatibility
+旧版兼容性<a class="headerlink" href="#legacy-compatibility" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>With
+使用 <code class="docutils literal notranslate"><span class="pre">kv_events_emit_legacy_compat=true</span></code> (the default) each event also carries a
+(该 默认) 每个 事件 还 carries 一个
+<code class="docutils literal notranslate"><span class="pre">type</span></code> field alongside
+字段 alongside <code class="docutils literal notranslate"><span class="pre">event_type</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">event_type</span></code></p></th>
+<th class="head"><p>legacy
+旧版 <code class="docutils literal notranslate"><span class="pre">type</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stored</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BlockStored</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">removed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BlockRemoved</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cleared</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AllBlocksCleared</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Per-object events additionally carry an empty
+Per-object 事件 additionally carry 一个 empty <code class="docutils literal notranslate"><span class="pre">block_hashes</span></code> array, and
+array, 和 <code class="docutils literal notranslate"><span class="pre">stored</span></code>
+carries a nil
+carries 一个 nil <code class="docutils literal notranslate"><span class="pre">parent_block_hash</span></code>. Set the flag to
+. Set 该 flag 到 <code class="docutils literal notranslate"><span class="pre">false</span></code> to emit only the
+RFC #1527 field names.
+到 emit 仅 该
+RFC #1527 字段 名称.</p>
+</section>
+<section id="ordering-loss-and-recovery">
+<h2>Ordering, loss, and recovery
+排序、丢失与恢复<a class="headerlink" href="#ordering-loss-and-recovery" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Sequence numbers are strictly monotonic and gap-free while the publisher runs.
+Use frame 1 for transport ordering and
+发布器运行期间，序列号严格单调递增且无间隙。
+Use frame 1 用于 transport ordering 和 <code class="docutils literal notranslate"><span class="pre">event_id</span></code> for event ordering within the
+stream.
+用于 事件 ordering 在……内 该
+stream.</p>
+<p>A sequence gap means events were dropped. When the publisher’s async queue is
+full it drops the oldest events and
+序列间隙表示事件被丢弃。 当 该 发布器’s async queue 是
+full 它 drops 该 oldest 事件 和 <strong>reserves the sequence numbers they would
+have used
+reserves 该 序列 数量 它们 would
+have 使用</strong>, so a gap is always visible rather than silent. On seeing a gap, a
+subscriber must either invalidate the affected
+, so 一个 间隙 是 始终 visible rather than silent. 在 seeing 一个 间隙, 一个
+订阅者 必须 任一 invalidate 该 affected <code class="docutils literal notranslate"><span class="pre">backend_id</span> <span class="pre">+</span> <span class="pre">tenant_id</span></code> state or
+reconcile it against the master, which is the authoritative source for key
+placement.
+状态 或
+reconcile 它 against 该 Master, 哪个 是 该 authoritative 源 用于 键
+placement.</p>
+<p>There is no replay endpoint and no startup snapshot. A subscriber that joins
+after objects were stored receives nothing about them. Publisher state is
+per-process and not persisted, so a master restart resets the sequence counter to
+1 without emitting a reset signal; a subscriber that filters on monotonic
+sequence must be prepared for the counter to move backwards and should reconcile
+against the master rather than discarding the new events.
+没有重放端点，也没有启动快照。 一个 订阅者 该 joins
+之后 对象 were stored receives nothing about them. 发布器 状态 是
+per-process 和 not persisted, so 一个 Master restart resets 该 序列 counter 到
+1 无需 emitting 一个 reset signal; 一个 订阅者 该 filters 在 monotonic
+序列 必须 be prepared 用于 该 counter 到 移动 backwards 和 应 reconcile
+against 该 Master rather than discarding 该 新 事件.</p>
+</section>
+<section id="observability">
+<h2>Observability
+可观测性<a class="headerlink" href="#observability" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/kv_events/status</span></code> on the master admin port reports:
+在 该 Master admin port reports:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field
+字段</p></th>
+<th class="head"><p>Meaning
+含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p>Whether a publisher is live
+是否 一个 发布器 是 live</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">published_batches</span></code></p></td>
+<td><p>ZMQ messages sent
+ZMQ 消息 sent</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">published_events</span></code></p></td>
+<td><p>Events inside those messages
+事件 inside 那些 消息</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dropped_events</span></code></p></td>
+<td><p>Events dropped by a full queue; each leaves a sequence gap
+事件 已丢弃 通过 一个 full queue; 每个 leaves 一个 序列 间隙</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skipped_keyless_events</span></code></p></td>
+<td><p>Per-object events suppressed because no
+Per-object 事件 suppressed 因为 no <code class="docutils literal notranslate"><span class="pre">object_key</span></code> was available
+was 可用</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A nonzero
+一个 nonzero <code class="docutils literal notranslate"><span class="pre">skipped_keyless_events</span></code> with
+使用 <code class="docutils literal notranslate"><span class="pre">kv_events_emit_object_key=false</span></code> is
+expected: that flag suppresses all
+是
+expected: 该 flag suppresses 所有 <code class="docutils literal notranslate"><span class="pre">stored</span></code> and
+和 <code class="docutils literal notranslate"><span class="pre">removed</span></code> events, leaving only
+事件, leaving 仅
+<code class="docutils literal notranslate"><span class="pre">cleared</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="publisher-design.html"
+       title="previous page｜上一 page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">KV Event Publisher Design
+KV 事件发布器设计</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../mooncake-reshard/index.html"
+       title="next page｜下一 page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">Mooncake Reshard
+Mooncake Reshard 重分片</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transport">Transport
+传输</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#event-envelope">Event envelope
+事件信封</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keys-are-not-interpreted">Keys are not interpreted
+不解析键</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#media">Media
+介质</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stored">Stored
+已存储</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed
+已移除</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cleared">Cleared
+已清除</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#legacy-compatibility">Legacy compatibility
+旧版兼容性</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ordering-loss-and-recovery">Ordering, loss, and recovery
+排序、丢失与恢复</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observability">Observability
+可观测性</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

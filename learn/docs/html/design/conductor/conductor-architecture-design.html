@@ -1,0 +1,1621 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Conductor Architecture &#8212; Mooncake
+Conductor 架构 &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = `pre.mermaid {
+    /* Same as .mermaid-container > pre */
+    display: block;
+    width: 100%;
+}
+
+pre.mermaid > svg {
+    /* Same as .mermaid-container > pre > svg */
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}`;
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = `.mermaid-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.mermaid-container > pre {
+    display: block;
+    width: 100%;
+}
+
+.mermaid-container > pre > svg {
+    height: 500px;
+    width: 100%;
+    max-width: 100% !important;
+}
+
+.mermaid-fullscreen-btn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    color: #333;
+}
+
+.mermaid-fullscreen-btn:hover {
+    opacity: 100% !important;
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-btn.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-btn.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 95vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+.mermaid-fullscreen-modal.dark-theme {
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.mermaid-fullscreen-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen {
+    position: relative;
+    width: 95vw;
+    height: 90vh;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen.dark-theme {
+    background: #1a1a1a;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.mermaid-container-fullscreen pre.mermaid {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mermaid-container-fullscreen .mermaid svg {
+    height: 100% !important;
+    width: 100% !important;
+    cursor: grab;
+}
+
+.mermaid-fullscreen-close {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+}
+
+.mermaid-fullscreen-close:hover {
+    background: white;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.mermaid-fullscreen-close.dark-theme {
+    background: rgba(50, 50, 50, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.mermaid-fullscreen-close.dark-theme:hover {
+    background: rgba(60, 60, 60, 1);
+    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
+}
+
+.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
+    display: none !important;
+}`;
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        all_mermaids.forEach((el) => {
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+        await mermaid.run();
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+
+    if ("False" === "True") {
+        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("");
+            if(all_mermaids.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else if(svgs.size() !== mermaids_to_add_zoom) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            } else {
+                svgs.each(function() {
+                    var svg = d3.select(this);
+                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+                    var inner = svg.select("g");
+                    var zoom = d3.zoom().on("zoom", function(event) {
+                        inner.attr("transform", event.transform);
+                    });
+                    svg.call(zoom);
+                });
+            }
+        }
+    } else if(all_mermaids.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if ("True" !== "True") return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = '⛶';
+        fullscreenBtn.style.opacity = '50%';
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scroll, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.sdisplay = 'block';
+
+                if ("False" === "True") {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+const load = async () => {
+    initStyles();
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...JSON.parse(
+                    `{"startOnLoad": false}`
+                ),
+                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...JSON.parse(
+        `{"startOnLoad": false}`
+    ),
+    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/conductor/conductor-architecture-design';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="KV Event Publisher Design｜KV 事件发布器设计" href="publisher-design.html" />
+    <link rel="prev" title="Mooncake Conductor｜Mooncake Conductor 协调器" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl
+Ctrl 键</kbd>+<kbd>K
+K 键</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started
+入门</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment
+部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake 存储 Deployment &amp; Tuning 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes Deployment 指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT Kernel 编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance
+性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance
+SGLang Integration 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance
+vLLM Integration 性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents
+设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">Transfer Engine
+Transfer Engine 传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT: Transfer Engine NEXT
+TENT: 传输 引擎 NEXT</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store
+Mooncake Store 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 按存在预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Mooncake Conductor
+Mooncake Conductor 协调器</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Conductor Architecture
+Conductor 架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publisher-design.html">KV Event Publisher Design
+KV 事件发布器设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="subscriber-guide.html">KV Event Subscriber Guide
+KV 事件订阅者指南</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake Reshard
+Mooncake Reshard 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store
+P2P Store 点对点存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference
+API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python
+Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP
+HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust
+Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting
+故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting
+故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community
+社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜中文翻译：Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源 repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源 repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository
+代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/conductor/conductor-architecture-design.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜Download 此 page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/conductor/conductor-architecture-design.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md
+Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf
+PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换次级侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Conductor Architecture
+Conductor 架构</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview
+概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture
+架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#components">Components
+组件</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model">Data model
+数据模型</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hash-profiles">Hash profiles
+哈希配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#event-flow">Event flow
+事件流</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-gaps-and-replay">Sequence gaps and replay
+序列间隙与重放</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#query-flow">Query flow
+查询流程</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration
+配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment variables
+环境变量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-run">Build and run
+构建与运行</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#project-structure">Project structure
+项目结构</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="conductor-architecture">
+<h1>Conductor Architecture
+Conductor 架构<a class="headerlink" href="#conductor-architecture" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="overview">
+<h2>Overview
+概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake Conductor is the KV-cache indexer used by cache-aware routers. It
+subscribes to KV cache events from inference engines (vLLM, SGLang) and from
+the Mooncake Store master, recomputes those events into its own prefix hashes,
+maintains a global prefix cache table, and answers cache-hit queries over HTTP
+and RPC.
+Mooncake Conductor 是缓存感知路由器使用的 KV 缓存索引器。 它
+subscribes 到 KV 缓存 事件 从 inference 引擎 (vLLM, SGLang) 和 从
+该 Mooncake 存储 Master, recomputes 那些 事件 到 其 own 前缀 哈希,
+maintains 一个 全局 前缀 缓存 表, 和 answers cache-hit 查询 over HTTP
+和 RPC.</p>
+<p>The design goal is to let routers answer a simple scheduling question:
+for this request prefix, which registered instance has the best reusable KV
+cache locality, and on which cache tiers is that prefix available?
+设计目标是让路由器回答一个简单的调度问题：
+用于 此 请求 前缀, 哪个 已注册 实例 has 该 best reusable KV
+缓存 局部性, 和 在 哪个 缓存 层 是 该 前缀 可用?</p>
+</section>
+<section id="architecture">
+<h2>Architecture
+架构<a class="headerlink" href="#architecture" title="Link to this heading｜链接到此标题">#</a></h2>
+<pre  class="mermaid">
+        flowchart TD
+    subgraph Router[&quot;Gateway or router&quot;]
+        HTTPClient[&quot;HTTP client (msgpack)&quot;]
+        RPCClient[&quot;ConductorClient (C++, Python, Rust)&quot;]
+    end
+
+    subgraph Conductor[&quot;mooncake_conductor&quot;]
+        EventManager[&quot;EventManager&quot;]
+        Service[&quot;ConductorService&quot;]
+        ZMQClient[&quot;ZMQClient (one per service)&quot;]
+        KVEventHandler[&quot;KVEventHandler&quot;]
+        PrefixCacheTable[&quot;PrefixCacheTable&quot;]
+    end
+
+    subgraph Publishers[&quot;Event publishers&quot;]
+        Engine[&quot;vLLM / SGLang engines&quot;]
+        Master[&quot;Mooncake Store master&quot;]
+    end
+
+    Engine --&gt;|ZMQ PUB, optional replay ROUTER| ZMQClient
+    Master --&gt;|ZMQ PUB| ZMQClient
+    EventManager --&gt;|creates and manages| ZMQClient
+    ZMQClient --&gt;|decoded batches| KVEventHandler
+    KVEventHandler --&gt;|store / remove / clear| PrefixCacheTable
+    HTTPClient --&gt;|HTTP :13333| EventManager
+    RPCClient --&gt;|coro_rpc :13334| EventManager
+    EventManager --&gt; Service
+    Service --&gt;|query, register, unregister| PrefixCacheTable
+    </pre></section>
+<section id="components">
+<h2>Components
+组件<a class="headerlink" href="#components" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component
+组件</p></th>
+<th class="head"><p>Responsibility
+职责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EventManager</span></code></p></td>
+<td><p>Owns the process lifecycle, the HTTP server, the RPC server, and the active service map. Creates one
+Owns 该 进程 lifecycle, 该 HTTP 服务器, 该 RPC 服务器, 和 该 active 服务 map. 创建 一个 <code class="docutils literal notranslate"><span class="pre">ZMQClient</span></code> and
+和 <code class="docutils literal notranslate"><span class="pre">KVEventHandler</span></code> per registered service.
+每 已注册 服务.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ConductorService</span></code></p></td>
+<td><p>Implements
+中文翻译：Implements <code class="docutils literal notranslate"><span class="pre">Query</span></code>, <code class="docutils literal notranslate"><span class="pre">Register</span></code>, <code class="docutils literal notranslate"><span class="pre">Unregister</span></code>, <code class="docutils literal notranslate"><span class="pre">GetGlobalView</span></code>, and
+, 和 <code class="docutils literal notranslate"><span class="pre">ListServices</span></code>. The HTTP routes and the RPC methods share one instance, so both channels behave the same.
+. 该 HTTP routes 和 该 RPC methods share 一个 实例, so 两者 channels behave 该 相同.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ZMQClient</span></code></p></td>
+<td><p>Subscribes to one publisher endpoint, validates frames, tracks sequence numbers, and recovers gaps through the replay endpoint when one is configured.
+Subscribes 到 一个 发布器 endpoint, validates frames, tracks 序列 数量, 和 recovers 间隙 通过 该 重放 endpoint 当 一个 是 configured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KVEventHandler</span></code></p></td>
+<td><p>Applies decoded vLLM, SGLang, or Mooncake events to the prefix table using the service’s registration metadata and hash profile.
+Applies decoded vLLM, SGLang, 或 Mooncake 事件 到 该 前缀 表 使用 该 服务’s 注册 metadata 和 哈希 配置.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PrefixCacheTable</span></code></p></td>
+<td><p>Holds per-context prefix entries with per-tier owners, binds each context to one hash profile, and computes query-time hits.
+Holds per-context 前缀 entries 使用 per-tier owners, binds 每个 上下文 到 一个 哈希 配置, 和 computes query-time hits.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ConductorClient</span></code></p></td>
+<td><p>RPC client in C++ (
+RPC 客户端 在 C++ (<code class="docutils literal notranslate"><span class="pre">conductor/client</span></code>), with a C ABI used by the Python (
+), 使用 一个 C ABI 使用 通过 该 Python (<code class="docutils literal notranslate"><span class="pre">mooncake.conductor</span></code>) and Rust bindings.
+) 和 Rust bindings.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="data-model">
+<h2>Data model
+数据模型<a class="headerlink" href="#data-model" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The prefix index is scoped by a context key:
+前缀索引按上下文键划分：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(tenant_id, model_name, lora_name, block_size)
+</pre></div>
+</div>
+<p>Each context is bound to exactly one hash profile. Registering a service whose
+hash profile conflicts with an existing binding for the same context is
+rejected. Each context records which instances and DP ranks are registered in
+it, and holds at most
+每个 上下文 是 bound 到 exactly 一个 哈希 配置. Registering 一个 服务 whose
+哈希 配置 conflicts 使用 一个 existing binding 用于 该 相同 上下文 是
+rejected. 每个 上下文 records 哪个 实例 和 DP Rank 是 已注册 在
+它, 和 holds at most <code class="docutils literal notranslate"><span class="pre">max_blocks_per_context</span></code> prefix entries (default 200000).
+When the cap is exceeded, the oldest entries are evicted in a batch down to 90%
+of the cap;
+前缀 entries (默认 200000).
+当 该 cap 是 exceeded, 该 oldest entries 是 已驱逐 在 一个 batch 向下 到 90%
+的 该 cap; <code class="docutils literal notranslate"><span class="pre">0</span></code> disables the cap.
+disables 该 cap.</p>
+<p>A prefix entry records owners per storage tier:
+一个 前缀 entry records owners 每 存储 层:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tier
+层级</p></th>
+<th class="head"><p>Owner
+所有者</p></th>
+<th class="head"><p>Fed by
+数据来源</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">device</span></code></p></td>
+<td><p>engine
+引擎 <code class="docutils literal notranslate"><span class="pre">(source,</span> <span class="pre">instance_id,</span> <span class="pre">dp_rank)</span></code></p></td>
+<td><p>vLLM
+中文翻译：vLLM <code class="docutils literal notranslate"><span class="pre">gpu</span></code> medium; SGLang
+中文翻译：medium; SGLang <code class="docutils literal notranslate"><span class="pre">gpu</span></code>  medium
+中文翻译：medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cpu_local</span></code></p></td>
+<td><p>engine
+引擎</p></td>
+<td><p>SGLang
+中文翻译：SGLang <code class="docutils literal notranslate"><span class="pre">cpu</span></code> / <code class="docutils literal notranslate"><span class="pre">cpu_pinned</span></code> medium
+中文翻译：medium</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cpu_share</span></code></p></td>
+<td><p>shared store object
+共享 存储 对象</p></td>
+<td><p>Mooncake
+Mooncake 项目 <code class="docutils literal notranslate"><span class="pre">cpu</span></code> / <code class="docutils literal notranslate"><span class="pre">cpu_pinned</span></code> medium
+中文翻译：medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">disk</span></code></p></td>
+<td><p>engine or shared store object
+引擎 或 共享 存储 对象</p></td>
+<td><p>Mooncake
+Mooncake 项目 <code class="docutils literal notranslate"><span class="pre">disk</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Mooncake events with a medium other than
+Mooncake 事件 使用 一个 medium 其他 than <code class="docutils literal notranslate"><span class="pre">cpu</span></code>, <code class="docutils literal notranslate"><span class="pre">cpu_pinned</span></code>, or
+, 或 <code class="docutils literal notranslate"><span class="pre">disk</span></code> are ignored.
+是 ignored.</p>
+</section>
+<section id="hash-profiles">
+<h2>Hash profiles
+哈希配置<a class="headerlink" href="#hash-profiles" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Conductor never trusts a block hash it cannot reproduce. Every service registers
+a
+Conductor 从不信任无法复现的块哈希。 每个 服务 registers
+一个 <code class="docutils literal notranslate"><span class="pre">hash_profile</span></code> that tells Conductor how the publisher hashes token blocks, and
+该 tells Conductor 如何 该 发布器 哈希 Token 块, 和
+<code class="docutils literal notranslate"><span class="pre">/query</span></code> recomputes the same hashes from the request tokens.
+recomputes 该 相同 哈希 从 该 请求 Token.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">strategy</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">index_projection</span></code></p></th>
+<th class="head"><p>Block coverage
+块 覆盖范围</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vllm_v1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256</span></code> (pickle) or
+(pickle) 或 <code class="docutils literal notranslate"><span class="pre">sha256_cbor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">low64_be</span></code></p></td>
+<td><p>Complete blocks only
+完成 块 仅</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sglang</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256_raw</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">first64_be</span></code></p></td>
+<td><p>Includes the final partial block
+包括 该 final partial 块</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sglang_bigram</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256_raw</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">first64_be</span></code></p></td>
+<td><p>Includes the final partial block; hashes adjacent token pairs
+包括 该 final partial 块; 哈希 adjacent Token pairs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">vllm_v1</span></code> also requires
+还 requires <code class="docutils literal notranslate"><span class="pre">python_hash_seed</span></code> (decimal
+中文翻译：(decimal <code class="docutils literal notranslate"><span class="pre">0..4294967295</span></code>, or
+, 或
+<code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>), from which Conductor derives the chain root
+), 从 哪个 Conductor derives 该 chain root <code class="docutils literal notranslate"><span class="pre">root_digest</span></code>.
+SGLang strategies have no seed; their root depends only on the optional
+.
+SGLang strategies have no seed; 它们的 root depends 仅 在 该 可选
+<code class="docutils literal notranslate"><span class="pre">cache_salt</span></code>.</p>
+<p>Engine block hashes are projected to the 64-bit index key with the profile’s
+projection. For Mooncake Store events, the key is derived from the object key or
+引擎 块 哈希 是 projected 到 该 64-bit 索引 键 使用 该 配置’s
+projection. 用于 Mooncake 存储 事件, 该 键 是 derived 从 该 对象 键 或
+<code class="docutils literal notranslate"><span class="pre">connector_block_hash</span></code>, not from
+, not 从 <code class="docutils literal notranslate"><span class="pre">seq_hashes</span></code>, which the master always leaves
+empty.
+, 哪个 该 Master 始终 leaves
+empty.</p>
+</section>
+<section id="event-flow">
+<h2>Event flow
+事件流<a class="headerlink" href="#event-flow" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p>A service is registered statically from
+一个 服务 是 已注册 statically 从 <code class="docutils literal notranslate"><span class="pre">conductor_config.json</span></code> or
+dynamically through
+或
+dynamically 通过 <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/register</span></code> or the RPC
+或 该 RPC <code class="docutils literal notranslate"><span class="pre">Register</span></code> method. The
+service key is
+method. 该
+服务 键 是 <code class="docutils literal notranslate"><span class="pre">instance_id|tenant_id|dp_rank</span></code>. Re-registering an identical
+configuration is a no-op.
+. Re-registering 一个 identical
+配置 是 一个 no-op.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EventManager</span></code> starts a
+启动 一个 <code class="docutils literal notranslate"><span class="pre">ZMQClient</span></code> that connects a
+该 connects 一个 <code class="docutils literal notranslate"><span class="pre">SUB</span></code> socket to the
+publisher endpoint. Each live message must have exactly three frames:
+socket 到 该
+发布器 endpoint. 每个 live 消息 必须 have exactly three frames:
+<code class="docutils literal notranslate"><span class="pre">[topic,</span> <span class="pre">sequence</span> <span class="pre">(u64</span> <span class="pre">big-endian),</span> <span class="pre">payload]</span></code>.</p></li>
+<li><p>The payload is a msgpack array
+该 payload 是 一个 msgpack array <code class="docutils literal notranslate"><span class="pre">[timestamp,</span> <span class="pre">[event_map,</span> <span class="pre">...],</span> <span class="pre">dp_rank]</span></code>.
+Events must be maps; array-encoded events are rejected. Decoders exist for:
+.
+事件必须是映射，数组编码的事件会被拒绝。 Decoders exist 用于:</p>
+<ul class="simple">
+<li><p>vLLM:
+中文翻译：vLLM: <code class="docutils literal notranslate"><span class="pre">type</span></code> = <code class="docutils literal notranslate"><span class="pre">BlockStored</span></code>, <code class="docutils literal notranslate"><span class="pre">BlockRemoved</span></code>, <code class="docutils literal notranslate"><span class="pre">AllBlocksCleared</span></code>;</p></li>
+<li><p>SGLang: the same type tags, with signed 64-bit hashes and optional bigram
+token pairs;
+SGLang: 该 相同 类型 tags, 使用 signed 64-bit 哈希 和 可选 bigram
+Token pairs;</p></li>
+<li><p>Mooncake Store:
+Mooncake 存储: <code class="docutils literal notranslate"><span class="pre">event_type</span></code> = <code class="docutils literal notranslate"><span class="pre">stored</span></code>, <code class="docutils literal notranslate"><span class="pre">removed</span></code>, <code class="docutils literal notranslate"><span class="pre">cleared</span></code>
+(see
+中文翻译：(see <a class="reference internal" href="subscriber-guide.html"><span class="std std-doc">subscriber-guide
+subscriber-guide（订阅者指南）</span></a>).</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KVEventHandler</span></code> maps the medium to a tier and applies the event:
+maps 该 medium 到 一个 层 和 applies 该 事件:</p>
+<ul class="simple">
+<li><p>vLLM and SGLang events are applied to the registered context and must
+carry the registered
+vLLM 和 SGLang 事件 是 applied 到 该 已注册 上下文 和 必须
+carry 该 已注册 <code class="docutils literal notranslate"><span class="pre">dp_rank</span></code>;</p></li>
+<li><p>Mooncake events take their context from the event envelope (
+Mooncake 事件 take 它们的 上下文 从 该 事件 envelope (<code class="docutils literal notranslate"><span class="pre">tenant_id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">model_name</span></code>, <code class="docutils literal notranslate"><span class="pre">lora_name</span></code>, <code class="docutils literal notranslate"><span class="pre">block_size</span></code>), which must match a context
+already registered with the same hash profile. The object key is parsed
+with the vLLM or SGLang key convention selected by the profile.
+), 哪个 必须 match 一个 上下文
+已经 已注册 使用 该 相同 哈希 配置. 该 对象 键 是 parsed
+使用 该 vLLM 或 SGLang 键 convention selected 通过 该 配置.</p></li>
+</ul>
+</li>
+<li><p>Clears are scoped to their owner: vLLM
+清除 是 scoped 到 它们的 所有者: vLLM <code class="docutils literal notranslate"><span class="pre">AllBlocksCleared</span></code> clears that
+engine’s
+清除 该
+引擎’s <code class="docutils literal notranslate"><span class="pre">device</span></code> tier, SGLang
+层, SGLang <code class="docutils literal notranslate"><span class="pre">AllBlocksCleared</span></code> clears all of that engine’s
+tiers, and Mooncake
+清除 所有 的 该 引擎’s
+层, 和 Mooncake <code class="docutils literal notranslate"><span class="pre">cleared</span></code> drops every object bound to that
+drops 每个 对象 bound 到 该
+<code class="docutils literal notranslate"><span class="pre">backend_id</span> <span class="pre">+</span> <span class="pre">tenant_id</span></code>.</p></li>
+</ol>
+</section>
+<section id="sequence-gaps-and-replay">
+<h2>Sequence gaps and replay
+序列间隙与重放<a class="headerlink" href="#sequence-gaps-and-replay" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ZMQClient</span></code> treats a sequence number above
+treats 一个 序列 数量 above <code class="docutils literal notranslate"><span class="pre">last</span> <span class="pre">+</span> <span class="pre">1</span></code> as a gap.
+作为 一个 间隙.</p>
+<ul class="simple">
+<li><p>With a
+使用 一个 <code class="docutils literal notranslate"><span class="pre">replay_endpoint</span></code> (vLLM and SGLang only), the client buffers live
+messages, sends
+(vLLM 和 SGLang 仅), 该 客户端 缓冲区 live
+消息, sends <code class="docutils literal notranslate"><span class="pre">[&quot;&quot;,</span> <span class="pre">from_seq]</span></code> on a
+在 一个 <code class="docutils literal notranslate"><span class="pre">DEALER</span></code> socket, and applies the replayed
+range in order. The replay stream ends with sequence
+socket, 和 applies 该 replayed
+范围 在 order. 该 重放 stream ends 使用 序列 <code class="docutils literal notranslate"><span class="pre">UINT64_MAX</span></code> and an empty
+payload. Recovery is bounded to 30 seconds and to a 10000-message / 64 MiB
+buffer.
+和 一个 empty
+payload. 恢复 是 bounded 到 30 seconds 和 到 一个 10000-消息 / 64 MiB
+缓冲区.</p></li>
+<li><p>Without a replay endpoint, and for every Mooncake publisher (the master has
+no replay service), a gap cannot be recovered.
+无需 一个 重放 endpoint, 和 用于 每个 Mooncake 发布器 (该 Master has
+no 重放 服务), 一个 间隙 cannot be recovered.</p></li>
+</ul>
+<p>When recovery is impossible, the source is marked stale: its entries are
+removed from the index and further events from it are dropped until the
+service is unregistered and registered again. On a dropped connection the
+client reconnects after one second and, when replay is enabled, replays from
+the last applied sequence.
+当 恢复 是 impossible, 该 源 是 marked stale: 其 entries 是
+removed 从 该 索引 和 further 事件 从 它 是 已丢弃 until 该
+服务 是 unregistered 和 已注册 again. 在 一个 已丢弃 连接 该
+客户端 reconnects 之后 一个 second 和, 当 重放 是 enabled, replays 从
+该 最后 applied 序列.</p>
+</section>
+<section id="query-flow">
+<h2>Query flow
+查询流程<a class="headerlink" href="#query-flow" title="Link to this heading｜链接到此标题">#</a></h2>
+<ol class="arabic simple">
+<li><p>A router obtains prompt token IDs, usually from an engine tokenizer endpoint.
+一个 路由器 obtains prompt Token IDs, 通常 从 一个 引擎 tokenizer endpoint.</p></li>
+<li><p>The router calls
+该 路由器 调用 <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/query</span></code> (or RPC
+(或 RPC <code class="docutils literal notranslate"><span class="pre">Query</span></code>) with
+) 使用 <code class="docutils literal notranslate"><span class="pre">model</span></code>, <code class="docutils literal notranslate"><span class="pre">block_size</span></code>,
+<code class="docutils literal notranslate"><span class="pre">token_ids</span></code>, and optional
+, 和 可选 <code class="docutils literal notranslate"><span class="pre">tenant_id</span></code>, <code class="docutils literal notranslate"><span class="pre">lora_name</span></code>, <code class="docutils literal notranslate"><span class="pre">cache_salt</span></code>, and
+, 和
+<code class="docutils literal notranslate"><span class="pre">instance_id</span></code>.</p></li>
+<li><p>Conductor recomputes the prefix hash chain with the context’s hash profile.
+Conductor recomputes 该 前缀 哈希 chain 使用 该 上下文’s 哈希 配置.</p></li>
+<li><p>For each instance and DP rank, a cursor walks the chain through cumulative
+tier predicates. The first miss ends each predicate, so prefix continuity is
+preserved:
+用于 每个 实例 和 DP Rank, 一个 cursor walks 该 chain 通过 cumulative
+层 predicates. 该 第一 miss ends 每个 predicate, so 前缀 continuity 是
+preserved: <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">&lt;=</span> <span class="pre">cpu_local</span> <span class="pre">&lt;=</span> <span class="pre">cpu_share</span> <span class="pre">&lt;=</span> <span class="pre">disk</span></code>.</p></li>
+<li><p>Instance-level tier counts are the maximum over that instance’s ranks, and
+Instance-level 层 计数 是 该 maximum over 该 实例’s Rank, 和
+<code class="docutils literal notranslate"><span class="pre">longest_matched</span></code> equals
+等于 <code class="docutils literal notranslate"><span class="pre">disk</span></code>. Counts are in tokens, clamped to the number
+of queried tokens (
+. 计数 是 在 Token, clamped 到 该 数量
+的 queried Token (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> for
+用于 <code class="docutils literal notranslate"><span class="pre">sglang_bigram</span></code>).</p></li>
+<li><p>The router selects the best target instance and forwards the request.
+路由器选择最佳目标实例并转发请求。</p></li>
+</ol>
+</section>
+<section id="configuration">
+<h2>Configuration
+配置<a class="headerlink" href="#configuration" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Static configuration lists services under
+静态 配置 lists 服务 under <code class="docutils literal notranslate"><span class="pre">kvevent_instance</span></code>, using the same
+field names as
+, 使用 该 相同
+字段 名称 作为 <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/register</span></code>. When
+. 当 <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> is omitted, the entry key is
+used. Invalid entries are logged and skipped.
+是 omitted, 该 entry 键 是
+使用. 无效条目会记录日志并跳过。</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"http_server_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">13333</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rpc_server_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">13334</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"max_blocks_per_context"</span><span class="p">:</span><span class="w"> </span><span class="mi">200000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"kvevent_instance"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"vllm-prefill-node1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tcp://127.0.0.1:5557"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"replay_endpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tcp://127.0.0.1:5558"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vLLM"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"modelname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwen2.5"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lora_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"default"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"block_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"dp_rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hash_profile"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vllm_v1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256_cbor"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"python_hash_seed"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"index_projection"</span><span class="p">:</span><span class="w"> </span><span class="s2">"low64_be"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key
+键</p></th>
+<th class="head"><p>Default
+默认值</p></th>
+<th class="head"><p>Description
+描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">http_server_port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13333</span></code> without a config file
+无需 一个 config 文件</p></td>
+<td><p>HTTP port. Set it explicitly.
+HTTP port. Set 它 explicitly.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpc_server_port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">13334</span></code></p></td>
+<td><p>RPC port.
+RPC 端口。 <code class="docutils literal notranslate"><span class="pre">0</span></code> disables the RPC server.
+disables 该 RPC 服务器.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_blocks_per_context</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">200000</span></code></p></td>
+<td><p>Prefix entries kept per context (tenant, model, LoRA, block size); the oldest are evicted beyond it.
+前缀 entries kept 每 上下文 (tenant, 模型, LoRA, 块 大小); 该 oldest 是 已驱逐 beyond 它. <code class="docutils literal notranslate"><span class="pre">0</span></code> disables the cap.
+disables 该 cap.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kvevent_instance</span></code></p></td>
+<td><p>none
+无</p></td>
+<td><p>Static services keyed by name.
+静态 服务 keyed 通过 名称.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="environment-variables">
+<h2>Environment variables
+环境变量<a class="headerlink" href="#environment-variables" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable
+可变</p></th>
+<th class="head"><p>Default
+默认值</p></th>
+<th class="head"><p>Description
+描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONDUCTOR_CONFIG_PATH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">$HOME/.mooncake/conductor_config.json</span></code></p></td>
+<td><p>Path to the static configuration file.
+路径 到 该 静态 配置 文件.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CONDUCTOR_LOG_LEVEL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">info</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">debug</span></code>, <code class="docutils literal notranslate"><span class="pre">info</span></code>, <code class="docutils literal notranslate"><span class="pre">warn</span></code>, or
+, 或 <code class="docutils literal notranslate"><span class="pre">error</span></code> (case-insensitive). Logs go to stderr.
+(case-insensitive). Logs go 到 stderr.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="build-and-run">
+<h2>Build and run
+构建与运行<a class="headerlink" href="#build-and-run" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Conductor is built as part of the Mooncake CMake project:
+Conductor 作为 Mooncake CMake 项目的一部分构建：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DWITH_CONDUCTOR<span class="o">=</span>ON
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>mooncake_conductor
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-DWITH_CONDUCTOR_RUST=ON</span></code> additionally builds the Rust client. The Python
+client (
+additionally builds 该 Rust 客户端. 该 Python
+客户端 (<code class="docutils literal notranslate"><span class="pre">mooncake.conductor</span></code>) is built with the Mooncake Python package when
+) 是 构建 使用 该 Mooncake Python package 当
+<code class="docutils literal notranslate"><span class="pre">WITH_CONDUCTOR=ON</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">CONDUCTOR_CONFIG_PATH</span><span class="o">=</span>conductor_config.json
+<span class="nb">export</span><span class="w"> </span><span class="nv">CONDUCTOR_LOG_LEVEL</span><span class="o">=</span>info
+./build/mooncake-conductor/mooncake_conductor
+</pre></div>
+</div>
+<p>The process stops on
+该 进程 停止 在 <code class="docutils literal notranslate"><span class="pre">SIGINT</span></code> or
+或 <code class="docutils literal notranslate"><span class="pre">SIGTERM</span></code>.</p>
+</section>
+<section id="project-structure">
+<h2>Project structure
+项目结构<a class="headerlink" href="#project-structure" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mooncake-conductor/
++-- include/conductor/   # public headers
++-- src/
+|   +-- client/          # ConductorClient and C ABI
+|   +-- common/          # shared types and helpers
+|   +-- kvevent/         # EventManager, KVEventHandler, ConductorService, config
+|   +-- prefixindex/     # PrefixCacheTable and hash strategies
+|   +-- zmq/             # ZMQ client, transport, msgpack decoding
+|   +-- main.cpp         # mooncake_conductor entry point
++-- rust/                # Rust client crate
++-- tests/
++-- CMakeLists.txt
+</pre></div>
+</div>
+<p>See
+参见 <a class="reference internal" href="../../api-reference/http/conductor-indexer.html"><span class="std std-doc">Indexer API
+索引器 API</span></a> for the HTTP
+API and
+用于 该 HTTP
+API 和 <a class="reference internal" href="../../api-reference/python/conductor.html"><span class="std std-doc">Python API
+Python API（接口）</span></a> for the client.
+用于 该 客户端.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page｜上一 page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">Mooncake Conductor
+Mooncake Conductor 协调器</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="publisher-design.html"
+       title="next page｜下一 page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">KV Event Publisher Design
+KV 事件发布器设计</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview
+概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture">Architecture
+架构</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#components">Components
+组件</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model">Data model
+数据模型</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hash-profiles">Hash profiles
+哈希配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#event-flow">Event flow
+事件流</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-gaps-and-replay">Sequence gaps and replay
+序列间隙与重放</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#query-flow">Query flow
+查询流程</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration
+配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment variables
+环境变量</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-run">Build and run
+构建与运行</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#project-structure">Project structure
+项目结构</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

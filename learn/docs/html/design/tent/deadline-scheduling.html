@@ -1,0 +1,1296 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>TENT 截止时间调度 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/tent/deadline-scheduling';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="TENT Failover｜TENT 故障转移" href="failover.html" />
+    <link rel="prev" title="TENT Slice Spraying｜TENT 切片分发" href="slice-spraying.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="overview.html">TENT：下一代传输引擎</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">TENT 指标系统</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transport-selector.html">TENT 传输选择器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hp-tcp.html">TENT 高性能 TCP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qos.html">TENT 服务质量（QoS）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="slice-spraying.html">TENT 切片分发</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">TENT 截止时间调度</a></li>
+<li class="toctree-l2"><a class="reference internal" href="failover.html">TENT 故障转移</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html">TENT 测试</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../store/ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/tent/deadline-scheduling.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/tent/deadline-scheduling.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>TENT 截止时间调度</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-path-of-a-deadline">The 路径 of a Deadline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#predicting-feasibility-mlu">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-each-layer-evaluates-it">How 每个 Layer Evaluates It</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bandwidth-series">带宽 Series</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-slice-two-meters">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection-ewma-device-selection">Selection EWMA (设备 selection)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transmit-estimate-admission-drop-and-arbitration">Transmit Estimate (admission drop 和 arbitration)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#side-by-side">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#admission-queue">Admission 队列</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-enters-the-queue">What Enters 该 队列</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ordering">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#promotion">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deadline-infeasible-drop">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bandwidth-provider">带宽 Provider</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-local">Choosing θ_本地</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dispatch-window-and-progress">Dispatch Window 和 Progress</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-three-requests">Worked 示例: Three 请求</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-bandwidth-arbitration">RDMA 带宽 Arbitration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-three-slices">Worked 示例: Three Slices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-with-device-selection">Comparison 使用 设备 Selection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-the-queue">Enabling 该 队列</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Admission 队列</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-arbitration-and-the-transmit-estimate">RDMA Arbitration 和 the Transmit Estimate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-fields">请求 Fields</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">指标</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-each-effect-is-observable">其中 每个 Effect Is Observable</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-limits">Known 限制</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">相关内容</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="tent-deadline-scheduling">
+<h1>TENT 截止时间调度<a class="headerlink" href="#tent-deadline-scheduling" title="Link to this heading｜链接到此标题">#</a></h1>
+<section id="overview">
+<h2>概述<a class="headerlink" href="#overview" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>本文介绍 how TENT schedules transfers 该 carry a deadline: the
+<strong>admission 队列</strong> 该 orders, promotes 和 drops 请求 在……之前 they reach a 传输, 和 the <strong>RDMA 带宽 arbitration</strong> 该 orders slices on a NIC 在……之前 they are posted. Both are opt-in 和 both predict deadline feasibility 使用 one 共享 formula; they differ in what they can see ahead of a 请求, 和 in what they do about it.</p>
+<p>It 还 sets the two 下一页 to <a class="reference internal" href="slice-spraying.html"><span class="std std-doc">设备 selection</span></a>, 这 runs on the 相同 NICs 和 keeps its own 带宽 estimate, because the three are easy to confuse 和 are deliberately 不 the 相同 thing.</p>
+<p>The 文档 is ordered 从 该 共享 parts to the specific ones: the 路径 a deadline takes, the prediction both layers make 和 该 带宽 series 该 feeds it, 然后 the admission 队列 和 the arbitration 每个 使用 a worked 示例, 然后 配置, 指标 和 known 限制.</p>
+</section>
+<section id="background">
+<h2>背景<a class="headerlink" href="#background" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>A KV-cache transfer in disaggregated serving is 仅 useful if it lands 在……之前 the consumer needs it. TENT’s QoS priorities (see <a class="reference internal" href="qos.html"><span class="std std-doc">Quality of 服务</span></a>) separate business classes, 但 在……内 one class 每个 flow is served alike: a NIC splits its 带宽 equally among contenders, 和 该 引擎 dispatches in arrival order. Neither knows 该 one flow has ten milliseconds left 和 another has a second.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">Request</span></code> 和 built on it in three steps, 每个 opt-in 和 每个 leaving the 上一页 behavior byte-identical 当 off:</p>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong>: on completion, 记录 how much of its window a transfer actually took, as measured 延迟 over window. 此 ratio is the MLU (<code class="docutils literal notranslate"><span class="pre">tent_deadline_mlu_permille</span></code>).</p></li>
+<li><p><strong>相关内容</strong>: dispatch 该 请求 使用 the earliest deadline 首先.</p></li>
+<li><p><strong>相关内容</strong>: predict 这 请求 cannot make their window 和 cancel them up front, so the caller can fall back (recompute locally, 例如) 而不是 waiting for a late transfer.</p></li>
+</ol>
+<p>RFC #2792 added the 相同 prediction at the NIC: among slices 该 are about to be posted on one 队列 pair, post the 大多数 urgent 首先.</p>
+</section>
+<section id="the-path-of-a-deadline">
+<h2>The 路径 of a Deadline<a class="headerlink" href="#the-path-of-a-deadline" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Request</span><span class="p">{</span><span class="n">deadline_ns</span><span class="p">,</span> <span class="n">intent_type</span><span class="p">,</span> <span class="n">priority</span><span class="p">}</span>
+        <span class="o">|</span>
+        <span class="n">v</span>
+  <span class="n">submitTransfer</span>
+        <span class="o">|</span>
+        <span class="n">v</span>
+  <span class="n">Admission</span> <span class="n">queue</span> <span class="p">(</span><span class="n">enable_runtime_queue</span><span class="p">)</span>          <span class="o">&lt;-</span> <span class="n">runtime_queue</span><span class="o">/*</span>
+     <span class="n">tryAdmit</span>      <span class="p">:</span> <span class="n">capacity</span> <span class="n">limits</span><span class="p">,</span> <span class="n">EDF</span> <span class="n">insert</span>
+     <span class="n">pickForDispatch</span><span class="p">:</span> <span class="n">promotion</span><span class="p">,</span> <span class="n">drop</span><span class="p">,</span> <span class="n">dispatch</span> <span class="n">window</span>
+        <span class="o">|</span>
+        <span class="n">v</span>
+  <span class="n">Transport</span> <span class="p">(</span><span class="n">RDMA</span><span class="p">)</span>
+     <span class="n">device</span> <span class="n">selection</span> <span class="p">:</span> <span class="n">which</span> <span class="n">NIC</span>                 <span class="o">&lt;-</span> <span class="n">transports</span><span class="o">/</span><span class="n">rdma</span><span class="o">/*</span> <span class="p">(</span><span class="nb">slice</span><span class="o">-</span><span class="n">spraying</span><span class="o">.</span><span class="n">md</span><span class="p">)</span>
+     <span class="n">arbitration</span>      <span class="p">:</span> <span class="n">post</span> <span class="n">order</span> <span class="n">on</span> <span class="n">that</span> <span class="n">NIC</span>    <span class="o">&lt;-</span> <span class="n">deadline_bw_arbitration</span>
+        <span class="o">|</span>
+        <span class="n">v</span>
+  <span class="n">Completion</span> <span class="o">-&gt;</span> <span class="n">tent_deadline_mlu_permille</span>
+</pre></div>
+</div>
+<p>A 请求 使用 <code class="docutils literal notranslate"><span class="pre">deadline_ns</span> <span class="pre">==</span> <span class="pre">0</span></code> takes the 相同 路径 和 is never reordered, promoted or dropped: 每个 predicate below treats “no deadline” as “nothing to predict”.</p>
+</section>
+<section id="predicting-feasibility-mlu">
+<h2>相关内容<a class="headerlink" href="#predicting-feasibility-mlu" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The scheduling layers use the 相同 ratio as 该 指标, 使用 a <strong>相关内容</strong>
+transfer 时间 in place of the measured 延迟: 该 指标 reports what a transfer took, the predictor estimates what it will take 在……之前 it runs. Both layers use one definition, <code class="docutils literal notranslate"><span class="pre">DeadlineMlu()</span></code> 用于 该 相同的 reason 该 连接 和 该 keys 是 tracked separately. 一个 连接 cannot 为 <code class="docutils literal notranslate"><span class="pre">tent/runtime/deadline_mlu.h</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">predicted_mlu</span> <span class="o">=</span> <span class="p">((</span><span class="n">bytes_ahead</span> <span class="o">+</span> <span class="n">length</span><span class="p">)</span> <span class="o">/</span> <span class="n">bandwidth</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">deadline_ns</span> <span class="o">-</span> <span class="n">now_ns</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">length</span></code> is 该 请求’s own bytes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> is what must move 在……之前 them. The deadline is absolute, so 此 wait counts against the window as an <strong>相关内容</strong> delay over the wire rate. It is 不 folded 到 a slower 带宽, 这 would multiply the wait by 该 请求’s 大小.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bandwidth</span></code> 相关内容 <strong>相关内容</strong>相关内容 <a class="reference internal" href="#bandwidth-series">带宽 Series</a> below, never the selection EWMA 该 设备 selection 读取.</p></li>
+</ul>
+<p>MLU below 1 means 该 请求 is predicted to make its window; 1 is the boundary; above 1 it is predicted to miss. Two edge rules: no deadline or no usable 带宽 (<code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">0</span></code>) yields 0, so such a 请求 is never urgent 和 never dropped; a deadline already in the past is infinitely urgent, 这 in 该 队列 means it is dropped whenever the drop is on, 和 in the arbitration means it posts 首先.</p>
+<p>The two layers deliberately 读取 <strong>不同</strong> <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code>, 每个 counting the bytes it can actually see at its decision point:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer（术语）</p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Admission 队列</p></td>
+<td><p>在……之前 该 请求 reaches a 工作线程</p></td>
+<td><p>每个 drop-eligible owner already dispatched 和 不 yet completed, including slices still waiting in 工作线程 队列 (<code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>at posting 时间, on one NIC</p></td>
+<td><p>bytes already posted to 该 NIC’s hardware (<code class="docutils literal notranslate"><span class="pre">getPostedBytes</span></code>), plus the slots the arbitration has already placed ahead in 此 pass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The admission side 读取 the wider set on purpose: its decision (a drop) is irreversible, so it is the conservative one. The arbitration 仅 reorders, 和 该 工作线程-队列 slices it would otherwise count are its own contenders.</p>
+<section id="how-each-layer-evaluates-it">
+<h3>How 每个 Layer Evaluates It<a class="headerlink" href="#how-each-layer-evaluates-it" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The formula is 共享; 每个 input to it is chosen per layer.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">pickForDispatch</span></code>, 在……之前 该 请求 reaches any 工作线程</p></td>
+<td><p>相关内容 <code class="docutils literal notranslate"><span class="pre">orderByDeadline</span></code>, just 在……之前 <code class="docutils literal notranslate"><span class="pre">submitSlices</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">length</span></code></p></td>
+<td><p>the whole 请求</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bandwidth</span></code></p></td>
+<td><p>the transmit estimate of 该 传输 该 will carry the owner: RDMA’s <code class="docutils literal notranslate"><span class="pre">getEstimatedBandwidth()</span></code> 相关内容</p></td>
+<td><p>the transmit estimate of the NIC 这些 slices will post on</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> on 条目</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code>: 每个 eligible owner dispatched 和 不 yet completed, on any NIC, including slices still in 工作线程 队列</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">getPostedBytes(dev)</span></code>: bytes on 此 NIC’s hardware, 不 yet completed; nothing 从 工作线程 队列</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> 在……期间 the pass</p></td>
+<td><p>grows by 每个 owner <strong>相关内容</strong> in 此 call; a dropped owner adds nothing</p></td>
+<td><p>grows by 每个 slice <strong>相关内容</strong> in an earlier slot; 每个 slice is placed eventually</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">now</span></code></p></td>
+<td><p>读取 once per <code class="docutils literal notranslate"><span class="pre">pickForDispatch</span></code></p></td>
+<td><p>读取 once per <code class="docutils literal notranslate"><span class="pre">orderByDeadline</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>eligible owners 仅 (RDMA or UB route, 不 staged); others are dispatched 无需 a prediction</p></td>
+<td><p>每个 slice in the group; a slice 无需 a deadline scores 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mlu</span> <span class="pre">&gt;=</span> <span class="pre">mlu_local_threshold</span></code> 相关内容</p></td>
+<td><p>none; scores are 仅 compared 使用 每个 other</p></td>
+</tr>
+<tr class="row-even"><td><p>Effect of a 高 值</p></td>
+<td><p>该 请求 never runs</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>infinite → 首先 slot</p></td>
+</tr>
+<tr class="row-even"><td><p>No usable 带宽</p></td>
+<td><p>drop disabled for 此 pass, everything dispatched</p></td>
+<td><p>相关内容</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two consequences follow. The admission prediction treats 所有 in-flight bytes as if they were served serially ahead of 该 请求, although they are spread over several NICs 和 move in 并行, so it is systematically pessimistic; 该 is why θ_本地 sits above 1.0. The arbitration prediction is per NIC 和 per slice, so it is 关闭 to what 该 队列 pair will actually do, 但 it 仅 ever sees the slices 该 reached 此 工作线程 in 此 tick: a 更多 urgent slice arriving one tick later takes its turn in the 下一页 batch.</p>
+</section>
+</section>
+<section id="bandwidth-series">
+<h2>带宽 Series<a class="headerlink" href="#bandwidth-series" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>每个 RDMA 设备 keeps two 带宽 estimates, learned 从 the 相同 completion events 但 along two 不同 loops. Both use 该 更新
+<code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">=</span> <span class="pre">α</span> <span class="pre">×</span> <span class="pre">old</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">−</span> <span class="pre">α)</span> <span class="pre">×</span> <span class="pre">sample</span></code> 和 both are clamped to
+<code class="docutils literal notranslate"><span class="pre">ewma_min_bandwidth_multiplier</span></code> .. <code class="docutils literal notranslate"><span class="pre">ewma_max_bandwidth_multiplier</span></code> 相关内容</p>
+<section id="one-slice-two-meters">
+<h3>相关内容<a class="headerlink" href="#one-slice-two-meters" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">worker</span> <span class="n">posts</span> <span class="nb">slice</span>            <span class="n">NIC</span> <span class="n">completes</span> <span class="n">it</span>          <span class="n">poller</span> <span class="n">handles</span> <span class="n">it</span>
+ <span class="o">---------+------------------------+-------------------------+----------------</span>
+          <span class="o">|</span> <span class="n">submit_ts</span> <span class="n">recorded</span>     <span class="o">|</span>                         <span class="o">|</span> <span class="n">poll_ts</span>
+          <span class="o">|</span> <span class="n">posted_bytes</span> <span class="o">+=</span> <span class="nb">len</span>    <span class="o">|</span>                         <span class="o">|</span> <span class="n">posted_bytes</span> <span class="o">-=</span> <span class="nb">len</span>
+          <span class="o">|</span> <span class="p">(</span><span class="n">busy</span> <span class="n">stretch</span> <span class="n">opens</span>    <span class="o">|</span>                         <span class="o">|</span> <span class="n">completed_bytes</span> <span class="o">+=</span> <span class="nb">len</span>
+          <span class="o">|</span>  <span class="k">if</span> <span class="n">it</span> <span class="n">was</span> <span class="mi">0</span><span class="p">)</span>          <span class="o">|</span>                         <span class="o">|</span>
+          <span class="o">|</span>                        <span class="o">|</span>                         <span class="o">|</span>
+          <span class="o">|&lt;-------</span> <span class="n">post</span> <span class="o">-&gt;</span> <span class="n">completion</span> <span class="n">latency</span> <span class="o">-------------&gt;|</span>  <span class="n">selection</span> <span class="n">sample</span><span class="p">:</span>
+          <span class="o">|</span>                                                  <span class="o">|</span>  <span class="nb">len</span> <span class="o">/</span> <span class="n">latency</span>
+          <span class="o">|</span>                                                  <span class="o">|</span>
+          <span class="o">|</span>  <span class="n">busy</span> <span class="n">time</span><span class="p">:</span> <span class="n">only</span> <span class="k">while</span> <span class="n">posted_bytes</span> <span class="o">&gt;</span> <span class="mi">0</span>          <span class="o">|</span>  <span class="n">transmit</span> <span class="n">sample</span><span class="p">,</span> <span class="n">at</span> <span class="n">most</span>
+          <span class="o">|</span>  <span class="p">(</span><span class="n">this</span> <span class="ow">and</span> <span class="n">every</span> <span class="n">other</span> <span class="nb">slice</span> <span class="n">on</span> <span class="n">the</span> <span class="n">NIC</span><span class="p">)</span>         <span class="o">|</span>  <span class="n">every</span> <span class="mi">10</span> <span class="n">ms</span><span class="p">,</span> <span class="n">last</span> <span class="n">completion</span>
+          <span class="o">|</span>                                                  <span class="o">|</span>  <span class="n">of</span> <span class="n">a</span> <span class="n">poll</span> <span class="k">pass</span><span class="p">:</span>
+          <span class="o">|</span>                                                  <span class="o">|</span>  <span class="n">Δcompleted_bytes</span> <span class="o">/</span> <span class="n">Δbusy_time</span>
+</pre></div>
+</div>
+</section>
+<section id="selection-ewma-device-selection">
+<h3>Selection EWMA (设备 selection)<a class="headerlink" href="#selection-ewma-device-selection" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong>: one slice, on its own successful completion. 该 工作线程 takes <code class="docutils literal notranslate"><span class="pre">poll_ts</span> <span class="pre">−</span> <span class="pre">submit_ts</span></code>, the 时间 从 此 post to 此 completion, 和 the sample is <code class="docutils literal notranslate"><span class="pre">slice</span> <span class="pre">length</span> <span class="pre">/</span> <span class="pre">that</span> <span class="pre">time</span></code>.</p></li>
+<li><p><strong>What it 包含</strong>: the slice’s wire 时间 <strong>相关内容</strong> its wait behind 每个 work 请求 the NIC already held 当 it was posted. A backed-up NIC therefore produces 低 samples.</p></li>
+<li><p><strong>当metadata_server=P2PHANDSHAKE is configured, the system automatically selects available ports to avoid conflicts. Testing steps:</strong>: 每个 successful completion, unconditionally. Failed, flushed, timed-out, cancelled or re-routed slices contribute nothing.</p></li>
+<li><p><strong>更新</strong>: α = <code class="docutils literal notranslate"><span class="pre">bandwidth_learning_rate</span></code> = 0.01, so the estimate is almost entirely the latest sample; it reacts 在……内 one or two completions.</p></li>
+<li><p><strong>相关内容</strong>: 设备 selection, as <code class="docutils literal notranslate"><span class="pre">predicted_time</span> <span class="pre">=</span> <span class="pre">(inflight</span> <span class="pre">+</span> <span class="pre">slice)</span> <span class="pre">/</span> <span class="pre">ewma</span></code> 当 scoring NICs. Queueing being inside the sample is what the selector wants: it is choosing <em>相关内容</em> NICs, 和 a NIC 该 is slow because it is busy should lose the comparison.</p></li>
+</ol>
+</section>
+<section id="transmit-estimate-admission-drop-and-arbitration">
+<h3>Transmit Estimate (admission drop 和 arbitration)<a class="headerlink" href="#transmit-estimate-admission-drop-and-arbitration" title="Link to this heading｜链接到此标题">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>相关内容</strong>: the NIC as a whole, over a 时间 interval. Two counters run per 设备: <code class="docutils literal notranslate"><span class="pre">completed_bytes</span></code>, added to by 每个 completion, 和
+<code class="docutils literal notranslate"><span class="pre">busy_ns</span></code>, 这 accumulates 仅 while the NIC has at least one posted, uncompleted work 请求 (a stretch opens 当 <code class="docutils literal notranslate"><span class="pre">posted_bytes</span></code> goes 从 0 to non-zero 和 closes 当 it 返回 to 0).</p></li>
+<li><p><strong>What it 包含</strong>: bytes moved per unit of 时间 the NIC was actually working. Idle gaps 在……之间 bursts are 不 charged, 和 a slice’s own wait behind earlier work is 不 visible, because the ratio does 不 look at individual slices at 所有.</p></li>
+<li><p><strong>当metadata_server=P2PHANDSHAKE is configured, the system automatically selects available ports to avoid conflicts. Testing steps:</strong>: at 大多数 once per <code class="docutils literal notranslate"><span class="pre">transmit_meter_interval_ns</span></code> (10 ms), taken at the last completion of a poll pass (每个 completion in a pass carries the 相同 timestamp, so a sample mid-pass would split one burst across two intervals). One sampler per interval is chosen by CAS 当 several lanes poll at once. 该 首先 sample 仅 sets the baseline. An interval 该 spans 更多 than <code class="docutils literal notranslate"><span class="pre">transmit_meter_max_interval_ns</span></code> (50 ms) of wall clock is discarded: it describes a link too far in the past. A slice 该 ends 无需 moving its bytes (failed, flushed, timed out) invalidates the current stretch 和 the meter starts fresh.</p></li>
+<li><p><strong>更新</strong>: α = <code class="docutils literal notranslate"><span class="pre">transmit_bandwidth_learning_rate</span></code> = 0.9, so a 单个 sample moves the estimate by a tenth of the difference; about ten intervals, roughly 100 ms under load, to follow a real change. 使用 no usable interval the estimate keeps its last 值, or the link-speed seed 从 <code class="docutils literal notranslate"><span class="pre">openDevice()</span></code>: the optimistic direction, 这 cannot cause a false drop.</p></li>
+<li><p><strong>相关内容</strong>: the admission drop, as the estimate of the owner’s own 传输 (RDMA sums its RNICs, UB reports its own), 和 the arbitration, as 此 NIC’s 值. Both add the queueing term themselves 通过 <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code>, so the rate must 不 contain it, or the wait would be counted twice.</p></li>
+</ol>
+</section>
+<section id="side-by-side">
+<h3>相关内容<a class="headerlink" href="#side-by-side" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>slice 长度</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>post → completion of 该 slice</p></td>
+<td><p>NIC busy 时间 in the interval</p></td>
+</tr>
+<tr class="row-odd"><td><p>包括 queueing behind earlier work</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>每个 successful completion</p></td>
+<td><p>at 大多数 每个 10 ms, last completion of a pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>α</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p>数据来源</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">release()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">maybeSampleTransmit()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>读取 by</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DeviceSelector::allocate()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">getEstimatedBandwidth()</span></code> (sum, RDMA) or the UB 传输’s estimate, <code class="docutils literal notranslate"><span class="pre">orderByDeadline()</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>这 NIC is the better choice right now</p></td>
+<td><p>how fast does 此 NIC move bytes once posted</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">max_qp_wr</span></code> work 请求 are posted in one call 使用 effectively one timestamp, 和 a poll pass timestamps 每个 completion it collects alike, so a slice’s own post-to-completion 时间 grows 使用 the depth of the batch it travelled in. Deep enough, the selection sample would sit on its lower clamp on a perfectly healthy link. Bytes over busy 时间 does 不 depend on how the work was batched.</p>
+</section>
+</section>
+<section id="admission-queue">
+<h2>Admission 队列<a class="headerlink" href="#admission-queue" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 队列 lives in <code class="docutils literal notranslate"><span class="pre">LocalTransferAdmissionQueue</span></code>
+(<code class="docutils literal notranslate"><span class="pre">tent/runtime/admission_queue.*</span></code>) 和 is owned by <code class="docutils literal notranslate"><span class="pre">TransferEngineImpl</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">enable_runtime_queue</span></code> is true; 使用 it off, <code class="docutils literal notranslate"><span class="pre">submitTransfer</span></code> hands 请求 straight to 该 传输, as 在……之前.</p>
+<section id="what-enters-the-queue">
+<h3>What Enters 该 队列<a class="headerlink" href="#what-enters-the-queue" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>A submit is queued as a whole or 不 at 所有. A submit 该 包含 any
+<strong>相关内容</strong> owner (one 该 must be copied 通过 a staging buffer, see the proxy 路径) bypasses 该 队列 entirely; staging-internal submits always 队列. 每个 owner 记录 whether it is <strong>相关内容</strong>: routed to RDMA or UB 和 不 staged. 仅 eligible owners can be dropped 和 仅 their bytes count toward <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code>, because 该 带宽 provider belongs to the owner’s own 传输 和 says nothing about a TCP, NVLink or staging transfer.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tryAdmit</span></code> enforces 该 容量 限制: <code class="docutils literal notranslate"><span class="pre">max_outstanding_owners</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting
+<code class="docutils literal notranslate"><span class="pre">max_outstanding_bytes</span></code> bound everything admitted 和 不 yet terminal, 使用
+<code class="docutils literal notranslate"><span class="pre">staging_owner_reserve</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">staging_byte_reserve</span></code> held back so staging-internal work can always make progress. A 请求 longer than <code class="docutils literal notranslate"><span class="pre">max_dispatch_bytes</span></code> 相关内容</p>
+</section>
+<section id="ordering">
+<h3>相关内容<a class="headerlink" href="#ordering" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>与transfer_engine_bench over TCP and an <code class="docutils literal notranslate"><span class="pre">deadline_aware</span></code> off 该 队列 is FIFO. 使用 it on, owners carrying a deadline are inserted in <strong>earliest-deadline-首先</strong> order at admission 时间, 和 owners 无需 a deadline keep FIFO order behind them. Dispatch 然后 consumes 从 the front, so the 热 路径 stays O(picked) rather than re-sorting on 每个 call.</p>
+</section>
+<section id="promotion">
+<h3>相关内容<a class="headerlink" href="#promotion" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">promotion_slack_ns</span></code>, 当 positive, moves any queued owner whose remaining slack (<code class="docutils literal notranslate"><span class="pre">deadline_ns</span> <span class="pre">-</span> <span class="pre">now</span></code>) has fallen below 该 值 to the front of 该 队列, ahead of owners 使用 更多 slack or none. A stable partition keeps EDF order inside 每个 group. 此 is how a 请求 该 was comfortable 当 it was admitted 但 has since become urgent overtakes the ones admitted 在……之前 it. It requires <code class="docutils literal notranslate"><span class="pre">deadline_aware</span></code>.</p>
+</section>
+<section id="deadline-infeasible-drop">
+<h3>相关内容<a class="headerlink" href="#deadline-infeasible-drop" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mlu_local_threshold</span></code> (θ_本地), 当 positive 和 combined 使用
+<code class="docutils literal notranslate"><span class="pre">deadline_aware</span></code> 和 an installed 带宽 provider, turns on the drop.
+<code class="docutils literal notranslate"><span class="pre">pickForDispatch</span></code> walks 该 队列 从 the front; for 每个 eligible owner it computes the predicted MLU against the current <code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code> 和, if 该 值 reaches θ_本地, marks the owner <strong>相关内容</strong> 而不是 dispatching it, releases its 容量, 和 raises the <code class="docutils literal notranslate"><span class="pre">on_local_decode_suggested</span></code> hook. The scan continues, since later owners have looser deadlines. A dropped owner does 不 consume dispatch budget.</p>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">CANCELED</span></code> task status. The hook is the intended signal for “recompute locally”; today 该 引擎 installs an empty hook set, so nothing beyond the status is delivered (see <a class="reference internal" href="#known-limits">Known 限制</a>).</p>
+</section>
+<section id="bandwidth-provider">
+<h3>带宽 Provider<a class="headerlink" href="#bandwidth-provider" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">TransferEngineImpl</span></code> installs a 传输-aware provider, so an owner is predicted 使用 the rate of 该 传输 该 will carry it: for RDMA 该 is
+<code class="docutils literal notranslate"><span class="pre">RdmaTransport::getEstimatedBandwidth()</span></code>, the sum over 该 本地 RNICs of 每个 设备’s transmit estimate; for UB it is the UB 传输’s own estimate. It is installed 仅 当 at least one of those transports is present; 无需 either the drop is inactive even if θ_本地 is set, 和 a warning is logged at startup. The provider is resolved at 大多数 once per 传输 in a dispatch pass, 和 该 传输 is snapshotted 使用 the admission decision, so a later 传输 故障转移 does 不 re-score an owner 该 is already queued.</p>
+</section>
+<section id="choosing-local">
+<h3>Choosing θ_本地<a class="headerlink" href="#choosing-local" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>MLU 1.0 is the boundary 在……之间 met 和 missed, so a threshold <strong>below 1.0 drops 请求 the predictor itself expects to succeed</strong>. Measured on hardware 使用 θ = 0.5, dispatch fell to a fraction of the offered load while 每个 请求 该 was dropped would have made its window. Dropping does 不 depress 该 带宽 estimate in 返回: the transmit meter charges bytes to the NIC’s busy 时间, so a NIC carrying half the load 读取 the 相同 rate over half the 时间. The loss is 吞吐量, in proportion to how much feasible work the threshold refuses.</p>
+<p>A 值 slightly <strong>相关内容</strong> 相关内容 <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> is 每个 eligible byte dispatched 和 不 yet completed, 和 the formula charges 所有 of it ahead of the 新 请求 as if it were served serially; 在实际使用中 those bytes are spread over several NICs 和 队列 pairs 和 move in 并行, 和 the 新 请求’s own slices are spread the 相同 way. So a predicted MLU of 1.1 usually still lands on 时间. θ in the range 1.2 to 1.5 absorbs 该 bias 和 drops 仅 请求 the wait alone rules out. The code does 不 目前 validate the lower bound; treat 1.0 as the floor.</p>
+</section>
+<section id="dispatch-window-and-progress">
+<h3>Dispatch Window 和 Progress<a class="headerlink" href="#dispatch-window-and-progress" title="Link to this heading｜链接到此标题">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">max_dispatch_owners</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">max_dispatch_bytes</span></code> bound how much 该 队列 hands to transports at once. The window refills on 每个 submit 和 on 每个 poll, 和 the <code class="docutils literal notranslate"><span class="pre">ProgressWorker</span></code> refills it again whenever a 传输 reports task completion. RDMA completions do 不 yet wake 该 工作线程, so 使用 该 队列 active 该 工作线程 还 refills on a timer, <code class="docutils literal notranslate"><span class="pre">progress_fallback_interval_us</span></code>
+(50 ms by 默认). 该 timer is the upper bound on how long a dispatch slot can sit free 在……之后 an RDMA transfer finishes.</p>
+</section>
+<section id="worked-example-three-requests">
+<h3>Worked 示例: Three 请求<a class="headerlink" href="#worked-example-three-requests" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">deadline_aware</span></code>
+on, θ_本地 = 1.2, <code class="docutils literal notranslate"><span class="pre">max_dispatch_bytes</span></code> raised to 1 GiB so the sizes below fit one window, 和 an empty 队列. Three submits arrive in 此 order:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>请求</p></th>
+<th class="head"><p>长度</p></th>
+<th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>相关内容</strong> 每个 <code class="docutils literal notranslate"><span class="pre">tryAdmit</span></code> inserts by deadline, so 该 队列 读取 R3 (3 ms), R2 (5 ms), R1 (20 ms) regardless of arrival order. Suppose 该 首先
+<code class="docutils literal notranslate"><span class="pre">pickForDispatch</span></code> runs 在……之后 所有 three are queued.</p>
+<p><strong>相关内容</strong> <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> 相关内容<code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code>).</p>
+<ul class="simple">
+<li><p>R3 is 首先. It is 不 eligible, so the drop check is skipped; it is dispatched to TCP. Its bytes do 不 enter <code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code>.</p></li>
+<li><p>R2: predicted 时间 512 MiB / 100 GB/s ≈ 5.4 ms against a 5 ms window, MLU ≈ 1.07. Below 1.2, so it is dispatched; <code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code> 相关内容</p></li>
+<li><p>R1: predicted 时间 (512 + 64) MiB / 100 GB/s ≈ 6.0 ms against 20 ms, MLU ≈ 0.30. Dispatched; <code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code> 相关内容</p></li>
+</ul>
+<p><strong>A fourth 请求.</strong> R4, 256 MiB 使用 a 6 ms window, arrives while R2 和 R1 are still in flight. Its predicted 时间 is (576 + 256) MiB / 100 GB/s ≈ 8.7 ms, MLU ≈ 1.45. 该 reaches 1.2: R4 is marked <code class="docutils literal notranslate"><span class="pre">CANCELED</span></code> at pick 时间 和 never reaches a 传输. The caller sees <code class="docutils literal notranslate"><span class="pre">CANCELED</span></code> on its 下一页 poll 和 can recompute locally 而不是 waiting almost 9 ms for a transfer 该 would land 关闭 to 3 ms late.</p>
+<p>Had θ_本地 been 0.9, R2 would have been dropped in pass 1 使用 MLU 1.07: a 请求 the predictor expected to miss by 仅 0.4 ms, 和 one 该 on a slightly better link would have made it. 该 is the sense in 这 值 below 1.0 are too aggressive 和 值 just above 1.0 are the useful range.</p>
+<p><strong>相关内容</strong> 当 R2 completes, <code class="docutils literal notranslate"><span class="pre">complete()</span></code> subtracts its 512 MiB 从
+<code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code>, 和 the transmit meter has meanwhile learned 从 the bytes R2 moved: if the NICs sustained 380 Gb/s rather than 400, the provider’s sum drifts down over the 下一页 ~100 ms 和 later predictions become slightly 更多 conservative.</p>
+</section>
+</section>
+<section id="rdma-bandwidth-arbitration">
+<h2>RDMA 带宽 Arbitration<a class="headerlink" href="#rdma-bandwidth-arbitration" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">Workers::orderByDeadline</span></code> 使用 the pure ordering policy in
+<code class="docutils literal notranslate"><span class="pre">tent/transport/rdma/bw_arbitration.h</span></code>相关内容
+<code class="docutils literal notranslate"><span class="pre">transports/rdma/deadline_bw_arbitration</span></code> 相关内容</p>
+<p>相关内容 <strong>在……内 one priority tier</strong>: QoS priorities still decide 这 tier posts 首先, arbitration decides the order inside the tier. 当 a 工作线程 has gathered the slices it is about to post on one NIC, it:</p>
+<ol class="arabic simple">
+<li><p>读取 该 NIC’s transmit estimate. Zero or below means nothing to predict 从 和 the order is left alone.</p></li>
+<li><p>Checks whether any slice carries a deadline; if none does, 每个 MLU would be 0 和 the pass is skipped.</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> 相关内容 <strong>相关内容</strong>: work 该 has reached the hardware 和 has 不 completed. None of the candidates is in it, 和 neither is work still sitting in a 工作线程 队列.</p></li>
+<li><p>Builds the order one slot at a 时间: the slice 使用 the highest predicted MLU takes the 下一页 slot 和 its bytes join <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> for the ones still waiting, since 该 队列 pair will post them in 该 order. Ties keep arrival order. 该 首先 64 slots are resolved exactly; the remainder is ranked once against the bytes those slots accumulated. <code class="docutils literal notranslate"><span class="pre">submitSlices</span></code>
+posts a prefix of the order, as long as 该 队列 pair’s remaining budget (<code class="docutils literal notranslate"><span class="pre">max_qp_wr</span></code>, 256 by 默认, minus what is already outstanding), 和 the rest wait for the 下一页 tick.</p></li>
+</ol>
+<p>Arbitration never drops, admits or moves a slice to another NIC; it 仅 decides the order in 这 already-已选择 slices are posted.</p>
+<section id="worked-example-three-slices">
+<h3>Worked 示例: Three Slices<a class="headerlink" href="#worked-example-three-slices" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>A NIC has 32 MiB posted 和 不 yet completed, 和 its transmit estimate is 400 Gb/s (50 GB/s). One 工作线程 is about to post three 16 MiB slices on it:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>相关内容</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>一个 Segment</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>无</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>首先 slot, <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> = 32 MiB. A 和 B 每个 predict (32 + 16) MiB / 50 GB/s ≈ 1.0 ms of transfer: A’s MLU is 1.0 / 10 = 0.10, B’s is 1.0 / 2 = 0.50, C’s is 0. B takes the slot 和 its 16 MiB join <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code>相关内容</p>
+<p>相关内容</p>
+<p>Post order: B, A, C. In arrival order (A, B, C) B would have waited behind A’s 16 MiB, about 0.34 ms of its 2 ms window. 该 示例 还 shows the two rules a reader should expect: a slice 使用 no deadline never overtakes one 使用 a deadline, 和 a slice’s urgency rises as the slots ahead of it fill.</p>
+</section>
+</section>
+<section id="comparison-with-device-selection">
+<h2>Comparison 使用 设备 Selection<a class="headerlink" href="#comparison-with-device-selection" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The earlier tables compared the two predictors’ inputs 和 the two 带宽 series. 此 one compares the three mechanisms themselves: what 每个 is for, 其中 it runs, 和 what it can 和 cannot do.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>设备 selection</p></th>
+<th class="head"><p>Admission 队列</p></th>
+<th class="head"><p>相关内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>这 NIC</p></td>
+<td><p>whether 和 当 to dispatch</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>per slice, in 该 工作线程</p></td>
+<td><p>per submit 和 per poll, in 该 引擎</p></td>
+<td><p>per post batch, in 该 工作线程</p></td>
+</tr>
+<tr class="row-even"><td><p>读取</p></td>
+<td><p>相关内容</p></td>
+<td><p>transmit estimate (owner’s 传输), <code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code></p></td>
+<td><p>transmit estimate (此 NIC), posted bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>reorder 在……内 a tier</p></td>
+</tr>
+<tr class="row-even"><td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enable_smart_scheduling</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enable_runtime_queue</span></code> + <code class="docutils literal notranslate"><span class="pre">deadline_aware</span></code> (+ <code class="docutils literal notranslate"><span class="pre">mlu_local_threshold</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deadline_bw_arbitration</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>设备 selection is documented in <a class="reference internal" href="slice-spraying.html"><span class="std std-doc">切片分发</span></a>.</p>
+</section>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading｜链接到此标题">#</a></h2>
+<section id="enabling-the-queue">
+<h3>Enabling 该 队列<a class="headerlink" href="#enabling-the-queue" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"enable_runtime_queue"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter（术语）</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_runtime_queue</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Route non-staged submits 通过 the admission 队列. Everything under <code class="docutils literal notranslate"><span class="pre">runtime_queue/</span></code> is 读取 仅 当 此 is on</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id1">
+<h3>Admission 队列<a class="headerlink" href="#id1" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"runtime_queue"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"max_outstanding_owners"</span><span class="p">:</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max_outstanding_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">1073741824</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"staging_owner_reserve"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"staging_byte_reserve"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max_dispatch_owners"</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max_dispatch_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">67108864</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"deadline_aware"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"promotion_slack_ns"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mlu_local_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"progress_fallback_interval_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">50000</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter（术语）</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_outstanding_owners</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1024</span></code></p></td>
+<td><p>Owners admitted 和 不 yet terminal, queued or dispatched</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_outstanding_bytes</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1073741824</span></code> 相关内容</p></td>
+<td><p>相同 bound in bytes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">staging_owner_reserve</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Owners held back 从 user submits so staging-internal work can always be admitted</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">staging_byte_reserve</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>相同 reserve in bytes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_dispatch_owners</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+<td><p>相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_dispatch_bytes</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">67108864</span></code> 相关内容</p></td>
+<td><p>Bytes in flight at the transports at once; a 单个 请求 longer than 此 is rejected at submit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deadline_aware</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Earliest-deadline-首先 dispatch; owners 无需 a deadline keep FIFO order behind those 使用 one. 所需 by promotion 和 drop</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">promotion_slack_ns</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Owners 使用 更少 remaining slack than 此 move to the front of 该 队列. <code class="docutils literal notranslate"><span class="pre">0</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mlu_local_threshold</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code></p></td>
+<td><p>θ_本地. Eligible owners whose predicted MLU reaches 此 值 are canceled 而不是 dispatched. <code class="docutils literal notranslate"><span class="pre">0</span></code> disables the drop. 值 below <code class="docutils literal notranslate"><span class="pre">1.0</span></code> cancel 请求 predicted to succeed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">progress_fallback_interval_us</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50000</span></code></p></td>
+<td><p>Timer on 这 the progress 工作线程 refills the dispatch window 当 no completion wake arrives. <code class="docutils literal notranslate"><span class="pre">0</span></code> 相关内容</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="rdma-arbitration-and-the-transmit-estimate">
+<h3>RDMA Arbitration 和 the Transmit Estimate<a class="headerlink" href="#rdma-arbitration-and-the-transmit-estimate" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"transports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"rdma"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"deadline_bw_arbitration"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transmit_bandwidth_learning_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transmit_meter_interval_ns"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000000</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"transmit_meter_max_interval_ns"</span><span class="p">:</span><span class="w"> </span><span class="mi">50000000</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter（术语）</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deadline_bw_arbitration</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Order slices 大多数-urgent-首先 在……之前 posting on a NIC</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transmit_bandwidth_learning_rate</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.9</span></code></p></td>
+<td><p>相关内容<code class="docutils literal notranslate"><span class="pre">1.0</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">0.0</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transmit_meter_interval_ns</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10000000</span></code> 相关内容</p></td>
+<td><p>最小 wall-clock span of one meter interval</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transmit_meter_max_interval_ns</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50000000</span></code> 相关内容</p></td>
+<td><p>An interval longer than 此 is discarded 而不是 learned 从</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The transmit estimate 还 inherits the clamp 和 seed 共享 使用 设备 selection: <code class="docutils literal notranslate"><span class="pre">ewma_min_bandwidth_multiplier</span></code>, <code class="docutils literal notranslate"><span class="pre">ewma_max_bandwidth_multiplier</span></code>,
+<code class="docutils literal notranslate"><span class="pre">default_bandwidth_gbps</span></code>, <code class="docutils literal notranslate"><span class="pre">min_bandwidth_gbps</span></code>, <code class="docutils literal notranslate"><span class="pre">max_bandwidth_gbps</span></code>相关内容
+<a class="reference internal" href="slice-spraying.html#configuration"><span class="std std-ref">切片分发 配置</span></a>.</p>
+</section>
+<section id="request-fields">
+<h3>请求 Fields<a class="headerlink" href="#request-fields" title="Link to this heading｜链接到此标题">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deadline_ns</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Absolute steady-clock 时间 in nanoseconds by 这 the transfer should complete. <code class="docutils literal notranslate"><span class="pre">0</span></code> 相关内容</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intent_type</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">INTENT_UNSPEC</span></code></p></td>
+<td><p>What the transfer is for (foreground get, background prefetch, migration). Used by 该 传输 selector’s intent policies; 不 读取 by the scheduling described here</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">priority</span></code></p></td>
+<td><p>相关内容</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PRIO_HIGH</span></code></p></td>
+<td><p>QoS tier. Arbitration reorders 仅 在……内 a tier</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>C++:（术语）EfaTransport::warmupSegment(const std::string& segment_name)</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Request</span><span class="w"> </span><span class="n">req</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">opcode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="o">::</span><span class="n">WRITE</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">local_buffer</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">target_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remote_segment</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">target_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="n">req</span><span class="p">.</span><span class="n">deadline_ns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now_ns</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">20'000'000</span><span class="p">;</span><span class="w">  </span><span class="c1">// 20 ms from now, steady clock</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">submitTransfer</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="n">req</span><span class="p">});</span>
+</pre></div>
+</div>
+<p>Python:（术语）engine.warmup_efa_segment(segment_name)</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">req</span> <span class="o">=</span> <span class="n">tent</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">tent</span><span class="o">.</span><span class="n">OpCode</span><span class="o">.</span><span class="n">WRITE</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">target_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span>
+                   <span class="n">deadline_ns</span><span class="o">=</span><span class="n">now_ns</span> <span class="o">+</span> <span class="mi">20_000_000</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">now_ns</span></code> must come 从 the 相同 steady clock 该 引擎 uses (<code class="docutils literal notranslate"><span class="pre">std::chrono::steady_clock</span></code> on the C++ side). A wall-clock timestamp is 不 comparable 和 will be 读取 as a deadline far in the past or future.</p>
+</section>
+</section>
+<section id="metrics">
+<h2>指标<a class="headerlink" href="#metrics" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>指标</p></th>
+<th class="head"><p>类型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tent_deadline_mlu_permille</span></code></p></td>
+<td><p>Histogram（术语）</p></td>
+<td><p>Measured MLU at completion, 时间 1000: submit-to-completion 延迟 over the window the transfer had at submit. <code class="docutils literal notranslate"><span class="pre">1000</span></code> is the met/missed boundary. Recorded 仅 for transfers 该 reached <code class="docutils literal notranslate"><span class="pre">COMPLETED</span></code> 使用 a deadline still ahead at submit; 此 is the measured ratio, 不 the predictor’s estimate</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tent_deadline_infeasible_total</span></code></p></td>
+<td><p>Counter（术语）</p></td>
+<td><p>Transfers whose deadline was already in the past at submit 时间. Kept separate 从 the histogram so they are 不 读取 as 高-MLU samples</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>相关内容 <code class="docutils literal notranslate"><span class="pre">CANCELED</span></code> task; it produces neither 指标, because it never ran. See <a class="reference internal" href="metrics.html"><span class="std std-doc">指标</span></a> for labels 和 export.</p>
+</section>
+<section id="where-each-effect-is-observable">
+<h2>其中 每个 Effect Is Observable<a class="headerlink" href="#where-each-effect-is-observable" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Ordering 和 promotion are 引擎-级别 和 apply on any 传输. The drop acts on RDMA- or UB-routed, non-staged owners whenever a 带宽 provider is installed for their 传输; the arbitration runs 仅 in the RDMA 工作线程, so it stays RDMA-仅. On a host 使用 TCP 仅, <code class="docutils literal notranslate"><span class="pre">deadline_aware</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting
+<code class="docutils literal notranslate"><span class="pre">promotion_slack_ns</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">mlu_local_threshold</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting
+<code class="docutils literal notranslate"><span class="pre">deadline_bw_arbitration</span></code> do nothing. 该 is by 设计, 不 a misconfiguration.</p>
+</section>
+<section id="known-limits">
+<h2>Known 限制<a class="headerlink" href="#known-limits" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p><strong>相关内容</strong> 该 引擎 installs an empty <code class="docutils literal notranslate"><span class="pre">DegradationHooks</span></code>, 和 there is no public API to register one, so a caller learns of a drop 仅 by observing <code class="docutils literal notranslate"><span class="pre">CANCELED</span></code>. The hook exists for an upper layer to trigger 本地 recompute.</p></li>
+<li><p><strong>相关内容</strong> <code class="docutils literal notranslate"><span class="pre">mlu_local_threshold</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">1.0</span></code> is accepted 和 cancels 请求 the predictor expects to succeed. Treat <code class="docutils literal notranslate"><span class="pre">1.0</span></code> 相关内容</p></li>
+<li><p><strong>相关内容</strong> A submit 该 mixes staged 和 non-staged owners bypasses 该 队列 as a whole, so its RDMA owners do 不 enter <code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code>
+和 the drop predictor underestimates 该 队列 ahead of later 请求.</p></li>
+<li><p><strong>Owners of a batch 该 leaves the normal 生命周期.</strong> 当 a batch is handed to the deferred staging teardown or quarantined by the lazy free 路径, its 队列 owners are cancelled 和 their dispatch-window slots 和 队列 bytes returned. Nothing polls such a batch afterwards, so its owners are settled at the moment it leaves rather than left charged.</p></li>
+<li><p><strong>相关内容</strong> RDMA does 不 yet signal the progress 工作线程 on completion, so dispatch-window refill 在……之后 an RDMA completion waits for the fallback timer.</p></li>
+<li><p><strong>故障转移 keeps the RDMA charge.</strong> Eligibility is fixed at admission 从 the planned route. A 请求 该 enters as RDMA, fails there 和 is recovered over TCP keeps its bytes in <code class="docutils literal notranslate"><span class="pre">dispatching_bytes_</span></code> until it completes, so the drop predictor is pessimistic by one transfer’s 长度 for the duration of 该 恢复.</p></li>
+<li><p><strong>One provider, one 传输.</strong> The 仅 带宽 provider is the RDMA 传输’s, 和 <code class="docutils literal notranslate"><span class="pre">bytes_ahead</span></code> is a 单个 sum, so 仅 RDMA-routed, non-staged 请求 can be predicted 和 dropped. Extending the drop to another 传输 would need a provider per 传输 和 a 队列-ahead term per 传输, 使用 每个 owner recording 这 one predicts it. The structure 允许 此; nothing implements it.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>相关内容<a class="headerlink" href="#references" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>RFC #2792: deadline-aware NIC 带宽 arbitration</p></li>
+<li><p><a class="reference internal" href="slice-spraying.html"><span class="std std-doc">TENT 切片分发</span></a>: 设备 selection 和 the two 带宽 series</p></li>
+<li><p><a class="reference internal" href="qos.html"><span class="std std-doc">TENT Quality of 服务</span></a>: priority tiers the arbitration works 在……内</p></li>
+<li><p><a class="reference internal" href="metrics.html"><span class="std std-doc">TENT 指标</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="slice-spraying.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">TENT 切片分发</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="failover.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">TENT 故障转移</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">概述</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">背景</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-path-of-a-deadline">The 路径 of a Deadline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#predicting-feasibility-mlu">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-each-layer-evaluates-it">How 每个 Layer Evaluates It</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bandwidth-series">带宽 Series</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-slice-two-meters">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection-ewma-device-selection">Selection EWMA (设备 selection)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transmit-estimate-admission-drop-and-arbitration">Transmit Estimate (admission drop 和 arbitration)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#side-by-side">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#admission-queue">Admission 队列</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-enters-the-queue">What Enters 该 队列</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ordering">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#promotion">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deadline-infeasible-drop">相关内容</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bandwidth-provider">带宽 Provider</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-local">Choosing θ_本地</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dispatch-window-and-progress">Dispatch Window 和 Progress</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-three-requests">Worked 示例: Three 请求</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-bandwidth-arbitration">RDMA 带宽 Arbitration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-three-slices">Worked 示例: Three Slices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-with-device-selection">Comparison 使用 设备 Selection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-the-queue">Enabling 该 队列</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Admission 队列</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-arbitration-and-the-transmit-estimate">RDMA Arbitration 和 the Transmit Estimate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-fields">请求 Fields</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#metrics">指标</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-each-effect-is-observable">其中 每个 Effect Is Observable</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#known-limits">Known 限制</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">相关内容</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

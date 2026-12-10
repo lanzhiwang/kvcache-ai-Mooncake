@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Store-RS 冷-Tier 设计 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/store-rs/cold-tier-design';</script>
+    <script src="../../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../../search.html" />
+    <link rel="next" title="Store-RS NoF Design｜Store-RS NoF 设计" href="nof.html" />
+    <link rel="prev" title="Components｜组件" href="components.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜相关内容"/>
+    <script>document.write(`<img src="../../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-store.html">Mooncake Store</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Store-RS 设计</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">组件</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Store-RS 冷-Tier 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nof.html">Store-RS NoF 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-tenant-admin-control-plane.html">Multi-租户 Admin Control-Plane 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tenant-quota-consistency.html">租户 配额 一致性 设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html">特性</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/store-rs/cold-tier-design.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../../_sources/design/store/store-rs/cold-tier-design.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Store-RS 冷-Tier 设计</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">目标</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#non-goals">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-behavior-summary">Current behavior 总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#target-behavior-summary">Target behavior 总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reuse-of-the-existing-eviction-scheduler">Reuse of 该 现有 驱逐 scheduler</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model-changes">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hot-replicas-remain-in-replicas">热 副本 remain in <code class="docutils literal notranslate"><span class="pre">replicas</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-explicit-cold-backing-state">Add explicit 冷 backing state</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-not-keep-backendobject-inside-replicas">Why 不 keep <code class="docutils literal notranslate"><span class="pre">BackendObject</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">replicas</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-lifecycle">对象 生命周期</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write">1. 写入</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#offload">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#persisted-pending-offload-source">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eviction">3. 驱逐</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-restore">4. 读取 / 恢复</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-and-remote-restore-paths">本地 和 远程 恢复 路径</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cold-read-control-plane-rpcs">冷 读取 control-plane RPCs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-pool-read-pins-and-ack-lifecycle">Staging pool, 读取 pins, 和 ACK 生命周期</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#restore-singleflight-and-batching">恢复 singleflight 和 batching</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overwrite-delete-cleanup">5. Overwrite / 删除 cleanup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#schedulers">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#existing-eviction-scheduler">现有 驱逐 scheduler</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-offload-scheduler">新 offload scheduler</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-restore-coordinator">新 恢复 coordinator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-implementation-status">Current 实现 status</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility-strategy">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-a-read-compatibility">Phase A: 读取 compatibility</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-b-stop-generating-new-backend-replicas">Phase B: stop generating 新 后端 副本</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-c-lazy-convergence">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-invariants">所需 invariants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-implementation-sequence">Original 实现 sequence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-touchpoints">实现 touchpoints</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scheduling-capacity-and-backpressure">Scheduling, 容量, 和 backpressure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#offload-priority-modes">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reliability-and-observability-priorities">Reliability 和 observability priorities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ssd-kv-engine-direction">SSD KV 引擎 direction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#document-boundaries">文档 boundaries</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="store-rs-cold-tier-design">
+<h1>Store-RS 冷-Tier 设计<a class="headerlink" href="#store-rs-cold-tier-design" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>此 文档 defines the target 后端 semantics for <code class="docutils literal notranslate"><span class="pre">mooncake-store-rs</span></code> 在……之后 switching 从 the current locator-as-副本 model to a 热/冷 存储 model.</p>
+<section id="goals">
+<h2>目标<a class="headerlink" href="#goals" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>Keep DRAM as the serving tier for normal 读取 和 写入</p></li>
+<li><p>Use 后端 存储 as a 冷 durability tier 而不是 a peer 副本 medium</p></li>
+<li><p>Reuse 该 现有 存储-owner 驱逐 scheduler for DRAM pressure relief</p></li>
+<li><p>Add 后端 offload 和 恢复 路径 无需 breaking the current 传输-backed DRAM 路径</p></li>
+<li><p>Keep route transitions explicit 和 correctness-preserving under CAS races</p></li>
+</ul>
+</section>
+<section id="non-goals">
+<h2>相关内容<a class="headerlink" href="#non-goals" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>Do 不 make 后端 对象 首先-class 热 副本</p></li>
+<li><p>Do 不 replace 该 现有 DRAM segment 分配器 or TE/TENT data 路径</p></li>
+<li><p>Do 不 redesign 该 现有 background 驱逐 scheduler 从 scratch</p></li>
+<li><p>Do 不 require 每个 读取 miss to perform a globally optimal placement decision</p></li>
+</ul>
+</section>
+<section id="current-behavior-summary">
+<h2>Current behavior 总结<a class="headerlink" href="#current-behavior-summary" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Today 该 运行时 can publish <code class="docutils literal notranslate"><span class="pre">ReplicaLocator::BackendObject</span></code> 直接 到 <code class="docutils literal notranslate"><span class="pre">ObjectRoute.replicas</span></code>. 该 means 后端 对象 are treated as ordinary 副本:</p>
+<ul class="simple">
+<li><p>写入 may publish 后端-对象 副本 直接</p></li>
+<li><p>读取 may 读取 后端-对象 副本 直接</p></li>
+<li><p>route 和 reclaim logic still reason in terms of peer 副本</p></li>
+</ul>
+<p>该 behavior is 不 aligned 使用 the desired 后端 semantics.</p>
+</section>
+<section id="target-behavior-summary">
+<h2>Target behavior 总结<a class="headerlink" href="#target-behavior-summary" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The 新 model is:</p>
+<ul class="simple">
+<li><p>写入 to DRAM 首先</p></li>
+<li><p>asynchronously offload 从 DRAM to 后端</p></li>
+<li><p>evict DRAM 仅 在……之后 后端 offload is materialized</p></li>
+<li><p>读取 从 DRAM 首先</p></li>
+<li><p>on DRAM miss, 恢复 从 后端 和 repopulate DRAM</p></li>
+<li><p>clean up old 后端 对象 在……期间 overwrite/删除 reclaim</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>DRAM = 热 serving tier</p></li>
+<li><p>后端 = 冷 backing tier</p></li>
+</ul>
+</section>
+<section id="reuse-of-the-existing-eviction-scheduler">
+<h2>Reuse of 该 现有 驱逐 scheduler<a class="headerlink" href="#reuse-of-the-existing-eviction-scheduler" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The current 存储-owner 驱逐 实现 already 提供 a background watermark-driven scheduler for reclaiming DRAM 副本:</p>
+<ul class="simple">
+<li><p>it polls 本地 分配器 usage</p></li>
+<li><p>it evicts 从 高 watermark down to 低 watermark</p></li>
+<li><p>it uses 存储-owner CLOCK selection</p></li>
+<li><p>it removes the victim 副本 从 route state via route-owner CAS</p></li>
+<li><p>it releases 分配器 bytes 仅 在……之后 CAS succeeds</p></li>
+</ul>
+<p>此 现有 scheduler should be kept.</p>
+<p>该 所需 change is semantic, 不 architectural:</p>
+<ul class="simple">
+<li><p>驱逐 remains DRAM 驱逐</p></li>
+<li><p>驱逐 must 仅 apply to 对象 whose 冷 backing is already materialized</p></li>
+<li><p>if the last 热 副本 is evicted 但 冷 backing exists, the route must remain as a 冷-仅 route 而不是 being deleted</p></li>
+</ul>
+</section>
+<section id="data-model-changes">
+<h2>相关内容<a class="headerlink" href="#data-model-changes" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="hot-replicas-remain-in-replicas">
+<h2>热 副本 remain in <code class="docutils literal notranslate"><span class="pre">replicas</span></code><a class="headerlink" href="#hot-replicas-remain-in-replicas" title="Link to this heading｜链接到此标题">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ObjectRoute.replicas</span></code> should represent 仅 热, 直接 serviceable 副本 in DRAM segments.</p>
+<p>Those 副本 still use 该 现有 segment-backed fields 和 are still owned by 存储 runtimes.</p>
+</section>
+<section id="add-explicit-cold-backing-state">
+<h2>Add explicit 冷 backing state<a class="headerlink" href="#add-explicit-cold-backing-state" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Add a dedicated 冷-backing description to <code class="docutils literal notranslate"><span class="pre">ObjectRoute</span></code> 而不是 treating 后端 对象 as ordinary 副本.</p>
+<p>相关内容</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ObjectRoute</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="nc">ObjectKey</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">version</span><span class="p">:</span><span class="w"> </span><span class="nc">RouteVersion</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">state</span><span class="p">:</span><span class="w"> </span><span class="nc">RouteState</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">compatibility</span><span class="p">:</span><span class="w"> </span><span class="nc">CompatibilityDescriptor</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">replicas</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">ReplicaRoute</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">cold_backing</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">ColdBackingRoute</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ColdBackingRoute</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">owner</span><span class="p">:</span><span class="w"> </span><span class="nc">ClientRuntimeId</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">cold_tier_id</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">object_locator</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">length</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">checksum</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u64</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">state</span><span class="p">:</span><span class="w"> </span><span class="nc">ColdBackingState</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cold_tier_id</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">ColdBackingRoute</span></code> is kept for route compatibility, 但 the current 实现 uses it as the registered 冷 tier 设备 key for 后端 lookup. Bootstrap/Admin-created 设备 目前 use <code class="docutils literal notranslate"><span class="pre">device_id</span> <span class="pre">==</span> <span class="pre">cold_tier_id</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">device_id</span></code>.</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="k">pub</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="nc">ColdBackingState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PendingOffload</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Materialized</span><span class="p">,</span>
+<span class="w">    </span><span class="n">PendingDelete</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="why-not-keep-backendobject-inside-replicas">
+<h3>Why 不 keep <code class="docutils literal notranslate"><span class="pre">BackendObject</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">replicas</span></code><a class="headerlink" href="#why-not-keep-backendobject-inside-replicas" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>Keeping 后端 对象 inside <code class="docutils literal notranslate"><span class="pre">replicas</span></code> 相关内容</p>
+<ul class="simple">
+<li><p>the 读取 路径 naturally treats 后端 as a direct 副本 source</p></li>
+<li><p>该 写入 路径 naturally publishes 后端 as a peer 副本 target</p></li>
+<li><p>驱逐 cannot distinguish 热 serviceability 从 冷 durability</p></li>
+<li><p>route state keeps mixing serving location 使用 backup state</p></li>
+</ul>
+<p>Splitting 热 副本 从 冷 backing makes the desired semantics explicit.</p>
+</section>
+</section>
+<section id="object-lifecycle">
+<h2>对象 生命周期<a class="headerlink" href="#object-lifecycle" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="write">
+<h2>1. 写入<a class="headerlink" href="#write" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>用于--seg_type=DRAM, tebench allocates one buffer of <code class="docutils literal notranslate"><span class="pre">put(key,</span> <span class="pre">value)</span></code>:</p>
+<ol class="arabic simple">
+<li><p>place 和 写入 该 对象 到 DRAM</p></li>
+<li><p>publish a 热 route containing DRAM 副本</p></li>
+<li><p>short-circuited (该 <code class="docutils literal notranslate"><span class="pre">cold_backing</span> <span class="pre">=</span> <span class="pre">PendingOffload</span></code></p></li>
+<li><p>返回 success to the caller</p></li>
+<li><p>相关内容</p></li>
+</ol>
+<p>Foreground 写入 success 依赖于 DRAM 写入 success 和 route publication, 不 后端 completion.</p>
+</section>
+<section id="offload">
+<h2>相关内容<a class="headerlink" href="#offload" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>A background offload 工作线程:</p>
+<ol class="arabic simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">(key,</span> <span class="pre">version)</span></code></p></li>
+<li><p>confirms 该 对象 still needs offload</p></li>
+<li><p>verifies the referenced 冷 tier 设备 is still schedulable 和 has 容量</p></li>
+<li><p>reserves 冷 tier bytes in 元数据</p></li>
+<li><p>读取 bytes 从 a 热 DRAM 副本</p></li>
+<li><p>写入 them to 后端 via <code class="docutils literal notranslate"><span class="pre">PersistentStorageBackend::put_object(...)</span></code></p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">cold_backing</span> <span class="pre">=</span> <span class="pre">Materialized</span></code></p></li>
+<li><p>commits reserved bytes 到 used bytes in 元数据</p></li>
+</ol>
+<p>If 后端 写入 succeeds 但 route CAS loses a race:</p>
+<ul class="simple">
+<li><p>re-读取 the route</p></li>
+<li><p>if 该 版本 is stale, 删除 the orphan 后端 对象</p></li>
+<li><p>if the 相同 版本 still needs materialization, 重试 the route 更新</p></li>
+</ul>
+<section id="persisted-pending-offload-source">
+<h3>相关内容<a class="headerlink" href="#persisted-pending-offload-source" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>The current 实现 persists a pending offload source 在……期间 background offload while <code class="docutils literal notranslate"><span class="pre">cold_backing.state</span> <span class="pre">==</span> <span class="pre">PendingOffload</span></code>.</p>
+<p>该 extra persisted source is used 仅 as a 恢复 seam:</p>
+<ul class="simple">
+<li><p>foreground 写入 still succeed on the DRAM-首先 路径 和 do 不 synchronously 写入 LocalDir pending-source 文件</p></li>
+<li><p>background offload 首先 读取 the bytes 从 live DRAM, 然后 stages the pending source 在……之前 materializing 该 后端 对象</p></li>
+<li><p>heartbeat repair can still materialize 该 对象 从 a staged pending source if the original 热 segment is no longer readable</p></li>
+<li><p>once 后端 materialization succeeds, the pending source is deleted</p></li>
+</ul>
+<p>Operationally 此 means 该 后端 now has two 临时 states 在……期间 offload:</p>
+<ul class="simple">
+<li><p>final materialized 冷 对象</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">__pending__</span></code> source payload used for restart/恢复</p></li>
+</ul>
+</section>
+</section>
+<section id="eviction">
+<h2>3. 驱逐<a class="headerlink" href="#eviction" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>该 现有 watermark 驱逐 scheduler remains responsible for DRAM pressure.</p>
+<p>A victim is eligible 仅 当:</p>
+<ul class="simple">
+<li><p>该 对象 still has a valid route</p></li>
+<li><p>相关内容</p></li>
+<li><p>the chosen 本地 热 副本 still exists</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cold_backing.state</span> <span class="pre">==</span> <span class="pre">Materialized</span></code></p></li>
+</ul>
+<p>驱逐 然后:</p>
+<ol class="arabic simple">
+<li><p>removes the 热 副本 从 <code class="docutils literal notranslate"><span class="pre">replicas</span></code> 相关内容</p></li>
+<li><p>releases 分配器 bytes 在……之后 CAS success</p></li>
+</ol>
+<p>If the evicted 副本 was the last 热 副本:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">cold_backing</span></code> 相关内容</p></li>
+<li><p>transition to a 冷-仅 route 使用 <code class="docutils literal notranslate"><span class="pre">replicas</span> <span class="pre">=</span> <span class="pre">[]</span></code></p></li>
+<li><p>删除 the route 仅 当 neither 热 副本 nor 冷 backing remain</p></li>
+</ul>
+</section>
+<section id="read-restore">
+<h2>4. 读取 / 恢复<a class="headerlink" href="#read-restore" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>用于--seg_type=DRAM, tebench allocates one buffer of <code class="docutils literal notranslate"><span class="pre">get(key)</span></code>:</p>
+<ol class="arabic simple">
+<li><p>相关内容</p></li>
+<li><p>attempt DRAM 热 副本 首先</p></li>
+<li><p>if DRAM misses 和 <code class="docutils literal notranslate"><span class="pre">cold_backing</span> <span class="pre">=</span> <span class="pre">Materialized</span></code>, 读取 从 后端</p></li>
+<li><p>验证 payload 长度/checksum</p></li>
+<li><p>恢复 a 热 副本 到 DRAM</p></li>
+<li><p>CAS-更新 the route to include the restored 热 副本</p></li>
+<li><p>返回 payload</p></li>
+</ol>
+<p>A 后端 读取 should 不 fail the user 请求 just because DRAM re-promotion fails. 该 恢复 路径 should prefer returning correct data over requiring immediate route promotion.</p>
+<section id="local-and-remote-restore-paths">
+<h3>本地 和 远程 恢复 路径<a class="headerlink" href="#local-and-remote-restore-paths" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>恢复 has two execution shapes:</p>
+<ol class="arabic simple">
+<li><p><strong>本地 恢复</strong>: the reader is 还 该 存储 owner for 该 已选择 materialized 冷 backing. The reader resolves 该 后端 locally, 读取 the 冷 payload, verifies 长度/checksum, 返回 the payload, 和 enqueues best-effort DRAM promotion.</p></li>
+<li><p><strong>远程 owner 恢复</strong>: the reader sees a materialized 冷 backing owned by another 运行时. The reader asks 该 owner to stage the 冷 payload 到 owner DRAM 通过 该 控制平面, 然后 读取 the staged bytes 通过 该 现有 传输 路径.</p></li>
+</ol>
+<p>该 远程 路径 keeps 冷 后端 authority 使用 the owner 运行时 该 owns the 冷 backing. A reader should 不 resolve another 运行时’s 本地 冷 directory 直接. The control-plane 请求 therefore carries the namespace 和 owner authority 和 the owner validates 该 该 请求 is addressed to its 本地 route namespace 和 stable identity 在……之前 serving a 冷 读取.</p>
+</section>
+<section id="cold-read-control-plane-rpcs">
+<h3>冷 读取 control-plane RPCs<a class="headerlink" href="#cold-read-control-plane-rpcs" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>远程 恢复 uses dedicated owner-side RPCs:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ReadFromCold</span></code>: stage one materialized 冷 backing 和 返回 a 临时 segment/偏移量 plus 传输 元数据.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BatchReadFromCold</span></code>: stage 多个 冷 backings owned by the 相同 authority; 后端 should use batch/读取-到 APIs 其中 可用 而不是 thin per-对象 loops.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AckColdReadComplete</span></code>: reader notifies the owner 该 staged bytes are no longer needed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PinForRead</span></code>: verifies staged slots 当 needed by compatibility 路径; it must 不 创建 an unbounded capability to pin arbitrary owner 内存.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">ReadFromCold</span></code> may 返回 backpressure 当 恢复 admission or the staging pool is saturated. Backpressure must be preserved across protobuf/传输 boundaries as <code class="docutils literal notranslate"><span class="pre">StoreError::Backpressure</span></code> so callers can 重试 or fall back 无需 treating the condition as data loss.</p>
+</section>
+<section id="staging-pool-read-pins-and-ack-lifecycle">
+<h3>Staging pool, 读取 pins, 和 ACK 生命周期<a class="headerlink" href="#staging-pool-read-pins-and-ack-lifecycle" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>远程 owner 恢复 stages 冷 bytes 到 a bounded DRAM staging pool registered 使用 该 传输 layer. The owner 返回 传输-readable coordinates 仅 在……之后 the SSD/NFS 读取 has completed 和 the payload has passed 长度/checksum validation.</p>
+<p>The staging slot 生命周期 is:</p>
+<ol class="arabic simple">
+<li><p>owner allocates a staging slot 从 the bounded pool</p></li>
+<li><p>owner 读取 the 冷 后端 到 该 slot</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">(segment,</span> <span class="pre">offset)</span></code> while a 远程 reader may still be reading it</p></li>
+<li><p>owner replies 使用 segment/偏移量, target chunks, 传输 endpoint, 描述符, checksum, 和 timing fields</p></li>
+<li><p>reader performs the normal 远程 segment 读取</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">AckColdReadComplete</span></code></p></li>
+<li><p>owner unpins the slot 和 recycles it 当 no reader pin remains</p></li>
+</ol>
+<p>Promotion is intentionally decoupled 从 该 远程 读取 critical 路径. 在……之后 staging data is ready, the owner may asynchronously copy the staged bytes 到 a normal 热 副本 分配 和 CAS the route to add a DRAM 副本. Promotion 故障 must 不 invalidate the successful 冷 读取; it 仅 means a later 读取 may have to 恢复 again.</p>
+<p>The staging pool must be bounded 和 reclaimable. Expired pending staging slots can be swept, 但 该 超时 is a last-resort cleanup mechanism; the normal 生命周期 is reader ACK followed by unpin 和 slot recycling.</p>
+</section>
+<section id="restore-singleflight-and-batching">
+<h3>恢复 singleflight 和 batching<a class="headerlink" href="#restore-singleflight-and-batching" title="Link to this heading｜链接到此标题">#</a></h3>
+<p>冷 恢复 should deduplicate concurrent work for the 相同 logical 冷 payload:</p>
+<ul class="simple">
+<li><p>reader/本地 恢复 singleflight should include route identity 和 冷 backing identity, 不 仅 该 对象 名称, so overwrite races do 不 reuse stale payloads</p></li>
+<li><p>owner-side 远程 恢复 should avoid issuing duplicate SSD 读取 for concurrent 请求 while preserving route/冷-backing correctness</p></li>
+<li><p>batch 恢复 should group 请求 by 冷 tier 设备/后端 和 use 后端 batch-读取 接口 其中 supported</p></li>
+</ul>
+<p>A successful 冷 读取 must 验证 the restored 长度 和 checksum against the materialized <code class="docutils literal notranslate"><span class="pre">ColdBackingRoute</span></code> 在……之前 returning bytes to the caller or publishing a restored 热 副本.</p>
+</section>
+</section>
+<section id="overwrite-delete-cleanup">
+<h2>5. Overwrite / 删除 cleanup<a class="headerlink" href="#overwrite-delete-cleanup" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Overwrite 和 删除 must reclaim both tiers:</p>
+<ul class="simple">
+<li><p>old DRAM 副本 continue 通过 route-aware segment reclaim</p></li>
+<li><p>old 冷 对象 are marked <code class="docutils literal notranslate"><span class="pre">PendingDelete</span></code></p></li>
+<li><p>后端 cleanup removes old <code class="docutils literal notranslate"><span class="pre">object_locator</span></code> 条目 在……之后 the route change is authoritative</p></li>
+</ul>
+<p>The cleanup 路径 is 不 驱逐. It is 冷-对象 reclaim / garbage collection.</p>
+</section>
+<section id="schedulers">
+<h2>相关内容<a class="headerlink" href="#schedulers" title="Link to this heading｜链接到此标题">#</a></h2>
+</section>
+<section id="existing-eviction-scheduler">
+<h2>现有 驱逐 scheduler<a class="headerlink" href="#existing-eviction-scheduler" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Keep the current scheduler 和 CLOCK victim selection.</p>
+<p>所需 semantic changes:</p>
+<ul class="simple">
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">cold_backing</span> <span class="pre">=</span> <span class="pre">Materialized</span></code></p></li>
+<li><p>preserve 冷-仅 routes 当 the last 热 副本 is evicted</p></li>
+</ul>
+</section>
+<section id="new-offload-scheduler">
+<h2>新 offload scheduler<a class="headerlink" href="#new-offload-scheduler" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Add a background offload 工作线程 responsible for pending 冷 materialization.</p>
+<p>相关内容</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(owner, key, route_version)
+</pre></div>
+</div>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>重试 transient 后端 故障 使用 backoff</p></li>
+<li><p>删除 stale orphan 后端 对象 在……之后 lost CAS races</p></li>
+<li><p>rebuild pending work on restart 从 route state</p></li>
+<li><p>reuse persisted pending offload source 当 DRAM bytes are no longer readable 在……期间 rebuild</p></li>
+</ul>
+</section>
+<section id="new-restore-coordinator">
+<h2>新 恢复 coordinator<a class="headerlink" href="#new-restore-coordinator" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>恢复 should be front-路径 driven 和 coordinated 使用 per-key singleflight rather than being delegated to a generic 低-priority 工作线程.</p>
+<p>相关内容</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(owner, key, route_version)
+</pre></div>
+</div>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>相关内容</p></li>
+<li><p>perform 后端 读取 on 热 miss</p></li>
+<li><p>相关内容</p></li>
+<li><p>allow successful 读取 even if re-promotion fails</p></li>
+</ul>
+</section>
+<section id="current-implementation-status">
+<h2>Current 实现 status<a class="headerlink" href="#current-implementation-status" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The current tree has landed the production-facing 冷 tier 设备 registry 和 data-路径 integration:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">StoreClientBuilder::cold_tier_target(...)</span></code> accepts an explicit 冷 tier target 和 bootstraps it as a 元数据-backed 设备</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ColdTierTargetConfig</span></code> 之前 making 请求. 该 客户端 <code class="docutils literal notranslate"><span class="pre">directory(...)</span></code> requires 每个 selected rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or object ownership without splitting <code class="docutils literal notranslate"><span class="pre">uuid(...)</span></code> 相关内容</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ColdTierKind::Nfs</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">nfs</span></code> / <code class="docutils literal notranslate"><span class="pre">nfs4</span></code> mount 和 目前 accepts directory targets 仅</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">cold_tier_targets=[...]</span></code></p></li>
+<li><p>the standalone 客户端 accepts <code class="docutils literal notranslate"><span class="pre">--cold-tier-id</span></code>, <code class="docutils literal notranslate"><span class="pre">--cold-tier-kind</span></code>, <code class="docutils literal notranslate"><span class="pre">--cold-tier-directory</span></code>, <code class="docutils literal notranslate"><span class="pre">--cold-tier-uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">--cold-tier-tags</span></code>, 和 <code class="docutils literal notranslate"><span class="pre">--cold-tier-capacity-bytes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_STORE_RS_COLD_TIER_TARGETS</span></code> 提供 the env fallback using JSON array syntax</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">/v1/cold-tier/devices</span></code> 使用 创建/list/get/register/unregister/disable/enable 操作</p></li>
+<li><p>元数据 stores 设备 生命周期, 容量, used bytes, reserved bytes, target spec, root dir, tags, 和 故障 state</p></li>
+<li><p>the membership 工作线程 refreshes a 冷 tier 设备 cache used by 写入/offload admission</p></li>
+<li><p>新 冷 backings are admitted 仅 onto schedulable healthy 设备 使用 enough 容量</p></li>
+<li><p>background offload reserves, commits, 和 releases 设备 usage accounting in 元数据</p></li>
+<li><p>overwrite/删除 reclaim decrements 冷 tier usage for materialized 对象</p></li>
+<li><p>unregister 无需 <code class="docutils literal notranslate"><span class="pre">force</span></code> moves a 设备 使用 live 冷 backings to <code class="docutils literal notranslate"><span class="pre">Draining</span></code>; <code class="docutils literal notranslate"><span class="pre">force</span></code> unregister 仅 succeeds for 热-replicated materialized backings 和 marks them <code class="docutils literal notranslate"><span class="pre">PendingDelete</span></code></p></li>
+<li><p>placement can choose a non-本地 schedulable 设备 和 route 该 本地 directory 后端 to 该 设备 root</p></li>
+<li><p>冷-仅 routes are readable 通过 本地 恢复 or 远程 owner 恢复</p></li>
+<li><p>the owner 控制平面 exposes 冷 读取 RPCs for staging, batched staging, ACK, 和 读取-pin verification</p></li>
+<li><p>远程 冷 读取 stage bytes 通过 a bounded 传输-registered staging pool 在……之前 the reader performs the normal 远程 segment 读取</p></li>
+<li><p>恢复 promotion is 异步 和 best-effort; user-visible 读取 success does 不 depend on route promotion success</p></li>
+<li><p>恢复 timing 和 backpressure are propagated 通过 the control-plane 响应</p></li>
+</ul>
+<p>相关内容</p>
+<ul class="simple">
+<li><p>the compatibility layer 目前 resolves a 单个 startup 冷 tier target, even though the env / Python shape is a list for forward compatibility</p></li>
+<li><p>admin-managed additional 设备 can participate in placement 当 their 元数据 记录 包括 a resolvable <code class="docutils literal notranslate"><span class="pre">root_dir</span></code></p></li>
+<li><p>SSD intent is validated structurally (directory / UUID resolution) 和 does 不 attempt hardware-media certification</p></li>
+<li><p>NFS validation is mount-类型 based 和 does 不 attempt deeper 存储 benchmarking</p></li>
+</ul>
+</section>
+<section id="compatibility-strategy">
+<h2>相关内容<a class="headerlink" href="#compatibility-strategy" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>以下 记录 the original migration proposal. Current 实现 status appears above; consult the 部署 pages for current operating steps.</p>
+<p>The codebase already has history 和 compatibility 路径 for <code class="docutils literal notranslate"><span class="pre">ReplicaLocator::BackendObject</span></code>.</p>
+<p>相关内容</p>
+<section id="phase-a-read-compatibility">
+<h3>Phase A: 读取 compatibility<a class="headerlink" href="#phase-a-read-compatibility" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>legacy 后端-对象 副本 remain decodable</p></li>
+<li><p>运行时 treats them as legacy 冷 backing for fallback 读取</p></li>
+<li><p>DRAM remains the preferred serving 路径</p></li>
+</ul>
+</section>
+<section id="phase-b-stop-generating-new-backend-replicas">
+<h3>Phase B: stop generating 新 后端 副本<a class="headerlink" href="#phase-b-stop-generating-new-backend-replicas" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>新 写入 publish 热 DRAM 副本 仅</p></li>
+<li><p>后端 state is expressed 通过 <code class="docutils literal notranslate"><span class="pre">cold_backing</span></code></p></li>
+</ul>
+</section>
+<section id="phase-c-lazy-convergence">
+<h3>相关内容<a class="headerlink" href="#phase-c-lazy-convergence" title="Link to this heading｜链接到此标题">#</a></h3>
+<ul class="simple">
+<li><p>overwrite, 恢复, or route rewrite 路径 rewrite legacy routes 到 the 新 model</p></li>
+</ul>
+</section>
+</section>
+<section id="required-invariants">
+<h2>所需 invariants<a class="headerlink" href="#required-invariants" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p>DRAM bytes are never released 在……之前 route CAS removes the corresponding 热 副本</p></li>
+<li><p>a 热 副本 is 不 eligible for 驱逐 until 冷 backing is materialized</p></li>
+<li><p>后端 对象 created for stale route versions are eventually cleaned up</p></li>
+<li><p>the last 热 副本 can disappear 无需 losing 该 对象 if 冷 backing exists</p></li>
+<li><p>读取 correctness does 不 depend on 恢复 promotion succeeding synchronously</p></li>
+<li><p>远程 staged 恢复 内存 is protected by 读取 pins until the reader ACKs completion or last-resort staging-slot expiry reclaims it</p></li>
+<li><p>冷 读取 RPCs must validate the route namespace 和 owner authority 在……之前 exposing staging coordinates</p></li>
+<li><p>冷 读取 backpressure must remain distinguishable 从 data corruption or 不-found 错误</p></li>
+<li><p>冷 tier usage accounting must reserve 在……之前 后端 写入 和 must release or commit on 每个 outcome</p></li>
+<li><p>unregister cannot strand 冷-仅 对象 on a removed 设备; 安全 force unregister 仅 marks 热-replicated materialized backings for deletion</p></li>
+</ul>
+</section>
+<section id="original-implementation-sequence">
+<h2>Original 实现 sequence<a class="headerlink" href="#original-implementation-sequence" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>此 sequence 记录 该设计 plan 和 is 不 a list of remaining work. Current 实现 status appears above.</p>
+<ol class="arabic simple">
+<li><p>extend route schema 使用 <code class="docutils literal notranslate"><span class="pre">cold_backing</span></code></p></li>
+<li><p>更新 写入 路径 to DRAM-首先 + <code class="docutils literal notranslate"><span class="pre">PendingOffload</span></code></p></li>
+<li><p>add offload 工作线程 和 route materialization</p></li>
+<li><p>更新 驱逐 eligibility 和 冷-仅 route handling</p></li>
+<li><p>add 恢复-on-miss 路径</p></li>
+<li><p>add overwrite/删除 冷 cleanup</p></li>
+<li><p>add legacy route compatibility 和 恢复/repair</p></li>
+</ol>
+</section>
+<section id="implementation-touchpoints">
+<h2>实现 touchpoints<a class="headerlink" href="#implementation-touchpoints" title="Link to this heading｜链接到此标题">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/crates/mooncake-store-core/src/route.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/crates/mooncake-store-client/src/client/runtime_write.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/crates/mooncake-store-client/src/client/runtime_io.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/crates/mooncake-store-client/src/client/state_store.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/crates/mooncake-store-client/src/client/runtime_alloc.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/crates/mooncake-store-client/src/client/state_core.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/crates/mooncake-store-client/src/client/backend.rs</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mooncake-store-rs/crates/mooncake-store-client/src/client/posix_backend.rs</span></code></p></li>
+</ul>
+</section>
+<section id="scheduling-capacity-and-backpressure">
+<h2>Scheduling, 容量, 和 backpressure<a class="headerlink" href="#scheduling-capacity-and-backpressure" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>冷 tier scheduling is 存储-owner 本地 和 bounded:</p>
+<ul class="simple">
+<li><p>pending offload materialization uses a bounded 队列 和 重试/backoff state</p></li>
+<li><p>冷 设备 placement checks 设备 生命周期, schedulability, 容量, 和 watermarks</p></li>
+<li><p>usage accounting reserves bytes 在……之前 冷 对象 写入 和 commits or releases reservation on 每个 outcome</p></li>
+<li><p>foreground 写入 remain DRAM-首先 和 should 不 synchronously materialize 冷 payloads</p></li>
+<li><p>free 和 cleanup 路径 are route-gated 和 must 不 删除 data 该 is still authoritative in route 元数据</p></li>
+</ul>
+<p>该 首先 production target is LocalDir/SSD. The traits 和 target model leave room for NFS, UUID-resolved mounts, 和 other 存储 engines, 但 correctness 和 容量 safety take priority over adding 更多 后端.</p>
+</section>
+<section id="offload-priority-modes">
+<h2>相关内容<a class="headerlink" href="#offload-priority-modes" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>冷 tier has two offload modes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Passthrough</span></code>: 写入 publish <code class="docutils literal notranslate"><span class="pre">PendingOffload</span></code>; background materialization drains the pending offload 队列.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EvictTriggered</span></code>: 写入 do 不 publish a materialized 冷 backing immediately; 驱逐 selects a 热 副本 victim 和 forces materialization 在……之前 releasing DRAM.</p></li>
+</ul>
+<p>Priority policy is 模式-aware:</p>
+<ul class="simple">
+<li><p>pending offload policy 支持 FIFO 和 大小-based ordering for passthrough materialization</p></li>
+<li><p>驱逐 policy 支持 CLOCK 和 bounded coldest-largest-首先 selection</p></li>
+<li><p>forced 驱逐 materialization bypasses ordinary 队列 priority by claiming 该 已选择 route 直接</p></li>
+<li><p>所有 scans remain bounded; no 全局 sort or unbounded 元数据 lookup should be introduced on the 热 路径</p></li>
+</ul>
+</section>
+<section id="reliability-and-observability-priorities">
+<h2>Reliability 和 observability priorities<a class="headerlink" href="#reliability-and-observability-priorities" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>冷 tier correctness 依赖于 这些 operational invariants:</p>
+<ul class="simple">
+<li><p>LocalDir 写入 use the binary 对象 format; 运行时 JSON fallback is 不 part of the production 路径</p></li>
+<li><p>pending sources are transient 恢复 seams 和 are deleted 在……之后 materialization succeeds</p></li>
+<li><p>Redis/Lua 元数据 mutations must preserve JSON compatibility for empty vector fields</p></li>
+<li><p>元数据 reconnect, route CAS races, 和 超时-在……之后-success cases must 不 leak usage accounting or orphan authoritative routes</p></li>
+<li><p>admin 和 指标 surfaces must expose 设备 state, used/reserved bytes, 故障 state, offload progress, 和 cleanup outcomes</p></li>
+</ul>
+</section>
+<section id="ssd-kv-engine-direction">
+<h2>SSD KV 引擎 direction<a class="headerlink" href="#ssd-kv-engine-direction" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The directory-backed LocalDir 冷 tier remains the reference/debug 后端, 但 it is 不 the desired fast 路径 for KVCache-oriented SSD 冷 tier use. A production SSD 路径 should avoid one filesystem 对象 per cached 对象, JSON payload encoding, temp-文件/rename 元数据 traffic, 页面-cache copies, 和 per-对象 <code class="docutils literal notranslate"><span class="pre">fsync</span></code>.</p>
+<p>The target SSD KV 引擎 should approximate the useful 系统 properties of NVMe KV SSDs on ordinary NVMe 设备 无需 depending on the NVMe KV command set:</p>
+<ul class="simple">
+<li><p>append many 冷 对象 到 大型 segment 文件 而不是 per-对象 文件</p></li>
+<li><p>encode payloads 使用 the binary 冷 对象 format 仅</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">ColdBackingRoute.object_locator</span></code></p></li>
+<li><p>读取 和 写入 通过 direct I/O / <code class="docutils literal notranslate"><span class="pre">io_uring</span></code> 其中 可用</p></li>
+<li><p>make batch offload 和 batch 恢复 首先-class 路径</p></li>
+<li><p>track segment liveness so 删除/overwrite can mark extents dead 和 reclaim by segment</p></li>
+<li><p>keep route 元数据 authoritative for 对象 visibility 而不是 duplicating a full 引擎-级别 key 索引</p></li>
+<li><p>throttle cleaning so GC does 不 dominate 恢复 tail 延迟</p></li>
+</ul>
+<p>The intended route integration stays the 相同 as the rest of the 热/冷 model:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>write -&gt; hot DRAM route + PendingOffload
+background SSD append -&gt; Materialized cold backing with SSD extent locator
+eviction -&gt; remove hot replica only after materialized cold backing
+hot miss -&gt; restore from SSD and best-effort re-promote into DRAM
+delete/overwrite -&gt; route-gated mark-dead of the old SSD extent
+</pre></div>
+</div>
+<p>For 该 首先 实现, the SSD 引擎 can keep 该 现有 string <code class="docutils literal notranslate"><span class="pre">object_locator</span></code> field 和 encode an extent locator such as:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ssd-v1:&lt;segment_id_hex&gt;:&lt;offset_hex&gt;:&lt;record_len_hex&gt;:&lt;value_offset_hex&gt;:&lt;value_len_hex&gt;:&lt;generation_hex&gt;
+</pre></div>
+</div>
+<p>该 引擎 should 返回 the final materialized locator 在……之后 append succeeds. A pending route may use a provisional locator keyed by 对象/版本, 但 the materialized route must identify the concrete segment extent.</p>
+<p>Recommended initial 引擎 shape:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>StoreClient cold tier
+  -&gt; PersistentStorageBackend
+      -&gt; SsdKvPersistentStorageBackend
+          -&gt; SsdKvEngine
+              -&gt; io_uring worker
+              -&gt; segment manager
+              -&gt; binary record encoder/decoder
+              -&gt; liveness accounting
+              -&gt; background cleaner
+</pre></div>
+</div>
+<p>Recommended 首先 实现 phases:</p>
+<ol class="arabic simple">
+<li><p>segment 后端 使用 binary 记录, append-仅 写入, extent locators, 读取-到-buffer support, mark-dead 删除, 和 简单 whole-segment recycling</p></li>
+<li><p>相关内容 <code class="docutils literal notranslate"><span class="pre">io_uring</span></code> 工作线程 使用 bounded 队列 depth, batched offload, batched 恢复, aligned buffer handling, 和 direct 读取 到 恢复 buffers 当 possible</p></li>
+<li><p>生命周期-aware placement by 租户/namespace hash, 大小 class, TTL/session 桶 其中 可用, plus throttled cleaner policies</p></li>
+<li><p>可选 持久化 恢复 使用 manifest/checkpoint 元数据, segment generation tracking, lazy validation, 和 orphan reclamation</p></li>
+</ol>
+<p>Suggested modules for the SSD fast 路径 are:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>crates/mooncake-store-client/src/client/ssd_kv_backend.rs
+crates/mooncake-store-client/src/client/ssd_kv_engine.rs
+</pre></div>
+</div>
+<p>设计 invariants for the SSD KV 引擎:</p>
+<ul class="simple">
+<li><p>foreground 写入 success must 不 depend on SSD materialization</p></li>
+<li><p>DRAM bytes must 不 be evicted 在……之前 冷 backing is materialized</p></li>
+<li><p>route state remains authoritative for 对象 visibility</p></li>
+<li><p>CAS-lost SSD 写入 must be marked orphan/dead 和 reclaimed later</p></li>
+<li><p>删除/overwrite should 不 synchronously rewrite segment 文件 or punch holes per 对象</p></li>
+<li><p>SSD 读取 may satisfy user 请求 even if DRAM re-promotion fails</p></li>
+<li><p>batch 路径 should 不 be thin loops around 单个-对象 操作</p></li>
+<li><p>no RocksDB/LSM, per-对象 JSON 文件, 运行时 JSON fallback, or public <code class="docutils literal notranslate"><span class="pre">backend</span></code> terminology for 冷-tier APIs</p></li>
+</ul>
+</section>
+<section id="document-boundaries">
+<h2>文档 boundaries<a class="headerlink" href="#document-boundaries" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>此 页面 记录 冷-tier 架构 和 实现 status.
+<a class="reference internal" href="../../../deployment/store-rs/cold-tier.html"><span class="std std-doc">部署 validation</span></a>, <a class="reference internal" href="../../../api-reference/http/store-rs-admin.html"><span class="std std-doc">相关内容</span></a>, 和
+<a class="reference internal" href="../../../performance/mooncake/store-rs-cold-tier-performance.html"><span class="std std-doc">性能 设计 direction</span></a>
+are documented 分别.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="components.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">组件</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="nof.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">Store-RS NoF 设计</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">目标</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#non-goals">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-behavior-summary">Current behavior 总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#target-behavior-summary">Target behavior 总结</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reuse-of-the-existing-eviction-scheduler">Reuse of 该 现有 驱逐 scheduler</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model-changes">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hot-replicas-remain-in-replicas">热 副本 remain in <code class="docutils literal notranslate"><span class="pre">replicas</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-explicit-cold-backing-state">Add explicit 冷 backing state</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-not-keep-backendobject-inside-replicas">Why 不 keep <code class="docutils literal notranslate"><span class="pre">BackendObject</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">replicas</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-lifecycle">对象 生命周期</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write">1. 写入</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#offload">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#persisted-pending-offload-source">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eviction">3. 驱逐</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#read-restore">4. 读取 / 恢复</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-and-remote-restore-paths">本地 和 远程 恢复 路径</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cold-read-control-plane-rpcs">冷 读取 control-plane RPCs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-pool-read-pins-and-ack-lifecycle">Staging pool, 读取 pins, 和 ACK 生命周期</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#restore-singleflight-and-batching">恢复 singleflight 和 batching</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overwrite-delete-cleanup">5. Overwrite / 删除 cleanup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#schedulers">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#existing-eviction-scheduler">现有 驱逐 scheduler</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-offload-scheduler">新 offload scheduler</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-restore-coordinator">新 恢复 coordinator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-implementation-status">Current 实现 status</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility-strategy">相关内容</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-a-read-compatibility">Phase A: 读取 compatibility</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-b-stop-generating-new-backend-replicas">Phase B: stop generating 新 后端 副本</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phase-c-lazy-convergence">相关内容</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-invariants">所需 invariants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-implementation-sequence">Original 实现 sequence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-touchpoints">实现 touchpoints</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scheduling-capacity-and-backpressure">Scheduling, 容量, 和 backpressure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#offload-priority-modes">相关内容</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reliability-and-observability-priorities">Reliability 和 observability priorities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ssd-kv-engine-direction">SSD KV 引擎 direction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#document-boundaries">文档 boundaries</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

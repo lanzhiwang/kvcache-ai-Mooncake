@@ -1,0 +1,6 @@
+FROM vllm/vllm-openai:v0.22.0-cu129-ubuntu2404
+
+# 注入与 vLLM 匹配的 Mooncake 传输引擎核心
+RUN pip install --no-cache-dir mooncake-transfer-engine==0.3.14
+
+WORKDIR /workspace

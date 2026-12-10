@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Mooncake PG/EP Troubleshooting &#8212; Mooncake
+Mooncake PG/EP 故障排除 — Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'troubleshooting/pg-ep-troubleshooting';</script>
+    <script src="../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../search.html" />
+    <link rel="next" title="Store-RS Troubleshooting｜Store-RS 故障排除" href="store-rs-key-access.html" />
+    <link rel="prev" title="Troubleshooting｜故障排除" href="troubleshooting.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span>
+入门指南</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/quick-start.html">Quick Start
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/build.html">Build Guide
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span>
+部署</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/store-rs/index.html">Store-RS Deployment and Operations
+Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/mooncake-ep-jit.html">JIT Kernel Compilation
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span>
+性能</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/mooncake/index.html">Mooncake Performance
+Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/sglang/index.html">SGLang Integration Performance
+SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/vllm/index.html">vLLM Integration Performance
+vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents</span>
+设计文档</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../design/architecture.html">Mooncake Architecture
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/transfer-engine/index.html">Transfer Engine
+Transfer Engine
+传输 Engine 传输 Engine</a>
+传输 Engine 传输 Engine</li>
+<li class="toctree-l1"><a class="reference internal" href="../design/tent/overview.html">TENT: Transfer Engine NEXT
+TENT：Transfer Engine NEXT
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</a>
+TENT: 传输 Engine NEXT TENT：传输 Engine NEXT</li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/mooncake-store.html">Mooncake Store
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/store-rs/index.html">Store-RS Design
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist
+SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-backend-pg.html">Mooncake PG Design
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-ep.html">Mooncake EP Design
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/conductor/index.html">Mooncake Conductor
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/mooncake-reshard/index.html">Mooncake Reshard
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/p2p-store.html">P2P Store
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/hicache-design.html">Mooncake x SGLang HiCache System Design
+Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span>
+API 参考</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/python/index.html">Python
+Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/cpp/index.html">C/C++ API Reference
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/http/index.html">HTTP
+HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api-reference/rust/index.html">Rust
+Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting</span>
+故障排除</p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="error-code.html">Error Code Explanation
+错误代码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting
+故障排除</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store-rs-key-access.html">Store-RS Troubleshooting
+Store-RS 故障排除</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community</span>
+社区</p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../community/governance.html">Governance
+治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/ecosystem-prs.html">Ecosystem PR Dashboard
+生态系统 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../community/pypi-downloads.html">PyPI downloads
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+
+代码仓库</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/troubleshooting/pg-ep-troubleshooting.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+
+建议编辑</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载本页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../_sources/troubleshooting/pg-ep-troubleshooting.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+
+.md</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+
+.pdf</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mooncake PG/EP Troubleshooting
+Mooncake PG/EP 故障排除</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents
+目录</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pg-jit-import-fails">PG JIT import fails
+PG JIT 导入失败</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist-get-world-size-differs-from-the-number-of-active-ranks"><code class="docutils literal notranslate"><span class="pre">dist.get_world_size()</span></code> differs from the number of active ranks
+dist.get_world_size() differs 从 the 数量 的 active ranks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#join-group-hangs-or-activation-times-out"><code class="docutils literal notranslate"><span class="pre">join_group()</span></code> hangs or activation times out
+join_group() hangs 或 activation times out</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ep-dispatch-combine-timeout-marks-a-rank-inactive">EP dispatch/combine timeout marks a rank inactive
+EP dispatch/combine 超时会将 rank 标记为非活动</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ep-falls-back-instead-of-using-the-fast-path">EP falls back instead of using the fast path
+EP falls back instead 的 使用 the fast path</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-connection-errors-or-severe-latency-from-wrong-hca-selection">RDMA connection errors or severe latency from wrong HCA selection
+RDMA 连接 错误 或 severe 延迟 从 wrong HCA selection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ep-output-mismatch-or-buffer-overflow-symptoms">EP output mismatch or buffer overflow symptoms
+EP output mismatch 或 buffer overflow symptoms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p2p-send-recv-errors">P2P send/recv errors
+P2P send/recv 错误</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-smoke-commands">Useful smoke commands
+实用的冒烟测试命令</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-include-in-bug-reports">What to include in bug reports
+What 到 包括 在 bug reports</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="mooncake-pg-ep-troubleshooting">
+<h1>Mooncake PG/EP Troubleshooting<a class="headerlink" href="#mooncake-pg-ep-troubleshooting" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>This page covers common setup, import, runtime, and recovery issues for
+Mooncake PG and Mooncake EP.
+本页面介绍 Mooncake PG 和 Mooncake EP 常见的设置、导入、运行时和恢复问题。</p>
+<section id="pg-jit-import-fails">
+<h2>PG JIT import fails<a class="headerlink" href="#pg-jit-import-fails" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>The Torch-facing PG adapter is compiled for the installed PyTorch at first
+import. To check the local toolchain without compiling, run:
+该 Torch-facing PG adapter is compiled 用于 the installed PyTorch at 第一 import. 到 check the 本地 toolchain 不使用 compiling, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>mooncake.pg<span class="w"> </span>--report
+</pre></div>
+</div>
+<p>To compile it before starting an application (for example, in a Docker build),
+run:
+到 compile it 之前 starting an application (用于 example, 在 a Docker build), run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>mooncake.pg<span class="w"> </span>--prebuild
+</pre></div>
+</div>
+<p>The prebuild command uses the same cache and compiler path as a normal import.
+It validates the image at build time; the runtime image must still provide the
+compiler unless the resulting JIT cache is deliberately carried into it.
+该 prebuild command 使用 the same 缓存 和 compiler path 作为 a normal import. It validates the image at build 时间; the 运行时 image 必须 still 提供 the compiler unless the resulting JIT 缓存 is deliberately carried 到 it.</p>
+<p>Symptoms:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Mooncake PG JIT requires Ninja to compile the Torch adapter.
+Mooncake PG Torch adapter JIT requires a CUDA toolkit with nvcc.
+</pre></div>
+</div>
+<p>Cause:</p>
+<p><code class="docutils literal notranslate"><span class="pre">mooncake.pg</span></code> builds its Torch-facing adapter for the installed PyTorch at
+first import. That build requires Ninja and a CUDA toolkit with <code class="docutils literal notranslate"><span class="pre">nvcc</span></code>.
+mooncake.pg builds its Torch-facing adapter 用于 the installed PyTorch at 第一 import. That build requires Ninja 和 a CUDA toolkit 使用 nvcc .</p>
+<p>Fixes:</p>
+<ol class="arabic">
+<li><p>Verify the active PyTorch version:
+验证 the active PyTorch version:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import torch</span>
+<span class="s">print(torch.__version__)</span>
+<span class="s">print(torch.version.cuda)</span>
+<span class="s">PY</span>
+</pre></div>
+</div>
+</li>
+<li><p>Install Ninja and a CUDA toolkit compatible with the installed PyTorch:
+Install Ninja 和 a CUDA toolkit compatible 使用 the installed PyTorch:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>ninja
+</pre></div>
+</div>
+<p>On a headless CUDA host, set <code class="docutils literal notranslate"><span class="pre">TORCH_CUDA_ARCH_LIST</span></code> to an architecture
+supported by the target GPUs before running the prebuild or importing PG.
+MUSA PyTorch builds are detected automatically from <code class="docutils literal notranslate"><span class="pre">torch.version.musa</span></code>;
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_EP_USE_MUSA=1</span></code> remains available when an explicit override is
+needed.
+在 a headless CUDA 主机, set TORCH_CUDA_ARCH_LIST 到 an architecture supported 通过 the 目标端 GPUs 之前 running the prebuild 或 importing PG. MUSA PyTorch builds are detected automatically 从 torch.version.musa ; MOONCAKE_EP_USE_MUSA=1 remains 可用 当 an explicit override is needed.</p>
+</li>
+<li><p>Re-import <code class="docutils literal notranslate"><span class="pre">mooncake.pg</span></code>; it will rebuild into the local JIT cache.
+Re-import mooncake.pg ; it 将 rebuild 到 the 本地 JIT cache.</p></li>
+</ol>
+</section>
+<section id="dist-get-world-size-differs-from-the-number-of-active-ranks">
+<h2><code class="docutils literal notranslate"><span class="pre">dist.get_world_size()</span></code> differs from the number of active ranks<a class="headerlink" href="#dist-get-world-size-differs-from-the-number-of-active-ranks" title="Link to this heading｜链接到此标题">#</a>
+dist.get_world_size() differs 从 the 数量 的 active ranks #</h2>
+<p>Mooncake PG preserves stable in-group rank slots. Consequently:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">max_group_size</span></code> is the fixed slot capacity;
+max_group_size 是 fixed slot 容量;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dist.get_world_size()</span></code> is the highest active in-group rank plus one;
+dist.get_world_size() 是 highest active in-group rank plus one;</p></li>
+<li><p>holes below that extent remain visible in the rank space but are skipped by
+the active mask.
+holes below that extent remain visible 在 the rank space but are skipped 通过 the active mask.</p></li>
+</ul>
+<p>Use <code class="docutils literal notranslate"><span class="pre">pg.get_active_ranks(backend)</span></code> to inspect the current backend mask.
+使用 pg.get_active_ranks(后端) 到 inspect the 当前 后端 mask.</p>
+</section>
+<section id="join-group-hangs-or-activation-times-out">
+<h2><code class="docutils literal notranslate"><span class="pre">join_group()</span></code> hangs or activation times out<a class="headerlink" href="#join-group-hangs-or-activation-times-out" title="Link to this heading｜链接到此标题">#</a>
+join_group() hangs 或 activation times out #</h2>
+<p>Common causes:
+常见 causes:</p>
+<ul class="simple">
+<li><p>No existing rank submitted <code class="docutils literal notranslate"><span class="pre">activate_ranks()</span></code> / <code class="docutils literal notranslate"><span class="pre">recover_ranks()</span></code> after the
+joining process entered <code class="docutils literal notranslate"><span class="pre">join_group()</span></code>.
+No existing rank submitted activate_ranks() / recover_ranks() 之后 the joining 进程 entered join_group() .</p></li>
+<li><p>The future active set is not mutually connected, so the activation proposal
+remains pending until timeout.
+该 future active set is not mutually connected, so the activation proposal remains pending until timeout.</p></li>
+</ul>
+</section>
+<section id="ep-dispatch-combine-timeout-marks-a-rank-inactive">
+<h2>EP dispatch/combine timeout marks a rank inactive<a class="headerlink" href="#ep-dispatch-combine-timeout-marks-a-rank-inactive" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>Mooncake EP kernels can update the EP-level <code class="docutils literal notranslate"><span class="pre">active_ranks</span></code> tensor when a source
+rank does not make progress before <code class="docutils literal notranslate"><span class="pre">timeout_us</span></code>.
+Mooncake EP kernels 可以 update the EP-level active_ranks tensor 当 a source rank does not make progress 之前 timeout_us .</p>
+<p>If this happens unexpectedly:</p>
+<ul class="simple">
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">timeout_us</span></code> to rule out slow startup or transient scheduling delay.
+Increase timeout_us 到 rule out slow startup 或 transient scheduling delay.</p></li>
+<li><p>Check whether the source rank exited, crashed, or skipped the matching
+dispatch/combine call.
+Check whether the source rank exited, crashed, 或 skipped the matching dispatch/combine call.</p></li>
+<li><p>Confirm <code class="docutils literal notranslate"><span class="pre">num_experts</span> <span class="pre">%</span> <span class="pre">num_ranks</span> <span class="pre">==</span> <span class="pre">0</span></code> and that every rank uses the same
+<code class="docutils literal notranslate"><span class="pre">num_experts</span></code>, <code class="docutils literal notranslate"><span class="pre">top_k</span></code>, and buffer sizing assumptions.
+Confirm num_experts % num_ranks == 0 和 that 每个 rank 使用 the same num_experts , top_k , 和 buffer sizing assumptions.</p></li>
+<li><p>Ensure all ranks call dispatch and combine in the same order.
+Ensure all ranks call dispatch 和 combine 在 the same order.</p></li>
+</ul>
+<p>If timeout detection is not desired for a test, pass <code class="docutils literal notranslate"><span class="pre">timeout_us=-1</span></code>.
+If timeout detection is not desired 用于 a test, pass timeout_us=-1 .</p>
+</section>
+<section id="ep-falls-back-instead-of-using-the-fast-path">
+<h2>EP falls back instead of using the fast path<a class="headerlink" href="#ep-falls-back-instead-of-using-the-fast-path" title="Link to this heading｜链接到此标题">#</a>
+EP falls back instead 的 使用 the fast path #</h2>
+<p>The Python wrapper uses fallback when the native runtime cannot use IBGDA/RDMA or
+fully accessible P2P.
+该 Python wrapper 使用 fallback 当 the native 运行时 cannot 使用 IBGDA/RDMA 或 fully accessible P2P.</p>
+<p>Possible causes:</p>
+<ul class="simple">
+<li><p>RDMA devices or drivers are not available inside the container.
+RDMA devices 或 drivers are not 可用 inside the container.</p></li>
+<li><p>HCA selection picked the wrong device.</p></li>
+<li><p>GPUDirect RDMA / peer-memory support is missing.
+GPUDirect RDMA / peer-memory 支持 is missing.</p></li>
+<li><p>CUDA IPC or peer access is unavailable between local GPUs.
+CUDA IPC 或 peer access is unavailable between 本地 GPUs.</p></li>
+<li><p>The environment was built without the required accelerator support.
+该 环境 was built 不使用 the 必需 accelerator support.</p></li>
+</ul>
+<p>Debug checklist:</p>
+<ol class="arabic simple">
+<li><p>Restrict HCA selection with <code class="docutils literal notranslate"><span class="pre">pg.set_device_filter([...])</span></code> or
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_PGTEST_DEVICE_FILTERS</span></code>.
+Restrict HCA selection 使用 pg.set_device_filter([...]) 或 MOONCAKE_PGTEST_DEVICE_FILTERS .</p></li>
+<li><p>Check whether all intended ranks can see the same accelerator and RDMA
+devices.
+Check whether all intended ranks 可以 see the same accelerator 和 RDMA devices.</p></li>
+<li><p>Run PG collectives first; EP metadata exchange depends on a healthy process
+group.
+Run PG collectives 第一; EP metadata exchange depends 在 a healthy 进程 group.</p></li>
+<li><p>Run EP tests with fallback enabled and disabled to separate correctness from
+transport setup.
+Run EP tests 使用 fallback 已启用 和 已禁用 到 separate 正确性 从 传输 setup.</p></li>
+</ol>
+</section>
+<section id="rdma-connection-errors-or-severe-latency-from-wrong-hca-selection">
+<h2>RDMA connection errors or severe latency from wrong HCA selection<a class="headerlink" href="#rdma-connection-errors-or-severe-latency-from-wrong-hca-selection" title="Link to this heading｜链接到此标题">#</a>
+RDMA 连接 错误 或 severe 延迟 从 wrong HCA selection #</h2>
+<p>Symptoms can include connection setup failures, repeated transport timeouts,
+unexpected fallback, very low bandwidth, or RDMA retry-style errors when the
+backend auto-selects an unsuitable NIC/HCA. This commonly happens on machines
+with multiple RDMA devices where some devices are for management traffic, are on
+different fabrics, or are not reachable from peer ranks.
+Symptoms 可以 包括 连接 setup 失败, repeated 传输 timeouts, unexpected fallback, very low bandwidth, 或 RDMA retry-style 错误 当 the 后端 auto-selects an unsuitable NIC/HCA. 此 commonly happens 在 machines 使用 多个 RDMA devices 其中 some devices are 用于 management traffic, are 在 different fabrics, 或 are not reachable 从 peer ranks.</p>
+<p>Fix: set an explicit device filter before initializing Mooncake PG/EP so all
+ranks use the intended HCA list.
+Fix: set an explicit 设备 filter 之前 initializing Mooncake PG/EP so all ranks 使用 the intended HCA list.</p>
+<p>For application code:
+对于 application code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake</span><span class="w"> </span><span class="kn">import</span> <span class="n">pg</span>
+
+<span class="n">pg</span><span class="o">.</span><span class="n">set_device_filter</span><span class="p">([</span><span class="s2">"mlx5_1"</span><span class="p">,</span> <span class="s2">"mlx5_2"</span><span class="p">])</span>
+<span class="c1"># call dist.init_process_group(...) after setting the filter</span>
+</pre></div>
+</div>
+<p>For PG tests and benchmarks:
+对于 PG tests 和 benchmarks:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">MOONCAKE_PGTEST_DEVICE_FILTERS</span><span class="o">=</span>mlx5_1,mlx5_2<span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>mooncake-pg/tests<span class="w"> </span>-k<span class="w"> </span>CUDA<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>Use the same filter on every rank. If the problem disappears after setting the
+filter, treat the original failure as a topology/device-selection issue rather
+than an EP kernel or collective correctness problem.
+使用 the same filter 在 每个 rank. If the problem disappears 之后 setting the filter, treat the original 失败 作为 a topology/device-selection issue rather than an EP kernel 或 collective 正确性 problem.</p>
+</section>
+<section id="ep-output-mismatch-or-buffer-overflow-symptoms">
+<h2>EP output mismatch or buffer overflow symptoms<a class="headerlink" href="#ep-output-mismatch-or-buffer-overflow-symptoms" title="Link to this heading｜链接到此标题">#</a>
+EP output mismatch 或 buffer overflow symptoms #</h2>
+<p>Common causes:
+常见 causes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">num_max_dispatch_tokens_per_rank</span></code> is smaller than the actual per-rank token
+count.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_experts</span></code> is not divisible by <code class="docutils literal notranslate"><span class="pre">num_ranks</span></code>.
+num_experts is not divisible 通过 num_ranks .</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">topk_idx</span></code> contains expert IDs outside <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">num_experts)</span></code> except for masked
+<code class="docutils literal notranslate"><span class="pre">-1</span></code> entries.
+topk_idx 包含 expert IDs outside [0, num_experts) except 用于 masked -1 entries.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">handle</span></code> from one dispatch call is reused with an unrelated combine call.
+该 handle 从 one dispatch call is reused 使用 an unrelated combine call.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">zero_copy=True</span></code> is used without writing expert outputs into
+<code class="docutils literal notranslate"><span class="pre">get_next_combine_buffer(handle)</span></code>.
+zero_copy=True is used 不使用 writing expert outputs 到 get_next_combine_buffer(handle) .</p></li>
+</ul>
+<p>Fixes:</p>
+<ul>
+<li><p>Size the buffer for peak traffic:
+大小 the buffer 用于 peak traffic:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">num_ep_buffer_bytes</span> <span class="o">=</span> <span class="n">Buffer</span><span class="o">.</span><span class="n">get_ep_buffer_size_hint</span><span class="p">(</span>
+    <span class="n">max_tokens_per_rank</span><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">world_size</span><span class="p">,</span> <span class="n">num_experts</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Keep dispatch and combine paired by using the matching <code class="docutils literal notranslate"><span class="pre">handle</span></code>.
+Keep dispatch 和 combine paired 通过 使用 the matching handle .</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">event.current_stream_wait()</span></code> or the returned <code class="docutils literal notranslate"><span class="pre">hook()</span></code> before consuming
+operation outputs.
+Call event.current_stream_wait() 或 the returned hook() 之前 consuming operation outputs.</p></li>
+</ul>
+</section>
+<section id="p2p-send-recv-errors">
+<h2>P2P send/recv errors<a class="headerlink" href="#p2p-send-recv-errors" title="Link to this heading｜链接到此标题">#</a>
+P2P send/recv 错误 #</h2>
+<p>Mooncake PG’s PyTorch P2P path currently supports single-tensor send/recv
+through the backend shim. If <code class="docutils literal notranslate"><span class="pre">batch_isend_irecv()</span></code> fails:
+Mooncake PG’s PyTorch P2P path currently 支持 single-tensor send/recv through the 后端 shim. If batch_isend_irecv() fails:</p>
+<ul class="simple">
+<li><p>verify each <code class="docutils literal notranslate"><span class="pre">P2POp</span></code> contains one tensor;
+验证 每个 P2POp 包含 one tensor;</p></li>
+<li><p>ensure peer ranks are active;</p></li>
+<li><p>check that all ranks issue matching send/recv operations;</p></li>
+<li><p>test CPU and accelerator backends separately to isolate device-specific
+transport issues.
+test CPU 和 accelerator backends separately 到 isolate device-specific 传输 issues.</p></li>
+</ul>
+</section>
+<section id="useful-smoke-commands">
+<h2>Useful smoke commands<a class="headerlink" href="#useful-smoke-commands" title="Link to this heading｜链接到此标题">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># PG CPU sanity</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>mooncake-pg/tests<span class="w"> </span>-k<span class="w"> </span>CPU<span class="w"> </span>-v
+
+<span class="c1"># PG CUDA sanity</span>
+python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>mooncake-pg/tests<span class="w"> </span>-k<span class="w"> </span>CUDA<span class="w"> </span>-v
+
+<span class="c1"># PG all-reduce benchmark smoke</span>
+<span class="nv">PYTHONPATH</span><span class="o">=</span>mooncake-pg<span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>mooncake-pg/benchmark/pgbench.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--collective<span class="w"> </span>all_reduce<span class="w"> </span>--backend<span class="w"> </span>mooncake<span class="w"> </span>--device<span class="w"> </span>cuda<span class="w"> </span>-g<span class="w"> </span><span class="m">2</span><span class="w"> </span>-b<span class="w"> </span><span class="m">8</span><span class="w"> </span>-e<span class="w"> </span>1M<span class="w"> </span>-f<span class="w"> </span><span class="m">2</span>
+
+<span class="c1"># EP grid test</span>
+python<span class="w"> </span>python/tests/ep/test_ep_grid.py
+</pre></div>
+</div>
+<p>Adapt process counts, device filters, and launchers to the target cluster.
+Adapt 进程 counts, 设备 filters, 和 launchers 到 the 目标端 cluster.</p>
+</section>
+<section id="what-to-include-in-bug-reports">
+<h2>What to include in bug reports<a class="headerlink" href="#what-to-include-in-bug-reports" title="Link to this heading｜链接到此标题">#</a>
+What 到 包括 在 bug reports #</h2>
+<p>When reporting PG/EP issues, include:
+当 reporting PG/EP 问题, include:</p>
+<ul class="simple">
+<li><p>Mooncake commit and installation method;
+Mooncake commit 和 installation method;</p></li>
+<li><p>PyTorch version and CUDA/accelerator runtime version;
+PyTorch version 和 CUDA/accelerator 运行时 version;</p></li>
+<li><p>exact backend name (<code class="docutils literal notranslate"><span class="pre">mooncake</span></code> or <code class="docutils literal notranslate"><span class="pre">mooncake-cpu</span></code>);
+exact 后端 name ( mooncake 或 mooncake-cpu );</p></li>
+<li><p>world size, max world size, rank IDs, and subgroup layout;
+world 大小, max world 大小, rank IDs, 和 subgroup layout;</p></li>
+<li><p>active-rank tensor dtype/device/values;</p></li>
+<li><p>HCA/device filters;</p></li>
+<li><p>minimal command or script reproducing the issue;
+minimal command 或 script reproducing the issue;</p></li>
+<li><p>logs from all ranks around initialization, failure detection, and recovery.
+logs 从 all ranks around initialization, 失败 detection, 和 recovery.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="troubleshooting.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous
+上一页</p>
+        <p class="prev-next-title">Troubleshooting
+故障排除</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="store-rs-key-access.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next
+下一页</p>
+        <p class="prev-next-title">Store-RS Troubleshooting
+Store-RS 故障排除</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pg-jit-import-fails">PG JIT import fails
+PG JIT 导入失败</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dist-get-world-size-differs-from-the-number-of-active-ranks"><code class="docutils literal notranslate"><span class="pre">dist.get_world_size()</span></code> differs from the number of active ranks
+dist.get_world_size() differs 从 the 数量 的 active ranks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#join-group-hangs-or-activation-times-out"><code class="docutils literal notranslate"><span class="pre">join_group()</span></code> hangs or activation times out
+join_group() hangs 或 activation times out</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ep-dispatch-combine-timeout-marks-a-rank-inactive">EP dispatch/combine timeout marks a rank inactive
+EP dispatch/combine 超时会将 rank 标记为非活动</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ep-falls-back-instead-of-using-the-fast-path">EP falls back instead of using the fast path
+EP falls back instead 的 使用 the fast path</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rdma-connection-errors-or-severe-latency-from-wrong-hca-selection">RDMA connection errors or severe latency from wrong HCA selection
+RDMA 连接 错误 或 severe 延迟 从 wrong HCA selection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ep-output-mismatch-or-buffer-overflow-symptoms">EP output mismatch or buffer overflow symptoms
+EP output mismatch 或 buffer overflow symptoms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p2p-send-recv-errors">P2P send/recv errors
+P2P send/recv 错误</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-smoke-commands">Useful smoke commands
+实用的冒烟测试命令</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-include-in-bug-reports">What to include in bug reports
+What 到 包括 在 bug reports</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team
+
+Mooncake 团队</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.
+      <br/>
+
+
+© 版权所有 2026，Mooncake 团队。</p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

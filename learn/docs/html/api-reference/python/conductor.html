@@ -1,0 +1,1485 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Conductor Python API &#8212; Mooncake
+Conductor Python API &#8212; Mooncake</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api-reference/python/conductor';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="Mooncake EP &amp; Mooncake PG｜Mooncake EP 与 Mooncake PG" href="ep-backend.html" />
+    <link rel="prev" title="Transfer Engine Python API｜Transfer Engine Python API" href="transfer-engine.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content<br />
+跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top<br />
+返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索..."
+         aria-label="Search...｜搜索..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake - 首页"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home｜Mooncake - 首页"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search<br />
+搜索</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started<br />
+入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">Quick Start<br />
+快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">Build Guide<br />
+构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment<br />
+Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store Deployment &amp; Tuning Guide<br />
+Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS Deployment and Operations<br />
+Store-RS Deployment 和 操作</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes Deployment Guide<br />
+Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake x SGLang Integration<br />
+Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake x vLLM Integration<br />
+Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT Kernel Compilation<br />
+JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake x LMCache Integration<br />
+Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake x LMDeploy Integration<br />
+Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance<br />
+Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang Integration Performance<br />
+Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM Integration Performance<br />
+Performance</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Design Documents<br />
+设计文档</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../design/architecture.html">Mooncake Architecture<br />
+Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/transfer-engine/index.html">Transfer Engine<br />
+Transfer Engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/tent/overview.html">TENT: Transfer Engine NEXT<br />
+TENT： Transfer Engine 下一页</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/mooncake-store.html">Mooncake Store<br />
+Mooncake Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/store-rs/index.html">Store-RS Design<br />
+Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/store/ssd-prefetch.html">SSD Prefetch-on-Exist<br />
+SSD Prefetch-在-Exist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-backend-pg.html">Mooncake PG Design<br />
+Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-ep.html">Mooncake EP Design<br />
+Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/conductor/index.html">Mooncake Conductor<br />
+Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/mooncake-reshard/index.html">Mooncake Reshard<br />
+Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/p2p-store.html">P2P Store<br />
+P2P 存储</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../design/hicache-design.html">Mooncake x SGLang HiCache System Design<br />
+Mooncake x SGLang HiCache 系统 Design</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference<br />
+API 参考</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="store-rs.html">Store-RS Python API<br />
+Store-RS Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mooncake-store.html">Mooncake Store Python API<br />
+Mooncake Store Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dataproto-structured-object-transfer.html">DataProto structured object usage<br />
+DataProto 结构化对象用法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transfer-engine.html">Transfer Engine Python API<br />
+Transfer Engine Python API</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Conductor Python API<br />
+Conductor Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ep-backend.html">Mooncake EP &amp; Mooncake PG<br />
+Mooncake EP 与 Mooncake PG</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cpp/index.html">C/C++ API Reference<br />
+C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../http/index.html">HTTP</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rust/index.html">Rust</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Troubleshooting<br />
+Troubleshooting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">Error Code Explanation<br />
+错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP Troubleshooting<br />
+Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS Troubleshooting<br />
+Troubleshooting</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Community<br />
+Community</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">Governance<br />
+Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">Ecosystem PR Dashboard<br />
+生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI downloads<br />
+PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜切换主侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository<br />
+Repository</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/api-reference/python/conductor.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit<br />
+建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/api-reference/python/conductor.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark｜浅色/深色" aria-label="light/dark｜浅色/深色" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search｜搜索" aria-label="Search｜搜索" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜切换辅助侧边栏" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Conductor Python API<br />
+Conductor Python API</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> Contents<br />
+Contents</h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation<br />
+Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick Start<br />
+快速开始</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API Reference<br />
+API 参考</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#class-conductorclient">Class: ConductorClient<br />
+Class： ConductorClient</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#constructor">Constructor<br />
+Constructor</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization-methods">Initialization Methods<br />
+Initialization 方法</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">setup()</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#close">close()</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#health-check">health_check()</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cache-queries">Cache Queries<br />
+Cache 查询</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#query">query()<br />
+query()</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#publisher-registration">Publisher Registration<br />
+发布器注册</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#register">register()</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unregister">unregister()</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#service-and-index-information">Service and Index Information<br />
+服务 和 Index 信息</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-global-view">get_global_view()</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#list-services">list_services()<br />
+list_services()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-codes">Error Codes<br />
+错误 Codes</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="conductor-python-api">
+<h1>Conductor Python API<br />
+Conductor Python API<a class="headerlink" href="#conductor-python-api" title="Link to this heading｜Link 到 此 heading">#</a></h1>
+<section id="overview">
+<h2>Overview<br />
+Overview<a class="headerlink" href="#overview" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The Conductor Python API registers KV event publishers and queries prefix-cache
+hits for request routing.<br />
+该 Conductor Python API registers KV event publishers 和 查询 prefix-cache
+hits 用于 请求 routing. <code class="docutils literal notranslate"><span class="pre">ConductorClient</span></code> connects to the Conductor RPC service;
+cache events arrive separately through the registered ZMQ publishers.<br />
+connects 到 该 Conductor RPC 服务;
+cache events arrive separately 通过 该 registered ZMQ publishers.</p>
+<p>For the HTTP interface and event format, see the<br />
+用于 该 HTTP interface 和 event 格式, see 该
+<a class="reference internal" href="../http/conductor-indexer.html"><span class="std std-doc">Conductor Indexer API<br />
+Conductor Indexer API</span></a>.</p>
+</section>
+<section id="installation">
+<h2>Installation<br />
+Installation<a class="headerlink" href="#installation" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>Use a Mooncake Python package built with<br />
+with<code class="docutils literal notranslate"><span class="pre">-DWITH_CONDUCTOR=ON</span></code>. The package must
+include both<br />
+. 该 package 必须
+包括 both <code class="docutils literal notranslate"><span class="pre">mooncake/conductor.py</span></code> and the native<br />
+和 该 native <code class="docutils literal notranslate"><span class="pre">mooncake._conductor</span></code> extension
+for your Python version. Check the installed package with:<br />
+extension
+用于 您的 Python 版本. Check 该 installed package 与：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'from mooncake.conductor import ConductorClient'</span>
+</pre></div>
+</div>
+<p>If the native extension is absent, importing<br />
+如果 该 native extension 是 absent, importing <code class="docutils literal notranslate"><span class="pre">mooncake.conductor</span></code> raises an<br />
+raises 一个
+<code class="docutils literal notranslate"><span class="pre">ImportError</span></code> explaining that Conductor support is missing and suggesting a
+package with Conductor support or a rebuild with<br />
+with
+package 与 Conductor 支持 或 一个 rebuild 与 <code class="docutils literal notranslate"><span class="pre">WITH_CONDUCTOR=ON</span></code>.</p>
+<p>The client requires a running<br />
+该 客户端 需要 一个 running <code class="docutils literal notranslate"><span class="pre">mooncake_conductor</span></code> service. Connect to its<br />
+服务. Connect 到 其
+<code class="docutils literal notranslate"><span class="pre">rpc_server_port</span></code> (default<br />
+(默认<code class="docutils literal notranslate"><span class="pre">13334</span></code>), using<br />
+), 使用 <code class="docutils literal notranslate"><span class="pre">host:port</span></code> without an HTTP URL
+scheme.<br />
+不使用 一个 HTTP URL
+scheme.</p>
+</section>
+<section id="quick-start">
+<h2>Quick Start<br />
+快速开始<a class="headerlink" href="#quick-start" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>Start a built Conductor binary with an empty service list and explicit ports:<br />
+Start 一个 built Conductor binary 与 一个 空 服务 列表 和 explicit ports：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>conductor.json<span class="w"> </span><span class="s">&lt;&lt;'JSON'</span>
+<span class="s">{</span>
+<span class="s">  "http_server_port": 8080,</span>
+<span class="s">  "rpc_server_port": 50052,</span>
+<span class="s">  "kvevent_instance": {}</span>
+<span class="s">}</span>
+<span class="s">JSON</span>
+<span class="nv">CONDUCTOR_CONFIG_PATH</span><span class="o">=</span>conductor.json<span class="w"> </span>./build/mooncake-conductor/mooncake_conductor
+</pre></div>
+</div>
+<p>Connect, query, and release the client automatically:<br />
+Connect, 查询, 和 release 该 客户端 automatically：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mooncake.conductor</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConductorClient</span><span class="p">,</span> <span class="n">OK</span>
+
+<span class="k">with</span> <span class="n">ConductorClient</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">rc</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="s2">"127.0.0.1:50052"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rc</span> <span class="o">!=</span> <span class="n">OK</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Conductor setup failed: </span><span class="si">{</span><span class="n">rc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
+        <span class="s2">"my-model"</span><span class="p">,</span>
+        <span class="n">block_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+        <span class="n">token_ids</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">32</span><span class="p">)),</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"ret"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">OK</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Conductor query failed: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'ret'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"hits"</span><span class="p">])</span>  <span class="c1"># {} while no engine instances are registered</span>
+</pre></div>
+</div>
+<p>To populate the index, use<br />
+到 populate 该 index, 使用 <code class="docutils literal notranslate"><span class="pre">register()</span></code> with a running publisher’s endpoint and
+hash settings. Registration starts event consumption; it does not itself add
+cached blocks. Allow events to reach Conductor before expecting query hits.<br />
+与 一个 running publisher’s 端点 和
+hash settings. Registration starts event consumption; it 不 itself add
+cached blocks. Allow events 到 reach Conductor 之前 expecting 查询 hits.</p>
+</section>
+<section id="api-reference">
+<h2>API Reference<br />
+API 参考<a class="headerlink" href="#api-reference" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<section id="class-conductorclient">
+<h3>Class: ConductorClient<br />
+Class： ConductorClient<a class="headerlink" href="#class-conductorclient" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="constructor">
+<h4>Constructor<br />
+Constructor<a class="headerlink" href="#constructor" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ConductorClient</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Creates an unconnected client. Call<br />
+创建 一个 unconnected 客户端. Call <code class="docutils literal notranslate"><span class="pre">setup()</span></code> before making requests. The client
+supports<br />
+之前 making 请求. 该 客户端
+支持 <code class="docutils literal notranslate"><span class="pre">with</span></code> statements: entering returns the client, and exiting calls<br />
+statements： entering returns 该 客户端, 和 exiting calls
+<code class="docutils literal notranslate"><span class="pre">close()</span></code>, including when the body raises an exception. Entering does not call<br />
+, 包括 当 该 正文 raises 一个 exception. Entering 不 call
+<code class="docutils literal notranslate"><span class="pre">setup()</span></code> automatically.</p>
+</section>
+</section>
+<section id="initialization-methods">
+<h3>Initialization Methods<br />
+Initialization 方法<a class="headerlink" href="#initialization-methods" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="setup">
+<h4>setup()<br />
+<a class="headerlink" href="#setup" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">setup</span><span class="p">(</span><span class="n">conductor_addr</span><span class="p">,</span> <span class="n">connect_timeout_ms</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">request_timeout_ms</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Connects to the Conductor RPC service. Each attempt replaces the previous
+connection; a failed attempt leaves the client uninitialized. Can also reconnect
+after<br />
+Connects 到 该 Conductor RPC 服务. 每个 attempt replaces 该 上一页
+connection; 一个 failed attempt leaves 该 客户端 uninitialized. 可以 also reconnect
+之后 <code class="docutils literal notranslate"><span class="pre">close()</span></code> or retry after a failed setup.<br />
+或 retry 之后 一个 failed setup.</p>
+<p><strong>Parameters:<br />
+参数：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">conductor_addr</span></code> (str): RPC address, for example<br />
+(str)： RPC 地址, 例如 <code class="docutils literal notranslate"><span class="pre">&quot;127.0.0.1:50052&quot;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">connect_timeout_ms</span></code> (int): Connection timeout in milliseconds. Default<br />
+(int)： Connection timeout 在 milliseconds. Default <code class="docutils literal notranslate"><span class="pre">1000</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">request_timeout_ms</span></code> (int): Timeout for subsequent RPC requests in milliseconds. Default<br />
+(int)： Timeout 用于 subsequent RPC 请求 在 milliseconds. Default <code class="docutils literal notranslate"><span class="pre">3000</span></code>.</p></li>
+</ul>
+<p><strong>Returns:<br />
+返回：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">int</span></code>: <code class="docutils literal notranslate"><span class="pre">OK</span></code> on success, or a negative error code. An address without a port
+separator returns<br />
+成功时, 或 一个 negative 错误 code. 一个 地址 不使用 一个 端口
+separator returns <code class="docutils literal notranslate"><span class="pre">INVALID_PARAMS</span></code>; a connection failure returns<br />
+; 一个 connection 失败 returns <code class="docutils literal notranslate"><span class="pre">RPC_FAIL</span></code>.</p></li>
+</ul>
+</section>
+<section id="close">
+<h4>close()<br />
+<a class="headerlink" href="#close" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Releases the RPC connection. Repeated calls are safe. This does not unregister
+publishers from the server. The client returns to the uninitialized state.<br />
+Releases 该 RPC connection. Repeated calls 是 safe. 此 不 unregister
+publishers 从 该 服务器. 该 客户端 returns 到 该 uninitialized 状态.</p>
+<p><strong>Returns:<br />
+返回：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">int</span></code>: Always<br />
+： Always <code class="docutils literal notranslate"><span class="pre">OK</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>).</p></li>
+</ul>
+</section>
+<section id="health-check">
+<h4>health_check()<br />
+<a class="headerlink" href="#health-check" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">health_check</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Probes the service by listing registered services.<br />
+Probes 该 服务 由 listing registered 服务.</p>
+<p><strong>Returns:<br />
+返回：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">int</span></code>: <code class="docutils literal notranslate"><span class="pre">HEALTH_OK</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>) if the probe succeeds,<br />
+) 如果 该 probe succeeds, <code class="docutils literal notranslate"><span class="pre">HEALTH_NOT_INITIALIZED</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code>)
+before successful setup, after<br />
+)
+之前 successful setup, 之后 <code class="docutils literal notranslate"><span class="pre">close()</span></code>, or after a failed setup attempt;<br />
+, 或 之后 一个 failed setup attempt;
+<code class="docutils literal notranslate"><span class="pre">HEALTH_UNREACHABLE</span></code> (<code class="docutils literal notranslate"><span class="pre">2</span></code>) if an initialized client’s probe fails.<br />
+) 如果 一个 initialized 客户端’s probe fails.</p></li>
+</ul>
+</section>
+</section>
+<section id="cache-queries">
+<h3>Cache Queries<br />
+Cache 查询<a class="headerlink" href="#cache-queries" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="query">
+<h4>query()<br />
+query()<a class="headerlink" href="#query" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">query</span><span class="p">(</span>
+    <span class="n">model_name</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">lora_name</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+    <span class="n">block_size</span><span class="p">,</span>
+    <span class="n">tenant_id</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span>
+    <span class="n">token_ids</span><span class="p">,</span>
+    <span class="n">cache_salt</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+    <span class="n">instance_filter</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Queries continuous prefix-cache matches for a prompt. All arguments after<br />
+查询 continuous prefix-cache matches 用于 一个 prompt. 所有 arguments 之后
+<code class="docutils literal notranslate"><span class="pre">model_name</span></code> are keyword-only. Block handling follows the registered hash
+strategy:<br />
+是 keyword-only. Block handling follows 该 registered hash
+strategy： <code class="docutils literal notranslate"><span class="pre">vllm_v1</span></code> considers complete blocks, while<br />
+considers 完成 块, while<code class="docutils literal notranslate"><span class="pre">sglang</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sglang_bigram</span></code> also consider a final partial block. For<br />
+or<code class="docutils literal notranslate"><span class="pre">sglang_bigram</span></code>,
+counts measure logical KV positions from adjacent token pairs, so a query with<br />
+,
+counts measure logical KV positions 从 adjacent token pairs, so 一个 查询 与
+<code class="docutils literal notranslate"><span class="pre">n</span></code> tokens can match at most<br />
+tokens 可以 match 在 most <code class="docutils literal notranslate"><span class="pre">max(n</span> <span class="pre">-</span> <span class="pre">1,</span> <span class="pre">0)</span></code> positions.</p>
+<p><strong>Parameters:<br />
+参数：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">model_name</span></code> (str): Nonempty model name matching the registered context.<br />
+(str)： Nonempty 模型 名称 matching 该 registered context.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lora_name</span></code> (str): LoRA adapter name;<br />
+(str)： LoRA adapter 名称; <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> selects the base model.<br />
+selects 该 base 模型.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">block_size</span></code> (int): Positive number of tokens per block, matching the registration.<br />
+(int)： Positive 数量 的 tokens per block, matching 该 registration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> (str): Tenant to query. Defaults to<br />
+(str)： Tenant 到 查询. Defaults 到 <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>; an empty string is also normalized to<br />
+; 一个 空 字符串 是 also normalized 到 <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">token_ids</span></code> (list[int]): Prompt token IDs, representable as signed 32-bit integers.<br />
+(列表[int])： Prompt token IDs, representable 作为 signed 32-bit integers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cache_salt</span></code> (str): Hash namespace salt matching the publisher’s cache hashing. Default<br />
+(str)： Hash namespace salt matching 该 publisher’s cache hashing. Default <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> means no salt.<br />
+means no salt.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">instance_filter</span></code> (str): Restrict results to one instance ID. Default<br />
+(str)： Restrict 结果 到 一个 instance ID. Default <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> queries all instances in the context.<br />
+查询 所有 instances 在 该 context.</p></li>
+</ul>
+<p><strong>Returns:<br />
+返回：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dict</span></code>: <code class="docutils literal notranslate"><span class="pre">{&quot;ret&quot;:</span> <span class="pre">int,</span> <span class="pre">&quot;hits&quot;:</span> <span class="pre">dict}</span></code>. <code class="docutils literal notranslate"><span class="pre">ret</span></code> is <code class="docutils literal notranslate"><span class="pre">OK</span></code> on success.<br />
+成功时. <code class="docutils literal notranslate"><span class="pre">hits</span></code> maps
+instance IDs directly to the following fields (there is no outer tenant key):<br />
+maps
+instance IDs directly 到 该 following 字段 (there 是 no outer tenant 键)：</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field<br />
+Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description<br />
+Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">longest_matched</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Longest matched prefix in tokens across ranks and storage tiers.<br />
+Longest matched prefix 在 tokens across ranks 和 存储 层.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dp</span></code></p></td>
+<td><p>dict[str, int]<br />
+dict[str, int]</p></td>
+<td><p>Device-memory prefix tokens by data-parallel rank (the rank’s<br />
+设备-内存 prefix tokens 由 数据-parallel rank (该 rank’s <code class="docutils literal notranslate"><span class="pre">device</span></code> count).<br />
+计数).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rank_matches</span></code></p></td>
+<td><p>dict[str, dict]<br />
+dict[str, dict]</p></td>
+<td><p>Per-rank prefix token counts under<br />
+Per-rank prefix 令牌 counts 在…下<code class="docutils literal notranslate"><span class="pre">device</span></code>, <code class="docutils literal notranslate"><span class="pre">cpu_local</span></code>, <code class="docutils literal notranslate"><span class="pre">cpu_share</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">disk</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">device</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Instance-level prefix token count in inference-engine device memory, such as GPU memory.<br />
+Instance-level prefix token 计数 在 inference-引擎 设备 内存, 例如 GPU 内存.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cpu_local</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Prefix tokens accessible using device and local CPU memory.<br />
+Prefix tokens accessible 使用 设备 和 本地 CPU 内存.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cpu_share</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Prefix tokens accessible using device, local CPU, and shared CPU memory.<br />
+Prefix tokens accessible 使用 设备, 本地 CPU, 和 shared CPU 内存.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">disk</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Prefix tokens accessible using all preceding tiers plus disk.<br />
+Prefix tokens accessible 使用 所有 preceding 层 plus 磁盘.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Tier counts are cumulative:<br />
+层 counts 是 cumulative： <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">&lt;=</span> <span class="pre">cpu_local</span> <span class="pre">&lt;=</span> <span class="pre">cpu_share</span> <span class="pre">&lt;=</span> <span class="pre">disk</span></code>. Each
+instance-level tier count is the maximum over its DP ranks, and<br />
+and
+instance-level 层 计数 是 该 maximum over 其 DP ranks, 和
+<code class="docutils literal notranslate"><span class="pre">longest_matched</span></code> equals <code class="docutils literal notranslate"><span class="pre">disk</span></code>. Do not add tier counts together.<br />
+. Do 不 add 层 counts together.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">device</span></code> field is used by both Python and HTTP/msgpack responses, at instance
+level and inside<br />
+字段 是 used 由 both Python 和 HTTP/msgpack 响应, 在 instance
+level 和 inside <code class="docutils literal notranslate"><span class="pre">rank_matches</span></code>.</p>
+<p>Rank keys in<br />
+Rank 键 在 <code class="docutils literal notranslate"><span class="pre">dp</span></code> and <code class="docutils literal notranslate"><span class="pre">rank_matches</span></code> are decimal strings, such as<br />
+是 decimal strings, 例如 <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code>, matching
+the HTTP/msgpack response. Use<br />
+, matching
+该 HTTP/msgpack 响应. 使用 <code class="docutils literal notranslate"><span class="pre">str(dp_rank)</span></code> to look up a rank. Counts are
+integers in tokens, not bytes or blocks. On failure,<br />
+到 look up 一个 rank. Counts 是
+integers 在 tokens, 不 字节 或 blocks. 失败时, <code class="docutils literal notranslate"><span class="pre">ret</span></code> is negative and<br />
+and<code class="docutils literal notranslate"><span class="pre">hits</span></code>
+is <code class="docutils literal notranslate"><span class="pre">{}</span></code>. An empty<br />
+. 一个 空 <code class="docutils literal notranslate"><span class="pre">hits</span></code> with <code class="docutils literal notranslate"><span class="pre">ret</span> <span class="pre">==</span> <span class="pre">OK</span></code> is a successful query with no matching
+instances. Registered instances can appear with all counts set to zero when no
+cached prefix matches; a nonempty<br />
+是 一个 successful 查询 与 no matching
+instances. Registered instances 可以 appear 与 所有 counts set 到 zero 当 no
+cached prefix matches; 一个 nonempty <code class="docutils literal notranslate"><span class="pre">hits</span></code> alone does not indicate a cache hit.<br />
+alone 不 indicate 一个 cache hit.</p>
+</section>
+</section>
+<section id="publisher-registration">
+<h3>Publisher Registration<br />
+发布器注册<a class="headerlink" href="#publisher-registration" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="register">
+<h4>register()<br />
+<a class="headerlink" href="#register" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">register</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Registers one publisher subscription. Use Python field names such as<br />
+注册 一个 publisher subscription. 使用 Python 字段 names 例如
+<code class="docutils literal notranslate"><span class="pre">model_name</span></code> and <code class="docutils literal notranslate"><span class="pre">publisher_type</span></code>; HTTP registration names such as<br />
+; HTTP registration names 例如 <code class="docutils literal notranslate"><span class="pre">modelname</span></code>
+and <code class="docutils literal notranslate"><span class="pre">type</span></code> are not accepted.<br />
+是 不 accepted.</p>
+<p><strong>Parameters:<br />
+参数：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">config</span></code> (dict[str, Any]): Publisher configuration with these fields:<br />
+(dict[str, Any])： Publisher 配置 与 这些 字段：</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field<br />
+Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required / default<br />
+必需 / default</p></th>
+<th class="head"><p>Description<br />
+Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">instance_id</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Required for vLLM/SGLang<br />
+必需 用于 vLLM/SGLang</p></td>
+<td><p>Routing instance identity.<br />
+Routing instance 身份.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">endpoint</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Required<br />
+Required</p></td>
+<td><p>Nonempty ZMQ publisher endpoint, such as<br />
+Nonempty ZMQ publisher 端点, 例如 <code class="docutils literal notranslate"><span class="pre">&quot;tcp://127.0.0.1:5557&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_name</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Required<br />
+Required</p></td>
+<td><p>Nonempty model name.<br />
+Nonempty 模型 名称.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">block_size</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Required<br />
+Required</p></td>
+<td><p>Positive tokens per block.<br />
+Positive 令牌 per 块.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hash_profile</span></code></p></td>
+<td><p>dict[str, str]<br />
+dict[str, str]</p></td>
+<td><p>Required<br />
+Required</p></td>
+<td><p>Hash recipe described below.<br />
+哈希规则如下所述.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">replay_endpoint</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Optional ZMQ replay endpoint for missed events.<br />
+可选 ZMQ replay 端点 用于 missed events.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">publisher_type</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;vLLM&quot;</span></code></p></td>
+<td><p>One of<br />
+一个 的 <code class="docutils literal notranslate"><span class="pre">&quot;vLLM&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;SGLang&quot;</span></code>, or<br />
+or<code class="docutils literal notranslate"><span class="pre">&quot;Mooncake&quot;</span></code> (case-sensitive).<br />
+(case-sensitive).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lora_name</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>LoRA adapter name; empty selects the base model.<br />
+LoRA adapter 名称; 空 selects 该 base 模型.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code></p></td>
+<td><p>Empty or omitted values normalize to<br />
+空 或 omitted 值 normalize 到 <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dp_rank</span></code></p></td>
+<td><p>int</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Nonnegative data-parallel rank.<br />
+Nonnegative 数据-parallel rank.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cache_group</span></code></p></td>
+<td><p>int or None<br />
+int 或 None</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Optional cache group; only<br />
+可选 cache group; only <code class="docutils literal notranslate"><span class="pre">0</span></code> is currently supported.<br />
+是 currently supported.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">hash_profile</span></code> accepts exactly four keys:<br />
+accepts exactly four 键： <code class="docutils literal notranslate"><span class="pre">strategy</span></code>, <code class="docutils literal notranslate"><span class="pre">algorithm</span></code>,
+<code class="docutils literal notranslate"><span class="pre">python_hash_seed</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">index_projection</span></code>. Values must be strings. Supported
+combinations are:<br />
+. 值 必须 是 strings. Supported
+combinations 是：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">strategy</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">algorithm</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">index_projection</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">python_hash_seed</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vllm_v1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256</span></code> or <code class="docutils literal notranslate"><span class="pre">sha256_cbor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">low64_be</span></code></p></td>
+<td><p>Publisher’s seed as decimal text in<br />
+Publisher’s seed 作为 decimal text 在 <code class="docutils literal notranslate"><span class="pre">0..4294967295</span></code>, or<br />
+or<code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sglang</span></code> or <code class="docutils literal notranslate"><span class="pre">sglang_bigram</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256_raw</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">first64_be</span></code></p></td>
+<td><p>Optional; normalized to<br />
+可选; normalized 到 <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The recipe must match the publisher. Conductor derives<br />
+该 recipe 必须 match 该 publisher. Conductor derives <code class="docutils literal notranslate"><span class="pre">root_digest</span></code> on the
+server; do not pass it to<br />
+在 该
+服务器; do 不 pass it 到 <code class="docutils literal notranslate"><span class="pre">register()</span></code>, even though it appears in read responses.<br />
+, even though it appears 在 读取 响应.</p>
+<p>For example, for a vLLM publisher configured with the following hash recipe,
+run this inside the<br />
+例如, 用于 一个 vLLM publisher configured 与 该 following hash recipe,
+run 此 inside 该 <code class="docutils literal notranslate"><span class="pre">with</span></code> block above, after successful<br />
+block above, 之后 successful <code class="docutils literal notranslate"><span class="pre">setup()</span></code> and before
+the client is closed:<br />
+和 之前
+该 客户端 是 closed：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rc</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">register</span><span class="p">({</span>
+    <span class="s2">"instance_id"</span><span class="p">:</span> <span class="s2">"vllm-0"</span><span class="p">,</span>
+    <span class="s2">"endpoint"</span><span class="p">:</span> <span class="s2">"tcp://127.0.0.1:5557"</span><span class="p">,</span>
+    <span class="s2">"publisher_type"</span><span class="p">:</span> <span class="s2">"vLLM"</span><span class="p">,</span>
+    <span class="s2">"model_name"</span><span class="p">:</span> <span class="s2">"my-model"</span><span class="p">,</span>
+    <span class="s2">"block_size"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span>
+    <span class="s2">"dp_rank"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"hash_profile"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"strategy"</span><span class="p">:</span> <span class="s2">"vllm_v1"</span><span class="p">,</span>
+        <span class="s2">"algorithm"</span><span class="p">:</span> <span class="s2">"sha256_cbor"</span><span class="p">,</span>
+        <span class="s2">"python_hash_seed"</span><span class="p">:</span> <span class="s2">"0"</span><span class="p">,</span>
+        <span class="s2">"index_projection"</span><span class="p">:</span> <span class="s2">"low64_be"</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">})</span>
+<span class="k">if</span> <span class="n">rc</span> <span class="o">!=</span> <span class="n">OK</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Publisher registration failed: </span><span class="si">{</span><span class="n">rc</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Returns:<br />
+返回：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">int</span></code>: <code class="docutils literal notranslate"><span class="pre">OK</span></code> on success, or a negative error code. Missing required values,
+unsupported hash recipes, and invalid configuration values return<br />
+return
+unsupported hash recipes, 和 invalid 配置 值 return
+<code class="docutils literal notranslate"><span class="pre">INVALID_PARAMS</span></code> when validated by the server.<br />
+当 validated 由 该 服务器.</p></li>
+</ul>
+<p><strong>Raises:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: Configuration is not a dictionary, contains unknown or non-string
+keys, has invalid field types or overflowing integers, or specifies an unknown
+publisher type. The same key/type validation applies to<br />
+： 配置 是 不 一个 dictionary, 包含 unknown 或 non-字符串
+键, 具有 invalid 字段 类型 或 overflowing integers, 或 specifies 一个 unknown
+publisher 类型. 该 相同 键/类型 validation applies 到 <code class="docutils literal notranslate"><span class="pre">hash_profile</span></code>.
+Boolean values are not accepted for integer fields.<br />
+.
+Boolean 值 是 不 accepted 用于 整数 字段.</p></li>
+</ul>
+</section>
+<section id="unregister">
+<h4>unregister()<br />
+<a class="headerlink" href="#unregister" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">unregister</span><span class="p">(</span><span class="n">instance_id</span><span class="p">,</span> <span class="n">tenant_id</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span> <span class="n">dp_rank</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Stops consuming events for the subscription identified by<br />
+Stops consuming events 用于 该 subscription identified 由
+<code class="docutils literal notranslate"><span class="pre">(instance_id,</span> <span class="pre">tenant_id,</span> <span class="pre">dp_rank)</span></code>.</p>
+<p><strong>Parameters:<br />
+参数：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">instance_id</span></code> (str): Registered instance ID.<br />
+(str)： Registered instance ID.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code> (str): Tenant identity. Empty values normalize to<br />
+(str)： Tenant 身份. 空 值 normalize 到 <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dp_rank</span></code> (int): Data-parallel rank to unregister. Default<br />
+(int)： 数据-parallel rank 到 unregister. Default <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+</ul>
+<p><strong>Returns:<br />
+返回：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">int</span></code>: <code class="docutils literal notranslate"><span class="pre">OK</span></code> on success,<br />
+成功时, <code class="docutils literal notranslate"><span class="pre">SERVICE_NOT_FOUND</span></code> if the subscription does not
+exist, or another negative error code on failure.<br />
+如果 该 subscription 不
+exist, 或 another negative 错误 code 失败时.</p></li>
+</ul>
+</section>
+</section>
+<section id="service-and-index-information">
+<h3>Service and Index Information<br />
+服务 和 Index 信息<a class="headerlink" href="#service-and-index-information" title="Link to this heading｜Link 到 此 heading">#</a></h3>
+<section id="get-global-view">
+<h4>get_global_view()<br />
+<a class="headerlink" href="#get-global-view" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">get_global_view</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Returns a snapshot of indexed model contexts.<br />
+Returns 一个 snapshot 的 indexed 模型 contexts.</p>
+<p><strong>Returns:<br />
+返回：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dict</span></code>: <code class="docutils literal notranslate"><span class="pre">{&quot;ret&quot;:</span> <span class="pre">int,</span> <span class="pre">&quot;context_count&quot;:</span> <span class="pre">int,</span> <span class="pre">&quot;contexts&quot;:</span> <span class="pre">list}</span></code>.
+Each context contains:<br />
+.
+每个 context 包含：</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field<br />
+Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description<br />
+Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_name</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Model identifier.<br />
+模型 identifier.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lora_name</span></code></p></td>
+<td><p>str</p></td>
+<td><p>LoRA adapter name.<br />
+LoRA adapter 名称.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">block_size</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Tokens per block.<br />
+令牌 per 块.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Tenant identity.<br />
+Tenant 身份.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prefix_count</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Number of indexed prefixes in the context.<br />
+数量 的 indexed prefixes 在 该 context.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hash_profile</span></code></p></td>
+<td><p>dict[str, str]<br />
+dict[str, str]</p></td>
+<td><p>Resolved recipe:<br />
+Resolved recipe： <code class="docutils literal notranslate"><span class="pre">strategy</span></code>, <code class="docutils literal notranslate"><span class="pre">algorithm</span></code>, <code class="docutils literal notranslate"><span class="pre">python_hash_seed</span></code>, <code class="docutils literal notranslate"><span class="pre">root_digest</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">index_projection</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">instances</span></code></p></td>
+<td><p>dict[str, set[int]]<br />
+dict[str, 设置[int]]</p></td>
+<td><p>Instance IDs mapped to registered DP ranks.<br />
+Instance IDs mapped 到 registered DP ranks.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On failure,<br />
+失败时, <code class="docutils literal notranslate"><span class="pre">ret</span></code> is negative,<br />
+是 negative, <code class="docutils literal notranslate"><span class="pre">context_count</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">contexts</span></code> is <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+</section>
+<section id="list-services">
+<h4>list_services()<br />
+list_services()<a class="headerlink" href="#list-services" title="Link to this heading｜Link 到 此 heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">list_services</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Lists active publisher configurations.<br />
+列出 active publisher 配置.</p>
+<p><strong>Returns:<br />
+返回：</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dict</span></code>: <code class="docutils literal notranslate"><span class="pre">{&quot;ret&quot;:</span> <span class="pre">int,</span> <span class="pre">&quot;count&quot;:</span> <span class="pre">int,</span> <span class="pre">&quot;services&quot;:</span> <span class="pre">list}</span></code>. Each service uses
+these case-sensitive export keys:<br />
+. 每个 服务 使用
+这些 case-sensitive export 键：</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Corresponding registration field<br />
+Corresponding registration 字段</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Endpoint</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">endpoint</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ReplayEndpoint</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">replay_endpoint</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Type</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">publisher_type</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ModelName</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model_name</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LoraName</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lora_name</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TenantID</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tenant_id</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">InstanceID</span></code></p></td>
+<td><p>str</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">instance_id</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BlockSize</span></code></p></td>
+<td><p>int</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">block_size</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DPRank</span></code></p></td>
+<td><p>int</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dp_rank</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CacheGroup</span></code></p></td>
+<td><p>int or None<br />
+int 或 None</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cache_group</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HashProfile</span></code></p></td>
+<td><p>dict[str, str]<br />
+dict[str, str]</p></td>
+<td><p>Resolved <code class="docutils literal notranslate"><span class="pre">hash_profile</span></code>, including server-derived<br />
+, 包括 服务器-derived <code class="docutils literal notranslate"><span class="pre">root_digest</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On failure,<br />
+失败时, <code class="docutils literal notranslate"><span class="pre">ret</span></code> is negative,<br />
+是 negative, <code class="docutils literal notranslate"><span class="pre">count</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>, and<br />
+and<code class="docutils literal notranslate"><span class="pre">services</span></code> is <code class="docutils literal notranslate"><span class="pre">[]</span></code>.
+Service entries cannot be passed directly to<br />
+.
+服务 entries 无法 是 passed directly 到 <code class="docutils literal notranslate"><span class="pre">register()</span></code> because the field
+names and resolved hash profile differ from registration input.<br />
+because 该 字段
+names 和 resolved hash profile differ 从 registration input.</p>
+</section>
+</section>
+</section>
+<section id="error-codes">
+<h2>Error Codes<br />
+错误 Codes<a class="headerlink" href="#error-codes" title="Link to this heading｜Link 到 此 heading">#</a></h2>
+<p>The following constants are exported from<br />
+该 following constants 是 exported 从 <code class="docutils literal notranslate"><span class="pre">mooncake.conductor</span></code>. Lifecycle and
+mutating calls return integer codes; read calls place the code in<br />
+. Lifecycle 和
+mutating calls return 整数 codes; 读取 calls place 该 code 在 <code class="docutils literal notranslate"><span class="pre">ret</span></code>.
+<code class="docutils literal notranslate"><span class="pre">health_check()</span></code> uses the separate health status values documented above.<br />
+使用 该 separate health 状态 值 documented above.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Meaning<br />
+Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Success.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">INTERNAL_ERROR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Internal service failure.<br />
+Internal 服务 失败.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INVALID_PARAMS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-600</span></code></p></td>
+<td><p>Invalid address or request/configuration values.<br />
+Invalid 地址 或 请求/配置 值.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RPC_FAIL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-900</span></code></p></td>
+<td><p>RPC connection or transport failure.<br />
+RPC connection 或 传输 失败.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RPC_TIMEOUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-901</span></code></p></td>
+<td><p>RPC request timed out.<br />
+RPC 请求 timed out.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CONDUCTOR_UNAVAILABLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-2000</span></code></p></td>
+<td><p>Client is not connected, or the service is unavailable.<br />
+客户端 是 不 connected, 或 该 服务 是 unavailable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SERVICE_NOT_FOUND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-2001</span></code></p></td>
+<td><p>Subscription to unregister was not found.<br />
+Subscription 到 unregister 是 不 found.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Requests before successful<br />
+请求 之前 successful <code class="docutils literal notranslate"><span class="pre">setup()</span></code> or after<br />
+或 之后 <code class="docutils literal notranslate"><span class="pre">close()</span></code> return
+<code class="docutils literal notranslate"><span class="pre">CONDUCTOR_UNAVAILABLE</span></code>. Check return codes explicitly; a<br />
+. Check return codes explicitly; 一个 <code class="docutils literal notranslate"><span class="pre">with</span></code> statement only
+manages cleanup and does not turn negative return codes into exceptions.<br />
+statement only
+manages cleanup 和 不 turn negative return codes 到 exceptions.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="transfer-engine.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous<br />
+previous</p>
+        <p class="prev-next-title">Transfer Engine Python API<br />
+Transfer Engine Python API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ep-backend.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next<br />
+next</p>
+        <p class="prev-next-title">Mooncake EP &amp; Mooncake PG<br />
+Mooncake EP 与 Mooncake PG</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents<br />
+Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview<br />
+Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation<br />
+Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick Start<br />
+快速开始</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#api-reference">API Reference<br />
+API 参考</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#class-conductorclient">Class: ConductorClient<br />
+Class： ConductorClient</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#constructor">Constructor<br />
+Constructor</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization-methods">Initialization Methods<br />
+Initialization 方法</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">setup()</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#close">close()</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#health-check">health_check()</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cache-queries">Cache Queries<br />
+Cache 查询</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#query">query()<br />
+query()</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#publisher-registration">Publisher Registration<br />
+发布器注册</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#register">register()</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unregister">unregister()</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#service-and-index-information">Service and Index Information<br />
+服务 和 Index 信息</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#get-global-view">get_global_view()</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#list-services">list_services()<br />
+list_services()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-codes">Error Codes<br />
+错误 Codes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+By the Mooncake Team<br />
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © Copyright 2026, Mooncake Team.<br />
+© 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

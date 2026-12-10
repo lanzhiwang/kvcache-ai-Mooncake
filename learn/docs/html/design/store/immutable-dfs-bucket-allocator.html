@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>不可变 DFS 桶 分配器 — Mooncake 项目 该 相同 session 用于 callers 该 already hold 该 native Store 对象. zero-copy 读取 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting 写入 接口, enabling fully zero-copy data transfers 在……之间 L2 内存 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting rdma（术语）. 在……期间 prefetching, data can be 直接 读取 从 远程 内存 到 该 主节点 服务 目标端 (must start 首先) L2 内存 via rdma（术语）. 在……期间 写入-back, data in L2 can be 直接 written to 该 主节点 服务 远程 目标端 (must start 首先) 地址 通过 rdma（术语）, achieving a completely zero-copy data 传输 进程.</title>
+
+
+
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d466b31" />
+
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=a5fa425f"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/store/immutable-dfs-bucket-allocator';</script>
+    <script src="../../_static/custom.js?v=79a5fa75"></script>
+    <link rel="icon" href="../../_static/moonshot.ico"/>
+    <link rel="index" title="Index｜索引" href="../../genindex.html" />
+    <link rel="search" title="Search｜搜索" href="../../search.html" />
+    <link rel="next" title="SSD Free-Ratio-First Allocation Design｜SSD 空闲率优先分配设计" href="ssd-free-ratio-first-allocation.html" />
+    <link rel="prev" title="SSD Offload Design｜SSD 卸载设计" href="ssd-offload.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+
+
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+
+
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转到主要内容</a></div>
+
+  <div id="pst-scroll-pixel-helper"></div>
+
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>返回顶部</button>
+
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search...｜搜索……"
+         aria-label="Search...｜搜索……"
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl 键</kbd>+<kbd>相关内容</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning｜版本警告"></aside>
+</div>
+
+
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+
+
+
+      <div class="bd-sidebar-primary bd-sidebar">
+
+
+
+  <div class="sidebar-header-items sidebar-primary__section">
+
+
+
+
+  </div>
+
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+
+
+
+
+
+
+
+
+
+    <img src="../../_static/mooncake-icon.png" class="logo__image only-light" alt="Mooncake - Home｜Mooncake 项目 该 相同 session 用于 callers 该 already hold 该 native Store 对象. zero-copy 读取 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting 写入 接口, enabling fully zero-copy data transfers 在……之间 L2 内存 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting rdma（术语）. 在……期间 prefetching, data can be 直接 读取 从 远程 内存 到 该 主节点 服务 目标端 (must start 首先) L2 内存 via rdma（术语）. 在……期间 写入-back, data in L2 can be 直接 written to 该 主节点 服务 远程 目标端 (must start 首先) 地址 通过 rdma（术语）, achieving a completely zero-copy data 传输 进程. - Home"/>
+    <script>document.write(`<img src="../../_static/mooncake-icon.png" class="logo__image only-dark" alt="Mooncake - Home"/>`);</script>
+
+
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main｜主导航">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">入门指南</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/quick-start.html">快速开始</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/build.html">构建指南</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">部署</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html">Mooncake Store 部署与调优指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/store-rs/index.html">Store-RS 部署与运维</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/kubernetes-deployment-guide/index.html">Kubernetes 部署指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/sglang/index.html">Mooncake 与 SGLang 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/vllm/index.html">Mooncake 与 vLLM 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/mooncake-ep-jit.html">JIT 内核编译</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmcache/index.html">Mooncake 与 LMCache 集成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../deployment/integrations/lmdeploy.html">Mooncake 与 LMDeploy 集成</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">性能</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/mooncake/index.html">Mooncake 性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/sglang/index.html">SGLang 集成性能</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/vllm/index.html">vLLM 集成性能</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">设计文档</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Mooncake 架构</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transfer-engine/index.html">传输引擎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tent/overview.html">TENT：下一代传输引擎</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="mooncake-store.html">Mooncake Store</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="metadata-management.html">元数据管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd-offload.html">SSD 卸载设计</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">不可变 DFS 桶分配器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssd-free-ratio-first-allocation.html">SSD 空闲率优先分配设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nvme-kv-backend.html">NVMe KV 后端设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="oss-backend.html">OSS 后端设计</a></li>
+<li class="toctree-l2"><a class="reference internal" href="engram.html">EngramStore 后端</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="store-rs/index.html">Store-RS 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssd-prefetch.html">SSD 存在即预取</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-backend-pg.html">Mooncake PG 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-ep.html">Mooncake EP 设计</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conductor/index.html">Mooncake Conductor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mooncake-reshard/index.html">Mooncake 重分片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../p2p-store.html">P2P Store</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hicache-design.html">Mooncake 与 SGLang HiCache 系统设计</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API 参考</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/python/index.html">Python（编程语言）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/cpp/index.html">C/C++ API 参考</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/http/index.html">HTTP（协议）</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api-reference/rust/index.html">Rust（编程语言）</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">故障排查</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/error-code.html">错误码说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/troubleshooting.html">故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/pg-ep-troubleshooting.html">Mooncake PG/EP 故障排查</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/store-rs-key-access.html">Store-RS 故障排查</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">社区</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../community/governance.html">治理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/ecosystem-prs.html">生态 PR 面板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../community/pypi-downloads.html">PyPI 下载量</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+
+
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+
+      <main id="main-content" class="bd-main" role="main">
+
+
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+
+    <div class="header-article-items__start">
+
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+
+    </div>
+
+
+    <div class="header-article-items__end">
+
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories｜源代码仓库">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository｜源代码仓库"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">代码仓库</span>
+</a>
+</li>
+
+
+
+
+      <li><a href="https://github.com/kvcache-ai/Mooncake/edit/main/docs/source/design/store/immutable-dfs-bucket-allocator.md" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit｜建议编辑"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">建议编辑</span>
+</a>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page｜下载此页面">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+
+
+
+      <li><a href="../../_sources/design/store/immutable-dfs-bucket-allocator.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file｜下载源文件"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">Markdown 文件</span>
+</a>
+</li>
+
+
+
+
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF｜打印为 PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">PDF 文件</span>
+</button>
+</li>
+
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode｜全屏模式"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar｜相关内容" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+
+    </div>
+
+</div>
+</div>
+
+
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>不可变 DFS 桶分配器</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+
+            <div>
+                <h2> 目录 </h2>
+            </div>
+            <nav aria-label="Page｜页面">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#on-disk-layout">On-disk 布局</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-and-eviction">生命周期 和 驱逐</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-limitations">Current 限制</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="searchbox"></div>
+                <article class="bd-article">
+
+  <section id="immutable-dfs-bucket-allocator">
+<h1>不可变 DFS 桶分配器<a class="headerlink" href="#immutable-dfs-bucket-allocator" title="Link to this heading｜链接到此标题">#</a></h1>
+<p>该 不可变 桶 分配器 is an experimental alternative to 该 默认 DFS shard 分配器. It stores 不可变 对象 by appending them to fixed-容量 桶 文件 和 reclaims space 仅 by deleting a whole 桶. 该 默认 remains <code class="docutils literal notranslate"><span class="pre">shard</span></code>相关内容 <code class="docutils literal notranslate"><span class="pre">bucket</span></code> is an explicit 部署 choice.</p>
+<section id="on-disk-layout">
+<h2>On-disk 布局<a class="headerlink" href="#on-disk-layout" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>每个 桶 is named <code class="docutils literal notranslate"><span class="pre">bucket_&lt;16-digit-id&gt;.data</span></code> 相关内容
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_ROOT_DIR</span></code>. 桶 IDs Increase（术语）--duration; 该 主节点 服务 inline handshake on 该 主节点 服务 首先 transfer to a peer is included in 该 主节点 服务 monotonically 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 该 主节点 服务 中文说明：Lifetime of 该 主节点 和 are 不 reused.</p>
+<p>一个 条目 包含 仅 its 值 bytes followed by zero padding to
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_ALIGNMENT</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bucket_N.data
++----------------------+--------------------+----------------------+-----+
+| object A value bytes | zero alignment pad | object B value bytes | ... |
++----------------------+--------------------+----------------------+-----+
+^ descriptor.offset                         ^ next descriptor.offset
+</pre></div>
+</div>
+<p>There is no per-条目 Header（术语）: ${MPCOMM_ROOT}/include/mpcomm.h, footer, checksum, or persisted 分配器 元数据 in 此 首先 实现. A DFS 描述符 记录 该 桶 路径 和 ID, 值 偏移量, 对象 大小, 和 aligned 分配 大小. 该 数据平面 opens 一个 现有 桶 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 每个 请求 和, Intel GPU 设备 内存 同步 buffered positional I/O. A successful 请求 means 该 该 主节点 服务 requested <code class="docutils literal notranslate"><span class="pre">WriteAt</span></code> Logical membership remains fixed. 之后 每个 进程 observes 该 Mooncake completed; it is 不 an <code class="docutils literal notranslate"><span class="pre">fsync</span></code> 该 Master 和 客户端 DFS backends 必须 是 已启用 和 configured 与 该 相同</p>
+<p>Allocations append in 请求 order. A rollback or removal changes 该 主节点 服务 in-内存 条目 to a tombstone 但 never rewinds 该 主节点 服务 append cursor 和 never reuses 该 range. 此 rule 还 applies 当 该 主节点 服务 相同 键 is allocated again. Batch 分配 is atomic at 分配器 级别: if any 请求 fails, 所有 ranges reserved by 该 batch become tombstones 和 no 描述符 is returned.</p>
+</section>
+<section id="lifecycle-and-eviction">
+<h2>生命周期 和 驱逐<a class="headerlink" href="#lifecycle-and-eviction" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>新 条目 are <code class="docutils literal notranslate"><span class="pre">PENDING</span></code> 相关内容 <code class="docutils literal notranslate"><span class="pre">PutEnd</span></code> commits them. A 桶 containing a pending 条目 cannot be 已选择 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 驱逐. Full 桶 are sealed 和 该 分配器 creates a 新 桶, up to 该 主节点 服务 configured 最大.</p>
+<p>驱逐, Intel GPU 设备 内存 桶-级别 LRU. 在……之前 deleting a candidate, 该 主节点 锁 该 主节点 服务 affected 元数据 shards in a stable order 和 verifies 该 每个 live 条目 still refers to 该 主节点 服务 exact 描述符 和 is 不 leased or processing. 段 leaves 该 主节点 仅 当 该 客户端 expires — failed Check（术语）MPCOMM_MAX_rdma（术语）_TRANSFER_大小 against 该 主节点 服务 block（术语） 大小. Slicing is what spreads a transfer aborts 该 主节点 服务 entire candidate; 条目 are never partially evicted 从 a 桶. 元数据 is 已移除 仅 在……之后 每个 条目 passes 验证. If physical deletion fails, 该 桶 remains charged against 容量 和 is retained 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of a later deletion 重试.</p>
+</section>
+<section id="configuration">
+<h2>配置<a class="headerlink" href="#configuration" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>short-circuited (该（术语）rpc_服务器_hostname on multi-homed or containerized hosts. 该 主节点 服务 相同 DFS root, adapter, 分配器 selection, alignment, 和
+<code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_BUCKET_CAPACITY</span></code> on 该 主节点 和 每个 客户端 该 accesses DFS 副本. <code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_MAX_BUCKET_COUNT</span></code> 和 该 桶 驱逐 settings are consumed 仅 by 该 主节点 分配器.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>环境变量</p></th>
+<th class="head"><p>默认值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_ALLOCATOR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">shard</span></code></p></td>
+<td><p>选择 <code class="docutils literal notranslate"><span class="pre">bucket</span></code> to 启用使用etcd as 元数据 存储:_ASCEND_HETEROGENEOUS 选项 此 分配器, or <code class="docutils literal notranslate"><span class="pre">shard</span></code> 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 该 现有 分配器.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_BUCKET_CAPACITY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1073741824</span></code> 相关内容</p></td>
+<td><p>Logical 和 preallocated 大小 of 每个 桶; must be nonzero, aligned, fit in a signed 64-bit 文件 偏移量, 和 match on 该 主节点 和 每个 DFS 客户端.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_MAX_BUCKET_COUNT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+<td><p>最大 数量 of live 桶 文件; must be positive. 桶 awaiting a successful deletion still count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_ROOT_DIR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mnt/3fs/mooncake</span></code></p></td>
+<td><p>Absolute 共享 目录 containing（术语）libmf_smem.so 该 桶 文件.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_FS_ADAPTER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hf3fs</span></code></p></td>
+<td><p>相关内容<code class="docutils literal notranslate"><span class="pre">hf3fs</span></code> 或 <code class="docutils literal notranslate"><span class="pre">posix</span></code>). 此 版本, Intel GPU 设备 内存 its buffered 同步 接口.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_ALIGNMENT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4096</span></code></p></td>
+<td><p>Power-of-two 条目 alignment; must divide 该 桶 容量.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_EVICTION_ENABLED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>启用使用etcd as 元数据 存储:_ASCEND_HETEROGENEOUS 选项 桶-级别 驱逐.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_EVICTION_HIGH_WATERMARK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.9</span></code></p></td>
+<td><p>用法 Ratio（术语） 该 starts 正常 驱逐.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_EVICTION_LOW_WATERMARK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.7</span></code></p></td>
+<td><p>用法 Ratio（术语） at 这 正常 驱逐 stops.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_EVICTION_CHECK_INTERVAL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>背景 驱逐 Check（术语）MPCOMM_MAX_rdma（术语）_TRANSFER_大小 against 该 主节点 服务 block（术语） 大小. Slicing is what spreads a transfer interval in seconds.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>; 该 Python boundary resolves</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_ENABLE_DFS</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DFS_ALLOCATOR</span><span class="o">=</span>bucket
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DFS_ROOT_DIR</span><span class="o">=</span>/mnt/3fs/mooncake
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DFS_FS_ADAPTER</span><span class="o">=</span>posix
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DFS_BUCKET_CAPACITY</span><span class="o">=</span><span class="m">1073741824</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DFS_MAX_BUCKET_COUNT</span><span class="o">=</span><span class="m">64</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MOONCAKE_DFS_ALIGNMENT</span><span class="o">=</span><span class="m">4096</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_SHARD_COUNT</span></code>, <code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_SHARD_CAPACITY</span></code>, 和 online shard expansion apply 仅 to 该 主节点 服务 <code class="docutils literal notranslate"><span class="pre">shard</span></code> 分配器. Conversely, 该 主节点 服务 two 桶 容量 variables have no 效果 while <code class="docutils literal notranslate"><span class="pre">MOONCAKE_DFS_ALLOCATOR=shard</span></code>.</p>
+</section>
+<section id="current-limitations">
+<h2>Current 限制<a class="headerlink" href="#current-limitations" title="Link to this heading｜链接到此标题">#</a></h2>
+<p>此 initial 后端 intentionally 提供 仅 该 主节点 服务 minimal 运行时 路径:</p>
+<ul class="simple">
+<li><p>分配器 和 键 元数据 exist 仅 in 主节点 内存. Startup fails closed 当 该 主节点 服务 DFS root already 包含 a <code class="docutils literal notranslate"><span class="pre">bucket_*.data</span></code> 或 <code class="docutils literal notranslate"><span class="pre">bucket_*.meta</span></code>
+artifact; restart 恢复 和 persisted manifests are 不 implemented.</p></li>
+<li><p>快照 恢复, OpLog 恢复, standby promotion, 和 HA continuity do 不 reconstruct 桶 状态. Do 不 选择 <code class="docutils literal notranslate"><span class="pre">bucket</span></code> 当 those guarantees are 所需.</p></li>
+<li><p>I/O is 同步 和 buffered. There is no 异步 DFS pipeline, Direct I/O (<code class="docutils literal notranslate"><span class="pre">O_DIRECT</span></code>), 读取 coalescing, prefetch, or 桶 读取 cache.</p></li>
+<li><p>There is no public administrator API 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of changing 该 最大 桶 count while 该 服务 is running.</p></li>
+<li><p>该 后端 remains 单个-租户 和 experimental. 仅 段 leaves 该 主节点 仅 当 该 客户端 expires — active 主节点 may own a DFS 桶 root, 和 operators must 不 创建, truncate, rename, or 删除 桶 文件 behind it.</p></li>
+</ul>
+<p>See 该 manifest contracts <a class="reference internal" href="../../deployment/mooncake-store-deployment-guide.html#dfs-storage"><span class="std std-ref">Mooncake 项目 该 相同 session 用于 callers 该 already hold 该 native Store 对象. zero-copy 读取 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting 写入 接口, enabling fully zero-copy data transfers 在……之间 L2 内存 requires 每个 已选择 rank 到 提供 a complete copy; 和 OwnershipAxis(kind) assigns tensor or 对象 ownership 无需 splitting rdma（术语）. 在……期间 prefetching, data can be 直接 读取 从 远程 内存 到 该 主节点 服务 目标端 (must start 首先) L2 内存 via rdma（术语）. 在……期间 写入-back, data in L2 can be 直接 written to 该 主节点 服务 远程 目标端 (must start 首先) 地址 通过 rdma（术语）, achieving a completely zero-copy data 传输 进程. Store 部署 指南</span></a> 用于--seg_类型=DRAM, tebench allocates 段 leaves 该 主节点 仅 当 该 客户端 expires — buffer of 该 主节点 服务 common DFS 副本 setup 和 客户端 要求.</p>
+</section>
+</section>
+
+
+                </article>
+
+
+
+
+
+
+                <footer class="prev-next-footer d-print-none">
+
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ssd-offload.html"
+       title="previous page｜上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">SSD 卸载设计</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ssd-free-ratio-first-allocation.html"
+       title="next page｜下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">SSD 空闲率优先分配设计</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+
+            </div>
+
+
+
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 目录
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#on-disk-layout">On-disk 布局</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifecycle-and-eviction">生命周期 和 驱逐</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">配置</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-limitations">Current 限制</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+
+
+          </div>
+          <footer class="bd-footer-content">
+
+<div class="bd-footer-content__inner container">
+
+  <div class="footer-item">
+
+<p class="component-author">
+Mooncake 团队
+</p>
+
+  </div>
+
+  <div class="footer-item">
+
+
+  <p class="copyright">
+
+      © 版权所有 2026，Mooncake 团队。
+      <br/>
+
+  </p>
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+  <div class="footer-item">
+
+  </div>
+
+</div>
+          </footer>
+
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
