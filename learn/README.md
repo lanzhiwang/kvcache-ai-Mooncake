@@ -3985,9 +3985,1049 @@ curl -s http://127.0.0.1:9302/metrics/summary
 
 -------------------------------------------------------------------------------------------
 
--------------------------------------------------------------------------------------------
+Q: 我如何查看我的机器上是否有相关 rdma 硬件?
+
+要确认你的机器(`yc-ai-node3`, 看起来是一台 8 卡 A100 服务器)是否具备 RDMA 硬件(如 InfiniBand 或 RoCE 网卡)以及 GPUDirect RDMA 驱动是否就绪, 建议按照"物理硬件 $\to$ 内核识别 $\to$ 链路状态 $\to$ Mooncake 自身探测"四步来排查.
+
+---
+
+### 一、零依赖快速排查(宿主机直接运行, 无需装额外工具)
+
+#### 1. 查看 PCIe 总线上是否插有 RDMA 网卡
+
+```bash
+lspci | grep -iE "mellanox|infiniband|connectx|network|ethernet"
+
+$ lspci | grep -iE "mellanox|infiniband|connectx|network|ethernet"
+2e:00.0 Ethernet controller: Mellanox Technologies MT2894 Family [ConnectX-6 Lx]
+2e:00.1 Ethernet controller: Mellanox Technologies MT2894 Family [ConnectX-6 Lx]
+a5:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+a8:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+ce:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+d1:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+$
+```
+
+* 有 RDMA 硬件的典型特征: 你会看到类似下面包含 `Mellanox` 或 `ConnectX` 的设备(比如 ConnectX-5 / 6 / 7):
+
+```bash
+c5:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+# 或者(RoCE 模式下常显示为 Ethernet controller):
+c5:00.0 Ethernet controller: Mellanox Technologies MT2892 Family [ConnectX-6 Dx]
+```
+
+* 如果只有普通的 Intel `I350`、`X710` 或 Broadcom 普通千兆/万兆网卡, 则通常不支持(或未启用)高性能 RDMA. (注: 部分 Intel E810 / Broadcom NetXtreme-E 也支持 RoCE, 需看下一步内核是否识别).
+
+#### 2. 查看 Linux 内核是否已识别到 RDMA 设备(最重要)
+
+直接查看内核 `/sys/class/infiniband` 目录(这是所有 Linux 自带的, 不需要任何命令):
+
+```bash
+ls -la /sys/class/infiniband/
+
+$ ls -la /sys/class/infiniband/
+total 0
+drwxr-xr-x  2 root root 0 Jun  1  2026 .
+drwxr-xr-x 90 root root 0 Jun  1  2026 ..
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_2 -> ../../devices/pci0000:97/0000:97:02.0/0000:98:00.0/0000:99:04.0/0000:a0:00.0/0000:a1:10.0/0000:a5:00.0/infiniband/mlx5_2
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_3 -> ../../devices/pci0000:97/0000:97:02.0/0000:98:00.0/0000:99:08.0/0000:a6:00.0/0000:a7:00.0/0000:a8:00.0/infiniband/mlx5_3
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_4 -> ../../devices/pci0000:c0/0000:c0:02.0/0000:c1:00.0/0000:c2:04.0/0000:cc:00.0/0000:cd:00.0/0000:ce:00.0/infiniband/mlx5_4
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_5 -> ../../devices/pci0000:c0/0000:c0:02.0/0000:c1:00.0/0000:c2:08.0/0000:cf:00.0/0000:d0:00.0/0000:d1:00.0/infiniband/mlx5_5
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_bond_0 -> ../../devices/pci0000:20/0000:20:02.0/0000:21:00.0/0000:22:04.0/0000:2c:00.0/0000:2d:10.0/0000:2e:00.0/infiniband/mlx5_bond_0
+$
+
+```
+
+* 如果目录为空或提示不存在: 说明机器没有 RDMA 硬件, 或者没有安装网卡驱动(如 MLNX_OFED).
+
+* 如果能看到设备(例如 `mlx5_0`, `mlx5_1` 等): 用一条命令把所有口的状态、速率、协议全部打出来:
+
+```bash
+# ./rdma.sh
+
+$ ./rdma.sh
+=== mlx5_2 ===
+  Port 1: State=4: ACTIVE | LinkLayer=InfiniBand | Rate=200 Gb/sec (4X HDR)
+=== mlx5_3 ===
+  Port 1: State=4: ACTIVE | LinkLayer=InfiniBand | Rate=200 Gb/sec (4X HDR)
+=== mlx5_4 ===
+  Port 1: State=4: ACTIVE | LinkLayer=InfiniBand | Rate=200 Gb/sec (4X HDR)
+=== mlx5_5 ===
+  Port 1: State=4: ACTIVE | LinkLayer=InfiniBand | Rate=200 Gb/sec (4X HDR)
+=== mlx5_bond_0 ===
+  Port 1: State=4: ACTIVE | LinkLayer=Ethernet | Rate=25 Gb/sec (1X EDR)
+$
+
+```
+
+  * `State=4: ACTIVE`: 表示网线/光纤已插好, 物理链路已通! 如果是 `1: DOWN` 说明没插线或对端交换机没开.
+
+  * `LinkLayer=InfiniBand`: 代表这是原生 IB 网络; `LinkLayer=Ethernet`: 代表这是 RoCE (RDMA over Converged Ethernet) 网络.
+
+  * `Rate=200 Gb/sec` 或 `100 Gb/sec`: 代表实际协商出的线速带宽.
+
+#### 3. 检查 RDMA 与 GPUDirect 内核驱动模块
+
+```bash
+lsmod | grep -E "mlx5|ib_core|ib_uverbs|rdma_ucm|nvidia_peermem"
+
+$ lsmod | grep -E "mlx5|ib_core|ib_uverbs|rdma_ucm|nvidia_peermem"
+nvidia_peermem         16384  0
+rdma_ucm               28672  0
+rdma_cm               122880  1 rdma_ucm
+mlx5_ib               442368  0
+ib_uverbs             135168  18 rdma_ucm,mlx5_ib
+ib_core               425984  9 rdma_cm,ib_ipoib,nvidia_peermem,iw_cm,ib_umad,rdma_ucm,ib_uverbs,mlx5_ib,ib_cm
+nvidia              98799616  624 nvidia_uvm,nvidia_peermem
+mlx5_core            1994752  1 mlx5_ib
+mlxdevm               176128  1 mlx5_core
+mlxfw                  32768  1 mlx5_core
+psample                20480  1 mlx5_core
+tls                   106496  52 bonding,mlx5_core
+mlx_compat             69632  11 rdma_cm,ib_ipoib,mlxdevm,iw_cm,ib_umad,ib_core,rdma_ucm,ib_uverbs,mlx5_ib,ib_cm,mlx5_core
+pci_hyperv_intf        16384  1 mlx5_core
+$
+```
+
+* 基础 RDMA 运行必需: 必须看到 `ib_uverbs` 和 `rdma_ucm`(以及网卡对应的 `mlx5_ib`).
+
+* GPUDirect RDMA(网卡直连 A100 显存)检查:
+
+  * 如果看到 `nvidia_peermem`: 说明传统的 GPUDirect RDMA 内核模块已加载.
+
+  * 如果没有 `nvidia_peermem`: 你的驱动版本(595.71.05)非常新, 如果宿主机 Linux 内核 >= 5.12, CUDA 支持现代的 DMA-BUF 方式, 同样可以走 GPUDirect RDMA(Mooncake 环境变量设 `WITH_NVIDIA_PEERMEM=0` 即可).
+
+---
+
+### 二、使用专业 RDMA 工具查看细节与网口映射
+
+如果系统安装了 `rdma-core` 和 `infiniband-diags`(若未安装, 在 RHEL/CentOS 上可执行 `yum install -y rdma-core infiniband-diags iproute`):
+
+#### 1. 查看详细设备能力(`ibv_devinfo`)
+
+```bash
+ibv_devinfo
+
+$ ibv_devinfo
+hca_id:	mlx5_2
+	transport:			InfiniBand (0)
+	fw_ver:				20.39.1002
+	node_guid:			b8e9:2403:002b:7108
+	sys_image_guid:			b8e9:2403:002b:7108
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			MT_0000000223
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		1
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_3
+	transport:			InfiniBand (0)
+	fw_ver:				20.39.1002
+	node_guid:			b8e9:2403:002b:664f
+	sys_image_guid:			b8e9:2403:002b:664f
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			MT_0000000223
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		9
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_4
+	transport:			InfiniBand (0)
+	fw_ver:				20.39.1002
+	node_guid:			b8e9:2403:002b:7714
+	sys_image_guid:			b8e9:2403:002b:7714
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			MT_0000000223
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		4
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_5
+	transport:			InfiniBand (0)
+	fw_ver:				20.39.1002
+	node_guid:			b8e9:2403:002b:6739
+	sys_image_guid:			b8e9:2403:002b:6739
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			MT_0000000223
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		8
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_bond_0
+	transport:			InfiniBand (0)
+	fw_ver:				26.43.2566
+	node_guid:			f0fb:7f03:00f8:641a
+	sys_image_guid:			f0fb:7f03:00f8:641a
+	vendor_id:			0x02c9
+	vendor_part_id:			4127
+	hw_ver:				0x0
+	board_id:			MT_0000000531
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		1024 (3)
+			sm_lid:			0
+			port_lid:		0
+			port_lmc:		0x00
+			link_layer:		Ethernet
+
+$
+```
+
+重点关注输出中的三项:
+
+* `hca_id: mlx5_0` -- 这个名字就是将来填入 Mooncake `device_name` / `MOONCAKE_DEVICE` 的名字!
+
+* `state: PORT_ACTIVE (4)` -- 必须是 `PORT_ACTIVE`.
+
+* `link_layer: Ethernet` 或 `InfiniBand`.
+
+#### 2. 查看 RDMA 设备对应的网卡名和 IP(`ibdev2netdev` / `rdma link`)
+
+```bash
+# 查看 mlx5_0 对应系统里的哪张网卡(如 eth0 / ens1f0 / ib0)
+ibdev2netdev
+
+# 或者使用 iproute2 自带的 rdma 命令
+rdma link
+
+$ ibdev2netdev
+mlx5_2 port 1 ==> ib0 (Up)
+mlx5_3 port 1 ==> ib1 (Up)
+mlx5_4 port 1 ==> ib2 (Up)
+mlx5_5 port 1 ==> ib3 (Up)
+mlx5_bond_0 port 1 ==> bond0 (Up)
+$
+
+$ rdma link
+link mlx5_2/1 subnet_prefix fe80:0000:0000:0000 lid 1 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP
+link mlx5_3/1 subnet_prefix fe80:0000:0000:0000 lid 9 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP
+link mlx5_4/1 subnet_prefix fe80:0000:0000:0000 lid 4 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP
+link mlx5_5/1 subnet_prefix fe80:0000:0000:0000 lid 8 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP
+link mlx5_bond_0/1 state ACTIVE physical_state LINK_UP netdev eth0
+$
+
+```
+
+典型输出:
+
+```bash
+mlx5_0 port 1 ==> ens10f0np0 (Up)
+mlx5_1 port 1 ==> ib0 (Up)
+```
+
+这能帮你确认哪一张 RDMA 卡配置了内网 IP 且处于 `(Up)` 状态.
+
+---
+
+### 三、直接用 Mooncake 容器探测硬件拓扑(最贴合实战)
+
+你本地已经有了 `kvcacheai/mooncake:0.3.14-cuda13` 镜像, Mooncake 自带了一个拓扑嗅探工具 `transfer_engine_topology_dump`.
+
+它在启动时会自动扫描你机器上的 8 张 A100 GPU 与所有 RDMA 网卡之间的 PCIe 拓扑亲和性:
+
+```bash
+docker run --rm \
+  --net=host \
+  --gpus all \
+  --device=/dev/infiniband \
+  --ulimit memlock=-1 \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  transfer_engine_topology_dump
+
+$ docker run --rm \
+  --net=host \
+  --gpus all \
+  --device=/dev/infiniband \
+  --ulimit memlock=-1 \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  transfer_engine_topology_dump
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1223 10:54:23.914310    80 transfer_engine_impl.cpp:1184] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+Local topology [te/discover]: {
+	"cpu:0" :
+	[
+		[
+			"mlx5_bond_0"
+		],
+		[
+			"mlx5_2",
+			"mlx5_3",
+			"mlx5_4",
+			"mlx5_5"
+		]
+	],
+	"cpu:1" :
+	[
+		[
+			"mlx5_2",
+			"mlx5_3",
+			"mlx5_4",
+			"mlx5_5"
+		],
+		[
+			"mlx5_bond_0"
+		]
+	]
+}
+
+$
+```
+
+(注: 如果提示 `/dev/infiniband` 不存在, 直接去掉 `--device=/dev/infiniband` 那一行, 就说明当前宿主机没有开启 RDMA 字符设备 `/dev/infiniband/uverbs*`).
+
+如何看输出:
+
+* 如果输出里显示出了你的 `mlx5_...` 设备以及它与各 GPU(如 `GPU 6`、`GPU 7`)的绑定关系(例如 `{"cpu:0": [["mlx5_0", ...]]}`), 说明 Mooncake 已经可以完美使用 RDMA!
+
+* 如果输出的网卡列表为空, 或者只有普通 TCP 网卡, 则说明当前机器没有可用 RDMA 环境.
+
+---
+
+### 四、结果对照与 Mooncake 切换建议
+
+| 检查结果                                                                                | 结论                       | Mooncake 配置方式                                                                                                                                                                                                        |
+| :-------------------------------------------------------------------------------------- | :------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/sys/class/infiniband` 有 `mlx5_*` 且状态为 `ACTIVE`, 且容器内能挂载 `/dev/infiniband` | 支持 RDMA!                 | 将 `.env` 中的 `MOONCAKE_PROTOCOL=rdma`, 并设置 `MOONCAKE_DEVICE=mlx5_0`(填入 `ibv_devinfo` 查到的活跃设备名), 在 `docker-compose.yml` 中加上 `devices: ["/dev/infiniband:/dev/infiniband"]` 和 `cap_add: ["IPC_LOCK"]`. |
+| 有网卡但状态是 `DOWN`, 或没装 `ib_uverbs` 驱动                                          | 有硬件但链路未通或驱动缺失 | 需排查光纤/交换机配置或安装 Mellanox OFED 驱动.                                                                                                                                                                          |
+| `lspci` 无 IB/Mellanox 卡, `/sys/class/infiniband` 为空                                 | 纯以太网机器(无 RDMA 硬件) | 保持当前的 `MOONCAKE_PROTOCOL=tcp` 和 `MOONCAKE_DEVICE=`(留空)即可正常使用.                                                                                                                                              |
 
 -------------------------------------------------------------------------------------------
+
+Q: 上面出现了很多名词, RDMA, InfiniBand, RoCE, GPUDirect, GPUDirect RDMA, Intel I350, Intel X710, Broadcom 普通千兆/万兆网卡, Intel E810, Broadcom NetXtreme-E 等. 请详细回答和总结下面的问题.
+1、它们指的是硬件还是软件?
+2、从历史发展的的角度解释它们出现的原因和要解决的问题?
+
+另外, 上面命令执行结果如下:
+
+```bash
+$ lspci | grep -iE "mellanox|infiniband|connectx|network|ethernet"
+2e:00.0 Ethernet controller: Mellanox Technologies MT2894 Family [ConnectX-6 Lx]
+2e:00.1 Ethernet controller: Mellanox Technologies MT2894 Family [ConnectX-6 Lx]
+a5:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+a8:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+ce:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+d1:00.0 Infiniband controller: Mellanox Technologies MT28908 Family [ConnectX-6]
+$
+
+$ ls -la /sys/class/infiniband/
+total 0
+drwxr-xr-x  2 root root 0 Jun  1  2026 .
+drwxr-xr-x 90 root root 0 Jun  1  2026 ..
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_2 -> ../../devices/pci0000:97/0000:97:02.0/0000:98:00.0/0000:99:04.0/0000:a0:00.0/0000:a1:10.0/0000:a5:00.0/infiniband/mlx5_2
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_3 -> ../../devices/pci0000:97/0000:97:02.0/0000:98:00.0/0000:99:08.0/0000:a6:00.0/0000:a7:00.0/0000:a8:00.0/infiniband/mlx5_3
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_4 -> ../../devices/pci0000:c0/0000:c0:02.0/0000:c1:00.0/0000:c2:04.0/0000:cc:00.0/0000:cd:00.0/0000:ce:00.0/infiniband/mlx5_4
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_5 -> ../../devices/pci0000:c0/0000:c0:02.0/0000:c1:00.0/0000:c2:08.0/0000:cf:00.0/0000:d0:00.0/0000:d1:00.0/infiniband/mlx5_5
+lrwxrwxrwx  1 root root 0 Jun  1  2026 mlx5_bond_0 -> ../../devices/pci0000:20/0000:20:02.0/0000:21:00.0/0000:22:04.0/0000:2c:00.0/0000:2d:10.0/0000:2e:00.0/infiniband/mlx5_bond_0
+$
+
+$ cat ./rdma.sh
+#!/usr/bin/env bash
+
+for dev in /sys/class/infiniband/*; do
+    echo "=== $(basename $dev) ==="
+    for port in $dev/ports/*; do
+        echo "  Port $(basename $port): State=$(cat $port/state) | LinkLayer=$(cat $port/link_layer) | Rate=$(cat $port/rate)"
+    done
+done
+$
+
+$ ./rdma.sh
+=== mlx5_2 ===
+  Port 1: State=4: ACTIVE | LinkLayer=InfiniBand | Rate=200 Gb/sec (4X HDR)
+=== mlx5_3 ===
+  Port 1: State=4: ACTIVE | LinkLayer=InfiniBand | Rate=200 Gb/sec (4X HDR)
+=== mlx5_4 ===
+  Port 1: State=4: ACTIVE | LinkLayer=InfiniBand | Rate=200 Gb/sec (4X HDR)
+=== mlx5_5 ===
+  Port 1: State=4: ACTIVE | LinkLayer=InfiniBand | Rate=200 Gb/sec (4X HDR)
+=== mlx5_bond_0 ===
+  Port 1: State=4: ACTIVE | LinkLayer=Ethernet | Rate=25 Gb/sec (1X EDR)
+$
+
+$ lsmod | grep -E "mlx5|ib_core|ib_uverbs|rdma_ucm|nvidia_peermem"
+nvidia_peermem         16384  0
+rdma_ucm               28672  0
+rdma_cm               122880  1 rdma_ucm
+mlx5_ib               442368  0
+ib_uverbs             135168  18 rdma_ucm,mlx5_ib
+ib_core               425984  9 rdma_cm,ib_ipoib,nvidia_peermem,iw_cm,ib_umad,rdma_ucm,ib_uverbs,mlx5_ib,ib_cm
+nvidia              98799616  624 nvidia_uvm,nvidia_peermem
+mlx5_core            1994752  1 mlx5_ib
+mlxdevm               176128  1 mlx5_core
+mlxfw                  32768  1 mlx5_core
+psample                20480  1 mlx5_core
+tls                   106496  52 bonding,mlx5_core
+mlx_compat             69632  11 rdma_cm,ib_ipoib,mlxdevm,iw_cm,ib_umad,ib_core,rdma_ucm,ib_uverbs,mlx5_ib,ib_cm,mlx5_core
+pci_hyperv_intf        16384  1 mlx5_core
+$
+
+$ ibv_devinfo
+hca_id:	mlx5_2
+	transport:			InfiniBand (0)
+	fw_ver:				20.39.1002
+	node_guid:			b8e9:2403:002b:7108
+	sys_image_guid:			b8e9:2403:002b:7108
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			MT_0000000223
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		1
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_3
+	transport:			InfiniBand (0)
+	fw_ver:				20.39.1002
+	node_guid:			b8e9:2403:002b:664f
+	sys_image_guid:			b8e9:2403:002b:664f
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			MT_0000000223
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		9
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_4
+	transport:			InfiniBand (0)
+	fw_ver:				20.39.1002
+	node_guid:			b8e9:2403:002b:7714
+	sys_image_guid:			b8e9:2403:002b:7714
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			MT_0000000223
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		4
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_5
+	transport:			InfiniBand (0)
+	fw_ver:				20.39.1002
+	node_guid:			b8e9:2403:002b:6739
+	sys_image_guid:			b8e9:2403:002b:6739
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			MT_0000000223
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		8
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+hca_id:	mlx5_bond_0
+	transport:			InfiniBand (0)
+	fw_ver:				26.43.2566
+	node_guid:			f0fb:7f03:00f8:641a
+	sys_image_guid:			f0fb:7f03:00f8:641a
+	vendor_id:			0x02c9
+	vendor_part_id:			4127
+	hw_ver:				0x0
+	board_id:			MT_0000000531
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		1024 (3)
+			sm_lid:			0
+			port_lid:		0
+			port_lmc:		0x00
+			link_layer:		Ethernet
+
+$
+
+$ ibdev2netdev
+mlx5_2 port 1 ==> ib0 (Up)
+mlx5_3 port 1 ==> ib1 (Up)
+mlx5_4 port 1 ==> ib2 (Up)
+mlx5_5 port 1 ==> ib3 (Up)
+mlx5_bond_0 port 1 ==> bond0 (Up)
+$
+
+$ rdma link
+link mlx5_2/1 subnet_prefix fe80:0000:0000:0000 lid 1 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP
+link mlx5_3/1 subnet_prefix fe80:0000:0000:0000 lid 9 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP
+link mlx5_4/1 subnet_prefix fe80:0000:0000:0000 lid 4 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP
+link mlx5_5/1 subnet_prefix fe80:0000:0000:0000 lid 8 sm_lid 1 lmc 0 state ACTIVE physical_state LINK_UP
+link mlx5_bond_0/1 state ACTIVE physical_state LINK_UP netdev eth0
+$
+
+$ docker run --rm \
+  --net=host \
+  --gpus all \
+  --device=/dev/infiniband \
+  --ulimit memlock=-1 \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  transfer_engine_topology_dump
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1223 10:54:23.914310    80 transfer_engine_impl.cpp:1184] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+Local topology [te/discover]: {
+	"cpu:0" :
+	[
+		[
+			"mlx5_bond_0"
+		],
+		[
+			"mlx5_2",
+			"mlx5_3",
+			"mlx5_4",
+			"mlx5_5"
+		]
+	],
+	"cpu:1" :
+	[
+		[
+			"mlx5_2",
+			"mlx5_3",
+			"mlx5_4",
+			"mlx5_5"
+		],
+		[
+			"mlx5_bond_0"
+		]
+	]
+}
+
+$
+
+```
+
+请根据命令的输出结果总结机器上的硬件, 软件等情况.
+
+这份输出信息非常精彩! 从数据上看, 你的这台机器是一台规格极高的旗舰级 AI 算力服务器.
+
+下面分为两部分回答你的问题: 第一部分厘清网络与硬件演进史上的核心概念; 第二部分结合你的真实命令输出, 对这台机器的硬件、拓扑和软件环境进行深度体检.
+
+---
+
+### 第一部分: 核心概念解析(硬件 vs 软件 & 历史演进)
+
+#### 1. 它们是硬件还是软件?
+
+准确地说, 它们分为纯粹的物理网卡硬件和"硬件芯片支持 + 协议标准 + 内核软件栈"协同的技术体系两大类:
+
+| 名词                       | 所属类别                  | 本质定位说明                                                                                                                         |
+| :------------------------- | :------------------------ | :----------------------------------------------------------------------------------------------------------------------------------- |
+| Intel I350                 | 纯硬件(传统网卡)          | 经典的 1Gbps(千兆)服务器以太网卡芯片, 只支持标准 TCP/IP, 不支持 RDMA.                                                                |
+| Intel X710                 | 纯硬件(传统网卡)          | 经典的 10GbE/25GbE/40GbE 万兆以太网卡, 主力用于传统服务器, 不支持 RDMA.                                                              |
+| Broadcom 普通千兆/万兆网卡 | 纯硬件(传统网卡)          | 如常见的 BCM5719/5720(千兆)或老款万兆卡, 仅跑标准内核 TCP/IP, 不支持 RDMA.                                                           |
+| Intel E810                 | 纯硬件(现代 RNIC 网卡)    | Intel 新一代 25G/50G/100GbE 网卡, 硬件内置卸载引擎, 支持 RDMA(RoCEv2 与 iWARP).                                                      |
+| Broadcom NetXtreme-E       | 纯硬件(现代 RNIC 网卡)    | 博通新一代(如 BCM574xx/575xx)25G/50G/100G/200G 网卡, 支持 RoCEv2 RDMA.                                                               |
+| Mellanox ConnectX-6 / 6 Lx | 纯硬件(顶级 RNIC/HCA)     | 你机器上插的正是它(已被 NVIDIA 收购). 业界公认的 AI/超算黄金标准 RDMA 网卡.                                                          |
+| RDMA                       | `技术规范 / 通信架构`     | Remote Direct Memory Access(远程直接内存访问). 软硬结合: 需支持 RDMA 的网卡硬件 + 操作系统 `rdma-core/ibverbs` 软件栈.               |
+| InfiniBand (IB)            | `全栈网络体系(硬件+协议)` | 从物理光模块、专有交换机、HCA 网卡到链路层/传输层协议的完整专有高速网络体系.                                                         |
+| RoCE                       | `网络协议标准(硬件+协议)` | RDMA over Converged Ethernet. 把 RDMA 协议封装在标准以太网帧(RoCEv1)或 UDP/IP(RoCEv2)中, 运行在支持无损流控的以太网硬件上.           |
+| GPUDirect                  | `软硬件总线协同技术`      | NVIDIA 提出的 PCIe/NVLink 硬件通路优化技术 + CUDA 驱动软件. 允许同一台机器内的 GPU 与 GPU 或第三方 PCIe 设备直连通信, 绕过 CPU 内存. |
+| GPUDirect RDMA             | `软硬件融合技术`          | GPUDirect 的网络扩展版. 软硬结合: 需 GPU + RDMA 网卡硬件 + `nvidia_peermem`(或内核 DMA-BUF) + OFED 驱动协同.                         |
+
+---
+
+#### 2. 历史演进: 它们为何诞生? 解决了什么核心痛点?
+
+整个网络技术的演进史, 本质上就是一部"把 CPU 从繁重的数据搬运中解放出来, 消灭内存拷贝和协议栈延迟"的历史:
+
+##### 第一代: 传统以太网时代(`Intel I350`、`Intel X710`、`Broadcom 普通网卡`)
+
+* 解决的问题: 让全世界的电脑和服务器以低成本互联互通(TCP/IP).
+
+* 遇到的瓶颈: 在 1G/10G 时代, CPU 主频足够处理网络包. 但当网络带宽飙升至 100G / 200G / 400G 时, 传统的 TCP/IP 暴露出致命缺陷:
+
+  1. 网卡每收到包都要中断 CPU;
+
+  2. 数据必须在"网卡缓冲区 $\to$ 内核态 `sk_buff` $\to$ 用户态内存"之间来回拷贝;
+
+  3. 几百 Gbps 的流量能瞬间把几十核 CPU 全部跑满用来做协议解析, 导致延迟高达数十到数百微秒.
+
+##### 第二代: 超算与内核旁路时代(`RDMA` 与 `InfiniBand`)
+
+* 解决的问题: 为了拯救算力集群的通信效率, 1999 年前后诞生了 RDMA 思想与 InfiniBand 联盟.
+
+* 核心突破:
+
+  * 内核旁路(Kernel Bypass) + 零拷贝(Zero-Copy) + CPU 卸载(Offload).
+
+  * 把原本在 OS 内核里跑的传输协议栈直接烧录进网卡硬件芯片(ASIC). A 机器的程序想读 B 机器的内存, 直接由 A 网卡发指令穿过交换机, B 网卡直接通过 PCIe 把 B 内存里的数据读走发回, B 机器的 CPU 甚至全程不知道发生了通信!
+
+  * InfiniBand 是为此量身定制的专有网络, 天然无损(Credit-based 流控, 不丢包), 延迟低至 1~2 微秒, 成为超算和 AI 大模型训练(如 GPT/DeepSeek 集群)的首选.
+
+##### 第三代: 性价比与以太网妥协时代(`RoCE` 与 `Intel E810`、`Broadcom NetXtreme-E`)
+
+* 遇到的新痛点: InfiniBand 虽好, 但全家桶(IB 网卡 + IB 光模块 + IB 交换机)非常昂贵, 且生态相对封闭; 而普通数据中心里已经有大量以太网交换机和运维经验.
+
+* 解决的问题: 于是行业推出了 RoCE(特别是 RoCEv2) -- 既然以太网硬件(如 `E810`、`NetXtreme-E`、`ConnectX-6 Lx`)成本低、生态好, 只要给以太网交换机配置上不丢包策略(PFC 优先级流控 + ECN 拥塞通知), 就能直接用以太网硬件跑 RDMA 协议! 用更低的成本获得了接近 InfiniBand 90% 的性能.
+
+##### 第四代: AI 大模型与显存墙时代(`GPUDirect` 与 `GPUDirect RDMA`)
+
+* 遇到的新痛点: 进入深度学习和 LLM 时代, 我们需要传输的 KV Cache、梯度张量都在 GPU 显存(VRAM) 里, 而不是 CPU 内存里!
+
+  * 如果没有 GPUDirect RDMA, 数据必须先从 GPU A 显存 $\to$ 拷到 CPU A 内存 $\to$ 网卡 RDMA 发送 $\to$ 网卡收到写入 CPU B 内存 $\to$ 再拷进 GPU B 显存. CPU 内存和 PCIe 总线瞬间成为极度拥堵的"中转站(CPU Bounce)".
+
+* 解决的问题:
+
+  * GPUDirect 率先打通了单机 PCIe 直连;
+
+  * GPUDirect RDMA 彻底连结了 RDMA 网卡与 GPU 显存: 在 `nvidia_peermem` 内核模块(或现代 DMA-BUF)的桥接下, RDMA 网卡可以直接把 GPU 显存映射为自己的读写目标. 网卡直接从显卡显存取数发送、收到包直接砸进远端显卡显存, CPU 内存实现 0 拷贝、0 介入! 这正是 Mooncake 实现微秒级 KV Cache 跨机传输的物理基石.
+
+---
+
+### 第二部分: 你的服务器软硬件环境全面诊断
+
+根据你跑出来的全部输出, 你的 `yc-ai-node3` 机器配置极其豪华, 总结如下:
+
+#### 1. 硬件情况: 双平面顶配网络 + 8 张 80G A100
+
+| 网络平面                           | 物理硬件型号(PCIe 地址)                                         | 系统 RDMA 设备名                                   | 对应 Linux 网口                        | 协议与速率                                | 链路状态与用途推断                                                                                                                                                                           |
+| :--------------------------------- | :-------------------------------------------------------------- | :------------------------------------------------- | :------------------------------------- | :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 高速算力网 <br> (Compute Fabric)   | 4 张 Mellanox ConnectX-6 <br> (`MT28908`, `a5/a8/ce/d1:00.0`)   | `mlx5_2` <br> `mlx5_3` <br> `mlx5_4` <br> `mlx5_5` | `ib0` <br> `ib1` <br> `ib2` <br> `ib3` | InfiniBand <br> 200 Gb/s (4X HDR) × 4     | 状态全部 `ACTIVE (4)` / `LINK_UP`! <br> 总聚合带宽高达 800 Gbps (100 GB/s); <br> MTU 为最佳值 `4096`; <br> `sm_lid: 1` 说明机房里运行着 IB 子网管理器, 已接入真实的多机 InfiniBand 交换网络! |
+| 业务/存储网 <br> (Management/Data) | 1 张双口 Mellanox ConnectX-6 Lx<br>(`MT2894`, `2e:00.0` & `.1`) | `mlx5_bond_0`                                      | `bond0` (`eth0`)                       | Ethernet (RoCEv2) <br> 25 Gb/s (双口聚合) | 状态 `ACTIVE (4)` / `LINK_UP`! <br> 跑以太网/RoCEv2, 当前 `active_mtu: 1024`(说明交换机或网口按标准 1500 帧配置, 未开巨型帧). 一般用于管理、SSH 或访问外部 MinIO/存储集群.                   |
+| GPU 算力                           | 8 张 NVIDIA A100-SXM4-80GB                                      | —                                                  | —                                      | NVLink + PCIe 4.0                         | 0~4 号卡目前有推理任务; 5, 6, 7 号卡完全空闲.                                                                                                                                                |
+
+---
+
+#### 2. 拓扑与亲和性诊断(`transfer_engine_topology_dump` 解读)
+
+看 Mooncake 探针输出的拓扑 JSON 以及 `lspci` 路径, 可以发现一个对你的实验极为有利的硬件布局:
+
+* `cpu:0`(NUMA 0, PCIe 根域 `0000:20` 等):
+
+  * 本地直连网卡是 `mlx5_bond_0`(25G 以太网/RoCE).
+
+* `cpu:1`(NUMA 1, PCIe 根域 `0000:97` 和 `0000:c0`):
+
+  * 4 张 200Gbps InfiniBand 卡全部挂载在 `cpu:1` 下!
+
+    * `mlx5_2` (`a5:00.0`) 和 `mlx5_3` (`a8:00.0`) 在根域 `0000:97`;
+
+    * `mlx5_4` (`ce:00.0`) 和 `mlx5_5` (`d1:00.0`) 在根域 `0000:c0`.
+
+* 结合你之前 `nvidia-smi` 的显卡总线号:
+
+  * 你打算用来做实验的空闲 GPU 6 (`c7:00.0`) 和 GPU 7 (`ca:00.0`), 正好也挂载在 `0000:c0`(NUMA 1) 下!
+
+  * 这意味着: GPU 6 和 GPU 7 与 `mlx5_4`、`mlx5_5` 这两张 200Gbps InfiniBand 网卡共享同一个 PCIe 根复合体(Root Complex)! 它们之间走 GPUDirect RDMA 完全不需要跨越 CPU Socket(QPI/UPI)总线, 可以跑出物理极限速度!
+
+---
+
+#### 3. 软件与驱动栈诊断
+
+1. RDMA 内核与用户态驱动完整就绪:
+
+   * `lsmod` 显示 `mlx5_core`、`mlx5_ib`、`ib_core`、`ib_uverbs`、`rdma_cm`、`rdma_ucm` 全部正常加载, 说明安装了标准的 Mellanox OFED(MLNX_OFED) 高性能驱动栈.
+
+2. GPUDirect RDMA 硬件直通已激活:
+
+   * `lsmod` 第一行显示 `nvidia_peermem 16384 0`, 且已被 `ib_core` 和 `nvidia` 驱动绑定. 这代表系统原生支持网卡直接零拷贝读写 A100 显存!
+
+3. Mooncake 容器兼容度 100%:
+
+   * 运行 `transfer_engine_topology_dump` 后, 容器没有任何报错, 完美枚举出了全部 5 个 RDMA 网卡和 NUMA 拓扑结构.
+
+---
+
+#### 4. 下一步在 Mooncake 中开启真 RDMA 的最佳配置建议
+
+既然你有 4 张 200G InfiniBand 和 `nvidia_peermem`, 完全可以把之前 demo 里的 `tcp` 升级为真正的 RDMA(GPUDirect RDMA):
+
+1. 选哪张网卡?
+
+   * 绝对优先选择 `mlx5_4` 和 `mlx5_5`(或者 `mlx5_2,mlx5_3,mlx5_4,mlx5_5`), 它们是 200Gbps HDR InfiniBand 且原生 `active_mtu=4096`, 而且与你的空闲 GPU 6、7 距离最近;
+
+   * 尽量避开 `mlx5_bond_0` 跑大流量 KV 传输(它只有 25G 且 MTU 为 1024).
+
+2. Docker 容器配置要点:
+
+   在运行多机或单机 RDMA 时, `docker-compose.yml` 中需做如下调整:
+
+   * 网络模式: 建议使用 `network_mode: host`(或者保留设备透传, 因为 InfiniBand verbs 走物理 LID/GID 寻址, 容器若走普通 bridge NAT 容易导致 `rdma_cm` 建链 IP 无法路由, `host` 模式最稳定);
+
+   * 设备与权限挂载:
+
+```yaml
+devices:
+  - /dev/infiniband:/dev/infiniband
+cap_add:
+  - IPC_LOCK
+ulimits:
+  memlock:
+    soft: -1
+    hard: -1
+```
+
+   * Mooncake 环境变量切换:
+
+```ini
+MOONCAKE_PROTOCOL=rdma
+MOONCAKE_DEVICE=mlx5_4,mlx5_5
+```
+
+3. 测试工具推荐:
+
+   配置好之后, 可以直接用容器自带的 `transfer_engine_bench` 压测一下真实 200G 网卡在 GPU 显存间的带宽, 体验微秒级满血 RDMA 速度!
+
+-------------------------------------------------------------------------------------------
+
+Q: 请详细输出使用镜像 `kvcacheai/mooncake:0.3.14-cuda13` 和 `mlx5_4`, `mlx5_5`, GPU 6、7, 运行 `transfer_engine_bench` 的方法. 请输出详细的操作步骤.
+
+在你的这台机器上, GPU 6 (`0000:c7:00.0`)、GPU 7 (`0000:ca:00.0`) 与两张 200Gbps InfiniBand 网卡 `mlx5_4` (`ce:00.0`)、`mlx5_5` (`d1:00.0`) 均位于同一个 PCIe 根域(NUMA 1)下, 且已加载 `nvidia_peermem` 内核模块.
+
+这意味着你可以直接测试 GPU 6 显存 $\xrightarrow{\text{GPUDirect RDMA}}$ `mlx5_4` $\xrightarrow{\text{IB 交换机}}$ `mlx5_5` $\xrightarrow{\text{GPUDirect RDMA}}$ GPU 7 显存的全硬件直通性能!
+
+---
+
+### 一、运行前必知的两大关键避坑点
+
+1. 必须清理镜像内的 Stub 假驱动(极其关键):
+
+   你之前已经验证过, `kvcacheai/mooncake:0.3.14-cuda13` 自带了 `/usr/local/lib/libcuda.so.1` 假库. 如果直接运行 `transfer_engine_bench` 并开启显存直通(`--use_vram=true`), 会直接报错失败. 因此我们在启动容器时加上 `-u root` 并在命令最前面顺手执行 `rm -f /usr/local/lib/libcuda.so* && ldconfig`.
+
+2. 严格隔离忙碌卡(GPU 0~4):
+
+   你机器上的 GPU 0~4 正在跑重负载推理服务. 务必使用 `--gpus '"device=6"'` 和 `--gpus '"device=7"'` 将两张空闲卡分别隔离进两个容器; 在容器内部, 它们各自都识别为 `--gpu_id=0`.
+
+---
+
+### 二、详细操作步骤
+
+我们使用 Mooncake 内置的 `P2PHANDSHAKE` 模式进行测试(无需额外启动 `etcd` 或 `http_metadata_server`). 需要打开两个终端窗口分别启动 Target(被读写端) 和 Initiator(发起压测端).
+
+#### 步骤 0: 快速确认镜像内的基准工具支持 CUDA VRAM(可选)
+
+```bash
+docker run --rm kvcacheai/mooncake:0.3.14-cuda13 \
+  transfer_engine_bench --help | grep -E "use_vram|gpu_id|device_name|block_size"
+```
+
+确认输出中包含 `--use_vram` 和 `--gpu_id` 参数即可继续.
+
+---
+
+#### 步骤 1: [终端 1] 启动 Target 节点(绑定物理 GPU 6 + `mlx5_4`)
+
+Target 节点必须最先启动, 它会在物理 GPU 6 上申请 1GB 显存(HBM) 并通过 `nvidia_peermem` 注册给 `mlx5_4` 网卡, 然后监听等待连接.
+
+在终端 1 执行:
+
+```bash
+docker run --rm -it \
+  --name mooncake-bench-target \
+  -u root \
+  --privileged \
+  --net=host \
+  --ipc=host \
+  --gpus '"device=6"' \
+  --ulimit memlock=-1 \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  bash -c "
+    rm -f /usr/local/lib/libcuda.so* && ldconfig && \
+    transfer_engine_bench \
+      --mode=target \
+      --protocol=rdma \
+      --device_name=mlx5_4,mlx5_5 \
+      --metadata_server=P2PHANDSHAKE \
+      --use_vram=true \
+      --gpu_id=0 \
+      --buffer_size=2147483648
+  "
+```
+
+观察终端 1 输出:
+
+等待几秒钟后, Target 初始化完成, 会打印出一行非常关键的监听地址(端口号在 `15000~20000` 之间动态分配), 例如:
+
+```bash
+$ docker run --rm -it \
+  --name mooncake-bench-target \
+  -u root \
+  --privileged \
+  --net=host \
+  --ipc=host \
+  --gpus '"device=6"' \
+  --ulimit memlock=-1 \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  bash -c "
+    rm -f /usr/local/lib/libcuda.so* && ldconfig && \
+    transfer_engine_bench \
+      --mode=target \
+      --protocol=rdma \
+      --device_name=mlx5_4,mlx5_5 \
+      --metadata_server=P2PHANDSHAKE \
+      --use_vram=true \
+      --gpu_id=0 \
+      --buffer_size=2147483648
+  "
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1223 11:56:26.613955    85 transfer_engine_impl.cpp:1184] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1223 11:56:26.614130    85 transfer_engine_impl.cpp:147] Transfer Engine parseHostNameWithPort. server_name: yc-ai-node3 port: 12001
+I1223 11:56:26.614187    85 transfer_engine_impl.cpp:214] Transfer Engine RPC using P2P handshake, listening on yc-ai-node3:16988
+I1223 11:56:26.614437    85 rdma_transport.cpp:267] [RDMA] Relaxed ordering is supported on this host; IBV_ACCESS_RELAXED_ORDERING will be requested for registered memory regions.
+I1223 11:56:26.614522    85 rdma_transport.cpp:1611] Increasing RDMA CQ count for mlx5_4 to match workers_per_ctx=2 for worker-owned endpoint polling
+I1223 11:56:26.614530    85 rdma_context.cpp:311] Using SIEVE endpoint store
+I1223 11:56:26.648973    85 rdma_context.cpp:1684] Find best gid index: 0 on mlx5_4/1 (network state: without network device)
+I1223 11:56:26.652356    85 rdma_context.cpp:407] RDMA device: mlx5_4, LID: 4, GID: (GID_Index 0) fe:80:00:00:00:00:00:00:b8:e9:24:03:00:2b:77:14
+I1223 11:56:26.652381    85 rdma_transport.cpp:1611] Increasing RDMA CQ count for mlx5_5 to match workers_per_ctx=2 for worker-owned endpoint polling
+I1223 11:56:26.652386    85 rdma_context.cpp:311] Using SIEVE endpoint store
+I1223 11:56:26.661882    85 rdma_context.cpp:1684] Find best gid index: 0 on mlx5_5/1 (network state: without network device)
+I1223 11:56:26.665058    85 rdma_context.cpp:407] RDMA device: mlx5_5, LID: 8, GID: (GID_Index 0) fe:80:00:00:00:00:00:00:b8:e9:24:03:00:2b:67:39
+I1223 11:56:26.665123    85 transfer_metadata.cpp:61] NIC path intern pool size=1
+I1223 11:56:26.665199    85 transfer_engine_bench.cpp:702] VRAM is used
+I1223 11:56:26.665205    85 transfer_engine_bench.cpp:708] GPU ID is specified or failed to get GPU count, use 0 GPU
+I1223 11:56:26.665208    85 transfer_engine_bench.cpp:486] Allocating memory on GPU 0
+
+
+I1223 ... transfer_engine_impl.cpp:...] Transfer Engine RPC using P2P handshake, listening on 172.16.xx.xx:16428
+```
+
+记下这个 `<IP>:<PORT>`(例如 `yc-ai-node3:16428` 或 `172.16.xx.xx:16428`), 下一步 Initiator 需要通过 `--segment_id` 连向它.
+
+---
+
+#### 步骤 2: [终端 2] 启动 Initiator 节点(绑定物理 GPU 7 + `mlx5_5`)
+
+Initiator 节点会在物理 GPU 7 上申请 1GB 显存, 并通过 `mlx5_5` 网卡向 Target 的 `mlx5_4` 发起高并发 RDMA Read/Write 压测.
+
+请将下方命令中的 `<TARGET_IP_PORT>` 替换为步骤 1 中终端 1 打印的实际地址(如 `172.16.xx.xx:16428`), 在终端 2 执行:
+
+##### 测试 A: 模拟真实 KV Cache 大块拉取(4MB 块, RDMA Read)
+
+(在大模型 PD 分离中, 通常按 Layer/Page 批量传输, 块大小设为 1MB~4MB 最能体现满血带宽)
+
+```bash
+TARGET_ADDR="yc-ai-node3:16560"
+
+docker run --rm -it \
+  --name mooncake-bench-initiator \
+  -u root \
+  --privileged \
+  --net=host \
+  --ipc=host \
+  --gpus '"device=7"' \
+  --ulimit memlock=-1 \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  bash -c "
+    rm -f /usr/local/lib/libcuda.so* && ldconfig && \
+    transfer_engine_bench \
+      --mode=initiator \
+      --protocol=rdma \
+      --device_name=mlx5_4,mlx5_5 \
+      --metadata_server=P2PHANDSHAKE \
+      --segment_id=${TARGET_ADDR} \
+      --operation=read \
+      --use_vram=true \
+      --gpu_id=0 \
+      --buffer_size=2147483648 \
+      --block_size=4194304 \
+      --batch_size=32 \
+      --threads=8 \
+      --duration=10 \
+      --report_unit=GB
+  "
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1223 11:58:42.834730    46 transfer_engine_impl.cpp:1184] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1223 11:58:42.834885    46 transfer_engine_impl.cpp:147] Transfer Engine parseHostNameWithPort. server_name: yc-ai-node3 port: 12001
+I1223 11:58:42.834975    46 transfer_engine_impl.cpp:214] Transfer Engine RPC using P2P handshake, listening on yc-ai-node3:15765
+I1223 11:58:42.835312    46 rdma_transport.cpp:267] [RDMA] Relaxed ordering is supported on this host; IBV_ACCESS_RELAXED_ORDERING will be requested for registered memory regions.
+I1223 11:58:42.835402    46 rdma_transport.cpp:1611] Increasing RDMA CQ count for mlx5_4 to match workers_per_ctx=2 for worker-owned endpoint polling
+I1223 11:58:42.835417    46 rdma_context.cpp:311] Using SIEVE endpoint store
+I1223 11:58:42.865021    46 rdma_context.cpp:1684] Find best gid index: 0 on mlx5_4/1 (network state: without network device)
+I1223 11:58:42.880308    46 rdma_context.cpp:407] RDMA device: mlx5_4, LID: 4, GID: (GID_Index 0) fe:80:00:00:00:00:00:00:b8:e9:24:03:00:2b:77:14
+I1223 11:58:42.880334    46 rdma_transport.cpp:1611] Increasing RDMA CQ count for mlx5_5 to match workers_per_ctx=2 for worker-owned endpoint polling
+I1223 11:58:42.880339    46 rdma_context.cpp:311] Using SIEVE endpoint store
+I1223 11:58:42.921346    46 rdma_context.cpp:1684] Find best gid index: 0 on mlx5_5/1 (network state: without network device)
+I1223 11:58:42.943480    46 rdma_context.cpp:407] RDMA device: mlx5_5, LID: 8, GID: (GID_Index 0) fe:80:00:00:00:00:00:00:b8:e9:24:03:00:2b:67:39
+I1223 11:58:42.943539    46 transfer_metadata.cpp:61] NIC path intern pool size=1
+I1223 11:58:42.943653    46 transfer_engine_bench.cpp:702] VRAM is used
+I1223 11:58:42.943662    46 transfer_engine_bench.cpp:708] GPU ID is specified or failed to get GPU count, use 0 GPU
+I1223 11:58:42.943665    46 transfer_engine_bench.cpp:486] Allocating memory on GPU 0
+I1223 11:58:53.726497   101 transfer_engine_bench.cpp:851] Worker 1 stopped!
+I1223 11:58:53.730434   103 transfer_engine_bench.cpp:851] Worker 3 stopped!
+I1223 11:58:53.757968   102 transfer_engine_bench.cpp:851] Worker 2 stopped!
+I1223 11:58:53.762306   104 transfer_engine_bench.cpp:851] Worker 4 stopped!
+I1223 11:58:53.791272   107 transfer_engine_bench.cpp:851] Worker 7 stopped!
+I1223 11:58:53.796185   106 transfer_engine_bench.cpp:851] Worker 6 stopped!
+I1223 11:58:53.820200   105 transfer_engine_bench.cpp:851] Worker 5 stopped!
+I1223 11:58:53.820564   100 transfer_engine_bench.cpp:851] Worker 0 stopped!
+I1223 11:58:53.821597    46 transfer_engine_bench.cpp:1007] Test completed: duration 10.14, batch count 618, throughput 8.18 GB/s
+I1223 11:58:53.842660    46 transfer_metadata.cpp:829] removeSegmentDesc yc-ai-node3:15765 finish
+$
+
+```
+
+##### 测试 B: 测试 RDMA Write(由 GPU 7 直接单边写入 GPU 6 显存)
+
+只需把 `--operation=read` 改为 `--operation=write` 再跑一次:
+
+```bash
+TARGET_ADDR="yc-ai-node3:16988"
+
+docker run --rm -it \
+  --name mooncake-bench-initiator \
+  -u root \
+  --privileged \
+  --net=host \
+  --ipc=host \
+  --gpus '"device=7"' \
+  --ulimit memlock=-1 \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  bash -c "
+    rm -f /usr/local/lib/libcuda.so* && ldconfig && \
+    transfer_engine_bench \
+      --mode=initiator \
+      --protocol=rdma \
+      --device_name=mlx5_4,mlx5_5 \
+      --metadata_server=P2PHANDSHAKE \
+      --segment_id=${TARGET_ADDR} \
+      --operation=write \
+      --use_vram=true \
+      --gpu_id=0 \
+      --buffer_size=2147483648 \
+      --block_size=4194304 \
+      --batch_size=32 \
+      --threads=8 \
+      --duration=10 \
+      --report_unit=GB
+  "
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1223 12:01:24.921443    47 transfer_engine_impl.cpp:1184] Metrics reporting is disabled (set MC_TE_METRIC=1 to enable)
+I1223 12:01:24.921638    47 transfer_engine_impl.cpp:147] Transfer Engine parseHostNameWithPort. server_name: yc-ai-node3 port: 12001
+I1223 12:01:24.921732    47 transfer_engine_impl.cpp:214] Transfer Engine RPC using P2P handshake, listening on yc-ai-node3:15987
+I1223 12:01:24.921991    47 rdma_transport.cpp:267] [RDMA] Relaxed ordering is supported on this host; IBV_ACCESS_RELAXED_ORDERING will be requested for registered memory regions.
+I1223 12:01:24.922073    47 rdma_transport.cpp:1611] Increasing RDMA CQ count for mlx5_4 to match workers_per_ctx=2 for worker-owned endpoint polling
+I1223 12:01:24.922094    47 rdma_context.cpp:311] Using SIEVE endpoint store
+I1223 12:01:24.930570    47 rdma_context.cpp:1684] Find best gid index: 0 on mlx5_4/1 (network state: without network device)
+I1223 12:01:24.951093    47 rdma_context.cpp:407] RDMA device: mlx5_4, LID: 4, GID: (GID_Index 0) fe:80:00:00:00:00:00:00:b8:e9:24:03:00:2b:77:14
+I1223 12:01:24.951118    47 rdma_transport.cpp:1611] Increasing RDMA CQ count for mlx5_5 to match workers_per_ctx=2 for worker-owned endpoint polling
+I1223 12:01:24.951123    47 rdma_context.cpp:311] Using SIEVE endpoint store
+I1223 12:01:24.959745    47 rdma_context.cpp:1684] Find best gid index: 0 on mlx5_5/1 (network state: without network device)
+I1223 12:01:24.986044    47 rdma_context.cpp:407] RDMA device: mlx5_5, LID: 8, GID: (GID_Index 0) fe:80:00:00:00:00:00:00:b8:e9:24:03:00:2b:67:39
+I1223 12:01:24.986142    47 transfer_metadata.cpp:61] NIC path intern pool size=1
+I1223 12:01:24.986220    47 transfer_engine_bench.cpp:702] VRAM is used
+I1223 12:01:24.986225    47 transfer_engine_bench.cpp:708] GPU ID is specified or failed to get GPU count, use 0 GPU
+I1223 12:01:24.986229    47 transfer_engine_bench.cpp:486] Allocating memory on GPU 0
+I1223 12:01:35.715771   108 transfer_engine_bench.cpp:851] Worker 7 stopped!
+I1223 12:01:35.720278   103 transfer_engine_bench.cpp:851] Worker 2 stopped!
+I1223 12:01:35.747365   107 transfer_engine_bench.cpp:851] Worker 6 stopped!
+I1223 12:01:35.751639   102 transfer_engine_bench.cpp:851] Worker 1 stopped!
+I1223 12:01:35.778411   101 transfer_engine_bench.cpp:851] Worker 0 stopped!
+I1223 12:01:35.782931   105 transfer_engine_bench.cpp:851] Worker 4 stopped!
+I1223 12:01:35.802542   106 transfer_engine_bench.cpp:851] Worker 5 stopped!
+I1223 12:01:35.805160   104 transfer_engine_bench.cpp:851] Worker 3 stopped!
+I1223 12:01:35.808161    47 transfer_engine_bench.cpp:1007] Test completed: duration 10.14, batch count 622, throughput 8.23 GB/s
+I1223 12:01:35.828189    47 transfer_metadata.cpp:829] removeSegmentDesc yc-ai-node3:15987 finish
+$
+
+```
+
+---
+
+### 三、关键参数解读与预期性能参考
+
+#### 1. 核心参数说明
+
+| 参数                         | 本次设置值          | 含义与调优逻辑                                                                              |
+| :--------------------------- | :------------------ | :------------------------------------------------------------------------------------------ |
+| `--protocol`                 | `rdma`              | 启用 RDMA 传输协议栈.                                                                       |
+| `--device_name`              | `mlx5_4` / `mlx5_5` | 显式绑定要测试的 200Gbps InfiniBand HCA 网卡.                                               |
+| `--use_vram`                 | `true`              | 从 GPU 显存分配缓冲区(触发 GPUDirect RDMA); 若设为 `false` 则测试主机 CPU 内存间的 RDMA.    |
+| `--gpu_id`                   | `0`                 | 因为通过 `--gpus '"device=6"'` 隔离了显卡, 容器内第 0 号卡即为宿主机的 6 号(或 7 号)物理卡. |
+| `--buffer_size`              | `1073741824`        | 在显存中分配并注册 1GB($2^{30}$ 字节)作为传输缓冲区.                                        |
+| `--block_size`               | `4194304` (4MB)     | 每次 RDMA 请求传输的块大小. 默认 64KB 偏小; LLM 场景调大到 1MB~4MB 可跑满硬件线速.          |
+| `--batch_size` / `--threads` | `64` / `8`          | 并发批大小与提交线程数, 压榨网卡 QP(Queue Pair)深度.                                        |
+
+#### 2. 预期吞吐结果怎么看才算正常?
+
+压测结束后, Initiator 会输出类似 `Test completed: duration 10.00, batch count ..., throughput XX.XX GB/s` 的结果:
+
+* 物理极限计算:
+
+  1. 你的 `mlx5_4` 和 `mlx5_5` 是 200 Gbps (4X HDR) InfiniBand 网卡, 扣除 64b/66b 编码与包头开销, 网卡线速极限约为 23 ~ 24 GB/s.
+
+  2. 同时, NVIDIA A100 对外通过 PCIe Gen4 x16 总线连接(NVLink 仅用于卡间直连, 不连网卡), PCIe Gen4 x16 的单向有效负载带宽上限也正好是 ~25 GB/s.
+
+* 达标标准:
+
+  * 如果实测 GPUDirect RDMA 吞吐达到 20 GB/s ~ 23.5 GB/s(折合 160 ~ 188 Gbps), 说明你的 A100 PCIe 总线、200G InfiniBand 网络以及 `nvidia_peermem` 零拷贝直通已经跑出了 100% 的物理满血性能!
+
+---
+
+### 四、验证确实使用了 GPU 6/7 显存与 IB 网卡的小技巧
+
+在 10 秒压测运行期间, 你可以另开一个宿主机终端执行以下命令实时眼见为实:
+
+1. 查看显卡显存占用(验证确实在 GPU 6 和 7 上分配了 1GB 显存):
+
+```bash
+nvidia-smi
+```
+
+ 你会看到 GPU 6 和 GPU 7 的显存占用从 `0MiB` 分别涨到了约 `1300MiB`(CUDA 上下文 + 1GB Buffer), 而 GPU 0~4 纹丝不动!
+
+2. 查看 InfiniBand 硬件端口实时流量计数器(验证确实走了 `mlx5_4` 和 `mlx5_5`):
+
+```bash
+# 查看 mlx5_4 和 mlx5_5 的硬件发包/收包字节计数变化(单位: 4字节/word)
+watch -n 1 "cat /sys/class/infiniband/mlx5_4/ports/1/counters/port_xmit_data /sys/class/infiniband/mlx5_5/ports/1/counters/port_rcv_data"
+```
+
+   你会看到数值每秒以数十亿的速度狂飙, 铁证证明数据实实在在穿过了 InfiniBand 光纤交换网络!
+
+(压测结束后, 在终端 1 按 `Ctrl+C` 退出 Target 容器即可自动清理销毁).
 
 -------------------------------------------------------------------------------------------
 
