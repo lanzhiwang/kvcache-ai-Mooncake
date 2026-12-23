@@ -345,8 +345,11 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ```
 
 * 基本作用: 指定 `mooncake_master` 内部 RPC 服务端(基于 C++ 异步 RPC 框架)在启动时所要绑定(`bind`)并监听的本机 IP 地址. 它与 `-rpc_port`(默认 `50051`)共同构成 Master 对外提供控制面服务的监听端点(`<rpc_address>:<rpc_port>`).
+
 * 默认值 `"0.0.0.0"` 的含义: 在未开启高可用(单节点模式)时, 默认绑定 `0.0.0.0`, 表示监听当前宿主机或容器内的所有 IPv4 网络接口, 方便开箱即用.
+
 * 为什么标注 `required in HA mode`(HA 模式下必填):
+
   当开启高可用模式(`--enable_ha=true`, 通常基于 `etcd` 作为后端协调存储)时, 多个 `mooncake_master` 实例会组成主备(Primary-Standby)集群并通过 `etcd` 进行选主(Leader Election).
   一旦某个 Master 成为 Leader, 它必须将自身可被访问的 RPC 地址(`rpc_address:rpc_port`)注册并写入 `etcd`. vLLM 等计算节点或独立 Store 客户端通过连接 `etcd` 发现当前 Leader 的真实地址并建立 RPC 连接; 同时 Standby 节点也需要依据该信息进行主备状态协调.
   如果此时 `rpc_address` 仍是通配地址 `"0.0.0.0"`, 它无法指代网络中的某一台具体机器 -- 客户端从 `etcd` 读出 `0.0.0.0:50051` 后会尝试连接客户端自己本机的 `0.0.0.0`, 导致集群彻底不可用. 因此 HA 模式下必须显式指定一个其他节点可达的具体 IP 地址.
@@ -356,14 +359,23 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ### 2. 该选项的使用场景
 
 1. 生产环境高可用(HA)Master 集群部署(核心场景):
+
    在大规模 LLM 推理集群中, 为了避免单台 `mooncake_master` 宕机导致整个 KVCache 池元数据失联, 通常会启动 2~3 个 `mooncake_master` 实例配合 `etcd` 集群做主备容灾. 此时每个 Master 实例必须通过 `--rpc_address` 声明自己所在节点的可达 IP.
+
 2. 多网卡服务器下的网络隔离与指定网卡监听:
+
    GPU/NPU 推理节点往往同时挂载了管理网(如 `eth0`)、带外网、业务内网、高速 RoCE/IB 存储网等多张网卡. 如果不希望控制面 RPC 暴露在公网或管理网接口上, 可通过 `--rpc_address` 将服务严格绑定在指定的业务内网 IP 上, 实现网络平面隔离.
+
 3. 本地开发调试的安全加固:
+
    在单机部署 vLLM + Mooncake 做开发或压测时, 若不希望同局域网的其他机器误连或扫描到 Master 端口, 可将 `--rpc_address` 设为 `127.0.0.1`, 使其仅接收本机回环流量.
+
 4. Kubernetes / 云原生容器化部署:
+
    在 K8s 中部署 `mooncake_master`(配合 RBG、StatefulSet 或 Deployment)时, 为了保证容器内绑定的地址与集群内部服务发现地址严格一致, 通常会把 Pod IP 通过环境变量注入并传给 `--rpc_address`.
+
 5. 纯 IPv6 环境或禁用 IPv4 通配符解析的环境:
+
    在纯 IPv6 集群或某些特定网络栈配置的容器中, 保留默认值 `"0.0.0.0"` 可能会导致底层地址解析失败, 此时必须通过 `--rpc_address` 显式指定节点的 IPv6 地址.
 
 ---
@@ -371,7 +383,9 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ### 3. 具体使用示例
 
 #### 示例 1: 单机测试, 限制仅本地访问(搭配单机 vLLM)
+
 仅绑定回环地址, 防止外部误连:
+
 ```bash
 mooncake_master \
   --rpc_address=127.0.0.1 \
@@ -382,10 +396,13 @@ mooncake_master \
   --metrics_host=127.0.0.1 \
   --metrics_port=9003
 ```
-*(vLLM 侧对应配置 `MOONCAKE_MASTER="127.0.0.1:50051"`)*
+
+(vLLM 侧对应配置 `MOONCAKE_MASTER="127.0.0.1:50051"`)
 
 #### 示例 2: 多网卡机器绑定特定内网网卡(非 HA 模式)
+
 假设服务器有两张网卡: 管理网 `192.168.10.5` 和内部业务高速网 `10.20.0.5`, 要求 Master 只在 `10.20.0.5` 上提供 RPC 服务:
+
 ```bash
 mooncake_master \
   --rpc_address=10.20.0.5 \
@@ -395,45 +412,55 @@ mooncake_master \
   --http_metadata_server_host=10.20.0.5 \
   --http_metadata_server_port=8080
 ```
+
 * 对应的计算节点(例如以 Prefill/Decode 分离模式启动的 vLLM)配置连接 Master 时, 填写 `10.20.0.5:50051`(环境变量 `MOONCAKE_MASTER="10.20.0.5:50051"` 或配置文件中的 `master_server_address: "10.20.0.5:50051"`).
 
 #### 示例 3: 生产环境基于 `etcd` 的 HA 高可用集群(重点)
+
 假设有 3 个 `etcd` 节点(`10.0.2.1:2379`、`10.0.2.2:2379`、`10.0.2.3:2379`), 在两台控制节点(IP 分别为 `10.0.1.11` 和 `10.0.1.12`)上启动双活/主备 `mooncake_master`:
 
 * 控制节点 1(`10.0.1.11`):
-  ```bash
-  mooncake_master \
-    --enable_ha=true \
-    --ha_backend_type=etcd \
-    --ha_backend_connstring="10.0.2.1:2379;10.0.2.2:2379;10.0.2.3:2379" \
-    --cluster_id=vllm_prod_cluster \
-    --rpc_address=10.0.1.11 \
-    --rpc_port=50051 \
-    --enable_oplog=true \
-    --rpc_thread_num=32
-  ```
+
+```bash
+mooncake_master \
+  --enable_ha=true \
+  --ha_backend_type=etcd \
+  --ha_backend_connstring="10.0.2.1:2379;10.0.2.2:2379;10.0.2.3:2379" \
+  --cluster_id=vllm_prod_cluster \
+  --rpc_address=10.0.1.11 \
+  --rpc_port=50051 \
+  --enable_oplog=true \
+  --rpc_thread_num=32
+```
+
 * 控制节点 2(`10.0.1.12`):
-  ```bash
-  mooncake_master \
-    --enable_ha=true \
-    --ha_backend_type=etcd \
-    --ha_backend_connstring="10.0.2.1:2379;10.0.2.2:2379;10.0.2.3:2379" \
-    --cluster_id=vllm_prod_cluster \
-    --rpc_address=10.0.1.12 \
-    --rpc_port=50051 \
-    --enable_oplog=true \
-    --rpc_thread_num=32
-  ```
+
+```bash
+mooncake_master \
+  --enable_ha=true \
+  --ha_backend_type=etcd \
+  --ha_backend_connstring="10.0.2.1:2379;10.0.2.2:2379;10.0.2.3:2379" \
+  --cluster_id=vllm_prod_cluster \
+  --rpc_address=10.0.1.12 \
+  --rpc_port=50051 \
+  --enable_oplog=true \
+  --rpc_thread_num=32
+```
+
 * vLLM / 客户端侧对接方式:
+
   在 HA 模式下, vLLM 实例或独立的 `mooncake_client` 不再写死单个 Master IP, 而是通过 `etcd://` 前缀自动发现当前 Leader 注册在 `etcd` 中的 `rpc_address:rpc_port`:
-  ```bash
-  export MC_STORE_CLUSTER_ID=vllm_prod_cluster
-  export MOONCAKE_MASTER="etcd://10.0.2.1:2379;10.0.2.2:2379;10.0.2.3:2379"
-  # 随后启动 vllm serve ...
-  ```
+
+```bash
+export MC_STORE_CLUSTER_ID=vllm_prod_cluster
+export MOONCAKE_MASTER="etcd://10.0.2.1:2379;10.0.2.2:2379;10.0.2.3:2379"
+# 随后启动 vllm serve ...
+```
 
 #### 示例 4: Kubernetes 部署配置片段
+
 在 K8s Manifest 中利用 Downward API 动态获取 `POD_IP` 传入 `--rpc_address`:
+
 ```yaml
 containers:
   - name: mooncake-master
@@ -458,33 +485,953 @@ containers:
 ### 4. 使用该选项的注意事项
 
 1. HA 模式下严禁填入 `0.0.0.0`、`localhost` 或 `127.0.0.1`:
+
    * 填入 `0.0.0.0` 会导致无法注册有效的节点身份, 服务启动或客户端寻址会失败;
+
    * 填入 `127.0.0.1` 会导致其他物理机上的 vLLM 从 `etcd` 拉取到 `127.0.0.1:50051` 后尝试连接本机而报错;
+
    * 也不要将多个 HA Master 实例的 `--rpc_address` 配置为同一个虚拟 IP(VIP)或负载均衡 IP, 每个实例必须填各自独立且唯一的可达本机 IP.
+
 2. 绑定地址与对外通告地址耦合(注意 NAT 与容器网络):
-   `mooncake_master` 目前将 `--rpc_address` 同时用于本地 Socket `bind()` 和 向 `etcd` 注册的服务发现地址(不像某些组件拆分为 `listen_address` 和 `advertise_address`). 因此你填入的 IP 必须同时满足两个条件:
+
+   `mooncake_master` 目前将 `--rpc_address` 同时用于本地 Socket `bind()` 和向 `etcd` 注册的服务发现地址(不像某些组件拆分为 `listen_address` 和 `advertise_address`). 因此你填入的 IP 必须同时满足两个条件:
+
    * 该 IP 真实存在于当前主机/容器的网卡接口上(否则 `bind()` 会失败);
+
    * 所有客户端(vLLM / `mooncake_client`)和集群内其他 Master 节点都能直接路由访问该 IP.
+
    * 建议: 如果用 Docker 部署跨机集群, 尽量使用 `--network=host` 模式, 或直接部署在 K8s 的扁平 Pod 网络(VPC-CNI / Calico 等)中, 避免使用带 NAT 端口映射的 Docker Bridge 网络.
+
 3. 作用范围仅限 RPC 服务, 不影响 HTTP Metadata Server、Metrics 和数据面:
+
    * 修改 `--rpc_address` 不会自动改变内置 HTTP Metadata Server(默认监听 `0.0.0.0:8080`)和 Prometheus Metrics 接口(默认 `9003`)的监听地址. 如需做完整网卡隔离, 需要同时配置 `--http_metadata_server_host` 和 `--metrics_host`.
+
    * KVCache 数据面的传输(RDMA / NVLink / TCP)由客户端的 Transfer Engine 配置(如 `protocol`、`device_name`、`local_hostname`)决定, 与 `--rpc_address` 无关.
+
 4. 注意与端口参数 `--rpc_port` 的配合及版本差异:
+
    * 参数解析基于 `gflags`, 命令行支持 `--rpc_address=x.x.x.x` 或 `-rpc_address x.x.x.x`.
+
    * 请务必使用 `--rpc_port` 来配合指定端口, 旧版的 `--port` 参数已被废弃(混用可能导致实际监听端口仍为默认端口, 导致 vLLM 侧连接超时).
+
 5. 纯 IPv6 环境下警惕默认值导致的启动报错:
+
    部分仅开启 IPv6 的节点在保留默认 `--rpc_address=0.0.0.0` 启动时, 底层网络库会直接抛出 `bad address: 0.0.0.0` 错误导致启动失败. 遇到此类问题时, 需显式指定本机真实的 IPv6 地址.
+
 6. 配合 `--cluster_id` 进行集群命名空间隔离:
+
    在 HA 模式下, 如果多套独立的 vLLM 集群共用了同一套 `etcd` 集群, 务必为每套 `mooncake_master` 设置不同的 `--cluster_id`(客户端通过 `MC_STORE_CLUSTER_ID` 匹配). 否则不同集群的 Master 会向 `etcd` 中的同一个键写入各自不同的 `--rpc_address`, 引发选主冲突和客户端跨集群串台.
-
-
-
 
 -------------------------------------------------------------------------------------------
 
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -rpc_port (Port for RPC server to listen on (0 = use port, preferred over
+      port)) type: int32 default: 0
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake 架构中, `mooncake_master` 是分布式 KV Cache 存储池(Mooncake Store)的控制面核心(Master 服务), 负责全局 KV 元数据索引、存储节点(Segment)注册与心跳、租约(Lease/TTL)管理以及缓存淘汰策略调度.
+
+结合 vLLM 与 Mooncake 的集成实践, 下面对 `-rpc_port` 选项进行详细拆解:
+
+---
+
+### 1. 该选项的含义
+
+```bash
+-rpc_port (Port for RPC server to listen on (0 = use port, preferred over port)) type: int32 default: 0
+```
+
+* 核心作用: 指定 `mooncake_master` 的 RPC 服务端监听端口. 所有客户端(如 vLLM 的 `MooncakeStoreConnector`、LMCache、SGLang HiCache 或独立 `mooncake_client`)都通过这个端口向 Master 发起控制面 RPC 请求(如 `PutStart`、`PutEnd`、`Get`、`Exist`、`Del`、心跳保活等). 底层默认基于 TCP 协议的异步 RPC 框架(也可通过环境变量 `MC_RPC_PROTOCOL` 配置).
+
+* 类型与默认值机制(重点理解括号内的说明):
+
+  * `type: int32`: 32 位整型端口号(有效范围 `1 ~ 65535`).
+
+  * `default: 0` 与 `(0 = use port, preferred over port)`:
+
+    * 当值为 `0` 时(默认情况): 它不会像常规 Socket 那样让操作系统随机分配端口, 而是作为"未显式指定"的哨兵值, 回退使用旧参数 `-port` 的值(`-port` 的默认值为 `50051`, 因此两个参数都不传时, 实际监听 `50051`).
+
+    * 当值为非 `0` 时: `-rpc_port` 的优先级高于 `-port`(`preferred over port`). 即使同时传了 `-port`, 实际也以 `-rpc_port` 为准.
+
+* 与 `mooncake_master` 其他端口的职责区分:
+
+  `mooncake_master` 进程可能会同时打开多个端口, `-rpc_port` 仅管控制面 RPC:
+
+  1. `-rpc_port`(默认实际 `50051`): 控制面 RPC 端口(KV 元数据查询与分配协调).
+
+  2. `-http_metadata_server_port`(默认 `8080`): 开启 `-enable_http_metadata_server=true` 时生效, 供底层 Transfer Engine(TE) 进行节点间连接握手与 Segment 描述符发现.
+
+  3. `-metrics_port`(默认 `9003`): 开启 `-enable_metric_reporting=true` 时生效, 暴露 Prometheus 监控指标.
+
+  4. 数据面端口: 实际 KV Cache 张量数据是通过 RDMA / NVLink / TCP 在 vLLM 实例或存储节点之间点对点直传, 不经过 `-rpc_port`.
+
+---
+
+### 2. 该选项的使用场景
+
+1. 生产环境标准化部署(替代废弃的 `-port`):
+
+   新版 Mooncake 已将 `-port` 标记为废弃(deprecated), 统一使用 `-rpc_port`、`-rpc_address`、`-rpc_thread_num` 等参数规范控制面配置, 以明确区分 RPC 端口、HTTP 元数据端口和 Metrics 端口. 新编写的启动脚本和 Helm/K8s 清单均应使用 `-rpc_port`.
+
+2. 避免默认端口 `50051` 冲突:
+
+   `50051` 是 gRPC 生态的默认端口, 极易与宿主机上的其他服务(如 Ray、Triton 或其他推理微服务)冲突. 在宿主机共享或 K8s `hostNetwork` 模式下, 需通过 `-rpc_port` 改绑空闲端口.
+
+3. 单机多实例 / 多业务池隔离:
+
+   如果在同一台高配机器上部署多套相互隔离的 KV Cache 池(例如为不同模型、或为 dev/staging/prod 环境分别起独立的 Master, 配合不同的 `--cluster_id`), 每个 `mooncake_master` 实例必须配置互不冲突的 `-rpc_port`.
+
+4. 高可用(HA)模式多 Master 部署:
+
+   生产环境开启 `--enable_ha=true`(使用 `etcd` 或 `redis` 做选主与服务发现)部署多个 Master 节点时, Master 会把自身的 `rpc_address:rpc_port` 写入 HA 后端. 特别是在单机或同网段容器模拟多 Master HA 集群时, 需要为每个 Master 分配不同的 `-rpc_port`(如 `50051`、`50052`、`50053`).
+
+5. 容器与防火墙精细化管控:
+
+   在 Docker / Kubernetes 中明确固定 `--rpc_port`(常配合 `--rpc_address=$(POD_IP)`), 便于与 K8s `Service`、安全组策略及 vLLM 客户端配置精确对齐.
+
+---
+
+### 3. 具体使用示例
+
+#### 示例 1: 自定义端口启动 `mooncake_master`, 并接入 vLLM(`MooncakeStoreConnector`)
+
+假设在节点 `10.0.1.10` 上, 默认端口 `50051` 已被占用, 我们改用 `50063` 作为 RPC 端口.
+
+1)启动 `mooncake_master`:
+
+```bash
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50063 \
+  --rpc_thread_num=16 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8092 \
+  --enable_metric_reporting=true \
+  --metrics_port=9003
+```
+
+(注意: gflags 支持单横线 `-rpc_port` 或双横线 `--rpc_port`, 两者等价.)
+
+2)配置 vLLM 侧的 `mooncake_config.json`:
+
+客户端配置文件中的 `master_server_address` 必须指向上述 `--rpc_port`(即 `50063`):
+
+```json
+{
+    "mode": "embedded",
+    "metadata_server": "http://10.0.1.10:8092/metadata",
+    "master_server_address": "10.0.1.10:50063",
+    "global_segment_size": "80GB",
+    "local_buffer_size": "4GB",
+    "protocol": "rdma",
+    "device_name": ""
+}
+```
+
+> 若集群使用点对点握手, `"metadata_server"` 也可配为 `"P2PHANDSHAKE"`;
+> 若使用 LMCache(`LMCacheConnectorV1`), 则对应 `mooncake-config.yaml` 中的 `remote_url: "mooncakestore://10.0.1.10:50063/"` 和 `master_server_address: "10.0.1.10:50063"`.
+>
+
+3)启动 vLLM(例如单机/多机 KV Offload 模式 `kv_both`, 或 PD 分离的 `kv_producer`/`kv_consumer`):
+
+```bash
+MOONCAKE_CONFIG_PATH=./mooncake_config.json \
+vllm serve meta-llama/Llama-3.1-8B-Instruct \
+  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_both"}'
+```
+
+---
+
+#### 示例 2: 验证 `-rpc_port` 与旧参数 `-port` 的覆盖优先级
+
+```bash
+# 情况 A: 同时指定 -port 和非零 -rpc_port, -rpc_port 优先生效
+mooncake_master --port=50088 --rpc_port=50052
+# 启动日志中将显示: Master service started on port 50052 ... rpc_port=50052
+
+# 情况 B: 显式指定 -rpc_port=0 且传入 -port, 则回退使用 -port
+mooncake_master --port=50088 --rpc_port=0
+# 启动日志中将出现警告: port is deprecated, use rpc_port instead
+# 实际监听端口为 50088
+```
+
+---
+
+#### 示例 3: Kubernetes 环境下开启 HA(etcd)部署
+
+在 K8s 中, 建议配合环境变量注入的 `POD_IP` 指定 `--rpc_address` 和 `--rpc_port`:
+
+```yaml
+command: ["mooncake_master"]
+args:
+  - --enable_ha=true
+  - --ha_backend_type=etcd
+  - --ha_backend_connstring=10.0.0.1:2379;10.0.0.2:2379
+  - --cluster_id=vllm-prod-cluster
+  - --rpc_address=$(POD_IP)
+  - --rpc_port=50051
+  - --metrics_port=9003
+```
 
 
+---
 
+### 4. 使用该选项的注意事项
+
+1. 禁止混淆控制面端口与元数据/监控端口:
+
+   * `master_server_address`(vLLM/LMCache 配置中)填的是 `-rpc_port`(如 `50051`/`50063`).
+
+   * `metadata_server` 填的是 `-http_metadata_server_port`(如 `http://IP:8080/metadata`)或 etcd 地址, 千万不要把 RPC 端口填到 `metadata_server` 中, 否则 Transfer Engine 初始化会直接报错或超时.
+
+2. 单机多实例部署时, 需"成套"错开端口:
+
+   修改 `-rpc_port` 启动第二个 `mooncake_master` 时, 不要忘记同时修改 `-metrics_port`(默认 `9003`)以及(若开启了 HTTP 元数据服务)`-http_metadata_server_port`(默认 `8080`). 否则第二个进程会在启动 metrics 或 HTTP server 时因 `Address already in use` 失败.
+
+3. 配合 `-rpc_address` 使用时的坑(尤其是 HA 模式):
+
+   * 非 HA 模式下, `-rpc_address` 默认为 `0.0.0.0`(监听全网卡)通常可以正常工作.
+
+   * 在开启 `--enable_ha=true` 时, 绝对不要将 `--rpc_address` 保留为 `0.0.0.0`! 因为 Master 会把 `--rpc_address:--rpc_port` 原样注册进 etcd/Redis 作为 Leader 地址, 客户端拿到 `0.0.0.0:<port>` 将无法跨机连接. 此时必须设置为本机可被集群其他节点路由的真实 IP(如宿主机内网 IP 或 `$(POD_IP)`).
+
+4. 不要把 `-rpc_port=0` 当成"随机分配空闲端口":
+
+   不同于常见框架 `port=0` 由 OS 分配临时端口的语义, 这里的 `0` 仅代表"回退到 `-port`(默认 `50051`)". 如果默认 `50051` 被占用, 传 `--rpc_port=0` 依然会绑定 `50051` 并报错退出.
+
+5. 以启动日志的实际输出为排查准绳:
+
+   如果老脚本中误传了废弃的 `--port`, 或者命令行参数通过多层容器脚本覆盖, 启动后请第一时间检查日志中的:
+   `Master service started on port <X>, ... rpc_port=<X>, rpc_address=<Y>`
+   确保客户端配置与日志打印的实际 `rpc_port` 一致.
+
+6. 网络隔离与安全策略:
+
+   * `mooncake_master` 的 RPC 端口(及内嵌 HTTP metadata 端口)默认没有内建身份认证/鉴权机制. 生产环境中严禁将 `-rpc_port` 暴露到公网或非受信网络, 应严格限制在推理节点、存储节点所在的专用内网(VPC/安全组)内通信.
+
+   * 跨机房或开启防火墙时, 除了放行 `-rpc_port`(TCP)外, 别忘了同时放行元数据端口(`8080`/etcd)以及 Transfer Engine 数据面传输端口(如 TCP 传输默认端口段或 RDMA 通信). 另外需注意, RDMA 中的环境变量 `MC_IB_PORT` 指的是物理网卡的 Port 编号(如 `1`), 与 `-rpc_port` 完全无关.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -port (Port for master service to listen on (deprecated, use rpc_port))
+      type: int32 default: 50051
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake(`kvcache-ai/Mooncake`)与 vLLM 集成的分布式 KV Cache 架构中, `mooncake_master` 是整个存储池的中心协调与元数据控制节点. 针对你看到的 `-port` 选项, 下面从含义、使用场景、具体示例及注意事项四个方面为你详细拆解:
+
+---
+
+### 1. 该选项的含义
+
+```bash
+    -port (Port for master service to listen on (deprecated, use rpc_port))
+      type: int32 default: 50051
+```
+
+* 核心作用: 指定 `mooncake_master` 对外提供控制面 RPC 服务所监听的 TCP 端口号(`int32` 类型, 默认值为 `50051`).
+
+* 控制面与数据面分离: Mooncake 采用控制面与数据面分离的设计. `mooncake_master` 并不直接参与大块 KV Cache 张量的网络传输(实际字节由客户端的 Transfer Engine 通过 RDMA / TCP / NVLink / Ascend Direct 点对点直接搬运); 所有的存储客户端(包括独立的 `mooncake_client` 进程, 以及内置在 vLLM 中的 `MooncakeStoreConnector`、`LMCacheConnectorV1` 等)都会通过该端口向 Master 发起轻量级 RPC 请求, 完成以下控制操作:
+
+  * 注册/挂载本地内存或存储段(`MountSegment`)
+
+  * 写入 KV Block 元数据协调(`PutStart` / `PutEnd`)
+
+  * 查询对象副本位置与申请读租约(`GetReplicaList`)
+
+  * 对象删除、心跳保活与全局内存水位淘汰(Eviction)调度
+
+* 为什么被标记为 `deprecated`:
+
+  随着功能演进, `mooncake_master` 新增了内嵌 HTTP 元数据服务端口(`--http_metadata_server_port`)和监控指标端口(`--metrics_port`). 为了避免语义歧义, 官方将原 `-port` 参数重命名为更明确的 `--rpc_port`.
+  在源码逻辑中, `--rpc_port` 的字面默认值为 `0`; 当未指定 `--rpc_port`(即为 `0`)时, 程序会自动回退读取旧参数 `--port`(默认 `50051`) 并打印警告日志: `port is deprecated, use rpc_port instead`.
+
+---
+
+### 2. 该选项的使用场景
+
+在实际的大模型推理(LLM Serving)与 Mooncake 部署中, 修改或显式指定该端口(推荐使用 `--rpc_port`)主要适用于以下场景:
+
+1. 默认端口 `50051` 冲突
+
+   `50051` 是 gRPC 生态的常见默认端口. 如果同一台宿主机上已经部署了其他 gRPC 服务(如 Triton、Milvus、其他微服务或另一个测试集群), 必须通过该参数修改监听端口.
+
+2. 多机/多实例 vLLM 共享全局 KV Cache 池(Prefix Caching)
+
+   多个 vLLM 实例通过 `MooncakeStoreConnector` 或 `LMCacheConnectorV1` 接入同一个 `mooncake_master`, 实现跨实例的前缀缓存(Prefix Cache)复用和显存向 DRAM/SSD 的卸载(Offloading). 所有 vLLM Worker 都需要连接至 Master 指定的该 RPC 端口.
+
+3. Prefill-Decode(PD)分离部署
+
+   在 PD 分离架构中, Prefill 节点(`kv_producer`)、Decode 节点(`kv_consumer`)以及独立的 `mooncake_client` 存储池节点需要统一向 Master 注册并协调缓存位置, 通常会配合自定义端口进行规范化的服务编排.
+
+4. 单机多套独立集群隔离 / 自动化压测
+
+   在同一台开发机或 CI 环境中并行启动多组相互隔离的 vLLM + Mooncake 集群(例如分别服务不同模型或不同租户), 需要为每个 `mooncake_master` 分配不同的端口(如 `50061`、`50063`、`35551` 等).
+
+5. 兼容历史脚本
+
+   早期版本的自动化部署脚本或 CI 流水线中可能仍保留着 `-port` / `--port` 参数, 该选项的保留确保了向后兼容.
+
+---
+
+### 3. 具体示例说明
+
+#### 示例 A: 命令行参数写法对比(旧写法 vs 推荐写法)
+
+`mooncake_master` 使用 Google `gflags` 解析参数, 单横杠 `-` 和双横杠 `--`、空格或等号 `=` 均可识别:
+
+```bash
+# 1. 旧写法(向后兼容, 启动时会输出 deprecated 警告)
+mooncake_master -port 50063
+# 或
+mooncake_master --port=50063
+
+# 2. 官方推荐写法(使用 --rpc_port 替代 --port)
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50063 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --metrics_port=9003
+```
+
+#### 示例 B: vLLM + `MooncakeStoreConnector` 完整联调示例
+
+假设在节点 `192.168.1.10` 上部署 `mooncake_master`(将 RPC 端口改为 `50063`), 并让 vLLM 挂载分布式 KV Cache 池:
+
+步骤 1: 启动 `mooncake_master`
+
+```bash
+mooncake_master \
+  --rpc_address=192.168.1.10 \
+  --rpc_port=50063 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=192.168.1.10 \
+  --http_metadata_server_port=8080 \
+  --metrics_port=9003
+```
+
+启动成功后, 在日志中可以看到确认信息:
+
+```bash
+I... master.cpp:...] Master service started on port 50063, ..., rpc_port=50063, rpc_address=192.168.1.10, ...
+```
+
+步骤 2: 配置 vLLM 使用的 `mooncake_config.json`
+
+将 `master_server_address` 的端口与上面的 `--rpc_port`(`50063`)严格对齐:
+
+```json
+{
+    "mode": "embedded",
+    "metadata_server": "http://192.168.1.10:8080/metadata",
+    "master_server_address": "192.168.1.10:50063",
+    "global_segment_size": "32GB",
+    "local_buffer_size": "2GB",
+    "protocol": "rdma",
+    "device_name": ""
+}
+```
+
+(注: 若在轻量测试或非 HTTP 元数据场景下使用 P2P 握手, 可将 `"metadata_server"` 设为 `"P2PHANDSHAKE"`, 此时步骤 1 无需开启 `--enable_http_metadata_server`.)
+
+步骤 3: 启动 vLLM 服务
+
+```bash
+PYTHONHASHSEED=0 MOONCAKE_CONFIG_PATH=./mooncake_config.json \
+vllm serve meta-llama/Llama-3.1-8B-Instruct \
+  --port 8000 \
+  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_both"}'
+```
+
+步骤 4: (如果同时使用 LMCache 或独立存储节点)对齐其他组件配置
+
+* 若通过 LMCache (`LMCacheConnectorV1`) 接入 vLLM: 需在 LMCache 的 YAML 配置中同时修改 `remote_url: "mooncakestore://192.168.1.10:50063/"` 和 `extra_config.master_server_address: "192.168.1.10:50063"`.
+
+* 若启动独立存储节点 `mooncake_client`: 需指定 `--master_server_address="192.168.1.10:50063"`.
+
+---
+
+### 4. 使用的注意事项
+
+1. 新配置请统一使用 `--rpc_port`, 切勿与 `--port` 混用
+
+   * `--port` 未来可能会被移除, 现在使用会在 stderr/日志中产生 `W... port is deprecated, use rpc_port instead` 告警.
+
+   * 若在命令或配置模板中同时传入了非零的 `--rpc_port` 和 `--port`, 以 `--rpc_port` 为准. 排障时务必检查 Master 启动日志中的 `Master service started on port <X>` 和 `rpc_port=<X>` 字段, 以实际监听的端口为准.
+
+2. 注意区分系统内的多个端口, 避免张冠李戴
+
+   在一套完整的 vLLM + Mooncake 环境中涉及多个端口, 各自职责不同、不可冲突:
+
+   * `mooncake_master --rpc_port`(默认 `50051`): Master 控制面 RPC 端口.
+
+   * `mooncake_master --http_metadata_server_port`(默认 `8080`): 内嵌 HTTP 元数据发现端口.
+
+   * `mooncake_master --metrics_port`(默认 `9003`): Prometheus 指标采集端口.
+
+   * `mooncake_client --port`(默认 `50052`): 独立存储节点进程自身的监听端口(注意: 这是 Client 自己的端口, 不要与 Master 混淆).
+
+   * `vllm serve --port`(默认 `8000`): vLLM 对外提供 OpenAI API 的 HTTP 端口.
+
+   * `VLLM_MOONCAKE_BOOTSTRAP_PORT`(默认 `8998`): vLLM 原生点对点 `MooncakeConnector` 用于 Prefill/Decode 握手的端口.
+
+3. 高可用(HA)模式下的特殊连接方式
+
+   当使用 etcd 开启 Master 高可用(`--enable_ha=true --ha_backend_type=etcd`)部署一主多备集群时, 每个 `mooncake_master` 实例仍需指定各自跨节点可达的 `--rpc_address` 和 `--rpc_port`(如 `50051`). 但此时 vLLM 客户端的 `master_server_address` 不能只写单个 `IP:rpc_port`, 而必须填写 `etcd://<etcd_endpoints>` 形式, 以便客户端通过 etcd 动态发现当前 Leader 节点的真实 `rpc_address:rpc_port`.
+
+4. 跨机部署的网络可达性与防火墙
+
+   * 默认的 `--rpc_address` 为 `0.0.0.0`(绑定所有网卡), 但在多网卡、容器或 HA 环境下, 建议显式将其设为集群内可互通的业务/管理网卡 IP(或 K8s 中的 `$(POD_IP)`).
+
+   * 确保服务器防火墙或云安全组对所有 vLLM / Store 节点放行了 `--rpc_port` 的 TCP 流量(以及启用 HTTP 元数据服务时的 `--http_metadata_server_port`).
+
+5. 端口取值与 vLLM 哈希一致性补充
+
+   * 端口号需在合法范围 `1–65535` 内, 生产环境建议使用 `1024` 以上的非特权端口, 避免权限问题.
+
+   * 当多个 vLLM 实例连接同一个 `mooncake_master` 共享 KV Cache 时, 务必在所有 vLLM 进程中统一设置 `PYTHONHASHSEED=0`(或相同的固定种子), 否则不同进程计算的 block hash 不一致, 会导致连接成功但缓存始终无法命中.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -rpc_thread_num (Number of io threads for RPC server (0 = use max_threads,
+      preferred over max_threads)) type: int32 default: 0
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake Store 的架构中, `mooncake_master` 是整个分布式 KV Cache 存储池的控制面中枢(Coordinator). 下面结合 LLM 推理、vLLM(如 `MooncakeStoreConnector` / `LMCache`)以及 Mooncake 的底层实现, 对该选项进行详细解析.
+
+---
+
+### 1. 该选项的含义
+
+```bash
+-rpc_thread_num (Number of io threads for RPC server (0 = use max_threads,
+  preferred over max_threads)) type: int32 default: 0
+```
+
+从源码与架构设计来看, 该参数控制的是 `mooncake_master` 内部 RPC 服务端(基于 `yalantinglibs` 的 `coro_rpc_server`)用于处理网络 I/O 的线程数量. 具体含义拆解如下:
+
+1. 核心职责(控制面 I/O 线程):
+
+   - 这些线程负责监听和读写所有客户端(即各个 vLLM Worker、LMCache Client 或独立的 Store Client)与 Master 之间建立的网络连接, 处理请求报文的接收、反序列化、分发以及响应回写.
+
+   - 架构隔离(控制面 vs 数据面): 在 Mooncake 中, 实际的 KV Cache 张量数据传输是通过 Transfer Engine 在客户端节点之间点对点(RDMA / TCP / Ascend Direct 等)直传的, 不经过 `mooncake_master`. 因此 `rpc_thread_num` 仅作用于控制面 RPC 请求, 包括:
+
+     - 元数据查询与状态检查(`GetReplicaList` / `Exist` / `BatchExist`)
+
+     - 内存/显存/SSD 空间分配与租约管理(`PutStart` / `PutEnd` / `PutRevoke` / `Del`)
+
+     - 节点注册与段挂载(`MountSegment` / `UnmountSegment`)
+
+     - 客户端心跳保活与就绪探测(`Ping` / `ServiceReady`)
+
+2. 默认值 `0` 与回退机制(Fallback):
+
+   - 该参数的字面默认值是 `0`, 但这并不代表启动 `0` 个线程, 而是一个哨兵值(Sentinel).
+
+   - 当 `rpc_thread_num == 0` 时, 程序会回退使用历史遗留的旧参数 `--max_threads`; 如果 `--max_threads` 也没有显式指定, 则默认使用 `min(4, 宿主机/容器 CPU 核心数)`(即最多 4 个线程).
+
+   - `preferred over max_threads`: `--max_threads` 已被标记为弃用(deprecated). 只要你显式设置了大于 `0` 的 `--rpc_thread_num`, 就会优先覆盖 `--max_threads` 的值.
+
+3. 与 `--handler_worker_thread_num` 的配合(新版 Mooncake):
+
+   - 在较新的 Mooncake 版本中, 为了防止耗时较长的业务 RPC 阻塞心跳, 官方引入了 `--handler_worker_thread_num`(默认值同样为 `0`, 默认等于 `rpc_thread_num`).
+
+   - 此时, `rpc_thread_num` 对应的 I/O 线程负责网络收发以及轻量的 `Ping` / `ServiceReady` 心跳处理; 而重逻辑的元数据操作(如空间分配、淘汰、批量查询等)会分发给 `handler_worker_thread_num` 个 Worker 线程执行.
+
+---
+
+### 2. 该选项的使用场景
+
+在 vLLM + Mooncake 生产部署中, 是否需要调整 `rpc_thread_num` 取决于并发客户端规模与控制面 RPC 频率:
+
+1. 单机开发/测试(保持默认 `0` 即可)
+
+   - 例如在单机 1~4 卡上跑 Quick Start、功能验证或低并发基准测试. 此时只有少数几个客户端进程连接 Master, 默认的有效值(最多 4 线程)完全够用.
+
+2. 多机多卡推理与大集群部署(必须调大, 建议 `16 ~ 64`)
+
+   - 当使用 vLLM 部署超大模型(如 DeepSeek-R1/V3、Kimi、Qwen3-MoE 等)采用跨机 TP/EP/DP 并行时, 每一个 GPU Worker / TP Rank / DP Rank 通常都会初始化独立的 Mooncake Client. 例如 8 机 8 卡就是 64 个客户端并发与 Master 建连和通信. 默认 4 线程会瞬间形成请求排队瓶颈.
+
+3. PD 分离(Prefill-Decode Disaggregation)高 QPS 场景(建议 `32 ~ 64`)
+
+   - 在 PD 分离架构下, Prefill 节点(`kv_producer`)高速切块并密集调用 `PutStart`/`PutEnd` 写入 KV Cache, Decode 节点(`kv_consumer`)高频调用 `Exist`/`Get` 定位 KV 副本并拉取缓存. 高并发前缀匹配(Prefix Caching)场景下, 控制面元数据 QPS 极高, 调大 `rpc_thread_num` 能防止 Master RPC 队列堆积导致 TTFT(首字延迟)抖动.
+
+4. 集群冷启动 / 大规模段挂载爆发期(防止 `MountSegment` 超时)
+
+   - 在 vLLM 集群同时拉起几十个实例时, 所有 Worker 会并发调用 `MountSegment` 向 Master 注册巨大的共享内存段(`global_segment_size`). 社区实战(如 vLLM-Ascend 多机池化场景)中, 若维持默认 4 线程, 极易出现并发挂载阻塞导致的初始化卡死或 RPC 超时(此时调大到 `32` 或 `64` 可明显缓解).
+
+5. 开启 SSD / 对象存储异步卸载(Tiered Offload)与高淘汰率场景
+
+   - 开启 `--enable_offload=true` 且内存水位频繁触发淘汰(Eviction)时, 客户端会伴随大量 `OffloadObjectHeartbeat` 和批量元数据更新请求, 适当提高 `rpc_thread_num`(如 `16` 或 `32`)有助于保持控制面响应稳定.
+
+---
+
+### 3. 具体示例说明使用方式
+
+`mooncake_master` 使用 Google `gflags` 解析命令行参数, 支持 `-rpc_thread_num=32`、`--rpc_thread_num=32` 或 `--rpc_thread_num 32` 等写法.
+
+#### 示例一: 典型生产环境(vLLM PD 分离 / 多机 KV Cache 池化)启动命令
+
+假设 `mooncake_master` 部署在一台拥有 32 核或 64 核 CPU 的管理节点上, 服务于多台 vLLM 推理节点:
+
+```bash
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --rpc_thread_num=32 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --eviction_high_watermark_ratio=0.90 \
+  --eviction_ratio=0.05 \
+  --enable_metric_reporting=true \
+  --metrics_port=9003
+```
+
+启动后, 检查标准输出日志中的启动行即可确认生效值:
+
+```bash
+I... master.cpp:...] Master service started on port 50051, ..., max_threads=32, ..., rpc_thread_num=32, ...
+```
+
+#### 示例二: 参数优先级与回退验证
+
+```bash
+# 1. 不指定任何线程参数(默认 rpc_thread_num=0, 回退到 max_threads 默认值)
+# 实际生效: min(4, CPU cores), 在 16 核机器上日志会打印 rpc_thread_num=4
+mooncake_master --rpc_port=50051
+
+# 2. 仅指定已弃用的 max_threads(不推荐, 日志会打印弃用提示或按兼容逻辑生效)
+# 实际生效: 16
+mooncake_master --rpc_port=50051 --max_threads=16
+
+# 3. 同时指定 max_threads 和 rpc_thread_num(rpc_thread_num 优先)
+# 实际生效: 32(忽略 max_threads=16)
+mooncake_master --rpc_port=50051 --max_threads=16 --rpc_thread_num=32
+```
+
+#### 示例三: Kubernetes Pod 部署与 vLLM 客户端对接
+
+在 K8s 中配合 vLLM 的 `MooncakeStoreConnector` 使用时, 通常通过容器 `args` 传入, 或者写入配置文件(YAML/JSON 中的 `rpc_thread_num` 字段):
+
+Master K8s Deployment 片段:
+
+```yaml
+containers:
+  - name: mooncake-master
+    image: kvcacheai/mooncake:0.3.12.post1
+    command: ["mooncake_master"]
+    args:
+      - "--rpc_address=$(POD_IP)"
+      - "--rpc_port=50051"
+      - "--rpc_thread_num=32"
+      - "--enable_http_metadata_server=true"
+      - "--http_metadata_server_host=$(POD_IP)"
+      - "--http_metadata_server_port=8080"
+      - "--enable_metric_reporting=true"
+      - "--metrics_port=9003"
+    resources:
+      requests:
+        cpu: "16"
+      limits:
+        cpu: "32"
+```
+
+对应的 vLLM 节点启动示例(客户端连接该 Master):
+
+```bash
+export MOONCAKE_CONFIG_PATH=/etc/mooncake/mooncake.json
+# mooncake.json 中 master_server_address 指向 <MASTER_IP>:50051
+
+vllm serve /models/Qwen3-235B \
+  --tensor-parallel-size 8 \
+  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_producer"}'
+```
+
+---
+
+### 4. 使用的注意事项
+
+1. 并非越大越好, 切忌远超可用 CPU 核心数
+
+   - 线程数过多(例如在 8 核机器上强行设置 `--rpc_thread_num=128`)会导致操作系统频繁的线程上下文切换、CPU L1/L2 缓存抖动, 并加剧 Master 内部全局元数据索引(如段管理器、哈希表、内存分配器锁)的锁竞争(Lock Contention), 反而推高长尾延迟(P99 Latency).
+
+   - 经验法则: 建议设置为宿主机/容器可用物理核数(或 vCPU 核数)的 0.5x ~ 1x(大型集群专用 Master 节点通常取 `16`、`32` 或 `64`).
+
+2. 注意关联参数 `--handler_worker_thread_num` 造成的"线程数翻倍"
+
+   - 在新版 Mooncake 中, `--handler_worker_thread_num` 默认为 `0`, 意味着它会默认拉起与 `rpc_thread_num` 相同数量的业务 Worker 线程.
+
+   - 也就是说, 设置 `--rpc_thread_num=32` 时, RPC Server 实际上会创建 `32(I/O 线程) + 32(Worker 线程) = 64` 个线程(外加 HTTP Metadata Server、Metrics Server、HA/OpLog、GC 等辅助线程). 在受限容器或评估 CPU 核数时务必把这个开销算进去. 如果不需要这么多业务线程, 可以显式将两个参数分开调优.
+
+3. 警惕容器(Docker / K8s)环境下的 CPU 配额陷阱
+
+   - 在 Kubernetes 中, 如果 Pod 只分配了 `limits.cpu: 4`, 即便物理宿主机有 128 核, 也绝不要把 `--rpc_thread_num` 设为 `32` 或 `64`, 否则会触发严重的 Linux CFS Bandwidth Throttling(CPU 限流), 导致 RPC 响应毛刺甚至客户端心跳超时. 应让 `rpc_thread_num` 与 Pod 的 CPU Limit 保持匹配.
+
+4. 线程过少可能引发连锁故障(`client_expired` / 租约过期)
+
+   - 客户端需要定期向 Master 发送心跳以维持存活状态(受 `--client_ttl` 控制, 默认 10 秒) 和 KV 租约(`--default_kv_lease_ttl`, 默认 5000 毫秒).
+
+   - 如果使用老版本 Mooncake(未隔离心跳线程)或高负载下 `rpc_thread_num` 设置过小, 导致大量并发请求堵塞 I/O 线程, 会使客户端心跳超时, Master 会误判该 vLLM Worker 宕机并触发 `client_expired` 强制摘除节点、回收其贡献的缓存段, 进而引发推理报错或崩溃.
+
+5. 不要将其与数据传输性能(RDMA/TCP 带宽)混淆
+
+   - 如果你发现 vLLM 的 KV Cache 传输吞吐上不去(例如跨机拉取 KV 耗时过长), 首先应排查网卡速率、RDMA 设备配置(`device_name`)、Transfer Engine 并发与分段大小, 而不是一味调大 `mooncake_master` 的 `rpc_thread_num`. Master 只管控制面调度, 不经手 KV 数据流.
+
+6. 不支持运行时热更新, 且建议彻底弃用 `-max_threads`
+
+   - `rpc_thread_num` 仅在 `mooncake_master` 进程启动初始化 RPC Server 时读取并创建线程池, 不支持动态修改. 如需调整, 必须重启 Master 进程(若开启了 etcd HA 主备模式, 可通过滚动升级备节点并触发主备切换来平滑变更).
+
+   - 在新写部署脚本和 Helm Chart 时, 统一使用 `--rpc_thread_num`(端口统一用 `--rpc_port`), 不要再使用已弃用的 `--max_threads` 和 `--port`.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -max_threads (Maximum number of threads to use (deprecated, use
+      rpc_thread_num)) type: int32 default: 16
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+作为长期使用 Mooncake + vLLM 构建大规模推理(如 PD 分离、全局 KV Cache 池化)的开发者, 针对你看到的 `mooncake_master` 启动参数:
+
+```bash
+    -max_threads (Maximum number of threads to use (deprecated, use
+      rpc_thread_num)) type: int32 default: 16
+```
+
+下面从底层机制到生产实践, 逐一为你详细解答:
+
+---
+
+### 1. 该选项的含义
+
+* 核心作用: `-max_threads` 用于指定 `mooncake_master` 进程中 RPC 服务线程池的线程数量.
+
+* 技术背景:
+
+  在 Mooncake 的架构中, 控制面与数据面是分离的:
+
+  * 数据面(Data Plane): 实际的 KV Cache 张量传输由各个客户端(vLLM Prefill/Decode 实例或存储节点)之间通过 Transfer Engine(RDMA / TCP / AscendDirect 等)点对点直接搬运, 不经过 `mooncake_master`.
+
+  * 控制面(Control Plane): `mooncake_master` 作为中心元数据协调节点, 负责集群成员管理、内存段挂载(`MountSegment`)、对象分配与查询(`PutStart`/`PutEnd`/`Get`/`Exist`/`Del`)、缓存淘汰策略以及客户端心跳/租约维护(`Ping`/Lease).
+
+  * 这些控制面请求均通过内置的高性能 C++ RPC 框架(`coro_rpc_server`)接收与处理, 而 `-max_threads` 决定的就是底层 RPC 服务端用于处理连接 I/O 与请求调度的并发线程数.
+
+* 类型与默认值: 类型为 `int32`, 在你当前查看的 Mooncake 版本(例如 v0.3.14 左右)中默认值为 `16`(注: 早期部分版本默认是 `4`, 而在较新的主干版本中 `--rpc_thread_num` 默认设为 `0` 并在未指定时回退到 `max_threads` 或 `min(4, CPU核数)`).
+
+* 废弃(Deprecated)状态: 括号中明确标注 `(deprecated, use rpc_thread_num)`. 这意味着 `-max_threads` 是历史遗留参数, 官方已将其标记为即将废弃, 新版本统一推荐使用命名更语义化的 `--rpc_thread_num` 来替代它(类似 `--port` 被废弃、推荐使用 `--rpc_port`).
+
+---
+
+### 2. 该选项的使用场景
+
+虽然该参数已不建议在新脚本中继续使用(应改用 `--rpc_thread_num`), 但它在以下实际场景中非常关键(无论是配置 `-max_threads` 还是 `--rpc_thread_num`):
+
+1. 多机多卡、大规模 vLLM 集群(高并发控制面压力)
+
+   在 vLLM V1 多进程架构(`TP` / `DP` / `EP`)下, 每一个 GPU/NPU Worker 进程通常都会作为一个独立的 Mooncake Client 与 `mooncake_master` 通信.
+
+   * 例如 8 机 64 卡部署 DeepSeek-R1/V3 做 PD 分离, 瞬时会有大量 Worker 并发执行 `mount_segment` 初始化, 并在推理期间高频调用 `PutStart`、`PutEnd`、`Get`(尤其是开启 Layerwise 分层传输或 KV 块粒度较小时, RPC QPS 会暴涨).
+
+   * 如果线程数过小, Master 处理不过来, 会导致客户端 RPC 排队、超时(`Connection timed out`)甚至心跳响应延迟触发客户端过期(`client_expired`). 此时需要调大线程数(如 `32`、`64` 甚至 `128`).
+
+2. 老版本脚本/镜像的向后兼容
+
+   如果你维护的是早期版本编译的 `mooncake_master` 二进制, 或者沿用了社区旧的启动脚本、Docker Entrypoint、K8s Helm Chart, 里面可能还在使用 `-max_threads`. 保留该参数是为了保证旧配置平滑升级而不直接报错退出.
+
+3. CPU 资源受限或混部环境下的资源限制(调小线程数)
+
+   如果 `mooncake_master` 部署在核数很少的测试机/容器(如仅分配了 4 核 CPU), 或者与 vLLM 推理进程混部在同一台物理机上, 默认的 `16` 个线程可能会引起不必要的上下文切换或抢占 vLLM Python/Torch/TransferEngine 的 CPU 资源, 此时需要显式将其调小(如 `4` 或 `8`).
+
+---
+
+### 3. 具体使用示例
+
+`mooncake_master` 使用 Google `gflags` 解析命令行参数, 因此 `-param value`、`--param value` 和 `--param=value` 三种写法均合法.
+
+#### 示例 A: 使用 `-max_threads` 的传统写法(仅用于兼容旧版本或旧脚本)
+
+假设在一个 8 机多卡的 vLLM PD 分离集群中启动 Master(高并发元数据请求场景), 把线程数调高到 `64`:
+
+```bash
+mooncake_master \
+  -port 50051 \
+  -max_threads 64 \
+  -metrics_port 9003 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080
+```
+
+#### 示例 B: 现代生产环境推荐写法(用 `--rpc_thread_num` 替代 `-max_threads`)
+
+结合 vLLM + Mooncake KV Cache 池化 / PD 分离的最佳实践, 应替换为 `--rpc_thread_num` 和 `--rpc_port`:
+
+```bash
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --rpc_thread_num=32 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --eviction_high_watermark_ratio=0.90 \
+  --eviction_ratio=0.05 \
+  --enable_metric_reporting=true \
+  --metrics_port=9003
+```
+
+#### 示例 C: 在资源受限容器或单机联调场景下调小线程数
+
+例如在一个只有 4 核 CPU quota 的容器里, 或者单机跑少量 vLLM 实例做验证:
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --rpc_thread_num=4 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_port=8080
+```
+
+验证参数是否生效:
+
+启动后观察 `mooncake_master` 的第一行 `INFO` 日志(来自 `master.cpp`), 可以看到实际生效的数值. 例如当你使用 `--rpc_thread_num 32` 时, 日志中会同步打印:
+
+```bash
+I... master.cpp:296] Master service started on port 50051, ..., max_threads=32, ..., rpc_thread_num=32, ...
+```
+
+---
+
+### 4. 使用该选项的注意事项
+
+1. 尽早迁移至 `--rpc_thread_num`, 避免后续版本升级踩坑
+
+   由于 `-max_threads` 已被标记为 `deprecated`, 未来版本随时可能将其彻底移除, 届时启动脚本如果还带着 `-max_threads` 会直接因未知 flag 启动失败. 新建部署脚本请一律使用 `--rpc_thread_num`.
+
+2. 切勿同时混用 `-max_threads` 和 `--rpc_thread_num`
+
+   不要在同一个命令中同时传这两个参数且赋予不同的值. 在代码实现中, `--rpc_thread_num` 优先级更高(只要设置了有效的 `rpc_thread_num`, 就会覆盖 `max_threads`), 混用极易造成运维排查时的认知混乱.
+
+3. 不要误以为调大它能提升 KV Cache 的网络传输带宽
+
+   这是使用 Mooncake 时最常见的误区. `mooncake_master` 不经手实际的 KV Cache 字节流. 如果出现 Prefill 到 Decode 的 KV 传输慢, 应该排查的是 RDMA 网卡状态、Transfer Engine 协议配置(TCP vs RDMA/AscendDirect)、是否开启 `batch_put`/`batch_get` 合并小对象 RPC, 而不是盲目把 Master 的 `-max_threads` 调到很大. 调大该参数解决的是元数据高并发查询/分配/挂载的排队和超时问题.
+
+4. 注意 CPU 核数上限与锁竞争, 切忌盲目设得过大
+
+   * 线程数不是越大越好. 如果物理机或容器只分配了 16 核 CPU, 却设置了 `-max_threads 128`, 不仅会导致剧烈的线程上下文切换开销, 还会加剧 Master 内部元数据全局结构(如 Segment 分配器、对象索引表、淘汰队列)上的互斥锁竞争, 反而降低吞吐、拉高尾延迟.
+
+   * 经验法则: 一般设置为物理可用 CPU 核数的 `1x` 左右(中小集群 `8~16`, 大型多机集群 `32~64`; 只有在确认 Master 机器 CPU 核数充足且并发客户端极多时才考虑 `64~128`).
+
+   * 在容器(K8s/Docker)中, gflags 默认值 `16` 是静态写死的, 不会自动缩容到容器的 `cgroup CPU limit`(较新的版本才引入了 `min(4, CPU cores)` 的兜底). 若容器 CPU 配额较小, 务必手动调低.
+
+5. 留意心跳超时与阻塞问题(大集群启动场景)
+
+   在部分版本中, 客户端心跳(`Ping`)与常规元数据请求共享这组 RPC 线程. 如果大量 vLLM Worker 同时启动执行耗时操作或突发大量淘汰/卸载任务, 可能会短暂打满线程池, 导致心跳处理延迟并引发 `client_expired`.
+
+   * 解决方案: 除了适当调大 `--rpc_thread_num` 外, 如果在较新版本的 Mooncake 中, 还可以关注并使用 `--handler_worker_thread_num` 参数(该参数将普通业务逻辑从 RPC I/O 线程中剥离出来, 确保 `Ping` 和 `ServiceReady` 心跳永远不会被慢请求阻塞); 同时在超大规模集群启动阶段, 可配合调大 `--rpc_conn_timeout_seconds` 来避免建连超时.
+
+6. 避免与 vLLM 计算/通信密集型节点争抢 CPU
+
+   在生产环境中, 建议将 `mooncake_master` 独立部署在专门的控制节点或 CPU 富余的节点上; 若必须与 vLLM 推理服务混部在同一台 GPU 服务器上, 强烈建议限制 `mooncake_master` 的线程数, 并用 `taskset` 或 cgroup 进行绑核隔离, 防止影响 vLLM 的 Token 调度与 CUDA Kernel 下发延迟.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -handler_worker_thread_num (Number of worker threads that run RPC handlers
+      apart from the io threads, so a slow handler cannot delay a Ping (0 = as
+      many as rpc_thread_num)) type: int32 default: 0
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake Store 架构中, `mooncake_master` 是整个分布式 KV Cache 池的控制面中心(负责集群成员管理、元数据索引、Segment 空间分配以及淘汰/卸载策略调度, 而不参与实际的数据面传输).
+
+结合 Mooncake 的 RPC 线程模型以及在大规模 LLM 推理(如 vLLM / SGLang P/D 分离、Prefix Cache 共享)中的工程实践, 针对 `-handler_worker_thread_num` 选项的详细解析如下:
+
+---
+
+### 1. 该选项的含义
+
+`mooncake_master` 的帮助信息如下:
+
+```bash
+-handler_worker_thread_num (Number of worker threads that run RPC handlers
+  apart from the io threads, so a slow handler cannot delay a Ping (0 = as
+  many as rpc_thread_num)) type: int32 default: 0
+```
+
+其核心设计意图是 "RPC 网络 I/O 与业务 Handler 执行的线程隔离":
+
+1. 两类线程池的分工:
+
+   * RPC I/O 线程(由 `--rpc_thread_num` 控制): 负责底层网络连接的读写(read/write)和事件循环驱动(如果设为默认值 `0`, 实际生效值为 `min(4, CPU 核心数)`).
+
+   * Handler Worker 线程(由 `--handler_worker_thread_num` 控制): 独立于 I/O 线程的工作线程池, 专门用于执行耗时的控制面业务逻辑(如对象分配 `Put`、元数据查询 `Get`、淘汰、挂载/卸载 Segment 等).
+
+2. `Ping` 与 `ServiceReady` 的快速通道(Fast Path):
+
+   * 在 Mooncake Master 中, 除了 `Ping`(客户端心跳保活)和 `ServiceReady`(服务就绪探针)之外的所有 RPC Handler, 都会被调度到 `handler_worker_thread_num` 对应的工作线程池中执行, 而不会阻塞 RPC I/O 线程.
+
+   * `Ping` 和 `ServiceReady` 直接在 I/O 线程上快速处理并响应. 这样即使某个业务请求非常耗时(例如触发了大规模淘汰、元数据锁竞争或 HA 日志同步), 也不会卡住共用同一个 I/O 线程的其他客户端的心跳请求.
+
+3. 默认值 `0` 的含义:
+
+   * 类型为 `int32`, 默认值为 `0`. 当取值为 `0` 时, Master 会自动启动与生效后的 `--rpc_thread_num` 数量相等的 Worker 线程.
+
+---
+
+### 2. 该选项的使用场景
+
+在 vLLM 接入 Mooncake 作为外置 KV Cache 池(或用于 P/D 分离场景下的 KV 传输协调)时, 以下场景尤其需要关注并调优该参数:
+
+1. 高并发、大规模集群防止"误踢节点"(核心作用):
+
+   * Mooncake 客户端(每个 vLLM Worker / TP Rank)依靠定期发送 `Ping` 向 Master 续约(受 `--client_ttl` 控制, 默认 10 秒). 一旦超过 TTL 未收到 `Ping`, Master 会判定客户端失联(`client_expired`)并强制卸载(Unmount)该节点贡献的 DRAM/SSD Segment, 进而引发 `SEGMENT_NOT_FOUND` 或 `NEED_REMOUNT`, 甚至导致 vLLM 推理请求回退到重算(recompute).
+
+   * 通过将该参数(配合线程隔离机制)设置为合理值, 可以确保高负载下的慢请求不会拖垮心跳通道, 保证集群稳定性.
+
+2. 控制面高并发 / 高对象吞吐场景(非对称配置: 小 I/O 线程 + 大 Worker 线程):
+
+   * 在数十到上百张 GPU/NPU 的大型推理集群中, 大量 vLLM 实例同时进行高频前缀缓存查询、`BatchPut` 和驱逐(Eviction).
+
+   * 此时 I/O 复用本身开销并不大(几个 I/O 线程即可应付数千条 TCP 长连接), 真正的瓶颈在于 Handler 的并发处理与等待. 此时可以保持 `--rpc_thread_num` 较小(例如 `4`~`8`), 而将 `--handler_worker_thread_num` 调大(例如 `16`~`32`), 以提升控制面并发吞吐.
+
+3. 开启高可用 HA(etcd OpLog)或 SSD Offload 场景:
+
+   * 当开启 `--enable_ha=true --ha_backend_type=etcd --enable_oplog=true` 时, 元数据变更需要写入 etcd 持久层, 单个 Handler 的耗时(RT)会显著高于纯内存模式.
+
+   * 当开启 `--enable_offload=true` 时, Master 需要处理大量异步 SSD 持久化队列与淘汰元数据.
+
+   * 这类场景下 Handler 容易出现长尾延迟, 适当调大 `--handler_worker_thread_num` 可以避免请求队列积压, 同时保住心跳不被阻塞.
+
+4. Master 与其他服务混部 / CPU 资源受限场景(精细化控线程):
+
+   * 如果在单机或资源受限的容器(Pod)中部署 `mooncake_master`(甚至与部分推理进程混部), 如果不希望 Master 创建过多线程导致 CPU 上下文切换剧增, 可以显式指定较小的 `--rpc_thread_num` 和 `--handler_worker_thread_num`, 严格控制总线程数.
+
+---
+
+### 3. 具体使用示例
+
+> 语法说明: `mooncake_master` 使用 gflags 解析命令行参数, 因此 `-handler_worker_thread_num=16`、`--handler_worker_thread_num=16` 以及 `--handler_worker_thread_num 16` 几种写法在效果上完全等价(官方部署文档通常推荐使用双横线 `--` 风格).
+>
+
+#### 示例 A: 默认配置(适合单机测试或中小规模集群)
+
+不显式指定该参数(或设为 `0`), 当指定 `--rpc_thread_num=8` 时, Master 实际上会开启 8 个 RPC I/O 线程 + 8 个 Handler Worker 线程:
+
+```bash
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --rpc_thread_num=8 \
+  --handler_worker_thread_num=0 \
+  --metrics_port=9003
+```
+
+(若 `--rpc_thread_num` 也不传, 在 >=4 核机器上, 默认等价于 4 个 I/O 线程 + 4 个 Worker 线程.)
+
+#### 示例 B: 大规模 vLLM 集群 / 开启 HA(etcd OpLog)或 SSD Offload 场景(推荐非对称调优)
+
+假设部署一台 32 核的独立节点运行 `mooncake_master`, 服务百卡规模的 vLLM P/D 分离集群, 并启用了 SSD Offload 与高可用:
+
+```bash
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --rpc_thread_num=8 \
+  --handler_worker_thread_num=24 \
+  --client_ttl=30 \
+  --enable_offload=true \
+  --eviction_high_watermark_ratio=0.9 \
+  --eviction_ratio=0.05 \
+  --enable_ha=true \
+  --ha_backend_type=etcd \
+  --ha_backend_connstring="10.0.0.1:2379;10.0.0.2:2379;10.0.0.3:2379" \
+  --enable_oplog=true \
+  --cluster_id=vllm_prod_cluster \
+  --metrics_port=9003
+```
+
+* 解析: `8` 个 I/O 线程足以高效处理网络收发和全部节点的 `Ping` 心跳; `24` 个 Worker 线程专门用来消化并发的 KV 元数据操作和 etcd OpLog 阻塞等待, 两者相加(32 线程)恰好匹配物理机核数.
+
+#### 示例 C: Kubernetes 容器部署(Deployment `args` 写法)
+
+在 K8s 中为 `mooncake-master` 分配了 8C 内存资源时, 显式限制两类线程数以避免容器内线程过载:
+
+```yaml
+containers:
+  - name: mooncake-master
+    image: kvcacheai/mooncake:latest
+    command: ["mooncake_master"]
+    args:
+      - "--rpc_address=$(POD_IP)"
+      - "--rpc_port=50051"
+      - "--rpc_thread_num=4"
+      - "--handler_worker_thread_num=8"
+      - "--enable_http_metadata_server=true"
+      - "--http_metadata_server_port=8080"
+      - "--metrics_port=9003"
+```
+
+---
+
+### 4. 使用注意事项
+
+1. 警惕"线程数翻倍"效应(与 `--rpc_thread_num` 的联动):
+
+   * 很多早期部署脚本习惯直接把 `--rpc_thread_num` 设得很大(如 `--rpc_thread_num=32` 或 `64`). 如果你保持 `--handler_worker_thread_num=0`(默认跟随 `--rpc_thread_num`), Master 实际启动的 RPC 相关线程总数将是 $32 + 32 = 64$ 个(甚至 $64 + 64 = 128$ 个).
+
+   * 建议: 如果历史配置中 `--rpc_thread_num` 设置得较大, 升级后建议将其调回较合理的值(如 `4`~`16`), 或者显式指定 `--handler_worker_thread_num`, 确保 `rpc_thread_num + handler_worker_thread_num` 不超过可用物理 CPU 核数(或容器 CPU Limit).
+
+2. 并非越大越好, 谨防内部元数据锁竞争:
+
+   * 增大 `--handler_worker_thread_num` 可以缓解 I/O 等待型慢请求(如 HA 写 etcd)引起的排队; 但对于纯内存元数据操作, Master 内部依然存在全局/分片状态锁(例如全局淘汰扫描、Segment 内存分配等).
+
+   * 若将 Worker 线程数盲目开到远超 CPU 核数(例如 128、256), 不仅会增加线程上下文切换开销, 还会加剧内部锁竞争, 反而导致平均 RPC 延迟上升. 一般建议从等于核数或 `8`~`32` 起步, 结合压测观察调整.
+
+3. 不要用它代替客户端侧 Heartbeat 问题的排查:
+
+   * `--handler_worker_thread_num` 解决的是 Master 端慢 Handler 阻塞 `Ping` 的问题.
+
+   * 在 vLLM / vLLM-Ascend 实践中, 有时也会因为 Client 端原因导致心跳延迟(例如 vLLM 开启了严格的 CPU 绑核策略 `enable_cpu_binding=true`, 导致 Mooncake 客户端的 Ping 线程被抢占或未绑定到空闲核, 从而错过了默认的 10s `--client_ttl`).
+
+   * 遇到 `SEGMENT_NOT_FOUND` 或频繁重挂载时, 除了检查 Master 线程配置, 还需排查客户端线程调度, 并可视情况适当调大 `--client_ttl`(如 `60` 或 `120` 秒).
+
+4. 注意废弃参数的兼容性:
+
+   * 旧参数 `--max_threads` 已被废弃, 现由 `--rpc_thread_num` 替代. 当 `--handler_worker_thread_num=0` 时, 它跟随的是最终生效的 `rpc_thread_num`(即显式配置的 `--rpc_thread_num`, 若为 0 则回退到 `--max_threads`, 再否则为 `min(4, CPU cores)`). 新部署请统一使用 `--rpc_thread_num` 和 `--handler_worker_thread_num`.
+
+5. 结合可观测性指标验证调优效果:
+
+   * 调整该参数后, 建议开启 `--metrics_port=9003` 并接入 Prometheus/Grafana(或直接访问 Master HTTP 端口的 `/metrics` 与 `/metrics/summary`), 重点关注 `master_active_clients` 是否稳定(无意外掉线抖动)、各类 RPC 请求的延迟分布以及 `Put/BatchPut` 失败率, 以数据驱动最终的线程池配比.
+
+-------------------------------------------------------------------------------------------
 
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
@@ -510,11 +1457,17 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ```
 
 * 核心定义: 该参数用于设置 `mooncake_master` 底层 RPC 服务端(`coro_rpc_server`)的空闲连接超时时间(Idle Connection Timeout), 对应 `coro_rpc_server` 中的 `conn_timeout_duration` 配置, 单位为秒(seconds).
+
 * 默认值 `0` 的含义: `0` 表示禁用连接超时(no timeout). 即客户端与 Master 建立 RPC 长连接后, 只要对端不主动关闭或底层网络不断开, 即使连接长期没有任何 RPC 数据交互, Master 也不会主动踢掉该连接.
+
 * 非零正整数的含义: 当设为大于 `0` 的整数 $N$ 时, 如果某个已建立的 RPC 连接在 $N$ 秒内没有任何读写交互(处于空闲/静默状态), Master 会在超时检查触发后主动关闭该连接, 释放对应的 Socket 文件描述符(FD)以及关联的协程上下文资源.
+
 * 边界澄清(它不是什么):
+
   * 它不是数据面(Transfer Engine 通过 RDMA / TCP / Ascend Direct 传输 KV Cache 张量)的传输超时 -- Master 本身不在数据路径上.
+
   * 它不是客户端节点在集群中的存活租约时间 -- 节点失活摘除与 Segment 回收是由 `--client_ttl`(默认 `10` 秒)控制的.
+
   * 它不是客户端发起请求时的超时 -- 客户端侧的连接与调用超时由环境变量 `MC_RPC_CONNECT_TIMEOUT_MS` 和 `MC_RPC_TIMEOUT_MS` 控制.
 
 ---
@@ -522,17 +1475,25 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ### 2. 该选项的使用场景
 
 #### 场景 A: 保持默认值 `0`(绝大多数稳态生产集群, 推荐)
+
 * 适用情况: 标准的 vLLM / SGLang + Mooncake Store 长期运行集群(如 PD 分离架构、跨机共享前缀缓存 Prefix Cache 池).
+
 * 原因: 在这种模式下, 各推理节点(vLLM Worker / Store Client)与 `mooncake_master` 的连接数是相对固定且可控的, 且双方需要长期稳定的控制面通道来高频执行 `PutStart`/`PutEnd`/`Get`/`Exist` 和后台 `Ping` 心跳. 保持 `0` 可以确保长连接始终复用, 避免频繁断连重连带来的 TCP/TLS/RPC 握手延迟抖动.
 
 #### 场景 B: 设为正整数(如 `120` ~ `300` 秒) --  弹性扩缩容 / Serverless / 多租户环境
+
 * 适用情况:
+
   1. Kubernetes 弹性推理集群: vLLM Pod 频繁进行 HPA 自动扩缩容、Spot 实例被抢占或因 OOMKilled 异常退出时, 进程可能来不及优雅发送 TCP `FIN` 包, 导致 Master 侧遗留大量"半开连接(Half-open TCP)"或僵尸空闲连接.
+
   2. 存在大量短生命周期或外部管理/探测客户端: 例如频繁运行压测脚本、一次性数据迁移工具、自定义监控探针连接 Master 查询状态后未及时关闭连接.
+
 * 原因: 通过设置空闲超时, Master 可以自动清理无人认领的僵死连接, 防止进程文件描述符(`ulimit -n`)耗尽或 I/O 线程上下文持续膨胀.
 
 #### 场景 C: 存在中间四层网关 / NAT / 防火墙的跨节点网络
+
 * 适用情况: 当推理节点与 `mooncake_master` 之间隔着 NAT 网关、L4 负载均衡器或企业防火墙时, 这些中间网络设备通常有自己的会话老化时间(如 60s 或 300s 后静默丢包).
+
 * 原因: 将 `--rpc_conn_timeout_seconds` 配置为略小于中间设备的超时时间, 可以让 Master 主动发包关闭并优雅清理 Socket 状态, 配合客户端的重连逻辑, 避免客户端在不知情的情况下向已经被网关丢弃的连接发送 RPC 请求而卡死.
 
 ---
@@ -542,6 +1503,7 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 `mooncake_master` 使用 Google `gflags` 解析命令行参数, 因此 `-rpc_conn_timeout_seconds` 和 `--rpc_conn_timeout_seconds`(带 `=` 或空格分隔)均有效.
 
 #### 示例 1: 常规生产环境(显式保持不超时, 推荐搭配现代参数写法)
+
 ```bash
 # 注: 新版 Mooncake 推荐使用 --rpc_port 替代已废弃的 --port
 mooncake_master \
@@ -559,7 +1521,9 @@ mooncake_master \
 ```
 
 #### 示例 2: 弹性容器集群(设置 300 秒空闲超时回收僵尸连接)
+
 当 vLLM 集群节点动态变化频繁, 且希望避免闲置连接堆积时, 可将其设置为 `300`(5 分钟), 同时注意合理设置 `--client_ttl`(例如在需要支持模型慢启动/图编译时适当放宽 `client_ttl`):
+
 ```bash
 mooncake_master \
   --rpc_port=50051 \
@@ -576,6 +1540,7 @@ mooncake_master \
 ```
 
 对应的 vLLM 节点启动侧配置示例(通过 Mooncake Store 作为 KV Connector):
+
 ```bash
 export MOONCAKE_MASTER="10.0.0.10:50051"
 export MOONCAKE_TE_META_DATA_SERVER="http://10.0.0.10:8080/metadata"
@@ -590,7 +1555,9 @@ vllm serve /models/DeepSeek-V3 \
 ```
 
 #### 验证参数是否生效
+
 启动 `mooncake_master` 后, 观察标准错误/日志输出(`master.cpp` 启动摘要日志)中会明确打印当前生效值, 例如:
+
 ```bash
 I1017 15:44:10.975198 347901 master.cpp:362] Master service started on port 50051, ..., client_ttl=60, rpc_thread_num=32, rpc_port=50051, rpc_address=0.0.0.0, rpc_conn_timeout_seconds=300, ...
 ```
@@ -600,38 +1567,947 @@ I1017 15:44:10.975198 347901 master.cpp:362] Master service started on port 5005
 ### 4. 使用该选项的注意事项
 
 1. 严格注意时间单位是"秒", 切忌按"毫秒"填写
+
    * Mooncake 中部分参数是毫秒(如 `--default_kv_lease_ttl=5000`、`MC_RPC_CONNECT_TIMEOUT_MS=30000`), 而 `--rpc_conn_timeout_seconds` 的单位是秒.
+
    * 在社区实际排障案例中, 曾有开发人员误传 `--rpc_conn_timeout_seconds 60000`(想设 60 秒, 结果实际设成了 60000 秒即 16.6 小时), 导致参数行为完全偏离预期.
 
 2. 绝对不要设置过小(如 `1`~`10` 秒), 否则极易引发 vLLM 初始化或运行期断连报错
+
    * 在 vLLM 启动阶段(特别是多机多卡、昇腾 NPU 图编译或 `torch.compile` Warmup 期间, 或者发生长耗时 `mount_segment` / 磁盘加载同步阻塞时), Worker 线程可能在十数秒内无法及时发出新的 RPC 请求或心跳.
+
    * 如果此时 `--rpc_conn_timeout_seconds` 过小, Master 会直接掐断连接, 导致客户端抛出:
-     ```bash
-     [coro_rpc_client.hpp:954] read rpc head failed, error msg: Operation aborted.. close the socket
-     E... master_client.cpp:146] RPC call failed: Connection timed out.
-     Failed to mount segment: RPC_FAIL
-     ```
+
+```bash
+[coro_rpc_client.hpp:954] read rpc head failed, error msg: Operation aborted.. close the socket
+E... master_client.cpp:146] RPC call failed: Connection timed out.
+Failed to mount segment: RPC_FAIL
+```
+
      进而导致 vLLM `WorkerProc` 启动失败或任务中断. 因此, 若必须开启, 建议至少设置在 `60` 秒以上(生产推荐 `300` 秒或保持 `0`).
 
 3. 不要把它当作解决客户端"慢编译/卡顿掉线"或"故障快速失败"的手段
+
    * 如果是 vLLM 启动慢导致节点被踢出缓存池: 这属于心跳租约问题, 应该调大的是 `--client_ttl`(例如从默认 `10` 调到 `60`~`120`), 而不是修改 `--rpc_conn_timeout_seconds`.
+
    * 如果是希望 vLLM 在 Store 节点宕机时快速降级重算(不阻塞推理请求): 应该在客户端侧配合 `kv_load_failure_policy: "recompute"` 调小 `MC_RPC_CONNECT_TIMEOUT_MS` 和 `MC_RPC_TIMEOUT_MS`, 而不是修改 Master 的连接空闲超时.
 
 4. 注意控制面 RPC 线程阻塞与心跳的相互影响
+
    * 在 `mooncake_master` 中, 如果仅配置了 `--rpc_thread_num` 而没有合理分离 Worker 线程, 或者某些重元数据操作阻塞了 `coro_rpc_server` 的 I/O 线程, 可能会间接造成同一 I/O 线程上的连接响应延迟或超时误判. 建议新版部署时同时配置 `--handler_worker_thread_num`(默认等于 `--rpc_thread_num`), 确保除 `Ping` 和 `ServiceReady` 外的请求在独立工作线程池执行, 不阻塞连接保活与心跳.
 
 5. RDMA 控制面模式与 HA 模式下的特殊考量
+
    * RDMA 控制面(`MC_RPC_PROTOCOL=rdma`): 虽然 Mooncake 数据传输常走 RDMA, 但控制面默认走 TCP. 如果你显式开启了控制面走 RDMA RPC, RDMA QP 建连和销毁资源开销远高于普通 TCP Socket, 频繁超时断连重连容易引发稳定性问题, 强烈建议保持 `0`.
+
    * 高可用模式(`--enable_ha`): 在 Primary-Standby(etcd)高可用架构下, HA 客户端在运行时有自己的心跳和主从探测循环, 连接本身通常保持活跃; 若设置了非零超时, 建议设置得足够宽裕(如 `>= 300` 秒), 避免在主从切换或脑裂恢复期间产生不必要的重连风暴.
-
-
 
 -------------------------------------------------------------------------------------------
 
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -client_active_ttl_sec (Seconds a client remains active after its last
+      liveness observation) type: int64 default: 10
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
 
+在 Mooncake(特别是 Mooncake Store 作为 vLLM / SGLang 等推理引擎的分布式 KV Cache 数据层)的架构中, `-client_active_ttl_sec` 是控制平面(`mooncake_master`)用于管理客户端节点存活状态(Liveness)的核心生命周期参数.
 
+以下从含义、使用场景、具体示例和注意事项四个维度为你详细拆解.
 
+---
 
+### 1. 该选项的含义
+
+```bash
+-client_active_ttl_sec (Seconds a client remains active after its last liveness observation) type: int64 default: 10
+```
+
+* 参数含义: 定义 `mooncake_master` 在最后一次观测到某个客户端(Client)的存活信号(Liveness observation, 主要为客户端后台心跳线程定期发送的 `Ping` RPC 以及相关活跃观测)之后, 继续将该客户端视为"活跃(Active)"状态的最大宽限秒数. 数据类型为 `int64`, 默认值为 10 秒.
+
+* 底层机制:
+
+  * Mooncake 采用控制面与数据面分离的设计: `mooncake_master` 维护全集群的元数据目录(包括每个 Client 贡献的内存 Segment、VRAM/SSD 存储节点映射、KV 对象副本位置等), 而客户端之间则通过 Transfer Engine(RDMA / TCP / HCCL / EFA 等)直接进行 P2P 零拷贝数据传输.
+
+  * 客户端(无论是独立的 `mooncake_client` / `mooncake_store_service` 进程, 还是嵌入在 vLLM Worker 中的 Real Client)在运行时会持续向 Master 上报心跳(`Ping` RPC 运行在 Master 的 IO 线程上, 不会被慢请求阻塞).
+
+  * 当客户端正常调用 `close()` 退出时, 会主动向 Master 注销自己发布的 Segment. 但如果客户端发生非正常退出(如 `kill -9`、OOM、进程崩溃、网络断连或节点宕机), Master 无法收到注销请求.
+
+  * Master 内部的监控协程/线程(`ClientMonitorFunc`)会持续检查所有客户端的活跃 TTL. 一旦某个客户端超过 `client_active_ttl_sec` 秒未刷新存活状态, Master 就会判定该客户端超时失活(Expired/Disconnected), 并触发以下清理动作:
+
+    1. 卸载 Segment 与清理副本元数据: 自动摘除该客户端挂载的内存(DRAM/VRAM)Segment 和本地磁盘(`LOCAL_DISK`)Segment, 清理失效的对象副本句柄, 防止后续 `PutStart` 将新数据分配到死节点, 或 `GetReplicaList` 把读请求路由到已不可达的 RDMA/TCP 端点.
+
+    2. 联动清理 HTTP 元数据(需配合参数): 若同时开启了 `--enable_metadata_cleanup_on_timeout=true`, Master 还会在客户端超时后自动删除嵌入式 HTTP Metadata Server 中残留的 `ram/` 和 `rpc_meta/` 元数据键.
+
+> 版本演进补充: 在较早版本的 Mooncake(如 `v0.3.11` / `v0.3.12`)及部分早期 vLLM 文档中, 该参数名为 `--client_ttl`(内部也称 `client_live_ttl_sec`, 默认同样为 `10` 秒). 在 `v0.3.14` 等新版本中, 它演进并更名为 `-client_active_ttl_sec`.
+>
+
+---
+
+### 2. 该选项的使用场景
+
+#### 场景一: 异常宕机 / 弹性缩容时的自动资源回收(保持较小的默认值, 如 `10s`)
+
+* 背景: 在基于 Kubernetes 的推理集群或 PD 分离(Prefill-Decode Disaggregation)架构中, vLLM Pod 可能因为 OOM、硬件 ECC 错误或抢占式缩容而被强制杀死(`SIGKILL`), 来不及执行优雅下线(Graceful Shutdown).
+
+* 作用: 保持较小的 `client_active_ttl_sec`(例如默认的 `10` 秒或 `5~15` 秒), Master 能够快速感知"失联"节点并清理其 Segment, 缩短其他存活的 Prefill/Decode 节点因为命中陈旧元数据而导致传输失败(`TRANSFER_FAIL`)或连接超时等待的时间窗口.
+
+#### 场景二: vLLM 初始化预热、CPU 绑核或 SSD Offload 场景下的防误杀(调大至 `60s ~ 120s`)
+
+* 背景: 这是实际生产和 vLLM-Ascend / vLLM 集成中最常见的调优场景. 当 vLLM 开启 Mooncake 存储池(尤其是开启了 SSD Offload 或 `enable_cpu_binding=true`)时, 在引擎初始化、模型加载、CUDA/CANN Graph 捕获、`bind_cpus()` 执行内存页迁移(`migratepages`)及 IRQ 绑核期间, Mooncake 客户端的后台 `Ping` 心跳线程可能会因未被绑定到隔离 CPU 或瞬间高负载而被饿死/阻塞.
+
+* 现象与作用: 如果使用默认的 `10` 秒, Master 会误判该 vLLM Worker 已经挂掉, 直接将其 `LOCAL_DISK` / 内存 Segment 卸载, 导致客户端报错 `OffloadObjectHeartbeat failed, error code is SEGMENT_NOT_FOUND`. 此时需要将 `-client_active_ttl_sec` 调大到 `60` ~ `120` 秒, 使其覆盖初始化和预热窗口.
+
+#### 场景三: 大规模集群、网络抖动或高负载 Master 环境(适当调大至 `30s ~ 60s`)
+
+* 背景: 当集群规模较大(几十上百个客户端/Rank 挂载到同一个 Master)、存在跨机架轻微网络抖动, 或者 Master 正在执行重负载操作(如大量并发淘汰、HA 快照序列化等)时, 心跳观测可能出现偶发延迟.
+
+* 作用: 适当放宽 `client_active_ttl_sec`(例如 `60` 秒), 可以避免单个节点因短暂毛刺被误踢出集群, 防止已经缓存的大量热点 KV Cache 元数据被意外抹除(Cache Miss 飙升 / 雪崩).
+
+---
+
+### 3. 具体使用方式与示例
+
+`mooncake_master` 基于 `gflags` 解析命令行参数, 因此以下几种传参格式均等效(单横杠 `-` 或双横杠 `--`, 用 `=` 或空格分隔):
+
+* `-client_active_ttl_sec=60`
+
+* `--client_active_ttl_sec=60`
+
+* `--client_active_ttl_sec 60`
+
+#### 示例 1: 配合 vLLM 开启 SSD Offload 与 CPU 绑核(防止启动期误杀)
+
+在启动 vLLM(例如启用 `MooncakeStoreConnector` 或 `AscendStoreConnector` 嵌入式客户端模式)前, 先以较大的 TTL 启动 `mooncake_master`:
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --metrics_port=9003 \
+  --enable_metric_reporting=true \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --enable_offload=true \
+  --eviction_high_watermark_ratio=0.9 \
+  --eviction_ratio=0.1 \
+  --default_kv_lease_ttl=11000 \
+  -client_active_ttl_sec=120
+```
+
+* 效果验证: 启动后在 `mooncake_master` 的标准输出日志中可以看到类似确认信息(以实际版本日志格式为准):
+
+```bash
+Master service started on port 50051, ..., default_kv_lease_ttl=11000, ..., client_active_ttl_sec=120, ...
+```
+
+* 随后启动 vLLM(指向 `127.0.0.1:50051` 或对应 Master IP), 即使在 warmup 或绑核阶段心跳短暂卡顿几十秒, Master 也不会卸载其 Segment.
+
+#### 示例 2: 开发测试 / 弹性节点频繁重启场景(快速过期并自动清理残留元数据)
+
+在单机或 K8s 测试环境中, 如果客户端经常崩溃或被 `kill -9` 后用新参数重启, 希望快速清理旧元数据避免冲突:
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_port=8080 \
+  --enable_metadata_cleanup_on_timeout=true \
+  --client_active_ttl_sec=10
+```
+
+* 说明: 客户端失联 `10` 秒后, Master 不仅会卸载其内存/磁盘 Segment, 还会通过 `--enable_metadata_cleanup_on_timeout=true` 自动擦除 HTTP Metadata Server 中该节点遗留的 `ram/` 和 `rpc_meta/` 记录.
+
+#### 示例 3: 生产高可用(HA + etcd)集群配置
+
+在生产环境使用 Primary-Standby HA 模式时, 通常设为 `60` 秒以兼顾稳定性和故障收敛速度:
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --rpc_address=10.0.0.10 \
+  --metrics_port=9003 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_port=8080 \
+  --enable_metadata_cleanup_on_timeout=true \
+  --enable_ha=true \
+  --ha_backend_type=etcd \
+  --ha_backend_connstring="10.0.0.1:2379;10.0.0.2:2379;10.0.0.3:2379" \
+  --cluster_id=mooncake_prod_cluster \
+  --enable_oplog=true \
+  --enable_offload=true \
+  --client_active_ttl_sec=60
+```
+
+---
+
+### 4. 使用该选项的注意事项
+
+1. 故障收敛速度 vs 误杀风险的权衡("僵尸窗口"效应)
+
+   * 设得过小(如 `< 5` 秒): 抗抖动能力差. 一旦客户端遭遇 Python GIL 阻塞、系统页回收、CPU 绑核抢占或短暂网络拥塞, 就会被 Master 误判死亡, 导致整个节点承载的 KV Cache 元数据瞬间失效(对 `LOCAL_DISK` 而言甚至会导致磁盘缓存不可见, 新挂载时不得不重新扫描或直接丢失索引).
+
+   * 设得过大(如 `300` 秒以上): 如果某个存储节点或 vLLM 实例真的崩溃了, 在长达数分钟的 TTL 窗口内, Master 仍认为它是活跃的. 其他正常的推理节点在调用 `Get` 时仍可能拿到该死节点的副本地址, 继而触发 P2P RDMA/TCP 建连重试或读超时阻塞, 然后才 Fallback 回退到重算(Recompute), 严重拉长请求的 TTFT(首字延迟).
+
+2. 切勿与 `--default_kv_lease_ttl` 混淆(作用域与时间单位均不同)
+
+   * `-client_active_ttl_sec` 单位是秒(Seconds), 控制客户端进程/Segment 级别的存活判定.
+
+   * `--default_kv_lease_ttl` 单位是毫秒(Milliseconds)(通常为 `5000` 或 `10000` ms), 控制单个 KV 对象在被读取时的读租约保护期(防止正被读取的数据在传输完成前被 LRU 淘汰策略驱逐, 导致 `LEASE_EXPIRED`). 配置时注意区分两者的单位和语义.
+
+3. 版本兼容性检查(`-client_active_ttl_sec` vs `--client_ttl`)
+
+   * 由于 `gflags` 对未知命令行参数会直接报错退出, 如果你在混合环境或不同版本(如 `v0.3.11` 与 `v0.3.14`)之间迁移部署脚本, 务必先执行 `mooncake_master --help | grep ttl` 确认当前二进制支持的是 `-client_active_ttl_sec` 还是旧版 `--client_ttl`.
+
+4. 计划内重启请走优雅下线, 不要依赖 TTL 超时
+
+   * 调大 `-client_active_ttl_sec` 后, 如果计划内重启某个 Client 或存储节点, 不要直接 `kill -9` 等它靠 TTL 过期, 而应确保客户端正常执行 `close()`(由 `ResourceTracker` 捕获 `SIGINT`/`SIGTERM` 信号完成清理), 或调用 Master HTTP 服务的 `/api/unmount` / `/api/unmount_local_disk` 接口(可配置 `grace_period_seconds`). 这样可以让节点在退出前立刻对新请求不可见, 同时放行在途(in-flight)读请求.
+
+5. 与 HTTP Metadata Server 清理开关的联动
+
+   * 仅当使用了嵌入式 HTTP Metadata Server 且显式配置了 `--enable_metadata_cleanup_on_timeout=true` 时, 客户端因 `client_active_ttl_sec` 超时才会一并清理 HTTP Metadata 中的旧路由信息. 如果未开启该开关, 重启后的节点(尤其是更换了端口或 RDMA 参数时)可能会读到陈旧的 Metadata 导致建连异常.
+
+6. HA 主备切换(Failover)期间的行为
+
+   * 在开启 `--enable_ha=true` 的集群中, 当发生主从切换、新 Leader 从快照恢复元数据状态时, 原本在切换前已经失联的客户端可能尚未触发新 Leader 的超时监控. 在启用了相关修复的版本中, 新 Leader 会在启动时为从快照恢复的客户端赋予一个基于 `client_active_ttl_sec`(`client_live_ttl_sec`)的初始观察截止时间; 因此新 Leader 最多需要等待一个 `client_active_ttl_sec` 窗口才能彻底清除快照中残留的"僵尸客户端".
+
+7. 调大 TTL 只是针对心跳饥饿的缓解手段
+
+   * 如果在线上观测到 `SEGMENT_NOT_FOUND`, 调大 `-client_active_ttl_sec`(如设为 `60~120`)可以快速止血(绕过初始化/绑核期掉线); 但从根因上, 仍建议排查客户端所在宿主机的 CPU 隔离设置(避免业务计算线程/绑核脚本抢占 Mooncake 心跳线程), 并升级至支持 `LOCAL_DISK` 自动重新挂载与元数据重扫描的较新 Mooncake 版本.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -default_kv_lease_ttl (Default lease time for kv objects. Supports raw
+      milliseconds or duration strings with ms, s, m, or h suffixes)
+      type: string default: "10000"
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake(特别是结合 vLLM / SGLang 进行分布式 KV Cache 池化与 PD 分离部署)的架构中, `-default_kv_lease_ttl` 是 `mooncake_master` 中最核心的并发安全与缓存生命周期控制参数之一.
+
+下面从架构原理、应用场景、具体用法和避坑指南四个维度为你详细拆解.
+
+---
+
+### 1. 该选项的含义
+
+`mooncake_master` 帮助文档中的定义如下:
+
+```bash
+-default_kv_lease_ttl (Default lease time for kv objects. Supports raw
+  milliseconds or duration strings with ms, s, m, or h suffixes)
+  type: string default: "10000"
+```
+
+* 基本含义: 设置 Mooncake Store 中每个 KV 缓存对象的默认租约有效时长(Lease TTL), 默认值为 `"10000"`(即 10,000 毫秒 / 10 秒; 部分早期版本的日志默认值为 `5000` ms). 它支持纯数字(默认单位为毫秒)或带单位的字符串(如 `5000ms`、`30s`、`5m`、`1h`).
+
+* 底层工作机制(为什么要引入 Lease?):
+
+  Mooncake Store 采用控制面与数据面彻底分离的架构: `mooncake_master` 仅负责管理元数据、内存段(Segment)分配、驱逐(Eviction)和租约; 而实际的 KV Cache 张量数据由客户端通过 Transfer Engine(RDMA / TCP / Ascend Direct 等)在节点内存之间直接零拷贝传输, Master 并不经过数据路径.
+
+  由于 Master 无法实时感知远端客户端的 RDMA 读取是否已经结束, 为防止"客户端正在读某块内存时, Master 触发内存淘汰并将该地址分配给新写入的 KV 对象"从而引发数据静默损坏, Mooncake 引入了 Lease(读/写租约) 机制:
+
+  1. 写路径授予: 客户端 `PutStart` 分配空间并完成写入, 调用 `PutEnd`(或 `UpsertEnd`)将对象标记为 `COMPLETE` 时, Master 会为其授予一个时长为 `default_kv_lease_ttl` 的初始租约.
+
+  2. 读路径授予/续约: 客户端在读取 KV Cache 前, 先向 Master 发起 `ExistKey` 或 `GetReplicaList` 查询副本物理地址, Master 在返回成功的同时会为该对象授予或刷新一个时长为 `default_kv_lease_ttl` 的租约.
+
+  3. 租约内的硬保护: 只要对象的租约未过期(`now < lease_timeout`), 该对象就处于绝对不可驱逐/不可删除的锁定状态 -- 即使内存池达到了 `--eviction_high_watermark_ratio` 触发了淘汰, 或者客户端调用了 `Remove` / `RemoveAll`, Master 都会跳过或拒绝操作带活跃租约的对象.
+
+  4. 过期即失败的安全校验: 客户端通过 Transfer Engine 拉取完数据后, 会在本地校验本次持有的租约是否已在传输过程中过期. 如果过期, 为了防止读到被覆盖的脏数据, 客户端会直接丢弃结果并报错 `-707 LEASE_EXPIRED`(日志常见 `lease_expired_before_data_transfer_completed`).
+
+> 注意区分 `default_kv_lease_ttl` 与 `default_kv_soft_pin_ttl`:
+>
+> * `default_kv_lease_ttl`(默认 10s)是短期的数据传输安全锁, 在有效期内绝对禁止淘汰.
+>
+> * `default_kv_soft_pin_ttl`(默认 1800000ms = 30分钟)是长期缓存保留提示(常用于 System Prompt 等高频前缀), 它只是将淘汰优先级降至最低, 当开启 `--allow_evict_soft_pinned_objects=true` 且没有其他可驱逐对象时, Soft Pin 对象依然会被淘汰.
+>
+
+---
+
+### 2. 该选项的使用场景
+
+在实际的 LLM 推理与训练基础设施中, 调整 `-default_kv_lease_ttl` 主要应对以下四类场景:
+
+#### 场景 A: vLLM / SGLang PD 分离架构与超长上下文(需要调大)
+
+在 Prefill-Decode 分离模式下, P 节点将生成的 KV Cache 写入 Mooncake 池, D 节点随后跨节点拉取.
+
+* 如果模型上下文很长(如 64K / 128K+)、并发很高(多个 D 节点或 TP/DP Rank 同时争抢读取)、或者网络降级为 TCP / 跨机跨卡带宽受限(例如昇腾 Ascend HIXL 链路), 一次批量 `Get` 从查询到传输完毕的耗时很容易超过 10 秒.
+
+* 此时如果保持默认值, D 节点会频繁出现 `-707 LEASE_EXPIRED`, 导致请求堆积甚至回退重算 Prefill. 通常需要调大到 `30s`、`60s` 甚至 `300000ms`(5 分钟).
+
+#### 场景 B: 高写入吞吐、小容量内存池或启用 SSD Offload(需要调小)
+
+在强化学习(RL Rollout/Training)、高频小块 Prefix Cache 或本地 DRAM 缓冲池较小的场景中:
+
+* 在 Mooncake 中, 持有活跃 Lease 的对象既不能被 Evict 释放, 也不能被降级(Demote)到 SSD 释放内存.
+
+* 如果 `default_kv_lease_ttl` 设得过大(比如几分钟), 而写入速率很快, 内存池会在租约过期前被迅速写满. 此时 Master 的回收线程扫描整个对象表时, 会发现绝大多数对象都因为"Lease 尚未过期"而无法被驱逐(导致空转), 最终造成新的 `BatchPutStart` 报内存不足失败、SSD Offload 队列停滞.
+
+* 在纯高速 RDMA 网络、单次读取仅需几十毫秒的场景下, 将其调小至 `500ms` ~ `5000ms`(0.5s~5s), 可以显著加快内存周转率.
+
+#### 场景 C: vLLM 异步加载与两阶段前缀缓存调度(需要匹配调度延迟)
+
+当 vLLM 开启 `MooncakeStoreConnector`(以及异步加载 `load_async: true` 或多级缓存预取)时, Worker 往往先调用 `ExistKey` 探测前缀命中块, 经过调度器排队分配显存 Block 后才真正发起 Transfer Engine 传输. `default_kv_lease_ttl` 需要覆盖 `探测命中 -> 排队等待 -> 数据拉取完成` 的完整窗口, 防止刚探测到"命中", 还没来得及拉取就被其他请求的写入挤出缓存.
+
+#### 场景 D: 跨节点底层传输超时对齐
+
+在使用 RDMA 或 Ascend Direct 等传输层时, 当发生网络拥塞重传时, 需要保证租约时长严格大于底层通信引擎的最长超时时间(即 `default_kv_lease_ttl > CONNECT_TIMEOUT + TRANSFER_TIMEOUT`), 避免底层还在重试传输时上层租约已经失效.
+
+---
+
+### 3. 具体使用方式与示例
+
+`mooncake_master` 使用 `gflags` 解析命令行参数, 因此 `-default_kv_lease_ttl` 和 `--default_kv_lease_ttl` 写法完全等价, 支持 `=` 或空格传参.
+
+#### 示例 1: 参数格式写法示例
+
+```bash
+# 写法 1: 纯数字(默认单位为毫秒), 设置为 30 秒
+mooncake_master --default_kv_lease_ttl=30000
+
+# 写法 2: 带单位字符串(推荐, 语义清晰不易出错)
+mooncake_master -default_kv_lease_ttl=500ms     # 500 毫秒
+mooncake_master --default_kv_lease_ttl=30s      # 30 秒
+mooncake_master --default_kv_lease_ttl 5m       # 5 分钟(空格传参)
+mooncake_master --default_kv_lease_ttl=1h       # 1 小时
+```
+
+#### 示例 2: vLLM + Mooncake 长上下文 / PD 分离生产级配置
+
+在该场景下, 重点是防止多节点拉取长序列 KV Cache 时触发 `LEASE_EXPIRED`, 将租约放宽到 60 秒(`60s`), 同时开启 HTTP 元数据服务与 SSD Offload:
+
+1)启动 `mooncake_master`:
+
+```bash
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --rpc_thread_num=32 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --enable_metric_reporting=true \
+  --metrics_port=9003 \
+  --eviction_high_watermark_ratio=0.90 \
+  --eviction_ratio=0.05 \
+  --default_kv_lease_ttl=60s \
+  --enable_offload=true \
+  --offload_on_evict=true
+```
+
+(启动日志会打印 `default_kv_lease_ttl=60000`, 代表已转换为 60000 ms 生效)
+
+2)配置 vLLM 客户端侧 `mooncake_config.json` 并启动 vLLM:
+
+```json
+{
+    "metadata_server": "http://<MASTER_IP>:8080/metadata",
+    "master_server_address": "<MASTER_IP>:50051",
+    "global_segment_size": "85899345920",
+    "local_buffer_size": "2147483648",
+    "protocol": "rdma",
+    "device_name": "mlx5_0"
+}
+```
+
+```bash
+# P 节点(Prefill)启动示例
+export MOONCAKE_CONFIG_PATH=/path/to/mooncake_config.json
+export PYTHONHASHSEED=42  # 多实例共享 Prefix Cache 时必须固定相同的 hash seed
+
+vllm serve Qwen/Qwen3-32B \
+  --port 8100 \
+  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_producer"}'
+
+# D 节点(Decode)启动示例
+export MOONCAKE_CONFIG_PATH=/path/to/mooncake_config.json
+export PYTHONHASHSEED=42
+
+vllm serve Qwen/Qwen3-32B \
+  --port 8200 \
+  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_consumer"}'
+```
+
+#### 示例 3: 高速 RDMA + 紧内存池 / RL 训练数据面(缩短租约加速回收)
+
+如果每个节点只分出少量 DRAM 作为缓冲池且写入速率极高, 需要将租约缩短到 1~3 秒, 确保数据落盘或消费后能立刻被 Eviction 回收:
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_port=8080 \
+  --eviction_high_watermark_ratio=0.85 \
+  --eviction_ratio=0.10 \
+  --default_kv_lease_ttl=2s
+```
+
+---
+
+### 4. 使用注意事项(重要避坑指南)
+
+1. 谨防"无单位数字"导致的单位误解(ms vs s)
+
+   * 不带后缀的数字默认按毫秒解析. 如果本意是设置 30 秒而写成了 `--default_kv_lease_ttl=30`, 实际生效的是 30 毫秒, 这会导致几乎所有跨节点读取必报 `-707 LEASE_EXPIRED`. 强烈建议始终显式加上 `ms` 或 `s` 后缀(如 `30s`).
+
+2. 必须把握"下限与上限"的黄金平衡公式
+
+   * 下限要求(防止读失败): 必须大于最大单次拉取耗时 + 排队等待耗时 + 传输超时配置. 一旦线上日志出现 `LEASE_EXPIRED` 或错误码 `-707`, 第一时间调大该值(或检查网络带宽瓶颈).
+
+   * 上限要求(防止内存写死/无法淘汰): 经验上应满足:
+
+     $$\text{default\_kv\_lease\_ttl} < \frac{\text{缓存层可用容量}}{\text{持续写入速率}}$$
+
+     如果设得过大(例如 `15m`), 在持续高并发写入下, 缓存池可能在几十秒内被填满, 而池内所有对象都处于租约保护期, Master 无法驱逐任何对象, 最终导致所有写入(`BatchPutStart`)报错失败.
+
+3. 不要把 `default_kv_lease_ttl` 当作长期缓存防淘汰开关
+
+   * 曾有开发者为了防止热门 System Prompt 的 KV Cache 被淘汰, 把 `default_kv_lease_ttl` 设为 `1h` 或 `999999` ms. 这是错误用法 -- 它会导致所有普通 KV 对象在写入或被读取后也被锁死 1 小时, 彻底瘫痪 LRU 淘汰机制.
+
+   * 需要长期驻留的热点 KV 应通过客户端接口设置 Soft Pin / Hard Pin, 配合 `--default_kv_soft_pin_ttl` 和 `--max_kv_soft_pin_ttl` 进行精细化管理.
+
+4. 警惕上层高频探测带来的"隐式续租"效应
+
+   * 每次调用 `ExistKey` 或 `GetReplicaList` 都会重置该对象的租约计时器(Grouped Objects 还会连带刷新同组对象租约). 如果业务层或网关 Router 频繁轮询 `ExistKey` 检查缓存状态, 会导致某些不再实际读取的对象被不断"续命", 从而推迟淘汰或 SSD Offload 时机.
+
+5. 参数生效范围与重启变更
+
+   * `-default_kv_lease_ttl` 是 `mooncake_master` 的全局服务端参数, 不能在运行时针对单个请求动态覆盖(不像 soft pin 有请求级 TTL), 修改后需要重启 `mooncake_master` 才能生效.
+
+6. 结合 Snapshot 快照恢复时的版本坑点
+
+   * 在部分旧版本 Mooncake(如 `v0.3.13` 左右)中, 如果开启了本地快照恢复(`--enable_snapshot=true --enable_snapshot_restore=true`), 由于快照中持久化的是绝对墙上时间戳(wall-clock epoch), 如果 `mooncake_master` 重启耗时超过了 `default_kv_lease_ttl`(默认 10s), 重启恢复检查时可能会认为这些对象的租约已全部过期并将其清理. 生产环境建议开启基于 etcd 的高可用模式(`--enable_ha=true` + OpLog / Hot Standby)或关注对应版本的 Shutdown Handoff 修复补丁.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -default_kv_soft_pin_ttl (Default soft pin TTL for kv objects. Supports raw
+      milliseconds or duration strings with ms, s, m, or h suffixes)
+      type: string default: "1800000"
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+站在 LLM 推理引擎(vLLM / SGLang)与分布式 KV Cache 存储引擎(Mooncake Store)的视角, `-default_kv_soft_pin_ttl` 是 `mooncake_master`(主控节点)中用于控制 KV 对象软固定(Soft Pin)默认存活时间的核心生命周期参数.
+
+下面从含义、使用场景、使用示例和注意事项四个维度进行详细解析.
+
+---
+
+### 1. 选项的详细含义
+
+```bash
+-default_kv_soft_pin_ttl (Default soft pin TTL for kv objects. Supports raw
+  milliseconds or duration strings with ms, s, m, or h suffixes)
+  type: string default: "1800000"
+```
+
+在理解这个参数前, 需要先区分 Mooncake Store 中保护 KV 对象不被淘汰的三级机制:
+
+1. 租约(Lease, 由 `--default_kv_lease_ttl` 控制, 默认 10s): 面向瞬时在途读写的保护. 当客户端调用 `ExistKey` / `GetReplicaList` / `PutStart` 时授予短暂租约, 防止数据正在传输时被淘汰或删除.
+
+2. 软固定(Soft Pin): 面向高价值、高频复用 KV 对象的淘汰优先级保护. 当存储池触及高水位(`--eviction_high_watermark_ratio`, 默认 0.90)或分配空间失败触发近似 LRU 淘汰时, 普通(未 Pin)的对象会被优先淘汰; 只有当普通对象全被清空且依然缺内存时, 才会视配置决定是否淘汰 Soft Pin 对象.
+
+3. 硬固定(Hard Pin, `with_hard_pin`): 永久不可淘汰(如强化学习中的模型权重), 除非显式删除或取消.
+
+`-default_kv_soft_pin_ttl` 的精确语义如下:
+
+* 兜底固定寿命: 当客户端在写入 KV 对象时启用了 Soft Pin(例如传入 `SoftPinAction::ENABLE` 或将 `ReplicateConfig.with_soft_pin` 设为 `True`), 但未在请求中显式指定 `soft_pin_ttl_ms` 时, `mooncake_master` 就会使用 `-default_kv_soft_pin_ttl` 作为该对象 Soft Pin 的默认生存时间(TTL).
+
+* 格式与默认值: 支持纯毫秒数字字符串(如 `"1800000"`), 也支持带单位后缀的字符串(`ms`、`s`、`m`、`h`). 默认值为 `"1800000"`(即 30 分钟).
+
+* 计时规则: Soft Pin 的生命周期从该对象的第一个副本变为可读状态(即 `PutEnd` 完成)时开始计算, 是一个绝对截止时间(Fixed Deadline).
+
+* 关联参数协同:
+
+  * `--max_kv_soft_pin_ttl`(默认 `604800000` ms, 即 7 天): 限制客户端请求级自定义 `soft_pin_ttl_ms` 或管理接口设置 TTL 的上限.
+
+  * `--allow_evict_soft_pinned_objects`(默认 `true`): 决定当没有普通对象可淘汰时, 是否允许在内存压力下抢占淘汰仍处于 Soft Pin 有效期内的对象.
+
+---
+
+### 2. 选项的使用场景
+
+在 vLLM / SGLang 接入 Mooncake 作为分布式 L3 KV Cache 池(或通过 LMCache / Connector 接入)时, 该参数主要应用于以下场景:
+
+1. System Prompt 与高频公共前缀保护(Prefix Caching)
+
+   * 在生产环境中, 大量请求的 System Prompt、Agent 规则定义或企业知识库检索(RAG)的热点文档前缀是高度一致的. 普通单轮对话产生的 KV Block 吞吐极高, 很容易在 LRU 淘汰中把共享前缀"挤出"内存. 通过客户端对共享前缀开启 Soft Pin, 并配合 `-default_kv_soft_pin_ttl`(如设为 `1h` 或 `2h`), 可以确保热点前缀在服务峰值期间稳定驻留, 降低 Prefill 阶段的 TTFT(首字延迟), 同时在业务切换版本或模版下线后能自然过期.
+
+2. 长间隔多轮对话与 Agentic Workflow(工作流跨步复用)
+
+   * 在多轮对话或复杂 Agent 工具调用场景中, 用户思考时间或外部工具(API/沙箱)执行耗时往往在几十秒到十几分钟不等, 这远超 10 秒的 Read Lease(读租约)保护期. 如果在对话间隙将上下文 KV Cache 启用 Soft Pin, 并将 `-default_kv_soft_pin_ttl` 设为 `10m`~`30m`, 就能避免历史上下文被其他并发长文本请求冲刷掉, 同时在会话真正结束后自动失去保护, 释放池化内存.
+
+3. PD 分离与多阶段流水线暂存(如 vLLM-Omni Connector)
+
+   * 在 Prefill-Decode 分离或跨 Stage 传递 Hidden States / KV Cache 时, 上游节点将中间结果写入 Mooncake Store 并开启 `with_soft_pin = True`. 在下游消费出现排队抖动时, 合理设置 `-default_kv_soft_pin_ttl`(例如 `5m`)可以保护中间产物不被过早淘汰; 若下游节点异常宕机未消费, TTL 到期后也能顺利回收, 避免内存长期泄露.
+
+4. 集群侧统一治理与无侵入调优
+
+   * 许多上层推理框架的 Connector(如部分封装只暴露了布尔型的 `with_soft_pin=True` 开关, 未向每个请求透传细粒度 `soft_pin_ttl_ms`). 此时运维或架构师可以直接在 `mooncake_master` 启动参数中调整 `-default_kv_soft_pin_ttl`, 无需重启或修改成百上千个 vLLM Worker 即可全局调控保护周期.
+
+---
+
+### 3. 具体使用示例
+
+> 提示: Mooncake Master 使用 gflags 解析命令行参数, 单横杠 `-default_kv_soft_pin_ttl` 与双横杠 `--default_kv_soft_pin_ttl` 等价.
+>
+
+#### 示例一: 使用可读时间后缀启动 `mooncake_master`(推荐)
+
+假设你的推理集群主要服务多轮 Agent 对话, 希望共享前缀和活跃上下文默认保护 15 分钟, 最高允许客户端指定到 24 小时, 且内存极端紧张时仍允许淘汰以防分配失败:
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --metrics_port=9003 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_port=8080 \
+  --default_kv_lease_ttl=10s \
+  --default_kv_soft_pin_ttl=15m \
+  --max_kv_soft_pin_ttl=24h \
+  --allow_evict_soft_pinned_objects=true \
+  --eviction_high_watermark_ratio=0.90 \
+  --eviction_ratio=0.05
+```
+
+#### 示例二: 使用纯毫秒数值启动
+
+如果你的自动化部署脚本统一用毫秒计算(例如保护 1 小时 = `3600000` ms):
+
+```bash
+mooncake_master \
+  -rpc_port=50051 \
+  -default_kv_soft_pin_ttl=3600000 \
+  -allow_evict_soft_pinned_objects=true
+```
+
+#### 示例三: 客户端触发默认 TTL 与动态续期
+
+在客户端(如 Python SDK 或自定义 vLLM Connector)写入对象时, 只需在 `ReplicateConfig` 中开启 `with_soft_pin` 而不指定单独的 TTL, Master 就会自动套用上述配置的 `-default_kv_soft_pin_ttl`(例如 15 分钟):
+
+```python
+from mooncake.store import MooncakeDistributedStore, ReplicateConfig
+
+store = MooncakeDistributedStore()
+# ... 完成 store.setup(...) 初始化 ...
+
+config = ReplicateConfig()
+config.replica_num = 1
+config.with_soft_pin = True  # 启用 Soft Pin, 未指定 TTL 时自动应用 Master 的 default_kv_soft_pin_ttl
+
+# 写入高价值 KV Block, 写入完成后(PutEnd)即开始按默认 TTL 倒计时
+store.put("sys_prompt_block_01", kv_bytes, config)
+```
+
+如果业务侧(例如路由策略感知到某会话依然极其活跃)需要手动为已有对象刷新或提前取消 Soft Pin, 可以通过 Master 的 Admin HTTP 接口(位于 `--metrics_port`, 默认 9003)直接修改:
+
+```bash
+# 为已有对象手动设置/重置 60 秒的 Soft Pin(受 max_kv_soft_pin_ttl 限制)
+curl -X POST http://localhost:9003/api/v1/soft_pin \
+  -H 'Content-Type: application/json' \
+  -d '{"tenant_id":"default","keys":["sys_prompt_block_01"],"ttl_ms":60000}'
+
+# 提前取消 Soft Pin
+curl -X POST http://localhost:9003/api/v1/soft_unpin \
+  -H 'Content-Type: application/json' \
+  -d '{"tenant_id":"default","keys":["sys_prompt_block_01"]}'
+```
+
+---
+
+### 4. 使用的注意事项
+
+1. 读操作不会延长 Soft Pin 的寿命(无 Sliding Expiration)
+
+   * 这是一个极易踩坑的点: 客户端每次调用 `Get` 或 `ExistKey` 读取数据时, 只会刷新短暂的 Read Lease(默认 10s), 并不会延长或重新激活 Soft Pin 的截止时间.
+
+   * 例如 `-default_kv_soft_pin_ttl=30m`, 即使某个 System Prompt 每秒都被读取, 30 分钟一到它也会失去 Soft Pin 保护(变为普通缓存参与 LRU). 如果业务需要持续保持保护, 必须通过重新写入启用, 或调用 Master RPC (`BatchUpdateSoftPin`) / HTTP `/api/v1/soft_pin` 接口主动续期.
+
+2. TTL 过期 ≠ 删除数据, 且 Soft Pin 对象仍可被主动删除
+
+   * Soft Pin 到期后, Master 不会立刻删除数据或释放内存, 对象只是"降级"为普通缓存对象, 在后续内存达到水位线时才有资格按 LRU 被回收.
+
+   * 反过来, 处于 Soft Pin 保护期内的对象依然可以被 `Remove` 或 `RemoveAll` 接口显式删除(除非它当前正持有活跃的 Read Lease).
+
+3. 警惕 `--allow_evict_soft_pinned_objects=false` 导致的分配失败与内存碎片
+
+   * 默认情况下 `--allow_evict_soft_pinned_objects=true`, 这相当于一种"尽力而为(Best-effort)"的优先级保护.
+
+   * 如果你将其改为 `false`, 同时又把 `-default_kv_soft_pin_ttl` 设得很大(如 `12h`), 一旦大量对象被 Soft Pin 占满内存池, Master 将无法淘汰任何数据, 进而导致新写入的 `PutStart` 直接报空间不足(`NO_AVAILABLE_HANDLE`)或因无法回收产生严重的内存碎片.
+
+   * 建议: 对于绝对不能丢弃的数据(如 RL 训练同步中的模型权重), 请勿通过"超大 `soft_pin_ttl` + `allow_evict=false`"来模拟, 而应直接使用原生支持的 Hard Pin(`with_hard_pin=True`).
+
+4. Soft Pin 状态非持久化(HA 切换或恢复后会降级)
+
+   * Soft Pin 是纯内存中的运行时淘汰优先级状态, 不会持久化到 Snapshot 快照或高可用(HA)的 OpLog 中. 如果 `mooncake_master` 发生主备切换(Standby 晋升)或从快照恢复, 已有的 KV 对象虽然元数据存在, 但其 Soft Pin 状态会全部丢失并降级为普通缓存对象.
+
+5. 需要客户端显式开启才生效
+
+   * 在服务端配置 `-default_kv_soft_pin_ttl` 并不会让所有写入的 KV 对象自动获得 Soft Pin. 它仅对客户端在写入请求中明确启用了 Soft Pin(`with_soft_pin=True` / `SoftPinAction::ENABLE`)的对象生效. 部分上游推理引擎的默认缓存路径(例如部分版本 SGLang 的 HiCache 默认写入路径)可能并未开启 Soft Pin, 部署前需确认连接器配置.
+
+6. 参数校验与单位边界
+
+   * 上限约束: `-default_kv_soft_pin_ttl` 不应配置超过 `--max_kv_soft_pin_ttl`(默认 7 天); 同时在请求侧传入 `ttl_ms=0` 表示清除或按普通缓存提交, 不会套用默认值.
+
+   * 后缀支持: 帮助文档明确仅支持无后缀纯毫秒数或 `ms`、`s`、`m`、`h` 后缀, 不支持 `d`(天)后缀, 配置多天时长请换算为小时(如 `48h`)或毫秒.
+
+   * 监控指标延迟: 在 `metrics_port` 输出的日志或 Prometheus 指标中(如 `Keys: X (soft-pinned: Y)`), 淘汰线程会实时比对过期截止时间, 但统计指标里的 `soft-pinned` 计数依赖周期性后台清理任务更新, 因此在刚过期时指标数值可能存在短暂滞后.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -max_kv_soft_pin_ttl (Maximum request-level soft pin TTL for kv objects.
+      Supports raw milliseconds or duration strings with ms, s, m, or h
+      suffixes) type: string default: "604800000"
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake(特别是其分布式 KV Cache 存储引擎 Mooncake Store)的架构中, `mooncake_master` 作为中心元数据与控制面节点, 负责全局内存/SSD 池的分配、租约(Lease)管理以及缓存淘汰(Eviction)策略.
+
+以下从含义、使用场景、具体示例及注意事项四个维度, 详细解析 `-max_kv_soft_pin_ttl` 参数.
+
+---
+
+### 1. 该选项的含义
+
+```bash
+-max_kv_soft_pin_ttl (Maximum request-level soft pin TTL for kv objects.
+  Supports raw milliseconds or duration strings with ms, s, m, or h
+  suffixes) type: string default: "604800000"
+```
+
+* 核心定义: `-max_kv_soft_pin_ttl` 用于指定 `mooncake_master` 所允许接受的、单次请求级(request-level) KV 对象软固定(Soft Pin)TTL 的最大上限.
+
+* 格式与默认值: 类型为字符串(`string`), 支持纯毫秒数值(如 `"604800000"`)或带有 `ms`、`s`、`m`、`h` 后缀的时间字符串(如 `"30m"`、`"24h"`). 默认值 `"604800000"` 对应 604,800,000 毫秒, 即 7 天.
+
+#### 关联机制解析: 什么是 Soft Pin?
+
+Mooncake Store 针对 KV Cache 设计了三层生命周期保护机制:
+
+1. 普通缓存: 在达到高水位(`eviction_high_watermark_ratio`)或写入空间不足时, 按近似 LRU 策略淘汰.
+
+2. Soft Pin(软固定): 用于标记重要且高频复用的 KV 对象(如 System Prompt). 在触发内存淘汰时, 未开启 Soft Pin 的普通对象会优先被淘汰; Soft Pin 对象在 TTL 过期前享有最低淘汰优先级, 仅在内存严重不足且没有其他普通对象可淘汰时才会被回收(取决于 `-allow_evict_soft_pinned_objects`, 默认 `true`).
+
+3. Hard Pin(硬固定): 通过 `with_hard_pin=true` 在创建时设置, 永远不会被自动淘汰(通常用于模型权重或关键元数据, 而非普通 KV Cache).
+
+在 `mooncake_master` 中, 共有三个启动参数协同控制 Soft Pin 行为:
+
+* `-default_kv_soft_pin_ttl`(默认 `1800000` ms, 即 30 分钟): 当请求启用 Soft Pin 但未显式指定 TTL 时, Master 自动赋予的默认时长.
+
+* `-max_kv_soft_pin_ttl`(默认 `604800000` ms, 即 7 天): 硬性安全阈值(Guardrail). 客户端在写入 KV 或调用控制接口时自定义传入的 TTL 如果超过此值, Master 会直接拒绝该请求.
+
+* `-allow_evict_soft_pinned_objects`(默认 `true`): 当常规缓存已清空仍空间不足时, 是否允许强制淘汰尚未过期的 Soft Pin 对象.
+
+---
+
+### 2. 该选项的使用场景
+
+1. 防止客户端或上层推理框架滥用超长 TTL, 避免缓存池"僵化"
+
+   * 在多业务线或多租户共用一个 Mooncake 集群(接入多个 vLLM / SGLang 实例)时, 不同业务可能会自定义写入的 `soft_pin_ttl_ms`. 如果没有上限限制, 某个客户端因配置错误传入极大的 TTL(例如几个月), 会导致大量低价值 KV 长期占用高优先级配额. 通过收紧 `-max_kv_soft_pin_ttl`(如设为 `2h` 或 `12h`), 可以保护集群缓存周转率.
+
+2. 高价值、跨周期复用 KV Prefix 的长效保留
+
+   * 系统默认的 `-default_kv_soft_pin_ttl` 仅有 30 分钟. 对于全天候高频命中的超长 System Prompt、Agent 工具定义(Tool Schemas)、RAG 公共知识库文档前缀等, 30 分钟可能不够用. 业务侧显式申请几小时甚至数天的 Soft Pin TTL 时, 需要确保 Master 的 `-max_kv_soft_pin_ttl` 足够大以放行此类请求.
+
+3. 配合外部 KV-Aware Router 实现动态会话(Session)生命周期管理
+
+   * 在 PD 分离(Prefill-Decode Disaggregation)或智能路由(如 NVIDIA Dynamo / 自定义网关)架构中, 路由器可以根据会话状态通过 Master HTTP Admin 接口动态刷新某些 KV Block 链的 Soft Pin TTL(例如多轮对话活跃时续期 `15m`, 长休眠 VIP 会话设为 `6h`). `-max_kv_soft_pin_ttl` 为调度器提供了统一的服务端上限约束.
+
+4. 配合 `-allow_evict_soft_pinned_objects=false` 实现"有界强保护"
+
+   * 如果某类高 SLA 推理集群为了保证热点前缀绝不被低优先级批量请求挤出内存, 将 `-allow_evict_soft_pinned_objects` 设为 `false`, 此时必须调小 `-max_kv_soft_pin_ttl`(例如 `1h`), 防止不可淘汰对象无限堆积导致内存池彻底写满.
+
+---
+
+### 3. 具体示例说明使用方式
+
+#### 示例 1: `mooncake_master` 命令行启动配置
+
+场景 A: 严格限制最大 Soft Pin 时长为 4 小时, 默认 15 分钟
+
+```bash
+./mooncake_master \
+  --port=50051 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --default_kv_soft_pin_ttl=15m \
+  --max_kv_soft_pin_ttl=4h \
+  --allow_evict_soft_pinned_objects=true
+```
+
+(说明: 支持直接传毫秒 `"14400000"`, 或使用 `"4h"`、`"240m"` 等带后缀的字符串.)
+
+#### 示例 2: Python 客户端(`mooncake.store`)写入 KV 对象时的校验行为
+
+在使用 Mooncake Python SDK(vLLM / 自定义 Connector 底层同样基于此逻辑)写入数据时, 通过 `ReplicateConfig` 配置 Soft Pin:
+
+```python
+from mooncake.store import MooncakeDistributedStore, ReplicateConfig, SoftPinAction
+
+store = MooncakeDistributedStore()
+# 假设已完成 store.setup(...) 连接上述 max_kv_soft_pin_ttl=4h (14,400,000 ms) 的 Master
+
+# 1. 合法请求: 显式指定 2 小时(7,200,000 ms <= 4 小时上限)-> 成功
+config_ok = ReplicateConfig()
+config_ok.replica_num = 1
+config_ok.soft_pin_action = SoftPinAction.ENABLE
+config_ok.soft_pin_ttl_ms = 2 * 3600 * 1000  # 7,200,000 ms
+store.put("system_prompt_kv_block_0", kv_bytes, config_ok)
+
+# 2. 缺省请求: 启用 Soft Pin 但不指定 TTL -> 自动采用 Master 的 default_kv_soft_pin_ttl (15 分钟)
+config_default = ReplicateConfig()
+config_default.soft_pin_action = SoftPinAction.ENABLE
+# config_default.soft_pin_ttl_ms 为 None
+store.put("session_prefix_kv_block_1", kv_bytes, config_default)
+
+# 3. 越界请求: 指定 24 小时(86,400,000 ms > 4 小时上限)-> Master 直接拒绝该操作!
+config_exceed = ReplicateConfig()
+config_exceed.soft_pin_action = SoftPinAction.ENABLE
+config_exceed.soft_pin_ttl_ms = 24 * 3600 * 1000
+# 调用 put 时将因 TTL 超过 max_kv_soft_pin_ttl 而返回失败/抛出异常
+store.put("oversized_ttl_kv_block", kv_bytes, config_exceed)
+```
+
+#### 示例 3: 通过 Master Admin HTTP 接口动态调整已有 KV 的 Soft Pin
+
+无需重写 KV Payload, 运维工具或外部 Router 可直接向 Master Admin HTTP 端口(默认 Prometheus/Admin 端口, 如 `9003`)发送 `POST /api/v1/soft_pin` 请求, 同样受 `-max_kv_soft_pin_ttl` 约束:
+
+```bash
+# 为已存在的 KV 对象动态续期/设置 60 秒 Soft Pin(若超过 max_kv_soft_pin_ttl 会被拒绝)
+curl -X POST http://localhost:9003/api/v1/soft_pin \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "tenant_id": "default",
+    "keys": ["vllm_block_hash_a1b2", "vllm_block_hash_c3d4"],
+    "ttl_ms": 60000
+  }'
+
+# 提前取消 Soft Pin
+curl -X POST http://localhost:9003/api/v1/soft_unpin \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "tenant_id": "default",
+    "keys": ["vllm_block_hash_a1b2", "vllm_block_hash_c3d4"]
+  }'
+```
+
+---
+
+### 4. 使用的注意事项
+
+1. 严格的大小关系与拒绝语义(无自动截断)
+
+   * Master 对超限的 `soft_pin_ttl_ms` 不会静默截断(Clamp)为最大值, 而是直接拒绝(Reject). 因此在配置上务必保证 `default_kv_soft_pin_ttl <= max_kv_soft_pin_ttl`, 且客户端(如 vLLM Connector)传入的值不能大于服务端配置, 否则会导致 `Put` 写入直接报错.
+
+2. 仅支持特定的时间单位后缀
+
+   * 参数说明明确指出仅支持纯毫秒数值或 `ms`、`s`、`m`、`h` 后缀. 不要使用 `d`(天)等未支持的后缀(例如要设 7 天, 应写为 `"604800000"` 或 `"168h"`, 而不能写 `"7d"`).
+
+3. Soft Pin 生命周期是固定的, 读操作不会续期
+
+   * Soft Pin 的截止时间(Deadline)在对象第一个副本变为可读(或调用 `/api/v1/soft_pin`)时就已固定. 后续的 `Get` 读取操作只会刷新对象的短期读租约(Lease, 默认 10 秒)来防止读取过程中数据被淘汰, 不会延长 Soft Pin 的 TTL. 如需延长, 必须通过 Upsert 写入或 `/api/v1/soft_pin` 显式刷新.
+
+4. TTL 到期不会删除数据, 也不阻断显式删除
+
+   * Soft Pin TTL 过期后, 对象只是退化为普通缓存对象, 变为正常 LRU 淘汰候选, 对象数据本身不会被立刻删除, 在被真正淘汰前依然可以命中读取.
+
+   * 另外, 只要对象当前没有活跃的读 Lease, 客户端调用 `Remove` 或 `RemoveAll` 仍然可以直接删除处于 Soft Pin 保护期内的对象.
+
+5. 状态易失性(Volatile): 不持久化到 Snapshot 或 HA OpLog
+
+   * Soft Pin 仅作为 Master 运行时内存中的淘汰优先级标记, 不会被写入元数据快照(Snapshot)或高可用操作日志(HA OpLog). 一旦 `mooncake_master` 重启恢复或发生 HA 主备切换(Standby Promotion), 所有恢复出来的 KV 对象都会降级为普通缓存. 如果业务对某些数据有"重启后也绝不能被淘汰"的强需求, 应改用 Hard Pin(`with_hard_pin=True`), 或在主备切换后由调度层重新调用 `/api/v1/soft_pin`.
+
+6. 避免与 `allow_evict_soft_pinned_objects=false` 组合导致池满死锁
+
+   * 如果将 `-allow_evict_soft_pinned_objects` 设为 `false`, 同时 `-max_kv_soft_pin_ttl` 保持默认的 7 天甚至更长, 极易导致缓存池被大量未过期 Soft Pin 对象塞满. 一旦达到容量上限且找不到可淘汰对象, 所有新推理请求的 KV 写入(`PutStart`)都会因 OOM 而失败.
+
+7. `SoftPinAction` 组合限制与 `0` 值的特殊含义
+
+   * 只有在 `SoftPinAction.ENABLE` 时才允许设置 `soft_pin_ttl_ms`, 在 `PRESERVE` 或 `DISABLE` 模式下传入 TTL 覆盖会被 Master 拒绝.
+
+   * 若在 `ENABLE` 或 `/api/v1/soft_pin` 中显式传入 `0`, 意味着清除 Soft Pin 保护, 将其直接作为普通缓存提交.
+
+8. vLLM 多层级 KV Page 映射注意事项
+
+   * 在 vLLM 等推理引擎集成中, 一个逻辑上的 KV Page/Block 可能会按 Layer Group 切分为多个底层物理 Object Key 存入 Mooncake. 如果使用 HTTP Admin 接口手动管理这些 KV 的 Soft Pin, 必须传入该逻辑 Page 对应的全部物理 Object Key, 否则会出现同一个 Block 的部分层被保护、部分层被淘汰的不一致现象.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -client_ttl (Deprecated alias for --client_active_ttl_sec) type: int64
+      default: 10
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake 架构中, `mooncake_master` 是分布式 KV Cache 存储池(Mooncake Store)的中心元数据协调节点. 下面结合 vLLM 与 Mooncake 的底层交互机制, 对 `-client_ttl`(即 `--client_active_ttl_sec`)进行详细解析.
+
+---
+
+### 1. 该选项的含义
+
+```bash
+-client_ttl (Deprecated alias for --client_active_ttl_sec) type: int64
+  default: 10
+```
+
+* 参数定位与演进: `--client_active_ttl_sec` 是当前推荐使用的标准参数名称, 而 `-client_ttl` 是其已弃用的旧版别名(为了兼容历史启动脚本而保留). 它的类型为 `int64`, 默认值为 `10`, 单位为秒(seconds).
+
+* 底层心跳与保活机制:
+
+  * 每个接入 Mooncake Store 的客户端(例如嵌入在 vLLM Worker 进程中的 `RealClient` 或独立的存储节点), 都会在后台运行心跳线程, 周期性地向 `mooncake_master` 发送 `Ping` RPC 请求.
+
+  * Master 端的监控线程(`ClientMonitorFunc`)会维护一张客户端活跃表, 每次收到某个 `client_id` 的 `Ping` 后, 就会刷新该客户端的存活截止时间(`now + client_active_ttl_sec`).
+
+* 超时后的核心行为:
+
+  当 Master 连续超过 `client_active_ttl_sec` 秒未收到某客户端的 `Ping` 心跳时, 会将其判定为失联/死亡(日志中出现 `action=client_expired`), 并立即执行以下清理动作:
+
+  1. 强制卸载存储段(Unmount Segments): 自动卸载该客户端此前挂载到全局缓存池中的内存段(`MEMORY` segment, 日志可见 `action=unmount_expired_mem_segment`)及本地磁盘卸载段(`LOCAL_DISK` segment).
+
+  2. 失效关联的 KV 元数据: 移除或下线属于该客户端的对象副本指针, 防止后续其他 vLLM 实例通过 `GetReplicaList` 查询时继续路由到已经宕机的节点.
+
+  3. 清理残留的 HTTP 元数据(可选): 若同时开启了 `--enable_metadata_cleanup_on_timeout=true` 且使用了 HTTP Metadata Server, Master 还会同步删除该客户端残留的 `ram/<segment>` 和 `rpc_meta/<segment>` 键值.
+
+---
+
+### 2. 该选项的使用场景
+
+#### 场景一: 默认生产环境(快速故障隔离, 保持 `10s` 或微调)
+
+在多机多卡推理集群中, 如果某个 vLLM 节点发生 `OOM Kill`、`kill -9` 或机器硬件掉线, 进程无法触发正常的 `close()` / 优雅卸载流程. 此时依赖 `--client_active_ttl_sec=10`, Master 能在 10 秒内自动踢出故障节点并摘除其 KV 副本, 避免集群中的其他节点持续向死节点发起 RDMA/TCP 读取导致请求卡死.
+
+#### 场景二: vLLM 初始化 / Warmup / CPU 绑核导致的假死避让(调大至 `60~120s`)
+
+在生产环境中(尤其是使用 `vllm-ascend` 开启 `enable_cpu_binding=true` 或启用 SSD Offload 时), Mooncake 客户端往往在初始化阶段就启动了 `Ping` 线程, 紧接着 vLLM 会执行模型权重加载、图编译 Warmup, 或者执行 `bind_cpus()`(做 `migratepages` 与 IRQ 绑核). 如果 `Ping` 线程尚未做独立绑核或被重负载阻塞超过 10 秒, Master 就会误判客户端过期并卸载其 `LOCAL_DISK` 段, 导致后续客户端报错 `OffloadObjectHeartbeat failed, error code is SEGMENT_NOT_FOUND`. 此时需要将 `--client_active_ttl_sec` 调大至 `60` 或 `120` 秒, 以覆盖初始化/预热窗口.
+
+#### 场景三: 网络抖动或大集群 Master 高负载场景(调大至 `30~60s`)
+
+虽然 `mooncake_master` 会把 `Ping` 放在 IO 线程优先处理以尽量不被慢请求阻塞, 但在跨机柜网络拥塞、客户端宿主机 CPU 极度争抢的情况下, 适当调大 TTL 可以避免个别心跳延迟触发"假掉线", 从而防止海量 Segment 被反复卸载和重挂载引发集群抖动.
+
+#### 场景四: Master 重启与快照恢复窗口(如 `60s`)
+
+当独立部署的 `mooncake_master` 进行计划内重启或基于 Snapshot 恢复元数据时, 由于 Master 进程启动、下载并解码快照、重建数千万个 Key 索引可能需要数十秒, 适当调大 TTL(如 `60` 秒)可以防止刚恢复出来的旧客户端租约在所有节点重新连上并发送 `Ping` 之前就被瞬间批量过期清理.
+
+---
+
+### 3. 具体示例说明使用方式
+
+> 提示: 由于 `-client_ttl` 已标记为弃用别名, 在新版本(如 Mooncake v0.3.14+)中建议直接使用 `--client_active_ttl_sec`(注意: `mooncake_master` 基于 gflags 解析参数, 单横杠 `-` 和双横杠 `--` 语法均兼容, 工程规范推荐统一使用 `--参数名=值`).
+>
+
+#### 示例 1: 常规开发/测试环境启动(开启超时元数据清理)
+
+适用于单机或多机测试, 启用内嵌的 HTTP Metadata Server, 保持默认 10 秒超时检测, 并在超时后自动清理过期节点的传输层元数据:
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --metrics_port=9003 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --enable_metadata_cleanup_on_timeout=true \
+  --client_active_ttl_sec=10
+```
+
+#### 示例 2: vLLM 生产环境 / 开启 SSD Offload 与绑核防抖
+
+适用于加载大模型、开启 SSD 卸载(`enable_offload=true`)以及存在初始化/绑核卡顿风险的场景, 将客户端存活 TTL 放宽到 `120` 秒:
+
+```bash
+mooncake_master \
+  --rpc_port=50088 \
+  --rpc_thread_num=32 \
+  --eviction_high_watermark_ratio=0.9 \
+  --eviction_ratio=0.1 \
+  --default_kv_lease_ttl=11000 \
+  --enable_offload=true \
+  --offload_on_evict=true \
+  --client_active_ttl_sec=120
+```
+
+(注: 若你当前部署的旧版二进制尚未提供 `--client_active_ttl_sec`, 请通过 `mooncake_master --help` 确认后回退使用 `--client_ttl=120`.)
+
+#### 示例 3: Kubernetes 部署清单中的参数配置
+
+在 K8s Deployment 中运行 `mooncake_master`:
+
+```yaml
+containers:
+  - name: mooncake-master
+    image: mooncake-store:latest
+    command: ["mooncake_master"]
+    args:
+      - "--rpc_port=50051"
+      - "--metrics_port=9003"
+      - "--enable_http_metadata_server=true"
+      - "--http_metadata_server_port=8080"
+      - "--enable_metadata_cleanup_on_timeout=true"
+      - "--client_active_ttl_sec=60"
+```
+
+---
+
+### 4. 使用该选项的注意事项
+
+1. 严格区分时间单位(秒 vs 毫秒)
+
+   * `--client_active_ttl_sec`(以及 `-client_ttl`)的单位是秒(s), 默认 `10` 秒.
+
+   * 与之相邻的另一个常用参数 `--default_kv_lease_ttl`(单个 KV 对象的读租约时长)单位是毫秒(ms), 默认通常为 `5000` 或 `10000` 毫秒.
+
+   * 切勿混淆: 若误将毫秒值 `10000` 填入 `--client_active_ttl_sec`, 会导致一个宕机的节点在近 2.8 小时内仍被 Master 视为存活, 造成灾难性的读请求失败!
+
+2. 双向权衡(Trade-off): 并非越大越好, 也不是越小越好
+
+   * 设得过大的风险(僵尸窗口期变长): 从节点崩溃到 TTL 过期这段窗口内, Master 仍会把该死节点作为有效副本返回给读请求. 读请求会遭遇 `TRANSFER_FAIL`、RDMA 错误或 TCP 连接超时重试(特别是 `LOCAL_DISK` 副本需要由存储进程读取并推送, 僵尸期内的读请求会被卡在连接重试上直到阻塞超时), 同时死节点占据的容量指标与 Segment 迟迟得不到释放.
+
+   * 设得过小的风险(误判雪崩): 若设为 `1~3` 秒, 任何轻微的宿主机调度抖动、Python GC 或瞬时网络拥塞都可能触发误踢(False Positive), 引发 `client_expired` $\rightarrow$ `SEGMENT_NOT_FOUND`, 导致该节点贡献的缓存元数据瞬间被清空, 严重拉低前缀缓存命中率(Prefix Cache Hit Rate).
+
+3. 不能用 TTL 替代缩容/重启的优雅下线(Graceful Shutdown)
+
+   * 在对 vLLM 实例执行弹性缩容(Scale-in)或滚动升级时, 绝对不要直接 `kill -9` 依赖 `client_active_ttl_sec` 来兜底.
+
+   * 否则在缩容后的整个 `client_active_ttl_sec` 窗口期内, 持续进来的推理请求仍然会试图从已销毁的 Pod 拉取 KV Cache, 导致线上的 `TcpTransport` 传输报错与推理失败. 正确做法是保证进程接收 `SIGTERM` 触发正常的 `close()` 卸载流程, 或者通过 HTTP 接口(如 `/api/unmount` 配合 `grace_period_seconds` 或 `/api/unmount_local_disk`)先摘除 Segment 再停机.
+
+4. 配合 HTTP Metadata Server 时务必关注元数据残留
+
+   * HTTP Metadata Server 本身不维护心跳. 当客户端意外崩溃且超过 `--client_active_ttl_sec` 时, 默认配置下 Master 只会清理 Store 内部的 Segment, HTTP Metadata Server 里的 `ram/` 和 `rpc_meta/` 记录会残留, 可能误导后续重启或同地址新加入的节点(例如 RDMA 建链参数不一致时报错).
+
+   * 使用 HTTP Metadata Server 时, 强烈建议搭配开启 `--enable_metadata_cleanup_on_timeout=true`(注意该参数对 `etcd` / `redis` / `P2PHANDSHAKE` 元数据模式无效).
+
+5. 调试期频繁重启的残留冲突
+
+   * 在开发调试阶段, 如果强杀(`Ctrl+C` 两次或 `kill -9`)vLLM 后立即重启, 而此时距离上次强杀还未经过一个完整的 `client_active_ttl_sec` 周期, 新起的客户端可能会因为旧会话尚未过期而遇到 `segment_already_exists` 或异常路由问题. 调试时建议等待 TTL 超时后再拉起, 或将 `mooncake_master` 与 vLLM 一起重启.
+
+6. 调大 TTL 只是绑核/心跳饥饿问题的"临时缓解"
+
+   * 如果线上确实因为 CPU 绑核或线程抢占频繁触发 `client_expired` / `SEGMENT_NOT_FOUND`, 把 `--client_active_ttl_sec` 调高到 `60~120` 只能覆盖初始化或短暂波动窗口. 如果推理运行期心跳线程仍持续饿死, 依然会超时. 根本解决方式是将客户端的后台 `Ping` 线程与重计算/绑核 CPU 集合隔离, 或升级包含 Ping 线程亲和性优化的 Mooncake 版本.
+
+-------------------------------------------------------------------------------------------
 
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
@@ -642,7 +2518,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake 与 vLLM(通过 `MooncakeStoreConnector`)协同构建分布式 KV Cache 池的架构中, `mooncake_master` 承担着控制面(Control Plane)的核心职责, 而底层则是基于 `yalantinglibs::coro_rpc` 实现的异步协程 RPC 框架.
 
@@ -658,13 +2533,19 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ```
 
 * 网络协议层含义:
+
   该参数是一个 `gflags` 布尔标志, 默认值为 `true`. 它用于控制 `mooncake_master` 底层 `coro_rpc` 服务端在接收客户端 TCP 连接后, 是否对底层 Socket 开启 `TCP_NODELAY` 选项(即内核 `setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, ...)`):
+
   * `true`(默认, 开启 `TCP_NODELAY`): 禁用 Nagle 算法. 只要 Master 的 RPC I/O 线程向 Socket 写入响应数据(无论数据包多小), 操作系统内核就会立即将其封装为 TCP 报文发出, 不会等待缓冲区攒满或等待前一个包的 ACK.
+
   * `false`(关闭 `TCP_NODELAY`): 启用 Nagle 算法. 如果当前连接上还有未被对端确认(ACK)的在途数据包, 且本次待发送的数据小于一个 MSS(最大报文段长度, 通常约 1460 字节), 内核会暂存这些小包, 直到收到前一个包的 ACK 或数据攒够 MSS 才合并发送.
 
 * 在 Mooncake 架构中的作用边界:
+
   Mooncake 采用控制面与数据面分离的设计:
+
   * 控制面(受此参数影响): `mooncake_master` 与各客户端(如 vLLM 实例内的 `MooncakeStoreConnector`、`mooncake_client`)之间传输的 KV 元数据查询(`Get`/`Exist`)、空间分配与注册(`PutStart`/`PutEnd`)、删除(`Del`)以及客户端保活心跳(`Ping`)等 RPC 通信.
+
   * 数据面(不受此参数影响): 客户端之间通过 `TransferEngine`(走 RDMA / TCP / NVLink / SHM 等)进行的实际 KV Cache 张量零拷贝传输, 完全不经过 `mooncake_master`.
 
 ---
@@ -672,19 +2553,31 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ### 2. 该选项的使用场景
 
 #### 场景一: 保持默认值 `true`(绝大部分生产和线上推理场景推荐)
+
 LLM 在线推理对控制面响应延迟极为敏感, `mooncake_master` 的 RPC 报文(如 Key 元数据、Segment 偏移描述、心跳 ACK)通常只有几十到几百字节, 正属于典型的"高频小包":
+
 1. vLLM 在线服务的 Prefix Cache 查询与 TTFT 优化:
+
    当 vLLM 使用 `MooncakeStoreConnector` 开启跨实例 Prefix Cache 共享或 CPU/SSD Offload 时, 每个新请求在调度和 Prefill 前都要向 Master 发起 `Exist`/`Get` 查询. 开启 `TCP_NODELAY` 可避免在关键路径上引入 Nagle 延迟, 将单次元数据查询控制在亚毫秒级, 直接保障首字延迟(TTFT).
+
 2. 两阶段写入与心跳保活稳定性:
+
    KV Cache 写入需要经历 `PutStart -> Transfer Engine 传输 -> PutEnd`, 且客户端需周期性向 Master 发送 `Ping` 维持租约. 开启 `TCP_NODELAY` 能确保小响应包实时回传, 防止在高负载下心跳响应毛刺引发误判 `client_expired`.
+
 3. 中低并发或"一问一答"串行 RPC 模式:
+
    对于等待上一个 RPC 返回后再发下一个 RPC 的调用模式, 关闭 `TCP_NODELAY` 没有任何攒批机会, 反而必然触发与 TCP Delayed ACK 的冲突, 白白增加数十毫秒延迟.
 
 #### 场景二: 显式设置为 `false`(极端高并发、吞吐优先且容忍延迟抖动的场景)
+
 `coro_rpc` 支持在单个长连接上实现多线程/多协程的连接复用(Connection Reuse / Multiplexing). 当开启连接复用且出现大量并发小请求时, 可以考虑将该参数设为 `false`:
+
 1. 超大集群下控制面小包 PPS(每秒包数)达到瓶颈:
+
    当单台 `mooncake_master` 挂载了海量 vLLM Worker, 且大量细粒度小对象(未开启批量接口)高频并发请求时, 无数微小 TCP 响应包会导致网卡中断、内核协议栈和 `softirq` CPU 占用飙升. 此时关闭 `TCP_NODELAY`, 允许 `coro_rpc` 与内核自动将短时间内连续生成的多个小响应合并到一个 TCP 包中发出, 从而大幅降低协议头开销、提升 Master 极限吞吐量.
+
 2. 离线批处理(Offline Batch Inference)或大规模预热/压测:
+
    对单次请求 TTFT 不敏感、只追求单位时间内总体 KV Cache 吞吐率(Tokens/s)或测试 `mooncake_master` 极限 QPS 上限的压测场景.
 
 ---
@@ -694,6 +2587,7 @@ LLM 在线推理对控制面响应延迟极为敏感, `mooncake_master` 的 RPC 
 `mooncake_master` 使用 Google `gflags` 解析启动参数, 支持 `--` 或 `-` 前缀(官方部署文档统一推荐使用 `--`).
 
 #### 示例 1: 单机启动时的不同写法
+
 ```bash
 # 1. 保持默认开启 TCP_NODELAY(以下两种等效, 推荐生产使用)
 mooncake_master --rpc_port=50051
@@ -706,9 +2600,11 @@ mooncake_master --rpc_port=50051 --norpc_enable_tcp_no_delay
 ```
 
 #### 示例 2: 结合 vLLM `MooncakeStoreConnector` 的完整部署示例
+
 假设我们在生产环境中部署 vLLM, 利用 Mooncake Store 作为共享 KV Cache 池(数据面走 RDMA, 控制面走默认低延迟 TCP):
 
 Step 1: 启动 `mooncake_master`
+
 ```bash
 mooncake_master \
   --rpc_address=0.0.0.0 \
@@ -722,24 +2618,30 @@ mooncake_master \
   --eviction_high_watermark_ratio=0.9 \
   --eviction_ratio=0.05
 ```
+
 启动后, 查看控制台输出或 glog 日志, 通过其中的 `rpc_enable_tcp_no_delay=1`(若设为 `false` 则为 `0`)确认参数已生效:
+
 ```bash
 I1017 15:44:10.975198 347901 master.cpp:362] Master service started on port 50051, ..., rpc_thread_num=16, rpc_port=50051, rpc_address=0.0.0.0, rpc_conn_timeout_seconds=0, rpc_enable_tcp_no_delay=1, rpc protocol=tcp, ...
 ```
 
 Step 2: 配置并启动 vLLM(接入 Mooncake Store)
+
 准备 `mooncake_config.json`:
+
 ```json
 {
-  "metadata_server": "http://127.0.0.1:8080/metadata",
-  "master_server_address": "127.0.0.1:50051",
-  "global_segment_size": "4294967296",
-  "local_buffer_size": "2147483648",
-  "protocol": "rdma",
-  "device_name": ""
+    "metadata_server": "http://127.0.0.1:8080/metadata",
+    "master_server_address": "127.0.0.1:50051",
+    "global_segment_size": "4294967296",
+    "local_buffer_size": "2147483648",
+    "protocol": "rdma",
+    "device_name": ""
 }
 ```
+
 启动 vLLM 服务:
+
 ```bash
 export MOONCAKE_CONFIG_PATH=./mooncake_config.json
 
@@ -753,29 +2655,32 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct \
 ### 4. 使用该选项的注意事项
 
 1. 谨防"Nagle + Delayed ACK"引起的 40ms+ 延迟尖刺
+
    一旦将 `--rpc_enable_tcp_no_delay` 设为 `false`, 如果客户端发送请求或读取响应的节奏不连续(例如低并发下的请求-响应交互), Nagle 算法极易与 Linux TCP 协议栈默认的 Delayed ACK(通常约 40ms)发生死锁式碰撞, 导致大量 RPC 耗时突然出现 40ms、80ms 的阶跃式毛刺. 这不仅会直接拉高 vLLM 的 P99 TTFT, 严重时还可能使心跳超时(`client_ttl`)或触及 `MC_RPC_TIMEOUT_MS`. 在线推理服务切忌轻易关闭此选项.
 
 2. 仅控制 Master 服务端发出方向(单向性)
+
    该选项设置的是 `mooncake_master` 监听端口 `accept` 出来的服务端 Socket(影响 Master $\rightarrow$ Client 回包方向), 它无法自动修改 vLLM 客户端侧 `MasterClient` 建立连接时的 Socket 属性.
 
 3. 受限于控制面协议(TCP vs RDMA)
+
    该参数仅在控制面 RPC 使用 TCP 协议(即环境变量 `MC_RPC_PROTOCOL` 为默认值 `tcp`)时才起作用. 如果你在环境中显式设置了 `export MC_RPC_PROTOCOL=rdma`, 让控制面也走 RDMA Verbs 通信, 那么即使启动日志仍会打印 `rpc_enable_tcp_no_delay=1`, 该 TCP 选项在 RDMA 路径上也是无效的.
 
 4. 不影响内嵌的 HTTP 服务端口
+
    `mooncake_master` 可以通过 `--enable_http_metadata_server=true`(默认端口 8080)和 `--metrics_port`(默认端口 9003)暴露 HTTP 服务. 这些 HTTP 服务走的是独立的组件, 不受 `--rpc_enable_tcp_no_delay` 控制.
 
 5. 性能优化的正确优先级
+
    如果发现 `mooncake_master` 控制面成为瓶颈, 不应把关闭 `TCP_NODELAY` 作为首选调优手段, 而应按以下优先级排查和调整:
+
    * 调大 `--rpc_thread_num`(I/O 线程数, 默认仅 `min(4, CPU核数)`, 高并发下往往偏小)和 `--handler_worker_thread_num`(将耗时业务从 I/O 线程剥离, 防止阻塞 `Ping` 心跳).
+
    * 在客户端侧优先启用批量查询/写入接口(例如合并 block 元数据操作, 或使用如 `MC_STORE_BATCHED_GET=1` 等批量能力), 从应用层减少 RPC 次数远比在 TCP 层依赖 Nagle 攒批更可控.
+
    * 若仍存在高并发小包网卡瓶颈且确认已启用连接复用, 再尝试将 `--rpc_enable_tcp_no_delay=false` 并进行严格的端到端延迟/吞吐对比压测.
 
-
 -------------------------------------------------------------------------------------------
-
-
-
-
 
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
@@ -802,9 +2707,13 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ```
 
 * 基本定义: 该选项用于指定一个网络接口(网卡)名称(例如 `eth0`、`bond0`、`ens3f0` 等), 供 `mooncake_master` 自动解析 RPC 服务端地址.
+
 * 底层行为机制:
+
   * `mooncake_master` 的 RPC 监听与通告地址参数 `--rpc_address` 默认值为 `"0.0.0.0"`.
+
   * 当 `--rpc_interface` 为空字符串 `""`(默认值)时, Master 直接使用 `--rpc_address` 配置的值.
+
   * 当 `--rpc_interface` 设置为某个非空的网卡名称时, `mooncake_master` 会在启动阶段查询该网卡当前绑定的 IPv4 地址, 并用该 IPv4 地址强制覆盖(override)`--rpc_address`, 同时作为 Master 对外通告(advertised)和监听的 RPC 地址.
 
 ---
@@ -814,12 +2723,19 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 在 vLLM + Mooncake 生产或测试部署中, 主要有以下 4 类典型场景需要使用该选项:
 
 1. 容器化 / Kubernetes 动态 IP 环境:
+
    在 Docker 或 K8s Pod 中部署 `mooncake_master` 时, 容器每次重建或调度漂移后 IP 地址都会变化, 无法在公共启动脚本或镜像配置中写死 `--rpc_address`. 但容器内的主网卡名称通常固定为 `eth0`, 此时通过 `--rpc_interface=eth0` 即可在启动时自动获取容器当前的真实 IP.
+
 2. 高可用(HA)与多节点分布式集群部署:
+
    当开启基于 `etcd` 的 Master 主备高可用(`--enable_ha=true`)时, 活跃的 Primary Master 需要将自己真实可达的 `IP:Port` 注册到 etcd 中, 以便 vLLM 客户端(通过 `etcd://...`)和 Standby 节点发现当前 Leader. 如果保留默认的 `0.0.0.0`, 由于 `0.0.0.0` 不是有效可路由的节点地址, 会导致集群节点/客户端无法连接或直接触发启动报错(如 `bad address: 0.0.0.0`). 使用 `--rpc_interface` 可以避免手动为每台机器填写不同的 IP.
+
 3. 多网卡物理机中的网络平面隔离:
+
    大模型推理节点通常配备多张网卡(例如管理网口 `eth0`、高速业务网口 `bond0`、`docker0` 虚拟网桥、IB/RoCE 网卡等). 如果不想让 Master 的 RPC 服务用 `0.0.0.0` 暴露在所有网口上, 可以通过 `--rpc_interface` 将控制面精准限定在某张特定的物理网卡上.
+
 4. 统一的配置模板复用:
+
    使用 Ansible、Helm 或统一的 `master.yaml` 配置文件在多台异构/多实例机器上批量拉起 `mooncake_master` 时, 配置 `rpc_interface: "eth0"` 可以实现一份配置文件通用于所有节点, 无需借助外部脚本注入 `$(POD_IP)` 或拼接本机 IP.
 
 ---
@@ -827,7 +2743,9 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 ### 3. 具体使用示例
 
 #### 示例 1: 命令行参数直接启动(容器 / 单 Master + 内嵌 HTTP 元数据服务)
+
 这是官方容器/动态网络环境最常用的方式, Master 会自动解析 `eth0` 的 IPv4 地址作为 RPC 服务地址:
+
 ```bash
 mooncake_master \
   --rpc_interface=eth0 \
@@ -836,22 +2754,27 @@ mooncake_master \
   --http_metadata_server_host=0.0.0.0 \
   --http_metadata_server_port=8080
 ```
+
 假设启动时 `eth0` 的 IPv4 是 `172.17.0.5`, 则 Master 实际绑定并对外提供服务的 RPC 地址为 `172.17.0.5:50051`.
+
 在 vLLM 侧启用 `MooncakeStoreConnector`(`mooncake_config.json`)时, 客户端即可连接该地址:
+
 ```json
 {
-  "local_hostname": "172.17.0.6",
-  "metadata_server": "http://172.17.0.5:8080/metadata",
-  "master_server_address": "172.17.0.5:50051",
-  "protocol": "rdma",
-  "device_name": "mlx5_0",
-  "global_segment_size": 17179869184,
-  "local_buffer_size": 1073741824
+    "local_hostname": "172.17.0.6",
+    "metadata_server": "http://172.17.0.5:8080/metadata",
+    "master_server_address": "172.17.0.5:50051",
+    "protocol": "rdma",
+    "device_name": "mlx5_0",
+    "global_segment_size": 17179869184,
+    "local_buffer_size": 1073741824
 }
 ```
 
 #### 示例 2: 在 YAML 配置文件中指定(配合 `--config_path`)
+
 在生产环境中, 通常通过配置文件管理参数(例如 `/etc/mooncake/master.yaml`):
+
 ```yaml
 rpc_interface: "bond0"
 rpc_port: 50051
@@ -861,13 +2784,17 @@ eviction_high_watermark_ratio: 0.90
 eviction_ratio: 0.05
 allocation_strategy: "free_ratio_first"
 ```
+
 启动命令:
+
 ```bash
 mooncake_master --config_path=/etc/mooncake/master.yaml
 ```
 
 #### 示例 3: 高可用(HA)集群多实例部署
+
 在 3 台服务器上分别运行相同的启动命令, 各自解析本机 `ens3f0` 网卡的 IPv4 并向 etcd 注册抢锁选主:
+
 ```bash
 mooncake_master \
   --rpc_interface=ens3f0 \
@@ -878,6 +2805,7 @@ mooncake_master \
   --enable_oplog=true \
   --cluster_id=vllm_prod_cluster
 ```
+
 此时 vLLM/Mooncake 客户端只需配置 `master_server_address` 为 `"etcd://10.10.0.1:2379;10.10.0.2:2379;10.10.0.3:2379"`, 即可自动发现当前 Leader 的 `ens3f0` IP 并建立连接.
 
 ---
@@ -885,349 +2813,861 @@ mooncake_master \
 ### 4. 使用注意事项
 
 1. 会无条件覆盖 `--rpc_address`:
+
    只要 `--rpc_interface` 不为空, 无论你是否显式指定了 `--rpc_address`, 都会被 `--rpc_interface` 解析出的 IPv4 覆盖. 排查问题时若发现 `--rpc_address` 未生效, 需优先检查配置文件或环境变量/CLI 中是否设置了 `rpc_interface`.
+
 2. 仅支持 IPv4 解析, 不支持纯 IPv6 网卡:
+
    如帮助文档明确说明(`its IPv4 address overrides rpc_address`), 该参数只会查找接口上的 IPv4 地址. 在纯 IPv6 环境或指定网卡未配置 IPv4 地址时会解析失败, 此类场景请留空 `--rpc_interface` 并显式使用 `--rpc_address` 指定 IPv6 地址.
+
 3. 只在进程启动时解析一次, 不支持运行期热更新:
+
    IP 解析发生在 `mooncake_master` 启动初始化阶段. 如果进程启动时容器网卡尚未就绪(尚未获取到 DHCP IP), 或者进程运行期间网卡发生了 IP 变更、网卡重启, Master 不会自动重新解析并重新绑定地址. 建议在 `systemd` 或容器 Entrypoint 中确保网络就绪后再启动 Master.
+
 4. 确保网卡名称存在、状态为 `UP` 且未绑定多 IP:
+
    * 不同系统网卡命名差异较大(`eth0`、`enp*`、`ens*`、`bond0` 等), 使用前建议先通过 `ip -4 addr show` 确认准确名称.
+
    * 如果同一块网卡配置了多个 IPv4(IP aliasing / 辅助 IP), 自动解析可能只取到其中一个地址, 导致选用的网段不符合预期; 多 IP 网卡建议显式使用 `--rpc_address` 指定具体 IP.
+
 5. 注意与客户端网络互通(避免误用 `lo` 或隔离网桥):
+
    不要将其设置为仅本机可达的回环网卡 `lo`(多机部署时跨节点 vLLM 客户端将无法连接 `127.0.0.1`), 也不要设置为跨主机不可路由的内部虚拟网桥(如 `docker0`).
+
 6. 只控制 RPC 服务, 不影响 HTTP Metadata Server 与 Metrics 服务:
+
    `--rpc_interface` 仅作用于 RPC 控制面(即 `--rpc_port`, 默认 `50051`). 如果同时开启了内嵌 HTTP Metadata Server(`--enable_http_metadata_server=true`), 其监听地址仍需通过 `--http_metadata_server_host` 单独控制. (注: 生产或 HA 环境下推荐将 Transfer Engine 的 Metadata Server 独立部署为 `etcd`, 避免 Master 重启导致内嵌 HTTP Metadata Server 元数据丢失).
+
 7. 区分"Master 控制面网卡"与"Transfer Engine 数据面网卡":
+
    在 vLLM + Mooncake 架构中, `mooncake_master` 只承担元数据控制面交互(客户端 `Put`/`Get`/`Remove` 调度), 真正的 KV Cache 张量传输是通过节点间的 Transfer Engine 点对点(P2P RDMA/TCP)完成的. 因此 `--rpc_interface` 仅决定控制面 RPC 流量走哪张网卡, 并不会改变客户端之间做 RDMA/TCP KV 传输时使用的网卡(数据面网卡由客户端侧的 `device_name` / `local_hostname` 等配置决定).
-
-
 
 -------------------------------------------------------------------------------------------
 
-
-
-
-
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
-    -rpc_port (Port for RPC server to listen on (0 = use port, preferred over
-      port)) type: int32 default: 0
+    -enable_http_metadata_server (Enable HTTP metadata server instead of etcd)
+      type: bool default: false
 ```
 1、请详细说明该选项的含义.
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-在 Mooncake 架构中, `mooncake_master` 是分布式 KV Cache 存储池(Mooncake Store)的控制面核心(Master 服务), 负责全局 KV 元数据索引、存储节点(Segment)注册与心跳、租约(Lease/TTL)管理以及缓存淘汰策略调度.
-
-结合 vLLM 与 Mooncake 的集成实践, 下面对 `-rpc_port` 选项进行详细拆解:
+作为在 LLM 推理架构(vLLM / SGLang)与 Mooncake 分布式 KV Cache 系统中有深入实践的开发者, 下面围绕 `mooncake_master` 的 `-enable_http_metadata_server` 选项为你做系统性的拆解.
 
 ---
 
 ### 1. 该选项的含义
 
-```bash
--rpc_port (Port for RPC server to listen on (0 = use port, preferred over port)) type: int32 default: 0
-```
+要理解 `-enable_http_metadata_server`, 需要先厘清 Mooncake 架构中两个不同层面的控制/元数据组件:
 
-* 核心作用: 指定 `mooncake_master` 的 RPC 服务端监听端口. 所有客户端(如 vLLM 的 `MooncakeStoreConnector`、LMCache、SGLang HiCache 或独立 `mooncake_client`)都通过这个端口向 Master 发起控制面 RPC 请求(如 `PutStart`、`PutEnd`、`Get`、`Exist`、`Del`、心跳保活等). 底层默认基于 TCP 协议的异步 RPC 框架(也可通过环境变量 `MC_RPC_PROTOCOL` 配置).
-* 类型与默认值机制(重点理解括号内的说明):
-  * `type: int32`: 32 位整型端口号(有效范围 `1 ~ 65535`).
-  * `default: 0` 与 `(0 = use port, preferred over port)`:
-    * 当值为 `0` 时(默认情况): 它不会像常规 Socket 那样让操作系统随机分配端口, 而是作为"未显式指定"的哨兵值, 回退使用旧参数 `-port` 的值(`-port` 的默认值为 `50051`, 因此两个参数都不传时, 实际监听 `50051`).
-    * 当值为非 `0` 时: `-rpc_port` 的优先级高于 `-port`(`preferred over port`). 即使同时传了 `-port`, 实际也以 `-rpc_port` 为准.
-* 与 `mooncake_master` 其他端口的职责区分:
-  `mooncake_master` 进程可能会同时打开多个端口, `-rpc_port` 仅管控制面 RPC:
-  1. `-rpc_port`(默认实际 `50051`): 控制面 RPC 端口(KV 元数据查询与分配协调).
-  2. `-http_metadata_server_port`(默认 `8080`): 开启 `-enable_http_metadata_server=true` 时生效, 供底层 Transfer Engine(TE) 进行节点间连接握手与 Segment 描述符发现.
-  3. `-metrics_port`(默认 `9003`): 开启 `-enable_metric_reporting=true` 时生效, 暴露 Prometheus 监控指标.
-  4. 数据面端口: 实际 KV Cache 张量数据是通过 RDMA / NVLink / TCP 在 vLLM 实例或存储节点之间点对点直传, 不经过 `-rpc_port`.
+1. Master Service(`mooncake_master` 的 RPC 服务, 默认端口 `50051`): 负责对象层面的协调, 包括集群节点成员管理、KV Cache 块(Object)的全局内存分配/放置策略、租约(Lease/TTL)以及基于水位的淘汰(Eviction)策略.
+
+2. Transfer Engine Metadata Service(传输引擎元数据服务): 负责底层数据传输层的节点发现与握手. Mooncake 基于 Transfer Engine 实现跨节点 RDMA/TCP 零拷贝传输, 每个节点启动后都需要将自己的 Segment 描述符(如节点 IP、数据通信端口、注册的 DRAM/VRAM 虚拟内存基址与大小、RDMA NIC 及内存键信息等)注册到元数据服务中. 其他节点在拉取或写入 KV Cache 前, 需从这里查询对端的传输元数据来建立连接.
+
+在默认情况下(`false`), Mooncake 假定你使用外部的 etcd(或独立的 HTTP/Redis 服务, 以及去中心化的 `P2PHANDSHAKE` 模式)来承担 Transfer Engine 的元数据存储与查询职责.
+
+而当你指定 `-enable_http_metadata_server=true`(gflags 风格参数, 也支持 `--enable_http_metadata_server=1`)时:
+
+* `mooncake_master` 会在启动主 RPC 服务的同时, 在进程内部拉起一个内嵌的 C++ HTTP Metadata Server(基于 `coro_http_server` 实现).
+
+* 该服务会监听 `--http_metadata_server_host`(默认 `0.0.0.0`)和 `--http_metadata_server_port`(默认 `8080`), 并对外暴露 `/metadata` REST 接口(支持 `GET`/`PUT`/`DELETE`).
+
+* 也就是说, 它把原本需要独立部署的 `etcd` 或 Python 版 `mooncake.http_metadata_server` 的职能, 直接"合并"进了 `mooncake_master` 单进程中.
 
 ---
 
 ### 2. 该选项的使用场景
 
-1. 生产环境标准化部署(替代废弃的 `-port`):
-   新版 Mooncake 已将 `-port` 标记为废弃(deprecated), 统一使用 `-rpc_port`、`-rpc_address`、`-rpc_thread_num` 等参数规范控制面配置, 以明确区分 RPC 端口、HTTP 元数据端口和 Metrics 端口. 新编写的启动脚本和 Helm/K8s 清单均应使用 `-rpc_port`.
-2. 避免默认端口 `50051` 冲突:
-   `50051` 是 gRPC 生态的默认端口, 极易与宿主机上的其他服务(如 Ray、Triton 或其他推理微服务)冲突. 在宿主机共享或 K8s `hostNetwork` 模式下, 需通过 `-rpc_port` 改绑空闲端口.
-3. 单机多实例 / 多业务池隔离:
-   如果在同一台高配机器上部署多套相互隔离的 KV Cache 池(例如为不同模型、或为 dev/staging/prod 环境分别起独立的 Master, 配合不同的 `--cluster_id`), 每个 `mooncake_master` 实例必须配置互不冲突的 `-rpc_port`.
-4. 高可用(HA)模式多 Master 部署:
-   生产环境开启 `--enable_ha=true`(使用 `etcd` 或 `redis` 做选主与服务发现)部署多个 Master 节点时, Master 会把自身的 `rpc_address:rpc_port` 写入 HA 后端. 特别是在单机或同网段容器模拟多 Master HA 集群时, 需要为每个 Master 分配不同的 `-rpc_port`(如 `50051`、`50052`、`50053`).
-5. 容器与防火墙精细化管控:
-   在 Docker / Kubernetes 中明确固定 `--rpc_port`(常配合 `--rpc_address=$(POD_IP)`), 便于与 K8s `Service`、安全组策略及 vLLM 客户端配置精确对齐.
+在实际的 LLM 推理部署中, Metadata Server 主要有三种形态: 外部 `etcd`、内嵌 HTTP Server、`P2PHANDSHAKE`. 开启 `-enable_http_metadata_server=true` 适用于以下典型场景:
+
+1. 本地开发、功能联调与 PoC 验证:
+
+   当你在单机或几台 GPU 服务器上快速搭建 vLLM + Mooncake(如测试跨实例 Prefix Cache 共享、KV Offloading 或 PD 分离架构)时, 开启该选项可以免去安装、配置和维护 `etcd` 集群的繁琐流程, 一条命令启动 `mooncake_master` 即可提供完整的控制面与传输元数据服务.
+
+2. 非高可用(Single-Master)的轻量级容器化 / K8s 部署:
+
+   在 Kubernetes(如使用 Deployment 或 RoleBasedGroup)或 Docker 编排环境中, 如果业务可以接受单一 Master 节点、不需要 Master 主备切换(HA), 开启内嵌 HTTP Metadata Server 可以减少 Pod/容器数量, 并大幅简化组件间的启动顺序依赖(所有 vLLM Worker 只需等待 `mooncake_master` 就绪即可).
+
+3. 跨异构环境快速迁移 / 自包含测试环境:
+
+   在 CI/CD 自动化测试(如 vLLM/SGLang 集成测试、Benchmark 压测脚本)中, 将其内嵌在 `mooncake_master` 中可以做到极速启停、无外部状态依赖, 测试结束后直接清理进程即可.
+
+> 何时不应该用它?
+> * 生产级高可用(HA)大集群: 如果你启用了 `mooncake_master` 的高可用模式(`--enable_ha=true`, 依赖 `etcd` 进行选主与 OpLog 状态同步), 或集群节点频繁动态扩缩容、无法容忍 Master 重启丢失元数据时, 必须使用外部 `etcd` 集群, 而不是内嵌 HTTP Metadata Server.
+> * 极简点对点直连: 如果只是极少节点的临时直连且不想暴露 HTTP 端口, 也可以考虑直接在客户端配置 `"metadata_server": "P2PHANDSHAKE"`(此时 Master 无需开启 HTTP 服务).
+>
 
 ---
 
 ### 3. 具体使用示例
 
-#### 示例 1: 自定义端口启动 `mooncake_master`, 并接入 vLLM(`MooncakeStoreConnector`)
+下面结合 Mooncake + vLLM 的两种主流集成方式(原生 `MooncakeStoreConnector` 和 `LMCacheConnectorV1`)给出完整示例.
 
-假设在节点 `10.0.1.10` 上, 默认端口 `50051` 已被占用, 我们改用 `50063` 作为 RPC 端口.
+#### 第一步: 启动 `mooncake_master`(开启内嵌 HTTP Metadata Server)
 
-1)启动 `mooncake_master`:
-```bash
-mooncake_master \
-  --rpc_address=0.0.0.0 \
-  --rpc_port=50063 \
-  --rpc_thread_num=16 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8092 \
-  --enable_metric_reporting=true \
-  --metrics_port=9003
-```
-*(注意: gflags 支持单横线 `-rpc_port` 或双横线 `--rpc_port`, 两者等价. )*
-
-2)配置 vLLM 侧的 `mooncake_config.json`:
-客户端配置文件中的 `master_server_address` 必须指向上述 `--rpc_port`(即 `50063`):
-```json
-{
-  "mode": "embedded",
-  "metadata_server": "http://10.0.1.10:8092/metadata",
-  "master_server_address": "10.0.1.10:50063",
-  "global_segment_size": "80GB",
-  "local_buffer_size": "4GB",
-  "protocol": "rdma",
-  "device_name": ""
-}
-```
-> 若集群使用点对点握手, `"metadata_server"` 也可配为 `"P2PHANDSHAKE"`; 若使用 LMCache(`LMCacheConnectorV1`), 则对应 `mooncake-config.yaml` 中的 `remote_url: "mooncakestore://10.0.1.10:50063/"` 和 `master_server_address: "10.0.1.10:50063"`.
-
-3)启动 vLLM(例如单机/多机 KV Offload 模式 `kv_both`, 或 PD 分离的 `kv_producer`/`kv_consumer`):
-```bash
-MOONCAKE_CONFIG_PATH=./mooncake_config.json \
-vllm serve meta-llama/Llama-3.1-8B-Instruct \
-  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_both"}'
-```
-
-
----
-
-#### 示例 2: 验证 `-rpc_port` 与旧参数 `-port` 的覆盖优先级
-
-```bash
-# 情况 A: 同时指定 -port 和非零 -rpc_port, -rpc_port 优先生效
-mooncake_master --port=50088 --rpc_port=50052
-# 启动日志中将显示: Master service started on port 50052 ... rpc_port=50052
-
-# 情况 B: 显式指定 -rpc_port=0 且传入 -port, 则回退使用 -port
-mooncake_master --port=50088 --rpc_port=0
-# 启动日志中将出现警告: port is deprecated, use rpc_port instead
-# 实际监听端口为 50088
-```
-
-
----
-
-#### 示例 3: Kubernetes 环境下开启 HA(etcd)部署
-
-在 K8s 中, 建议配合环境变量注入的 `POD_IP` 指定 `--rpc_address` 和 `--rpc_port`:
-```yaml
-command: ["mooncake_master"]
-args:
-  - --enable_ha=true
-  - --ha_backend_type=etcd
-  - --ha_backend_connstring=10.0.0.1:2379;10.0.0.2:2379
-  - --cluster_id=vllm-prod-cluster
-  - --rpc_address=$(POD_IP)
-  - --rpc_port=50051
-  - --metrics_port=9003
-```
-
-
----
-
-### 4. 使用该选项的注意事项
-
-1. 禁止混淆控制面端口与元数据/监控端口:
-   * `master_server_address`(vLLM/LMCache 配置中)填的是 `-rpc_port`(如 `50051`/`50063`).
-   * `metadata_server` 填的是 `-http_metadata_server_port`(如 `http://IP:8080/metadata`)或 etcd 地址, 千万不要把 RPC 端口填到 `metadata_server` 中, 否则 Transfer Engine 初始化会直接报错或超时.
-2. 单机多实例部署时, 需"成套"错开端口:
-   修改 `-rpc_port` 启动第二个 `mooncake_master` 时, 不要忘记同时修改 `-metrics_port`(默认 `9003`)以及(若开启了 HTTP 元数据服务)`-http_metadata_server_port`(默认 `8080`). 否则第二个进程会在启动 metrics 或 HTTP server 时因 `Address already in use` 失败.
-3. 配合 `-rpc_address` 使用时的坑(尤其是 HA 模式):
-   * 非 HA 模式下, `-rpc_address` 默认为 `0.0.0.0`(监听全网卡)通常可以正常工作.
-   * 在开启 `--enable_ha=true` 时, 绝对不要将 `--rpc_address` 保留为 `0.0.0.0`! 因为 Master 会把 `--rpc_address:--rpc_port` 原样注册进 etcd/Redis 作为 Leader 地址, 客户端拿到 `0.0.0.0:<port>` 将无法跨机连接. 此时必须设置为本机可被集群其他节点路由的真实 IP(如宿主机内网 IP 或 `$(POD_IP)`).
-4. 不要把 `-rpc_port=0` 当成"随机分配空闲端口":
-   不同于常见框架 `port=0` 由 OS 分配临时端口的语义, 这里的 `0` 仅代表"回退到 `-port`(默认 `50051`)". 如果默认 `50051` 被占用, 传 `--rpc_port=0` 依然会绑定 `50051` 并报错退出.
-5. 以启动日志的实际输出为排查准绳:
-   如果老脚本中误传了废弃的 `--port`, 或者命令行参数通过多层容器脚本覆盖, 启动后请第一时间检查日志中的:
-   `Master service started on port <X>, ... rpc_port=<X>, rpc_address=<Y>`
-   确保客户端配置与日志打印的实际 `rpc_port` 一致.
-6. 网络隔离与安全策略:
-   * `mooncake_master` 的 RPC 端口(及内嵌 HTTP metadata 端口)默认没有内建身份认证/鉴权机制. 生产环境中严禁将 `-rpc_port` 暴露到公网或非受信网络, 应严格限制在推理节点、存储节点所在的专用内网(VPC/安全组)内通信.
-   * 跨机房或开启防火墙时, 除了放行 `-rpc_port`(TCP)外, 别忘了同时放行元数据端口(`8080`/etcd)以及 Transfer Engine 数据面传输端口(如 TCP 传输默认端口段或 RDMA 通信). 另外需注意, RDMA 中的环境变量 `MC_IB_PORT` 指的是物理网卡的 Port 编号(如 `1`), 与 `-rpc_port` 完全无关.
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
-
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -rpc_thread_num (Number of io threads for RPC server (0 = use max_threads,
-      preferred over max_threads)) type: int32 default: 0
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-在 Mooncake Store 的架构中, `mooncake_master` 是整个分布式 KV Cache 存储池的控制面中枢(Coordinator). 下面结合 LLM 推理、vLLM(如 `MooncakeStoreConnector` / `LMCache`)以及 Mooncake 的底层实现, 对该选项进行详细解析.
-
----
-
-### 1. 该选项的含义
-
-```bash
--rpc_thread_num (Number of io threads for RPC server (0 = use max_threads,
-  preferred over max_threads)) type: int32 default: 0
-```
-
-从源码与架构设计来看, 该参数控制的是 `mooncake_master` 内部 RPC 服务端(基于 `yalantinglibs` 的 `coro_rpc_server`)用于处理网络 I/O 的线程数量. 具体含义拆解如下:
-
-1. 核心职责(控制面 I/O 线程):
-   - 这些线程负责监听和读写所有客户端(即各个 vLLM Worker、LMCache Client 或独立的 Store Client)与 Master 之间建立的网络连接, 处理请求报文的接收、反序列化、分发以及响应回写.
-   - 架构隔离(控制面 vs 数据面): 在 Mooncake 中, 实际的 KV Cache 张量数据传输是通过 Transfer Engine 在客户端节点之间点对点(RDMA / TCP / Ascend Direct 等)直传的, 不经过 `mooncake_master`. 因此 `rpc_thread_num` 仅作用于控制面 RPC 请求, 包括:
-     - 元数据查询与状态检查(`GetReplicaList` / `Exist` / `BatchExist`)
-     - 内存/显存/SSD 空间分配与租约管理(`PutStart` / `PutEnd` / `PutRevoke` / `Del`)
-     - 节点注册与段挂载(`MountSegment` / `UnmountSegment`)
-     - 客户端心跳保活与就绪探测(`Ping` / `ServiceReady`)
-2. 默认值 `0` 与回退机制(Fallback):
-   - 该参数的字面默认值是 `0`, 但这并不代表启动 `0` 个线程, 而是一个哨兵值(Sentinel).
-   - 当 `rpc_thread_num == 0` 时, 程序会回退使用历史遗留的旧参数 `--max_threads`; 如果 `--max_threads` 也没有显式指定, 则默认使用 `min(4, 宿主机/容器 CPU 核心数)`(即最多 4 个线程).
-   - `preferred over max_threads`: `--max_threads` 已被标记为弃用(deprecated). 只要你显式设置了大于 `0` 的 `--rpc_thread_num`, 就会优先覆盖 `--max_threads` 的值.
-3. 与 `--handler_worker_thread_num` 的配合(新版 Mooncake):
-   - 在较新的 Mooncake 版本中, 为了防止耗时较长的业务 RPC 阻塞心跳, 官方引入了 `--handler_worker_thread_num`(默认值同样为 `0`, 默认等于 `rpc_thread_num`).
-   - 此时, `rpc_thread_num` 对应的 I/O 线程负责网络收发以及轻量的 `Ping` / `ServiceReady` 心跳处理; 而重逻辑的元数据操作(如空间分配、淘汰、批量查询等)会分发给 `handler_worker_thread_num` 个 Worker 线程执行.
-
----
-
-### 2. 该选项的使用场景
-
-在 vLLM + Mooncake 生产部署中, 是否需要调整 `rpc_thread_num` 取决于并发客户端规模与控制面 RPC 频率:
-
-1. 单机开发/测试(保持默认 `0` 即可)
-   - 例如在单机 1~4 卡上跑 Quick Start、功能验证或低并发基准测试. 此时只有少数几个客户端进程连接 Master, 默认的有效值(最多 4 线程)完全够用.
-2. 多机多卡推理与大集群部署(必须调大, 建议 `16 ~ 64`)
-   - 当使用 vLLM 部署超大模型(如 DeepSeek-R1/V3、Kimi、Qwen3-MoE 等)采用跨机 TP/EP/DP 并行时, 每一个 GPU Worker / TP Rank / DP Rank 通常都会初始化独立的 Mooncake Client. 例如 8 机 8 卡就是 64 个客户端并发与 Master 建连和通信. 默认 4 线程会瞬间形成请求排队瓶颈.
-3. PD 分离(Prefill-Decode Disaggregation)高 QPS 场景(建议 `32 ~ 64`)
-   - 在 PD 分离架构下, Prefill 节点(`kv_producer`)高速切块并密集调用 `PutStart`/`PutEnd` 写入 KV Cache, Decode 节点(`kv_consumer`)高频调用 `Exist`/`Get` 定位 KV 副本并拉取缓存. 高并发前缀匹配(Prefix Caching)场景下, 控制面元数据 QPS 极高, 调大 `rpc_thread_num` 能防止 Master RPC 队列堆积导致 TTFT(首字延迟)抖动.
-4. 集群冷启动 / 大规模段挂载爆发期(防止 `MountSegment` 超时)
-   - 在 vLLM 集群同时拉起几十个实例时, 所有 Worker 会并发调用 `MountSegment` 向 Master 注册巨大的共享内存段(`global_segment_size`). 社区实战(如 vLLM-Ascend 多机池化场景)中, 若维持默认 4 线程, 极易出现并发挂载阻塞导致的初始化卡死或 RPC 超时(此时调大到 `32` 或 `64` 可明显缓解).
-5. 开启 SSD / 对象存储异步卸载(Tiered Offload)与高淘汰率场景
-   - 开启 `--enable_offload=true` 且内存水位频繁触发淘汰(Eviction)时, 客户端会伴随大量 `OffloadObjectHeartbeat` 和批量元数据更新请求, 适当提高 `rpc_thread_num`(如 `16` 或 `32`)有助于保持控制面响应稳定.
-
----
-
-### 3. 具体示例说明使用方式
-
-`mooncake_master` 使用 Google `gflags` 解析命令行参数, 支持 `-rpc_thread_num=32`、`--rpc_thread_num=32` 或 `--rpc_thread_num 32` 等写法.
-
-#### 示例一: 典型生产环境(vLLM PD 分离 / 多机 KV Cache 池化)启动命令
-假设 `mooncake_master` 部署在一台拥有 32 核或 64 核 CPU 的管理节点上, 服务于多台 vLLM 推理节点:
+假设 Master 部署在控制节点(IP 为 `10.0.0.10`):
 
 ```bash
 mooncake_master \
   --rpc_address=0.0.0.0 \
   --rpc_port=50051 \
-  --rpc_thread_num=32 \
+  --rpc_thread_num=16 \
   --enable_http_metadata_server=true \
   --http_metadata_server_host=0.0.0.0 \
   --http_metadata_server_port=8080 \
-  --eviction_high_watermark_ratio=0.90 \
-  --eviction_ratio=0.05 \
+  --eviction_high_watermark_ratio=0.95 \
   --enable_metric_reporting=true \
   --metrics_port=9003
 ```
-启动后, 检查标准输出日志中的启动行即可确认生效值:
+
+(提示: 若在动态 IP 的容器中运行, 可用 `--rpc_interface=eth0` 替代 `--rpc_address`, Master 启动时会自动解析网卡 IPv4 地址作为对外通告地址.)
+
+启动成功后, 日志中会看到类似如下输出, 表明 RPC 服务(`50051`)与内嵌 HTTP 元数据服务(`8080`)均已就绪:
+
 ```bash
-I... master.cpp:...] Master service started on port 50051, ..., max_threads=32, ..., rpc_thread_num=32, ...
+Master service started on port 50051, ... enable_http_metadata_server=1, http_metadata_server_port=8080, http_metadata_server_host=0.0.0.0
+Starting C++ HTTP metadata server on 0.0.0.0:8080
+HTTP metadata server started on 0.0.0.0:8080
+C++ HTTP metadata server started successfully.
 ```
 
-#### 示例二: 参数优先级与回退验证
-```bash
-# 1. 不指定任何线程参数(默认 rpc_thread_num=0, 回退到 max_threads 默认值)
-# 实际生效: min(4, CPU cores), 在 16 核机器上日志会打印 rpc_thread_num=4
-mooncake_master --rpc_port=50051
+此时暴露给客户端的 Metadata Server 地址为: `http://10.0.0.10:8080/metadata`.
 
-# 2. 仅指定已弃用的 max_threads(不推荐, 日志会打印弃用提示或按兼容逻辑生效)
-# 实际生效: 16
-mooncake_master --rpc_port=50051 --max_threads=16
+---
 
-# 3. 同时指定 max_threads 和 rpc_thread_num(rpc_thread_num 优先)
-# 实际生效: 32(忽略 max_threads=16)
-mooncake_master --rpc_port=50051 --max_threads=16 --rpc_thread_num=32
+#### 第二步: 在 vLLM 中接入该 Metadata Server
+
+##### 方式 A: 使用 vLLM 原生 `MooncakeStoreConnector`(KV Offload / 跨实例 Prefix 共享)
+
+1. 在 vLLM Worker 节点(假设当前节点 IP 为 `10.0.0.11`)创建配置文件 `/etc/mooncake/mooncake.json`:
+
+```json
+{
+    "local_hostname": "10.0.0.11",
+    "metadata_server": "http://10.0.0.10:8080/metadata",
+    "master_server_address": "10.0.0.10:50051",
+    "protocol": "rdma",
+    "device_name": "mlx5_0",
+    "global_segment_size": "32gb",
+    "local_buffer_size": "4gb"
+}
 ```
 
-#### 示例三: Kubernetes Pod 部署与 vLLM 客户端对接
-在 K8s 中配合 vLLM 的 `MooncakeStoreConnector` 使用时, 通常通过容器 `args` 传入, 或者写入配置文件(YAML/JSON 中的 `rpc_thread_num` 字段):
+(若无 RDMA 网卡, 测试环境可将 `"protocol"` 改为 `"tcp"`, `"device_name"` 留空 `""`.)
 
-Master K8s Deployment 片段:
+2. 启动 vLLM 服务:
+
+```bash
+MOONCAKE_CONFIG_PATH=/etc/mooncake/mooncake.json \
+vllm serve Qwen/Qwen2.5-7B-Instruct \
+  --port 8000 \
+  --kv-transfer-config '{
+    "kv_connector": "MooncakeStoreConnector",
+    "kv_role": "kv_both",
+    "kv_load_failure_policy": "recompute"
+  }'
+```
+
+(注: `kv_both` 表示该实例既可写也可读共享 KV 池; 若是 PD 分离架构, Prefill 节点设为 `kv_producer`, Decode 节点设为 `kv_consumer`.)
+
+##### 方式 B: 使用 vLLM V1 + `LMCacheConnectorV1`(PD 分离场景)
+
+1. 创建 LMCache 配置文件 `lmcache_mooncake.yaml`:
+
 ```yaml
-containers:
-  - name: mooncake-master
-    image: kvcacheai/mooncake:0.3.12.post1
-    command: ["mooncake_master"]
-    args:
-      - "--rpc_address=$(POD_IP)"
-      - "--rpc_port=50051"
-      - "--rpc_thread_num=32"
-      - "--enable_http_metadata_server=true"
-      - "--http_metadata_server_host=$(POD_IP)"
-      - "--http_metadata_server_port=8080"
-      - "--enable_metric_reporting=true"
-      - "--metrics_port=9003"
-    resources:
-      requests:
-        cpu: "16"
-      limits:
-        cpu: "32"
+chunk_size: 256
+local_cpu: false
+remote_url: "mooncakestore://10.0.0.10:50051/"
+remote_serde: "naive"
+extra_config:
+  local_hostname: "10.0.0.11"
+  metadata_server: "http://10.0.0.10:8080/metadata"
+  master_server_address: "10.0.0.10:50051"
+  protocol: "rdma"
+  device_name: "mlx5_0"
+  global_segment_size: 34359738368   # 32 GB
+  local_buffer_size: 4294967296      # 4 GB
+  transfer_timeout: 5
 ```
 
-对应的 vLLM 节点启动示例(客户端连接该 Master):
-```bash
-export MOONCAKE_CONFIG_PATH=/etc/mooncake/mooncake.json
-# mooncake.json 中 master_server_address 指向 <MASTER_IP>:50051
+2. 分别启动 Prefill / Decode 实例(以 Prefill 为例):
 
-vllm serve /models/Qwen3-235B \
-  --tensor-parallel-size 8 \
-  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_producer"}'
+```bash
+LMCACHE_CONFIG_FILE=./lmcache_mooncake.yaml \
+vllm serve Qwen/Qwen2.5-7B-Instruct \
+  --port 8100 \
+  --kv-transfer-config '{
+    "kv_connector": "LMCacheConnectorV1",
+    "kv_role": "kv_producer"
+  }'
 ```
 
 ---
 
 ### 4. 使用的注意事项
 
-1. 并非越大越好, 切忌远超可用 CPU 核心数
-   - 线程数过多(例如在 8 核机器上强行设置 `--rpc_thread_num=128`)会导致操作系统频繁的线程上下文切换、CPU L1/L2 缓存抖动, 并加剧 Master 内部全局元数据索引(如段管理器、哈希表、内存分配器锁)的锁竞争(Lock Contention), 反而推高长尾延迟(P99 Latency).
-   - 经验法则: 建议设置为宿主机/容器可用物理核数(或 vCPU 核数)的 0.5x ~ 1x(大型集群专用 Master 节点通常取 `16`、`32` 或 `64`).
+作为线上和工程实践中的高频"踩坑点", 开启 `-enable_http_metadata_server` 时必须注意以下 5 个关键问题:
 
-2. 注意关联参数 `--handler_worker_thread_num` 造成的"线程数翻倍"
-   - 在新版 Mooncake 中, `--handler_worker_thread_num` 默认为 `0`, 意味着它会默认拉起与 `rpc_thread_num` 相同数量的业务 Worker 线程.
-   - 也就是说, 设置 `--rpc_thread_num=32` 时, RPC Server 实际上会创建 `32(I/O 线程)+ 32(Worker 线程)= 64` 个线程(外加 HTTP Metadata Server、Metrics Server、HA/OpLog、GC 等辅助线程). 在受限容器或评估 CPU 核数时务必把这个开销算进去. 如果不需要这么多业务线程, 可以显式将两个参数分开调优.
+#### ① 元数据纯内存存储, 重启 `mooncake_master` 会导致状态丢失与新节点无法加入
 
-3. 警惕容器(Docker / K8s)环境下的 CPU 配额陷阱
-   - 在 Kubernetes 中, 如果 Pod 只分配了 `limits.cpu: 4`, 即便物理宿主机有 128 核, 也绝不要把 `--rpc_thread_num` 设为 `32` 或 `64`, 否则会触发严重的 Linux CFS Bandwidth Throttling(CPU 限流), 导致 RPC 响应毛刺甚至客户端心跳超时. 应让 `rpc_thread_num` 与 Pod 的 CPU Limit 保持匹配.
+* 底层行为: 内嵌的 HTTP Metadata Server 将 Transfer Engine 的 Segment 描述符完全保存在内存中, 没有任何磁盘持久化或集群同步机制.
 
-4. 线程过少可能引发连锁故障(`client_expired` / 租约过期)
-   - 客户端需要定期向 Master 发送心跳以维持存活状态(受 `--client_ttl` 控制, 默认 10 秒) 和 KV 租约(`--default_kv_lease_ttl`, 默认 5000 毫秒).
-   - 如果使用老版本 Mooncake(未隔离心跳线程)或高负载下 `rpc_thread_num` 设置过小, 导致大量并发请求堵塞 I/O 线程, 会使客户端心跳超时, Master 会误判该 vLLM Worker 宕机并触发 `client_expired` 强制摘除节点、回收其贡献的缓存段, 进而引发推理报错或崩溃.
+* 常见故障: 如果运行过程中 `mooncake_master` 崩溃或被重启, 新启动的 HTTP Metadata Server 数据为空. 此时原先存活的 vLLM Worker 仍在运行, 但它们不会自动重新向 HTTP Metadata Server 上报 Segment 元数据; 随后如果有新的 vLLM 节点加入或发生跨节点拉取, 就会因为查不到旧节点的元数据而报错失败(`metadata not found`).
 
-5. 不要将其与数据传输性能(RDMA/TCP 带宽)混淆
-   - 如果你发现 vLLM 的 KV Cache 传输吞吐上不去(例如跨机拉取 KV 耗时过长), 首先应排查网卡速率、RDMA 设备配置(`device_name`)、Transfer Engine 并发与分段大小, 而不是一味调大 `mooncake_master` 的 `rpc_thread_num`. Master 只管控制面调度, 不经手 KV 数据流.
+* 应对策略: 一旦 `mooncake_master` 重启, 必须连带重启所有连接的 vLLM Worker 和 Store 节点. 如果业务不能接受这种全量重启, 请勿使用该选项, 改用外部 `etcd`.
 
-6. 不支持运行时热更新, 且建议彻底弃用 `-max_threads`
-   - `rpc_thread_num` 仅在 `mooncake_master` 进程启动初始化 RPC Server 时读取并创建线程池, 不支持动态修改. 如需调整, 必须重启 Master 进程(若开启了 etcd HA 主备模式, 可通过滚动升级备节点并触发主备切换来平滑变更).
-   - 在新写部署脚本和 Helm Chart 时, 统一使用 `--rpc_thread_num`(端口统一用 `--rpc_port`), 不要再使用已弃用的 `--max_threads` 和 `--port`.
+#### ② 单点故障(SPOF)与 HA 模式互斥
 
+* 开启该选项意味着 Transfer Engine 的元数据服务与单个 `mooncake_master` 进程强绑定. 它无法与 Master 高可用模式(`--enable_ha=true`, `ha_backend_type=etcd`)协同实现无缝故障转移. 生产环境追求高可用时, Master 选主和 TE 元数据都应当统一交给高可用 `etcd` 集群.
 
+#### ③ 端口冲突、Bind 地址与 URL 路径格式
+
+* 端口冲突: 内嵌 HTTP 服务默认占用 `8080` 端口, 在宿主机或 K8s `hostNetwork` 模式下极易与常见 Web 服务、管理面板冲突. 建议通过 `--http_metadata_server_port` 显式指定一个冷门端口(例如 `8088` 或 `8701`).
+
+* Bind 地址: 多机部署时, `--http_metadata_server_host` 必须设为 `0.0.0.0` 或当前节点的物理网卡/Pod IP, 切勿设为 `127.0.0.1`, 否则远端节点无法访问.
+
+* URL 路径不能漏 `/metadata`: 客户端配置中的 `metadata_server` 必须严格写成 `http://<IP>:<PORT>/metadata`. 漏掉末尾的 `/metadata` 会导致客户端初始化阶段请求路径 404 而直接崩溃; 同时不要把 HTTP 端口(`8080`)和 Master RPC 端口(`50051`)填反.
+
+#### ④ 严峻的安全与网络隔离风险(未鉴权暴露)
+
+* `/metadata` HTTP 接口直接掌管集群内所有节点的内存基址、端口和 RDMA 拓扑信息, 支持 `GET`/`PUT`/`DELETE` 操作. 未加鉴权直接暴露在非可信网络中, 可能引发未经授权的 KV Cache 窃取或路由劫持(如 CVE-2026-103765 所披露的风险).
+
+* 版本与实现差异: Mooncake 0.3.14+ 针对独立运行的 Python 版服务(`mooncake.http_metadata_server`)增加了强制 Bearer Token 鉴权(`MC_METADATA_HTTP_TOKEN`)及非 loopback 地址绑定限制; 但 `mooncake_master` 内嵌的是 C++ HTTP 服务, 在不同版本中可能默认无鉴权.
+
+* 安全建议:
+
+  * 单机测试时将 `--http_metadata_server_host` 设为 `127.0.0.1`;
+
+  * 多机部署时务必将该端口限制在受信任的私有内网 VLAN / 安全组白名单内, 绝不要暴露在公网或不可信租户网络中.
+
+#### ⑤ 严格的启动顺序与客户端配置一致性
+
+* 先 Master, 后 Worker: vLLM 在初始化 Mooncake Connector 时会同步连接 Master RPC 和 Metadata Server. 因此必须确保 `mooncake_master` 完全启动且 `8080`/`50051` 端口开始监听后, 再启动 vLLM 实例. 在编排脚本中建议对 `http://<MASTER_IP>:8080/health` 或 TCP 端口做健康检查等待.
+
+* 集群配置对齐与 `local_hostname` 唯一性:
+
+  * 同一集群内的所有 vLLM(Prefill/Decode)和 Store 节点, 其 `metadata_server` 必须全部指向同一个 HTTP 地址, 切勿一部分配 `http://...`, 另一部分配 `P2PHANDSHAKE` 或 `etcd://...`, 否则节点间无法互相发现.
+
+  * 在多机共享配置文件或 K8s Deployment 部署多个 Worker 副本时, 务必保证每个节点的 `local_hostname` 唯一且可被集群其他节点路由访问(生产中建议在各 Pod/节点通过环境变量 `MOONCAKE_LOCAL_HOSTNAME=$(POD_IP)` 动态注入, 覆盖配置文件中的默认值).
 
 -------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -http_metadata_server_host (Host for HTTP metadata server to bind to)
+      type: string default: "0.0.0.0"
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake(特别是配合 vLLM / LMCache 做分布式 KV Cache 池化或 Prefill-Decode 分离推理)的架构中, `mooncake_master` 是整个存储与传输体系的控制面核心.
+
+下面结合 Mooncake 的底层实现与生产部署经验, 对 `-http_metadata_server_host` 选项进行详细拆解:
+
+---
+
+### 1. 该选项的含义
+
+```bash
+-http_metadata_server_host (Host for HTTP metadata server to bind to)
+  type: string default: "0.0.0.0"
+```
+
+#### 背景: 两个"元数据"的区别
+
+在理解这个参数之前, 需要先区分 Mooncake 中的两层元数据:
+
+1. Master RPC 元数据(通过 `--rpc_address` 和 `--rpc_port` 暴露, 默认端口 `50051`): 管理 KV Cache 对象逻辑索引、Block 分布、租约(Lease)及淘汰(Eviction)策略.
+
+2. Transfer Engine(传输引擎)元数据: 底层的 RDMA / TCP / NVLink 传输引擎在各计算/存储节点间直接建立点对点连接(零拷贝数据面)前, 需要一个公共服务来交换各节点的内存 Segment 描述符(如内存地址、网卡信息、传输端口、`rpc_meta` 等). 这个角色通常可以由外部 `etcd`、去中心化的 `P2PHANDSHAKE`, 或者 `mooncake_master` 内置的嵌入式 C++ HTTP 元数据服务器来承担.
+
+#### 参数具体含义
+
+`-http_metadata_server_host` 用于指定 `mooncake_master` 内置的 HTTP 元数据服务器在启动时要绑定的本地网络主机地址(Bind IP):
+
+* 默认值 `"0.0.0.0"`: 表示监听当前宿主机上的所有可用 IPv4 网络接口(包括物理网卡、容器虚拟网卡以及本地回环 `127.0.0.1`), 允许跨机节点访问.
+
+* 指定 `"127.0.0.1"`: 仅绑定到本地回环地址, 只允许本机内部进程访问.
+
+* 指定具体网卡 IP(如 `"10.10.1.5"`)或 IPv6 地址(如 `"::"`): 仅在特定网卡/协议栈上监听连接请求.
+
+> 联动关系: 该参数本身只是一个监听地址配置, 只有当同时开启 `--enable_http_metadata_server=true`(默认 `false`)时, 内置 HTTP 元数据服务器才会启动, 并与 `--http_metadata_server_port`(默认 `8080`)共同决定最终监听的 `host:port`.
+>
+
+---
+
+### 2. 使用场景
+
+1. 单机开发、测试与单节点多卡共享 KV Cache
+
+   * 需求: 不想额外部署 `etcd` / `Redis`, 也不想单独拉起 Python 版的 `mooncake_http_metadata_server` 进程, 希望一个 `mooncake_master` 进程搞定控制面与传输引擎元数据交换.
+
+   * 配置: 配合 `--enable_http_metadata_server=true`, 将 `--http_metadata_server_host` 设为 `"127.0.0.1"`, 安全且无额外依赖.
+
+2. 中小规模跨机集群 / vLLM Prefill-Decode (PD) 分离部署
+
+   * 需求: Prefill 节点和 Decode 节点分布在不同的物理机/容器上(例如 Machine A 部署 Master + Decoder, Machine B 部署 Prefiller), 双方需要跨机获取彼此的 Transfer Engine 描述符以通过 RDMA/TCP 传输 KV Cache.
+
+   * 配置: 必须绑定为 `"0.0.0.0"` 或 Master 所在机器对其他节点可达的内网 IP.
+
+3. 多网卡隔离环境与 Kubernetes 容器化部署
+
+   * 需求: GPU 服务器通常同时挂载了公网/管理网卡、VPC 业务网卡和高速 RDMA 网卡. 为了防止未授权访问或监听到错误网段, 需要将 HTTP 服务精确绑定到安全的内网 IP.
+
+   * 配置: 显式指定管理网/内网网卡 IP; 在 Kubernetes 中通常结合 Downward API 注入环境变量 `$(POD_IP)`.
+
+---
+
+### 3. 具体示例说明使用方式
+
+#### 示例 1: 单机本地验证(绑定 `127.0.0.1`)
+
+在单机上同时运行 `mooncake_master` 和 vLLM:
+
+1) 启动 `mooncake_master`:
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --metrics_port=9003 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=127.0.0.1 \
+  --http_metadata_server_port=8080
+```
+
+启动后可通过 `curl -i http://127.0.0.1:8080/health` 或 `curl -s http://127.0.0.1:9003/metrics/summary` 验证服务是否正常.
+
+1) vLLM / Connector 客户端配置:
+
+在对应的配置文件(如 LMCache YAML 或 vLLM `MooncakeStoreConnector` 配置)中指向该地址(注意末尾带 `/metadata`):
+
+```yaml
+# mooncake-config.yaml
+extra_config:
+  local_hostname: "127.0.0.1"
+  metadata_server: "http://127.0.0.1:8080/metadata"
+  master_server_address: "127.0.0.1:50051"
+  protocol: "tcp"
+```
+
+---
+
+#### 示例 2: 多机 vLLM PD 分离部署(绑定内网网卡 IP)
+
+假设集群有两台机器:
+
+* Machine A(IP: `10.10.1.10`): 运行 `mooncake_master` 和 vLLM Decoder
+
+* Machine B(IP: `10.10.1.11`): 运行 vLLM Prefiller
+
+1) 在 Machine A 启动 `mooncake_master`(仅绑定到内网 IP `10.10.1.10`, 避免公网暴露):
+
+```bash
+mooncake_master \
+  --rpc_address=10.10.1.10 \
+  --rpc_port=50051 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=10.10.1.10 \
+  --http_metadata_server_port=8080 \
+  --metrics_port=9003
+```
+
+(若希望所有网卡均可访问, 则改为 `--http_metadata_server_host=0.0.0.0`)
+
+1) 在 Machine B 配置 vLLM(通过 LMCache + Mooncake Store)连接 Machine A:
+
+```yaml
+# mooncake-prefiller-config.yaml
+chunk_size: 256
+remote_url: "mooncakestore://10.10.1.10:50051/"
+remote_serde: "naive"
+local_cpu: False
+extra_config:
+  local_hostname: "10.10.1.11"
+  metadata_server: "http://10.10.1.10:8080/metadata"
+  master_server_address: "10.10.1.10:50051"
+  protocol: "rdma"
+  device_name: "mlx5_0"
+```
+
+然后启动 Machine B 的 vLLM Prefiller 实例加载该配置即可跨机完成 KV Cache 的推送与读取.
+
+---
+
+#### 示例 3: Kubernetes 部署(绑定 `$(POD_IP)`)
+
+在 K8s Deployment/RBG 中动态绑定 Pod 的 IP:
+
+```yaml
+env:
+  - name: POD_IP
+    valueFrom:
+      fieldRef:
+        fieldPath: status.podIP
+command: ["mooncake_master"]
+args:
+  - "--enable_http_metadata_server=true"
+  - "--rpc_address=$(POD_IP)"
+  - "--rpc_port=50051"
+  - "--http_metadata_server_host=$(POD_IP)"
+  - "--http_metadata_server_port=8080"
+  - "--metrics_port=9003"
+```
+
+---
+
+### 4. 使用的注意事项
+
+1. 必须显式开启 `--enable_http_metadata_server=true` 且确保编译支持 HTTP
+
+   * `--enable_http_metadata_server` 默认值为 `false`. 如果只设置了 `--http_metadata_server_host`, 内置 HTTP 服务器根本不会启动.
+
+   * 如果你是从源码编译 Mooncake, 必须开启 CMake 选项 `-DUSE_HTTP=ON`, 否则启用时会失败或客户端一直报 `metadata not found`.
+
+2. 参数格式切勿携带协议头或端口号
+
+   * 常见错误写法: `--http_metadata_server_host=http://10.10.1.10` 或 `--http_metadata_server_host=0.0.0.0:8080`.
+
+   * 正确写法: 它只接受纯主机/IP 字符串用于底层 socket `bind()`, 不能加 `http://` 或 `https://`, 端口号必须由 `--http_metadata_server_port` 单独指定.
+
+3. 区分"服务端 bind 地址"与"客户端连接 URL"
+
+   * 服务端可以使用 `--http_metadata_server_host=0.0.0.0`, 但跨机客户端配置 `metadata_server`(或环境变量 `MOONCAKE_TE_META_DATA_SERVER`)时绝不能填 `0.0.0.0`, 必须填写服务端实际的物理/内网 IP, 且 URL 路径必须包含 `/metadata`(例如 `http://10.10.1.10:8080/metadata`).
+
+4. 高危安全注意事项(无鉴权风险与 0.3.14+ 版本限制)
+
+   * Mooncake HTTP 元数据服务器的 `/metadata` 接口支持 `GET`/`PUT`/`DELETE` 操作. 在历史版本(`<= 0.3.13.post1`, 对应 CVE-2026-103765)中该接口默认无鉴权, 一旦绑定 `0.0.0.0` 并暴露在非受信网络, 攻击者可读取、篡改 Segment 描述符甚至劫持重定向 KV Cache 数据流.
+
+   * 安全建议:
+
+     * 单机使用务必绑定 `127.0.0.1`.
+
+     * 跨机生产环境务必将 `--http_metadata_server_host` 绑定到隔离的 VPC/内网管理 IP 并配合防火墙/安全组策略; 对于较新版本(`0.3.14+`)中需要认证的 HTTP metadata server 组件, 绑定非回环地址时需按要求配置 Token(`MC_METADATA_HTTP_TOKEN`)或在严格受控内网显式放行(`MC_METADATA_HTTP_ALLOW_INSECURE=1`).
+
+5. 无持久化、非高可用(Non-HA)的架构局限
+
+   * `mooncake_master` 内置的 HTTP 元数据服务器数据纯内存存储且不支持 HA. 一旦 `mooncake_master` 发生崩溃或重启, 内置 HTTP 元数据服务器中所有已注册的节点元数据会立即清空, 导致新节点加入失败或存量连接异常(通常需重启客户端重新注册).
+
+   * 生产推荐: 大规模或要求高可用的线上 LLM 推理集群, 不要依赖 `--enable_http_metadata_server=true`, 而应部署外部 etcd 作为 Transfer Engine 元数据后端, 并配合 `--enable_ha=true --ha_backend_type=etcd` 开启 Master 主备高可用.
+
+6. 避免端口与多网卡冲突
+
+   * 默认端口 `8080` 极易与集群中其他服务(如 Argo、Ingress、监控面板或某些推理网关)冲突, 生产部署建议显式指定不冲突端口(如 `--http_metadata_server_port=28080`).
+
+   * 在双栈或特殊 IPv6 环境下, 需要注意部分 link-local 地址(如 `fe80::...`)绑定兼容性问题, 一般建议使用明确的单播地址或 `::`.
+
+7. 命令行参数风格说明
+
+   * Mooncake 底层基于 `gflags` 解析命令行参数, 因此帮助文档中显示为单横杠 `-http_metadata_server_host`. 在实际使用时, `-http_metadata_server_host=0.0.0.0` 和 `--http_metadata_server_host=0.0.0.0`(或用空格分隔)均可正常识别, 工程脚本中建议统一使用双横杠 `--flag=value` 写法.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -http_metadata_server_port (Port for HTTP metadata server to listen on)
+      type: int32 default: 8080
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake 的分布式 KV Cache 存储与传输架构(Mooncake Store & Transfer Engine)中, `mooncake_master` 是核心的控制面进程. 下面从架构原理与实战角度, 针对 `-http_metadata_server_port` 选项进行详细解析.
+
+---
+
+### 1. 该选项的含义
+
+```bash
+-http_metadata_server_port (Port for HTTP metadata server to listen on)
+  type: int32 default: 8080
+```
+
+* 字面含义: 指定 `mooncake_master` 进程内嵌的 HTTP 元数据服务器(HTTP Metadata Server) 所监听的 TCP 端口号, 类型为 `int32`, 默认值为 `8080`.
+
+* 架构原理: 在 Mooncake 中, 控制面实际上包含两类职责不同的服务:
+
+  1. Master RPC 服务(默认端口 `50051`): 负责全局存储池管理、KV 对象元数据(Key 映射、内存/SSD 分配)、租约(Lease)和淘汰(Eviction)策略.
+
+  2. Transfer Engine Metadata 服务(元数据握手服务): 负责集群内各个客户端节点(如 vLLM 的 Prefill/Decode 实例、Mooncake Store 存储节点)之间的对等节点发现(Peer Discovery)以及传输拓扑元数据(如节点的 IP/Hostname、RDMA NIC 信息、已注册的内存段 Segment 地址和密钥等)的登记与查询.
+
+* 传统部署中, Transfer Engine 的元数据服务通常需要外部依赖 `etcd`、`Redis` 或单独启动一个元数据进程. 为了简化部署, `mooncake_master` 支持直接在进程内嵌一个 C++ 实现的轻量级 HTTP Metadata Server(对应参数 `-enable_http_metadata_server`). 开启后, 它就会在 `-http_metadata_server_port` 指定的端口上监听 HTTP 请求, 并对外暴露 `/metadata`(供 Transfer Engine 读写连接元数据)等接口.
+
+---
+
+### 2. 该选项的使用场景
+
+1. 轻量级部署 / 开发测试(免去 etcd/Redis 依赖)
+
+   在单机调试、PoC 验证或中小规模多机推理集群中, 运维一套高可用 `etcd` 或 `Redis` 集群成本较高. 此时直接启用 `mooncake_master` 的内嵌 HTTP 元数据服务, 只需启动一个进程即可同时承载 Master RPC 和元数据服务.
+
+2. vLLM / SGLang 的 PD 分离(Prefill-Decode Disaggregation)与全局 KV Cache 复用
+
+   在使用 vLLM + LMCache(`LMCacheConnectorV1`) 或 vLLM 原生 Mooncake Connector 进行跨节点 KV Cache 传输/共享时, 多个 vLLM 实例通过访问该 HTTP 端口交换 RDMA/TCP 传输元数据, 从而建立零拷贝的数据直连通道.
+
+3. 避免端口冲突与多集群隔离
+
+   `8080` 是极为常见的默认端口(如 Web 服务、代理服务, 甚至 Mooncake 自身的 `python -m mooncake.mooncake_store_service` 存储节点 REST 服务也默认监听 `8080`). 当同一台宿主机存在端口占用, 或需要在一台机器上拉起多个隔离的 Mooncake 集群(例如同时跑多套不同模型的推理服务)时, 必须通过该参数修改为其他端口(如 `8082`、`9080`、`35880`).
+
+4. 容器化(Kubernetes)与健康检查集成
+
+   在 K8s Pod 或 Slurm 集群中编排 `mooncake_master` 时, 往往需要显式规划并暴露自定义端口, 同时配合 `/health` 端点做服务就绪检查(Readiness Check).
+
+---
+
+### 3. 具体使用示例
+
+> 注意: `mooncake_master` 基于 gflags 解析命令行参数, 单横杠(`-http_metadata_server_port`)和双横杠(`--http_metadata_server_port`)均可使用.
+>
+
+#### 示例一: 启动 `mooncake_master` 并指定自定义端口(如 `8082`)
+
+```bash
+mooncake_master \
+  --rpc_port=50051 \
+  --metrics_port=9003 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8082
+```
+
+启动成功后, 日志中会打印类似信息:
+
+```bash
+Starting C++ HTTP metadata server on 0.0.0.0:8082
+HTTP metadata server started on 0.0.0.0:8082
+C++ HTTP metadata server started successfully.
+```
+
+#### 示例二: 在 vLLM + LMCache(PD 分离 / KV 缓存共享)中使用
+
+假设 `mooncake_master` 运行在机器 `10.0.0.1` 上(RPC 端口 `50051`, HTTP 元数据端口 `8082`).
+
+1. 编写 LMCache 配置文件 `lmcache-mooncake.yaml`(参考):
+
+```yaml
+chunk_size: 256
+local_cpu: False
+max_local_cpu_size: 5
+remote_url: "mooncakestore://10.0.0.1:50051/"
+remote_serde: "naive"
+
+extra_config:
+  local_hostname: "10.0.0.2"                  # 当前 vLLM 所在节点的 IP 或唯一主机名
+  metadata_server: "http://10.0.0.1:8082/metadata" # 对应 master 的 http_metadata_server_port
+  master_server_address: "10.0.0.1:50051"     # 对应 master 的 rpc_port
+  protocol: "rdma"                            # 生产推荐 rdma, 无 RDMA 可改用 tcp
+  device_name: "mlx5_0"                       # RDMA 网卡名(tcp 模式可留空)
+  global_segment_size: 17179869184            # 贡献给全局内存池的段大小 (16GB)
+  local_buffer_size: 2147483648               # 本地传输缓冲区大小 (2GB)
+  transfer_timeout: 10
+```
+
+2. 启动 vLLM 实例(以 Prefill/Producer 或通用节点为例):
+
+```bash
+LMCACHE_CONFIG_FILE=./lmcache-mooncake.yaml \
+vllm serve /models/Qwen3-32B \
+  --port 8000 \
+  --kv-transfer-config '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
+```
+
+#### 示例三: 通过环境变量 / Python SDK 直接连接
+
+如果部署独立的 `mooncake_store_service` 节点或使用 Python API(`MooncakeDistributedStore`), 需将环境变量或入参指向该 HTTP 端口:
+
+```bash
+# 方式 A: 通过环境变量启动独立 Store 存储节点或 SGLang
+export MOONCAKE_MASTER="10.0.0.1:50051"
+export MOONCAKE_TE_META_DATA_SERVER="http://10.0.0.1:8082/metadata"
+export MOONCAKE_PROTOCOL="rdma"
+export MOONCAKE_GLOBAL_SEGMENT_SIZE="32gb"
+python3 -m mooncake.mooncake_store_service --port=8081
+```
+
+```python
+# 方式 B: Python SDK 直接初始化
+from mooncake.store import MooncakeDistributedStore
+
+store = MooncakeDistributedStore()
+store.setup(
+    "10.0.0.2",                        # local_hostname
+    "http://10.0.0.1:8082/metadata",   # metadata_server(注意端口和 /metadata 后缀)
+    512 * 1024 * 1024,                 # global_segment_size
+    128 * 1024 * 1024,                 # local_buffer_size
+    "tcp",                             # protocol
+    "",                                # rdma_devices
+    "10.0.0.1:50051"                   # master_server_address
+)
+```
+
+---
+
+### 4. 使用注意事项
+
+1. 必须显式开启 `--enable_http_metadata_server=true`
+
+   `-enable_http_metadata_server` 的默认值是 `false`. 如果命令行只传入了 `-http_metadata_server_port=8080` 而遗漏了 `--enable_http_metadata_server=true`, 内嵌 HTTP 服务根本不会启动, 客户端请求时会直接报 `Connection refused`.
+
+2. 严格区分 `mooncake_master` 的三个端口, 避免混淆与冲突
+
+   * `--rpc_port`(默认 `50051`): 控制面 RPC 端口, 填在客户端的 `master_server_address` / `MOONCAKE_MASTER` 中.
+
+   * `--http_metadata_server_port`(默认 `8080`): Transfer Engine 元数据端口, 填在客户端的 `metadata_server` / `MOONCAKE_TE_META_DATA_SERVER` 中.
+
+   * `--metrics_port`(默认 `9003`): Master 自身的运维与 Prometheus 监控端口(提供 `/metrics`、`/ha_status` 等管理接口).
+
+   * 特别注意端口冲突: 如果在同一台机器上同时启动 `mooncake_master`(默认 HTTP 元数据端口 `8080`)和 `python -m mooncake.mooncake_store_service`(默认 REST 服务端口也是 `8080`), 后者会因端口冲突启动失败, 必须通过 `--port=8081` 或修改 `-http_metadata_server_port` 错开.
+
+3. 客户端 URL 格式必须包含协议头和 `/metadata` 路径
+
+   客户端配置 `metadata_server` 时, 必须填写完整的 HTTP URL: `http://<IP>:<port>/metadata`. 如果漏掉 `http://` 或末尾的 `/metadata`, Transfer Engine 的 HTTP 插件将无法正确解析或写入元数据.
+
+4. 多机部署时的监听地址(`-http_metadata_server_host`)与防火墙
+
+   * `-http_metadata_server_host` 默认为 `0.0.0.0`. 在纯单机测试时, 为安全起见建议显式指定为 `127.0.0.1`; 在多机集群中需保持 `0.0.0.0` 或绑定为节点的内网可路由 IP(如 K8s 中的 `$(POD_IP)`).
+
+   * 确保各计算节点(vLLM Worker)到 Master 节点的该 TCP 端口在防火墙/安全组中已放行.
+
+5. 不支持高可用(HA)与持久化, 生产大规模集群慎用
+
+   * 内嵌的 HTTP Metadata Server 将节点拓扑元数据保存在内存中, 不持久化也不支持主备同步. 一旦 `mooncake_master` 发生崩溃或重启, 所有已注册的 Transfer Engine 元数据会丢失, 可能导致正在运行的节点间传输或新节点加入失败.
+
+   * 因此官方明确建议: 内嵌 HTTP 服务仅用于开发测试或单点可接受的简化场景; 对于要求高可用的大规模生产环境, 建议使用外部 `etcd` 集群(同时作为 `metadata_server` 和 `ha_backend_type=etcd`). 如果只是想避免中心化单点且部署极简, 也可以评估使用无中心化的 `P2PHANDSHAKE` 模式.
+
+6. 权限隔离与超时元数据清理
+
+   * 内嵌 HTTP 元数据服务器主要面向受信任的内部高速网络(VPC/RDMA 管理网), 不应将其监听端口暴露在公网或不可信租户网络中.
+
+   * 当集群节点存在弹性扩缩容或偶发异常退出时, 建议同时开启 `--enable_metadata_cleanup_on_timeout=true` 并合理设置 `--client_ttl`(如 `10` 秒), 以便 Master 及时清理失效客户端的残留元数据.
+
+-------------------------------------------------------------------------------------------
+
+Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
+```bash
+    -enable_metadata_cleanup_on_timeout (Enable cleanup of HTTP metadata
+      (mooncake/ram/*, mooncake/rpc_meta/*) when client heartbeat times out.
+      Works in two modes: (1) co-located (enable_http_metadata_server=true) via
+      in-process removal, or (2) separately-deployed metadata server via async
+      HTTP DELETE.) type: bool default: false
+```
+1、请详细说明该选项的含义.
+2、请详细说明该选项的使用场景.
+3、请使用具体的示例说明该选项的使用方式.
+4、请详细说明该选项使用的注意事项.
+
+在 Mooncake 与 vLLM(如 PD 分离架构中的 `MooncakeConnector` 或分布式 L3 KV Cache 池)协同工作时, `mooncake_master` 负责控制面的对象索引、空间分配与节点心跳管理, 而 Transfer Engine (TE) 负责数据面的 RDMA/TCP 点对点高速传输.
+
+下面从原理、场景、实战配置和避坑要点四个方面, 详细解析 `-enable_metadata_cleanup_on_timeout` 选项.
+
+---
+
+### 1. 该选项的详细含义
+
+`-enable_metadata_cleanup_on_timeout`(命令行通常写为 `--enable_metadata_cleanup_on_timeout`, 类型 `bool`, 默认 `false`)用于控制: 当某个客户端(如 vLLM Worker、Mooncake Store 节点)在 Master 侧的心跳超时(即 `--client_ttl` 过期)时, `mooncake_master` 是否顺带自动清理该客户端在 HTTP Metadata Server 中残留的传输层元数据.
+
+要理解它的核心作用, 需要看清两者的职责边界:
+
+1. HTTP Metadata Server 是无状态且无心跳的:
+
+   客户端在启动 Transfer Engine 时, 会把自身的节点通信元数据写入 Metadata Server 中, 主要包含两类 Key:
+
+   * `mooncake/[<cluster>/]ram/<segment>`: 记录该节点注册的内存段描述符(如内存基地址、长度、RDMA `rkey`、TCP 数据端口等路由信息).
+
+   * `mooncake/[<cluster>/]rpc_meta/<segment>`: 记录该节点的握手 RPC 元数据(用于对端发起连接建立时的 RPC 寻址).
+
+   (注: 若配置了 `MC_METADATA_CLUSTER_ID`, 中间会带上 `<cluster>/` 前缀.)
+
+   HTTP Metadata Server 本身只是一个简单的内存 KV 服务(支持 GET/PUT/DELETE), 不维护客户端租约(Lease)或心跳.
+
+2. Master 与清理机制的联动:
+
+   `mooncake_master` 本身内置了客户端心跳监控线程(`--client_ttl`, 默认 10 秒).
+
+   * 当该选项为 `false`(默认) 时: 客户端超时后, `mooncake_master` 只会在自己内部卸载(unmount)该 Segment 并失效对应的 KV 副本索引, 不会通知 HTTP Metadata Server, 导致 `ram/*` 和 `rpc_meta/*` 成为永久残留的"僵尸条目".
+
+   * 当该选项为 `true` 时: `mooncake_master` 在检测到客户端 `--client_ttl` 超时并卸载 Segment 的同时, 会触发元数据清理. 它支持两种拓扑模式:
+
+     * 同进程内嵌模式(Co-located): 当 Master 启动了 `--enable_http_metadata_server=true` 时, 直接通过进程内方法调用(in-process removal)删除对应 Key, 无额外网络开销.
+
+     * 独立部署模式(Separately-deployed): 当 HTTP Metadata Server 单独运行在外部进程/节点时, Master 通过异步 HTTP `DELETE` 请求去删除对应 Key(不会阻塞心跳监控线程或 Master 主循环).
+
+---
+
+### 2. 该选项的使用场景
+
+在生产级 LLM 推理集群(如基于 K8s 的 vLLM PD 分离集群、多机 L3 KV Cache 池)中, 只要使用了 HTTP Metadata Server 作为 Transfer Engine 的元数据后端, 以下场景强烈建议开启该选项:
+
+1. 节点异常崩溃或被强杀后的重启自愈(OOM、`kill -9`、GPU 掉卡、抢占式实例回收)
+
+   * 痛点: 正常退出时客户端会主动反注册; 但当 vLLM Worker 因显存/内存 OOM 被系统 Kill、被 `kill -9` 强杀或宿主机宕机时, 客户端来不及执行清理逻辑.
+
+   * 后果: 如果该 Pod/进程随后重启(复用相同的 `local_hostname` 或 Segment 标识), 新进程往往分配了新的虚拟内存地址、新的 TCP 数据端口或不同的 RDMA 参数(`rkey`/设备索引). 如果不清理旧的 `ram/*` 和 `rpc_meta/*`, 其他存活节点在拉取 KV Cache 时可能会读到旧的错误参数导致传输失败(`TRANSFER_FAIL`), 或者新节点在注册 `rpc_meta` 时因残留 Key 存在而触发冲突. 开启此选项可在 TTL 到期后自动抹除旧记录, 保障重启即用.
+
+2. 动态扩缩容(Auto-scaling)与长生命周期集群
+
+   * 在生产环境中, Prefill / Decode 实例或独立的 `mooncake_store_service` 节点会因流量波峰波谷频繁缩容或滚动更新. 长期不清理会导致 HTTP Metadata Server 中堆积大量失效节点条目, 既污染集群视图, 也会消耗 HTTP Metadata Server 的内存配额(其默认限制为 `MC_METADATA_MAX_KEYS=65536`、`MC_METADATA_MAX_TOTAL_BYTES=1GiB`).
+
+3. vLLM PD 分离与共享 KV Cache 池
+
+   * 当多个 vLLM 实例共享同一个 Mooncake Store 集群进行 KV Cache 跨节点复用或 Prefill-to-Decode 传输时, 开启此选项可以确保 Master 维护的"逻辑存活拓扑"与 HTTP Metadata Server 维护的"物理传输寻址表"保持最终一致.
+
+(注: 如果你的集群采用的是 `etcd://` 作为元数据后端(etcd 自带 Lease 过期), 或者采用去中心化的 `P2PHANDSHAKE` 模式, 则不需要也不适用该选项.)
+
+---
+
+### 3. 具体使用方式与示例
+
+下面展示在两种典型部署架构下的完整启动方式与客户端(vLLM / Store)对接示例:
+
+#### 示例 A: Co-located 模式(Master 内嵌 HTTP Metadata Server)
+
+适合单机多卡、中小规模集群或简化部署(例如 K8s 中将 Master 与 Metadata Server 合并为一个 Pod):
+
+1. 启动 `mooncake_master`(开启内嵌 HTTP Server 与超时清理):
+
+```bash
+# 如在非回环网络(0.0.0.0)暴露且使用较新版本(0.3.14+), 需配置 Token 或允许内网无鉴权
+export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
+
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --enable_metadata_cleanup_on_timeout=true \
+  --client_ttl=60
+```
+
+2. 启动 vLLM Worker(作为客户端连接):
+
+```bash
+export MOONCAKE_MASTER="10.0.1.10:50051"
+export MOONCAKE_TE_META_DATA_SERVER="http://10.0.1.10:8080/metadata"
+export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
+export MOONCAKE_PROTOCOL="rdma"
+export MOONCAKE_LOCAL_HOSTNAME="10.0.1.11"
+
+vllm serve /models/Qwen2.5-72B-Instruct \
+  --tensor-parallel-size 8 \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_both"}'
+```
+
+---
+
+#### 示例 B: Separately-deployed 模式(独立部署 HTTP Metadata Server)
+
+适合将 Metadata Server 单独抽离为独立进程或独立服务的场景:
+
+1. 先启动独立的 HTTP Metadata Server(在 `10.0.1.20` 上):
+
+```bash
+export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
+python -m mooncake.http_metadata_server --host 0.0.0.0 --port 8080
+```
+
+2. 启动 `mooncake_master`(必须让 Master 感知到外部 HTTP Metadata Server 的地址):
+
+Master 会按以下优先级顺序自动推导外部 HTTP Metadata Server 地址:
+
+  1. 优先读取环境变量 `MOONCAKE_TE_META_DATA_SERVER`;
+
+  2. 其次读取 `MOONCAKE_CONFIG_PATH` 所指 JSON 文件中的 `metadata_server` 字段.
+
+* 方式一: 通过环境变量指定(推荐, 最直观)
+
+```bash
+export MOONCAKE_TE_META_DATA_SERVER="http://10.0.1.20:8080/metadata"
+export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
+
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --enable_http_metadata_server=false \
+  --enable_metadata_cleanup_on_timeout=true \
+  --client_ttl=60
+```
+
+* 方式二: 通过 `MOONCAKE_CONFIG_PATH` 配置文件指定
+
+  创建 `/etc/mooncake/master_config.json`:
+
+```json
+{
+    "metadata_server": "http://10.0.1.20:8080/metadata"
+}
+```
+
+  启动 Master:
+
+```bash
+export MOONCAKE_CONFIG_PATH="/etc/mooncake/master_config.json"
+export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
+
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --enable_http_metadata_server=false \
+  --enable_metadata_cleanup_on_timeout=true \
+  --client_ttl=60
+```
+
+* 如果集群配置了自定义前缀 `MC_METADATA_CLUSTER_ID`:
+
+  假设 vLLM 客户端设置了 `export MC_METADATA_CLUSTER_ID="cluster_a"`, 那么 `mooncake_master` 启动前也必须导出相同的 `export MC_METADATA_CLUSTER_ID="cluster_a"`, 否则删除路径会缺少 `<cluster>/` 前缀导致清理落空.
+
+---
+
+### 4. 使用注意事项(实战避坑指南)
+
+1. 必须配合正确的 `--client_ttl`, 谨防 vLLM 启动/编译期"误杀与误删"(最重要)
+
+   * 该清理逻辑完全依赖 `--client_ttl`(默认仅 `10` 秒)来判定客户端失活.
+
+   * 在 vLLM 实际运行中, 加载几十 GB 模型权重、执行 `torch.compile` / CUDA Graph Capture 或出现短时 CPU/GIL 抢占时, 客户端心跳上报很容易出现超过 10 秒的卡顿.
+
+   * 如果保持默认的 `--client_ttl=10` 且开启本选项, 会导致仍在正常启动或高负载运行中的 vLLM Worker 被误判超时: Master 不仅会卸载其 Segment 引起 `SEGMENT_NOT_FOUND`, 还会顺手把该 Worker 刚注册的 HTTP 元数据删掉, 导致其他节点彻底无法与之建连.
+
+   * 最佳实践: 在 vLLM 场景下, 建议将 `--client_ttl` 调大至 `60` ~ `120` 秒(覆盖最慢节点初始化和预热窗口).
+
+2. 仅支持 `http://` / `https://` 后端, 且缺少配置会静默降级为关闭
+
+   * 该功能属于"Opt-in & Best-effort"机制: 如果检测到后端是 `etcd`、`redis` 或 `P2PHANDSHAKE`, 或者在未开启 `--enable_http_metadata_server=true` 的情况下既没有设置 `MOONCAKE_TE_META_DATA_SERVER` 也没有设置有效的 `MOONCAKE_CONFIG_PATH`, `mooncake_master` 会在日志中打印警告, 并自动将该功能降级为禁用(实际生效值为 `false`).
+
+   * 上线时务必检查 `mooncake_master` 的启动日志, 确认没有出现因未配置 HTTP Metadata Server 而自动禁用的提示.
+
+3. 多机环境下 HTTP 鉴权(`MC_METADATA_HTTP_TOKEN`)的一致性
+
+   * 自 Mooncake `0.3.14` 起(修复 CVE-2026-103765 后), 当 HTTP Metadata Server 绑定非回环地址(如 `0.0.0.0`)时, 出于安全考虑会强制要求通过 `MC_METADATA_HTTP_TOKEN` 启用 Bearer Token 认证(除非在受信任内网显式设置 `MC_METADATA_HTTP_ALLOW_INSECURE=1`).
+
+   * 在独立部署模式下, 若服务端开启了 Token 校验, 需注意确保 `mooncake_master` 侧与元数据服务端鉴权策略一致(并检查 Master 日志中是否存在异步 `HTTP DELETE` 失败的日志), 避免清理请求被 401 拒绝.
+
+4. 多节点/多 Rank 部署时确保 Segment 标识唯一
+
+   * 清理是以客户端注册的 `<segment>`(通常由 `MOONCAKE_LOCAL_HOSTNAME` 决定)为粒度进行删除的.
+
+   * 在一台机器上运行多个独立的 Mooncake 客户端或 vLLM 实例时, 切勿让它们共用相同的 `local_hostname`/Segment 名, 否则某一个进程崩溃超时触发删除时, 可能会误删同机其他正常进程的元数据.
+
+5. 远端删除失败的非阻塞特性与幂等性
+
+   * 在独立部署模式下, Master 发出的异步 `HTTP DELETE` 若因网络抖动或 Metadata Server 临时不可用而失败, Master 只会记录错误日志, 不会重试阻塞心跳线程, 也不会影响 Master 主流程运行. 这意味着如果 Metadata Server 当时处于宕机状态, 恢复后可能仍残留极少数脏条目; 但在正常可用状态下, 该机制能可靠地维持元数据清洁.
+
+6. 区分单 Master 与 HA(主备)模式
+
+   * 如果部署了基于 `etcd` 的 Master HA 集群(`--enable_ha=true`), 只有当前当选的 Leader Master 会执行客户端心跳监控和 Segment 超时卸载. 确保在 K8s StatefulSet 中所有 Master 候选节点都具备一致的环境变量(如 `MOONCAKE_TE_META_DATA_SERVER` 和 `MC_METADATA_CLUSTER_ID`), 以便主备切换后新 Leader 依然具备清理能力.
+
+-------------------------------------------------------------------------------------------
+
+
+
+
+
+
 
 
 
@@ -1651,7 +4091,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 vLLM + Mooncake 构成的分布式 KV Cache 推理架构(如 PD 分离、跨节点显存/内存/SSD 多级缓存池)中, `mooncake_master` 承担全局元数据协调与高可用控制面的职责. 你看到的这个参数属于 `mooncake_master` 高可用(HA)与批量操作日志(Batch OpLog)机制 的核心容错配置.
 
 下面从高级开发与生产运维的视角为你逐一拆解:
@@ -1782,151 +4221,6 @@ mooncake_master \
 
 
 
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -client_active_ttl_sec (Seconds a client remains active after its last
-      liveness observation) type: int64 default: 10
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-在 Mooncake(特别是 Mooncake Store 作为 vLLM / SGLang 等推理引擎的分布式 KV Cache 数据层)的架构中, `-client_active_ttl_sec` 是控制平面(`mooncake_master`)用于管理客户端节点存活状态(Liveness)的核心生命周期参数.
-
-以下从含义、使用场景、具体示例和注意事项四个维度为你详细拆解.
-
----
-
-### 1. 该选项的含义
-
-```bash
--client_active_ttl_sec (Seconds a client remains active after its last liveness observation) type: int64 default: 10
-```
-
-* 参数含义: 定义 `mooncake_master` 在最后一次观测到某个客户端(Client)的存活信号(Liveness observation, 主要为客户端后台心跳线程定期发送的 `Ping` RPC 以及相关活跃观测)之后, 继续将该客户端视为"活跃(Active)"状态的最大宽限秒数. 数据类型为 `int64`, 默认值为 10 秒.
-* 底层机制:
-  * Mooncake 采用控制面与数据面分离的设计: `mooncake_master` 维护全集群的元数据目录(包括每个 Client 贡献的内存 Segment、VRAM/SSD 存储节点映射、KV 对象副本位置等), 而客户端之间则通过 Transfer Engine(RDMA / TCP / HCCL / EFA 等)直接进行 P2P 零拷贝数据传输.
-  * 客户端(无论是独立的 `mooncake_client` / `mooncake_store_service` 进程, 还是嵌入在 vLLM Worker 中的 Real Client)在运行时会持续向 Master 上报心跳(`Ping` RPC 运行在 Master 的 IO 线程上, 不会被慢请求阻塞).
-  * 当客户端正常调用 `close()` 退出时, 会主动向 Master 注销自己发布的 Segment. 但如果客户端发生非正常退出(如 `kill -9`、OOM、进程崩溃、网络断连或节点宕机), Master 无法收到注销请求.
-  * Master 内部的监控协程/线程(`ClientMonitorFunc`)会持续检查所有客户端的活跃 TTL. 一旦某个客户端超过 `client_active_ttl_sec` 秒未刷新存活状态, Master 就会判定该客户端超时失活(Expired/Disconnected), 并触发以下清理动作:
-    1. 卸载 Segment 与清理副本元数据: 自动摘除该客户端挂载的内存(DRAM/VRAM)Segment 和本地磁盘(`LOCAL_DISK`)Segment, 清理失效的对象副本句柄, 防止后续 `PutStart` 将新数据分配到死节点, 或 `GetReplicaList` 把读请求路由到已不可达的 RDMA/TCP 端点.
-    2. 联动清理 HTTP 元数据(需配合参数): 若同时开启了 `--enable_metadata_cleanup_on_timeout=true`, Master 还会在客户端超时后自动删除嵌入式 HTTP Metadata Server 中残留的 `ram/` 和 `rpc_meta/` 元数据键.
-
-> 版本演进补充: 在较早版本的 Mooncake(如 `v0.3.11` / `v0.3.12`)及部分早期 vLLM 文档中, 该参数名为 `--client_ttl`(内部也称 `client_live_ttl_sec`, 默认同样为 `10` 秒). 在 `v0.3.14` 等新版本中, 它演进并更名为 `-client_active_ttl_sec`.
-
----
-
-### 2. 该选项的使用场景
-
-#### 场景一: 异常宕机 / 弹性缩容时的自动资源回收(保持较小的默认值, 如 `10s`)
-* 背景: 在基于 Kubernetes 的推理集群或 PD 分离(Prefill-Decode Disaggregation)架构中, vLLM Pod 可能因为 OOM、硬件 ECC 错误或抢占式缩容而被强制杀死(`SIGKILL`), 来不及执行优雅下线(Graceful Shutdown).
-* 作用: 保持较小的 `client_active_ttl_sec`(例如默认的 `10` 秒或 `5~15` 秒), Master 能够快速感知"失联"节点并清理其 Segment, 缩短其他存活的 Prefill/Decode 节点因为命中陈旧元数据而导致传输失败(`TRANSFER_FAIL`)或连接超时等待的时间窗口.
-
-#### 场景二: vLLM 初始化预热、CPU 绑核或 SSD Offload 场景下的防误杀(调大至 `60s ~ 120s`)
-* 背景: 这是实际生产和 vLLM-Ascend / vLLM 集成中最常见的调优场景. 当 vLLM 开启 Mooncake 存储池(尤其是开启了 SSD Offload 或 `enable_cpu_binding=true`)时, 在引擎初始化、模型加载、CUDA/CANN Graph 捕获、`bind_cpus()` 执行内存页迁移(`migratepages`)及 IRQ 绑核期间, Mooncake 客户端的后台 `Ping` 心跳线程可能会因未被绑定到隔离 CPU 或瞬间高负载而被饿死/阻塞.
-* 现象与作用: 如果使用默认的 `10` 秒, Master 会误判该 vLLM Worker 已经挂掉, 直接将其 `LOCAL_DISK` / 内存 Segment 卸载, 导致客户端报错 `OffloadObjectHeartbeat failed, error code is SEGMENT_NOT_FOUND`. 此时需要将 `-client_active_ttl_sec` 调大到 `60` ~ `120` 秒, 使其覆盖初始化和预热窗口.
-
-#### 场景三: 大规模集群、网络抖动或高负载 Master 环境(适当调大至 `30s ~ 60s`)
-* 背景: 当集群规模较大(几十上百个客户端/Rank 挂载到同一个 Master)、存在跨机架轻微网络抖动, 或者 Master 正在执行重负载操作(如大量并发淘汰、HA 快照序列化等)时, 心跳观测可能出现偶发延迟.
-* 作用: 适当放宽 `client_active_ttl_sec`(例如 `60` 秒), 可以避免单个节点因短暂毛刺被误踢出集群, 防止已经缓存的大量热点 KV Cache 元数据被意外抹除(Cache Miss 飙升 / 雪崩).
-
----
-
-### 3. 具体使用方式与示例
-
-`mooncake_master` 基于 `gflags` 解析命令行参数, 因此以下几种传参格式均等效(单横杠 `-` 或双横杠 `--`, 用 `=` 或空格分隔):
-* `-client_active_ttl_sec=60`
-* `--client_active_ttl_sec=60`
-* `--client_active_ttl_sec 60`
-
-#### 示例 1: 配合 vLLM 开启 SSD Offload 与 CPU 绑核(防止启动期误杀)
-在启动 vLLM(例如启用 `MooncakeStoreConnector` 或 `AscendStoreConnector` 嵌入式客户端模式)前, 先以较大的 TTL 启动 `mooncake_master`:
-
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --metrics_port=9003 \
-  --enable_metric_reporting=true \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080 \
-  --enable_offload=true \
-  --eviction_high_watermark_ratio=0.9 \
-  --eviction_ratio=0.1 \
-  --default_kv_lease_ttl=11000 \
-  -client_active_ttl_sec=120
-```
-* 效果验证: 启动后在 `mooncake_master` 的标准输出日志中可以看到类似确认信息(以实际版本日志格式为准):
-  ```bash
-  Master service started on port 50051, ..., default_kv_lease_ttl=11000, ..., client_active_ttl_sec=120, ...
-  ```
-* 随后启动 vLLM(指向 `127.0.0.1:50051` 或对应 Master IP), 即使在 warmup 或绑核阶段心跳短暂卡顿几十秒, Master 也不会卸载其 Segment.
-
-#### 示例 2: 开发测试 / 弹性节点频繁重启场景(快速过期并自动清理残留元数据)
-在单机或 K8s 测试环境中, 如果客户端经常崩溃或被 `kill -9` 后用新参数重启, 希望快速清理旧元数据避免冲突:
-
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_port=8080 \
-  --enable_metadata_cleanup_on_timeout=true \
-  --client_active_ttl_sec=10
-```
-* 说明: 客户端失联 `10` 秒后, Master 不仅会卸载其内存/磁盘 Segment, 还会通过 `--enable_metadata_cleanup_on_timeout=true` 自动擦除 HTTP Metadata Server 中该节点遗留的 `ram/` 和 `rpc_meta/` 记录.
-
-#### 示例 3: 生产高可用(HA + etcd)集群配置
-在生产环境使用 Primary-Standby HA 模式时, 通常设为 `60` 秒以兼顾稳定性和故障收敛速度:
-
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --rpc_address=10.0.0.10 \
-  --metrics_port=9003 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_port=8080 \
-  --enable_metadata_cleanup_on_timeout=true \
-  --enable_ha=true \
-  --ha_backend_type=etcd \
-  --ha_backend_connstring="10.0.0.1:2379;10.0.0.2:2379;10.0.0.3:2379" \
-  --cluster_id=mooncake_prod_cluster \
-  --enable_oplog=true \
-  --enable_offload=true \
-  --client_active_ttl_sec=60
-```
-
----
-
-### 4. 使用该选项的注意事项
-
-1. 故障收敛速度 vs 误杀风险的权衡("僵尸窗口"效应)
-   * 设得过小(如 `< 5` 秒): 抗抖动能力差. 一旦客户端遭遇 Python GIL 阻塞、系统页回收、CPU 绑核抢占或短暂网络拥塞, 就会被 Master 误判死亡, 导致整个节点承载的 KV Cache 元数据瞬间失效(对 `LOCAL_DISK` 而言甚至会导致磁盘缓存不可见, 新挂载时不得不重新扫描或直接丢失索引).
-   * 设得过大(如 `300` 秒以上): 如果某个存储节点或 vLLM 实例真的崩溃了, 在长达数分钟的 TTL 窗口内, Master 仍认为它是活跃的. 其他正常的推理节点在调用 `Get` 时仍可能拿到该死节点的副本地址, 继而触发 P2P RDMA/TCP 建连重试或读超时阻塞, 然后才 Fallback 回退到重算(Recompute), 严重拉长请求的 TTFT(首字延迟).
-2. 切勿与 `--default_kv_lease_ttl` 混淆(作用域与时间单位均不同)
-   * `-client_active_ttl_sec` 单位是 秒(Seconds), 控制客户端进程/Segment 级别的存活判定.
-   * `--default_kv_lease_ttl` 单位是 毫秒(Milliseconds)(通常为 `5000` 或 `10000` ms), 控制单个 KV 对象在被读取时的读租约保护期(防止正被读取的数据在传输完成前被 LRU 淘汰策略驱逐, 导致 `LEASE_EXPIRED`). 配置时注意区分两者的单位和语义.
-3. 版本兼容性检查(`-client_active_ttl_sec` vs `--client_ttl`)
-   * 由于 `gflags` 对未知命令行参数会直接报错退出, 如果你在混合环境或不同版本(如 `v0.3.11` 与 `v0.3.14`)之间迁移部署脚本, 务必先执行 `mooncake_master --help | grep ttl` 确认当前二进制支持的是 `-client_active_ttl_sec` 还是旧版 `--client_ttl`.
-4. 计划内重启请走优雅下线, 不要依赖 TTL 超时
-   * 调大 `-client_active_ttl_sec` 后, 如果计划内重启某个 Client 或存储节点, 不要直接 `kill -9` 等它靠 TTL 过期, 而应确保客户端正常执行 `close()`(由 `ResourceTracker` 捕获 `SIGINT`/`SIGTERM` 信号完成清理), 或调用 Master HTTP 服务的 `/api/unmount` / `/api/unmount_local_disk` 接口(可配置 `grace_period_seconds`). 这样可以让节点在退出前立刻对新请求不可见, 同时放行在途(in-flight)读请求.
-5. 与 HTTP Metadata Server 清理开关的联动
-   * 仅当使用了嵌入式 HTTP Metadata Server 且显式配置了 `--enable_metadata_cleanup_on_timeout=true` 时, 客户端因 `client_active_ttl_sec` 超时才会一并清理 HTTP Metadata 中的旧路由信息. 如果未开启该开关, 重启后的节点(尤其是更换了端口或 RDMA 参数时)可能会读到陈旧的 Metadata 导致建连异常.
-6. HA 主备切换(Failover)期间的行为
-   * 在开启 `--enable_ha=true` 的集群中, 当发生主从切换、新 Leader 从快照恢复元数据状态时, 原本在切换前已经失联的客户端可能尚未触发新 Leader 的超时监控. 在启用了相关修复的版本中, 新 Leader 会在启动时为从快照恢复的客户端赋予一个基于 `client_active_ttl_sec`(`client_live_ttl_sec`)的初始观察截止时间; 因此新 Leader 最多需要等待一个 `client_active_ttl_sec` 窗口才能彻底清除快照中残留的"僵尸客户端".
-7. 调大 TTL 只是针对心跳饥饿的缓解手段
-   * 如果在线上观测到 `SEGMENT_NOT_FOUND`, 调大 `-client_active_ttl_sec`(如设为 `60~120`)可以快速止血(绕过初始化/绑核期掉线); 但从根因上, 仍建议排查客户端所在宿主机的 CPU 隔离设置(避免业务计算线程/绑核脚本抢占 Mooncake 心跳线程), 并升级至支持 `LOCAL_DISK` 自动重新挂载与元数据重扫描的较新 Mooncake 版本.
-
-
-
-
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
 
 
 
@@ -1940,7 +4234,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake Store 的分布式 KV Cache 架构中, `mooncake_master` 作为中心控制面, 负责维护所有存储客户端(如运行 `MooncakeStoreConnector` 的 vLLM Prefill/Decode 实例或独立的 Store 节点)的存活状态与 Segment 元数据.
 
@@ -2079,141 +4372,6 @@ mooncake_master \
 
 
 
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -client_ttl (Deprecated alias for --client_active_ttl_sec) type: int64
-      default: 10
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-在 Mooncake 架构中, `mooncake_master` 是分布式 KV Cache 存储池(Mooncake Store)的中心元数据协调节点. 下面结合 vLLM 与 Mooncake 的底层交互机制, 对 `-client_ttl`(即 `--client_active_ttl_sec`)进行详细解析.
-
----
-
-### 1. 该选项的含义
-
-```bash
--client_ttl (Deprecated alias for --client_active_ttl_sec) type: int64
-  default: 10
-```
-
-* 参数定位与演进: `--client_active_ttl_sec` 是当前推荐使用的标准参数名称, 而 `-client_ttl` 是其已弃用的旧版别名(为了兼容历史启动脚本而保留). 它的类型为 `int64`, 默认值为 `10`, 单位为秒(seconds).
-* 底层心跳与保活机制:
-  * 每个接入 Mooncake Store 的客户端(例如嵌入在 vLLM Worker 进程中的 `RealClient` 或独立的存储节点), 都会在后台运行心跳线程, 周期性地向 `mooncake_master` 发送 `Ping` RPC 请求.
-  * Master 端的监控线程(`ClientMonitorFunc`)会维护一张客户端活跃表, 每次收到某个 `client_id` 的 `Ping` 后, 就会刷新该客户端的存活截止时间(`now + client_active_ttl_sec`).
-* 超时后的核心行为:
-  当 Master 连续超过 `client_active_ttl_sec` 秒未收到某客户端的 `Ping` 心跳时, 会将其判定为失联/死亡(日志中出现 `action=client_expired`), 并立即执行以下清理动作:
-  1. 强制卸载存储段(Unmount Segments): 自动卸载该客户端此前挂载到全局缓存池中的内存段(`MEMORY` segment, 日志可见 `action=unmount_expired_mem_segment`)及本地磁盘卸载段(`LOCAL_DISK` segment).
-  2. 失效关联的 KV 元数据: 移除或下线属于该客户端的对象副本指针, 防止后续其他 vLLM 实例通过 `GetReplicaList` 查询时继续路由到已经宕机的节点.
-  3. 清理残留的 HTTP 元数据(可选): 若同时开启了 `--enable_metadata_cleanup_on_timeout=true` 且使用了 HTTP Metadata Server, Master 还会同步删除该客户端残留的 `ram/<segment>` 和 `rpc_meta/<segment>` 键值.
-
----
-
-### 2. 该选项的使用场景
-
-#### 场景一: 默认生产环境(快速故障隔离, 保持 `10s` 或微调)
-在多机多卡推理集群中, 如果某个 vLLM 节点发生 `OOM Kill`、`kill -9` 或机器硬件掉线, 进程无法触发正常的 `close()` / 优雅卸载流程. 此时依赖 `--client_active_ttl_sec=10`, Master 能在 10 秒内自动踢出故障节点并摘除其 KV 副本, 避免集群中的其他节点持续向死节点发起 RDMA/TCP 读取导致请求卡死.
-
-#### 场景二: vLLM 初始化 / Warmup / CPU 绑核导致的假死避让(调大至 `60~120s`)
-在生产环境中(尤其是使用 `vllm-ascend` 开启 `enable_cpu_binding=true` 或启用 SSD Offload 时), Mooncake 客户端往往在初始化阶段就启动了 `Ping` 线程, 紧接着 vLLM 会执行模型权重加载、图编译 Warmup, 或者执行 `bind_cpus()`(做 `migratepages` 与 IRQ 绑核). 如果 `Ping` 线程尚未做独立绑核或被重负载阻塞超过 10 秒, Master 就会误判客户端过期并卸载其 `LOCAL_DISK` 段, 导致后续客户端报错 `OffloadObjectHeartbeat failed, error code is SEGMENT_NOT_FOUND`. 此时需要将 `--client_active_ttl_sec` 调大至 `60` 或 `120` 秒, 以覆盖初始化/预热窗口.
-
-#### 场景三: 网络抖动或大集群 Master 高负载场景(调大至 `30~60s`)
-虽然 `mooncake_master` 会把 `Ping` 放在 IO 线程优先处理以尽量不被慢请求阻塞, 但在跨机柜网络拥塞、客户端宿主机 CPU 极度争抢的情况下, 适当调大 TTL 可以避免个别心跳延迟触发"假掉线", 从而防止海量 Segment 被反复卸载和重挂载引发集群抖动.
-
-#### 场景四: Master 重启与快照恢复窗口(如 `60s`)
-当独立部署的 `mooncake_master` 进行计划内重启或基于 Snapshot 恢复元数据时, 由于 Master 进程启动、下载并解码快照、重建数千万个 Key 索引可能需要数十秒, 适当调大 TTL(如 `60` 秒)可以防止刚恢复出来的旧客户端租约在所有节点重新连上并发送 `Ping` 之前就被瞬间批量过期清理.
-
----
-
-### 3. 具体示例说明使用方式
-
-> 提示: 由于 `-client_ttl` 已标记为弃用别名, 在新版本(如 Mooncake v0.3.14+)中建议直接使用 `--client_active_ttl_sec`(注意: `mooncake_master` 基于 gflags 解析参数, 单横杠 `-` 和双横杠 `--` 语法均兼容, 工程规范推荐统一使用 `--参数名=值`).
-
-#### 示例 1: 常规开发/测试环境启动(开启超时元数据清理)
-适用于单机或多机测试, 启用内嵌的 HTTP Metadata Server, 保持默认 10 秒超时检测, 并在超时后自动清理过期节点的传输层元数据:
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --metrics_port=9003 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080 \
-  --enable_metadata_cleanup_on_timeout=true \
-  --client_active_ttl_sec=10
-```
-
-#### 示例 2: vLLM 生产环境 / 开启 SSD Offload 与绑核防抖
-适用于加载大模型、开启 SSD 卸载(`enable_offload=true`)以及存在初始化/绑核卡顿风险的场景, 将客户端存活 TTL 放宽到 `120` 秒:
-```bash
-mooncake_master \
-  --rpc_port=50088 \
-  --rpc_thread_num=32 \
-  --eviction_high_watermark_ratio=0.9 \
-  --eviction_ratio=0.1 \
-  --default_kv_lease_ttl=11000 \
-  --enable_offload=true \
-  --offload_on_evict=true \
-  --client_active_ttl_sec=120
-```
-*(注: 若你当前部署的旧版二进制尚未提供 `--client_active_ttl_sec`, 请通过 `mooncake_master --help` 确认后回退使用 `--client_ttl=120`. )*
-
-#### 示例 3: Kubernetes 部署清单中的参数配置
-在 K8s Deployment 中运行 `mooncake_master`:
-```yaml
-containers:
-  - name: mooncake-master
-    image: mooncake-store:latest
-    command: ["mooncake_master"]
-    args:
-      - "--rpc_port=50051"
-      - "--metrics_port=9003"
-      - "--enable_http_metadata_server=true"
-      - "--http_metadata_server_port=8080"
-      - "--enable_metadata_cleanup_on_timeout=true"
-      - "--client_active_ttl_sec=60"
-```
-
----
-
-### 4. 使用该选项的注意事项
-
-1. 严格区分时间单位(秒 vs 毫秒)
-   * `--client_active_ttl_sec`(以及 `-client_ttl`)的单位是 秒(s), 默认 `10` 秒.
-   * 与之相邻的另一个常用参数 `--default_kv_lease_ttl`(单个 KV 对象的读租约时长)单位是 毫秒(ms), 默认通常为 `5000` 或 `10000` 毫秒.
-   * 切勿混淆: 若误将毫秒值 `10000` 填入 `--client_active_ttl_sec`, 会导致一个宕机的节点在近 2.8 小时 内仍被 Master 视为存活, 造成灾难性的读请求失败!
-
-2. 双向权衡(Trade-off): 并非越大越好, 也不是越小越好
-   * 设得过大的风险(僵尸窗口期变长): 从节点崩溃到 TTL 过期这段窗口内, Master 仍会把该死节点作为有效副本返回给读请求. 读请求会遭遇 `TRANSFER_FAIL`、RDMA 错误或 TCP 连接超时重试(特别是 `LOCAL_DISK` 副本需要由存储进程读取并推送, 僵尸期内的读请求会被卡在连接重试上直到阻塞超时), 同时死节点占据的容量指标与 Segment 迟迟得不到释放.
-   * 设得过小的风险(误判雪崩): 若设为 `1~3` 秒, 任何轻微的宿主机调度抖动、Python GC 或瞬时网络拥塞都可能触发误踢(False Positive), 引发 `client_expired` $\rightarrow$ `SEGMENT_NOT_FOUND`, 导致该节点贡献的缓存元数据瞬间被清空, 严重拉低前缀缓存命中率(Prefix Cache Hit Rate).
-
-3. 不能用 TTL 替代缩容/重启的优雅下线(Graceful Shutdown)
-   * 在对 vLLM 实例执行弹性缩容(Scale-in)或滚动升级时, 绝对不要直接 `kill -9` 依赖 `client_active_ttl_sec` 来兜底.
-   * 否则在缩容后的整个 `client_active_ttl_sec` 窗口期内, 持续进来的推理请求仍然会试图从已销毁的 Pod 拉取 KV Cache, 导致线上的 `TcpTransport` 传输报错与推理失败. 正确做法是保证进程接收 `SIGTERM` 触发正常的 `close()` 卸载流程, 或者通过 HTTP 接口(如 `/api/unmount` 配合 `grace_period_seconds` 或 `/api/unmount_local_disk`)先摘除 Segment 再停机.
-
-4. 配合 HTTP Metadata Server 时务必关注元数据残留
-   * HTTP Metadata Server 本身不维护心跳. 当客户端意外崩溃且超过 `--client_active_ttl_sec` 时, 默认配置下 Master 只会清理 Store 内部的 Segment, HTTP Metadata Server 里的 `ram/` 和 `rpc_meta/` 记录会残留, 可能误导后续重启或同地址新加入的节点(例如 RDMA 建链参数不一致时报错).
-   * 使用 HTTP Metadata Server 时, 强烈建议搭配开启 `--enable_metadata_cleanup_on_timeout=true`(注意该参数对 `etcd` / `redis` / `P2PHANDSHAKE` 元数据模式无效).
-
-5. 调试期频繁重启的残留冲突
-   * 在开发调试阶段, 如果强杀(`Ctrl+C` 两次或 `kill -9`)vLLM 后立即重启, 而此时距离上次强杀还未经过一个完整的 `client_active_ttl_sec` 周期, 新起的客户端可能会因为旧会话尚未过期而遇到 `segment_already_exists` 或异常路由问题. 调试时建议等待 TTL 超时后再拉起, 或将 `mooncake_master` 与 vLLM 一起重启.
-
-6. 调大 TTL 只是绑核/心跳饥饿问题的"临时缓解"
-   * 如果线上确实因为 CPU 绑核或线程抢占频繁触发 `client_expired` / `SEGMENT_NOT_FOUND`, 把 `--client_active_ttl_sec` 调高到 `60~120` 只能覆盖初始化或短暂波动窗口. 如果推理运行期心跳线程仍持续饿死, 依然会超时. 根本解决方式是将客户端的后台 `Ping` 线程与重计算/绑核 CPU 集合隔离, 或升级包含 Ping 线程亲和性优化的 Mooncake 版本.
-
-
-
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
-
 
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
@@ -2224,8 +4382,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
-
 
 在 Mooncake Store 架构中, `mooncake_master` 作为整个分布式 KVCache 池的"大脑", 负责全局存储空间编排、元数据维护、客户端租约(Lease)管理以及内存淘汰策略.
 
@@ -2901,349 +5057,6 @@ store.setup(
 
 
 
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -default_kv_lease_ttl (Default lease time for kv objects. Supports raw
-      milliseconds or duration strings with ms, s, m, or h suffixes)
-      type: string default: "10000"
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-在 Mooncake(特别是结合 vLLM / SGLang 进行分布式 KV Cache 池化与 PD 分离部署)的架构中, `-default_kv_lease_ttl` 是 `mooncake_master` 中最核心的并发安全与缓存生命周期控制参数之一.
-
-下面从架构原理、应用场景、具体用法和避坑指南四个维度为你详细拆解.
-
----
-
-### 1. 该选项的含义
-
-`mooncake_master` 帮助文档中的定义如下:
-```bash
--default_kv_lease_ttl (Default lease time for kv objects. Supports raw
-  milliseconds or duration strings with ms, s, m, or h suffixes)
-  type: string default: "10000"
-```
-
-* 基本含义: 设置 Mooncake Store 中每个 KV 缓存对象的默认租约有效时长(Lease TTL), 默认值为 `"10000"`(即 10,000 毫秒 / 10 秒; 部分早期版本的日志默认值为 `5000` ms). 它支持纯数字(默认单位为毫秒)或带单位的字符串(如 `5000ms`、`30s`、`5m`、`1h`).
-* 底层工作机制(为什么要引入 Lease? ):
-  Mooncake Store 采用控制面与数据面彻底分离的架构: `mooncake_master` 仅负责管理元数据、内存段(Segment)分配、驱逐(Eviction)和租约; 而实际的 KV Cache 张量数据由客户端通过 Transfer Engine(RDMA / TCP / Ascend Direct 等)在节点内存之间直接零拷贝传输, Master 并不经过数据路径.
-  由于 Master 无法实时感知远端客户端的 RDMA 读取是否已经结束, 为防止"客户端正在读某块内存时, Master 触发内存淘汰并将该地址分配给新写入的 KV 对象"从而引发数据静默损坏, Mooncake 引入了 Lease(读/写租约) 机制:
-  1. 写路径授予: 客户端 `PutStart` 分配空间并完成写入, 调用 `PutEnd`(或 `UpsertEnd`)将对象标记为 `COMPLETE` 时, Master 会为其授予一个时长为 `default_kv_lease_ttl` 的初始租约.
-  2. 读路径授予/续约: 客户端在读取 KV Cache 前, 先向 Master 发起 `ExistKey` 或 `GetReplicaList` 查询副本物理地址, Master 在返回成功的同时会为该对象授予或刷新一个时长为 `default_kv_lease_ttl` 的租约.
-  3. 租约内的硬保护: 只要对象的租约未过期(`now < lease_timeout`), 该对象就处于绝对不可驱逐/不可删除的锁定状态 -- 即使内存池达到了 `--eviction_high_watermark_ratio` 触发了淘汰, 或者客户端调用了 `Remove` / `RemoveAll`, Master 都会跳过或拒绝操作带活跃租约的对象.
-  4. 过期即失败的安全校验: 客户端通过 Transfer Engine 拉取完数据后, 会在本地校验本次持有的租约是否已在传输过程中过期. 如果过期, 为了防止读到被覆盖的脏数据, 客户端会直接丢弃结果并报错 `-707 LEASE_EXPIRED`(日志常见 `lease_expired_before_data_transfer_completed`).
-
-> 注意区分 `default_kv_lease_ttl` 与 `default_kv_soft_pin_ttl`:
-> * `default_kv_lease_ttl`(默认 10s)是短期的数据传输安全锁, 在有效期内绝对禁止淘汰.
-> * `default_kv_soft_pin_ttl`(默认 1800000ms = 30分钟)是长期缓存保留提示(常用于 System Prompt 等高频前缀), 它只是将淘汰优先级降至最低, 当开启 `--allow_evict_soft_pinned_objects=true` 且没有其他可驱逐对象时, Soft Pin 对象依然会被淘汰.
-
----
-
-### 2. 该选项的使用场景
-
-在实际的 LLM 推理与训练基础设施中, 调整 `-default_kv_lease_ttl` 主要应对以下四类场景:
-
-#### 场景 A: vLLM / SGLang PD 分离架构与超长上下文(需要调大)
-在 Prefill-Decode 分离模式下, P 节点将生成的 KV Cache 写入 Mooncake 池, D 节点随后跨节点拉取.
-* 如果模型上下文很长(如 64K / 128K+)、并发很高(多个 D 节点或 TP/DP Rank 同时争抢读取)、或者网络降级为 TCP / 跨机跨卡带宽受限(例如昇腾 Ascend HIXL 链路), 一次批量 `Get` 从查询到传输完毕的耗时很容易超过 10 秒.
-* 此时如果保持默认值, D 节点会频繁出现 `-707 LEASE_EXPIRED`, 导致请求堆积甚至回退重算 Prefill. 通常需要调大到 `30s`、`60s` 甚至 `300000ms`(5 分钟).
-
-#### 场景 B: 高写入吞吐、小容量内存池或启用 SSD Offload(需要调小)
-在强化学习(RL Rollout/Training)、高频小块 Prefix Cache 或本地 DRAM 缓冲池较小的场景中:
-* 在 Mooncake 中, 持有活跃 Lease 的对象既不能被 Evict 释放, 也不能被降级(Demote)到 SSD 释放内存.
-* 如果 `default_kv_lease_ttl` 设得过大(比如几分钟), 而写入速率很快, 内存池会在租约过期前被迅速写满. 此时 Master 的回收线程扫描整个对象表时, 会发现绝大多数对象都因为"Lease 尚未过期"而无法被驱逐(导致空转), 最终造成新的 `BatchPutStart` 报内存不足失败、SSD Offload 队列停滞.
-* 在纯高速 RDMA 网络、单次读取仅需几十毫秒的场景下, 将其调小至 `500ms` ~ `5000ms`(0.5s~5s), 可以显著加快内存周转率.
-
-#### 场景 C: vLLM 异步加载与两阶段前缀缓存调度(需要匹配调度延迟)
-当 vLLM 开启 `MooncakeStoreConnector`(以及异步加载 `load_async: true` 或多级缓存预取)时, Worker 往往先调用 `ExistKey` 探测前缀命中块, 经过调度器排队分配显存 Block 后才真正发起 Transfer Engine 传输. `default_kv_lease_ttl` 需要覆盖 `探测命中 -> 排队等待 -> 数据拉取完成` 的完整窗口, 防止刚探测到"命中", 还没来得及拉取就被其他请求的写入挤出缓存.
-
-#### 场景 D: 跨节点底层传输超时对齐
-在使用 RDMA 或 Ascend Direct 等传输层时, 当发生网络拥塞重传时, 需要保证租约时长严格大于底层通信引擎的最长超时时间(即 `default_kv_lease_ttl > CONNECT_TIMEOUT + TRANSFER_TIMEOUT`), 避免底层还在重试传输时上层租约已经失效.
-
----
-
-### 3. 具体使用方式与示例
-
-`mooncake_master` 使用 `gflags` 解析命令行参数, 因此 `-default_kv_lease_ttl` 和 `--default_kv_lease_ttl` 写法完全等价, 支持 `=` 或空格传参.
-
-#### 示例 1: 参数格式写法示例
-```bash
-# 写法 1: 纯数字(默认单位为毫秒), 设置为 30 秒
-mooncake_master --default_kv_lease_ttl=30000
-
-# 写法 2: 带单位字符串(推荐, 语义清晰不易出错)
-mooncake_master -default_kv_lease_ttl=500ms     # 500 毫秒
-mooncake_master --default_kv_lease_ttl=30s      # 30 秒
-mooncake_master --default_kv_lease_ttl 5m       # 5 分钟(空格传参)
-mooncake_master --default_kv_lease_ttl=1h       # 1 小时
-```
-
-#### 示例 2: vLLM + Mooncake 长上下文 / PD 分离生产级配置
-在该场景下, 重点是防止多节点拉取长序列 KV Cache 时触发 `LEASE_EXPIRED`, 将租约放宽到 60 秒(`60s`), 同时开启 HTTP 元数据服务与 SSD Offload:
-
-1)启动 `mooncake_master`:
-```bash
-mooncake_master \
-  --rpc_address=0.0.0.0 \
-  --rpc_port=50051 \
-  --rpc_thread_num=32 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080 \
-  --enable_metric_reporting=true \
-  --metrics_port=9003 \
-  --eviction_high_watermark_ratio=0.90 \
-  --eviction_ratio=0.05 \
-  --default_kv_lease_ttl=60s \
-  --enable_offload=true \
-  --offload_on_evict=true
-```
-*(启动日志会打印 `default_kv_lease_ttl=60000`, 代表已转换为 60000 ms 生效)*
-
-2)配置 vLLM 客户端侧 `mooncake_config.json` 并启动 vLLM:
-```json
-{
-  "metadata_server": "http://<MASTER_IP>:8080/metadata",
-  "master_server_address": "<MASTER_IP>:50051",
-  "global_segment_size": "85899345920",
-  "local_buffer_size": "2147483648",
-  "protocol": "rdma",
-  "device_name": "mlx5_0"
-}
-```
-```bash
-# P 节点(Prefill)启动示例
-export MOONCAKE_CONFIG_PATH=/path/to/mooncake_config.json
-export PYTHONHASHSEED=42  # 多实例共享 Prefix Cache 时必须固定相同的 hash seed
-
-vllm serve Qwen/Qwen3-32B \
-  --port 8100 \
-  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_producer"}'
-
-# D 节点(Decode)启动示例
-export MOONCAKE_CONFIG_PATH=/path/to/mooncake_config.json
-export PYTHONHASHSEED=42
-
-vllm serve Qwen/Qwen3-32B \
-  --port 8200 \
-  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_consumer"}'
-```
-
-#### 示例 3: 高速 RDMA + 紧内存池 / RL 训练数据面(缩短租约加速回收)
-如果每个节点只分出少量 DRAM 作为缓冲池且写入速率极高, 需要将租约缩短到 1~3 秒, 确保数据落盘或消费后能立刻被 Eviction 回收:
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_port=8080 \
-  --eviction_high_watermark_ratio=0.85 \
-  --eviction_ratio=0.10 \
-  --default_kv_lease_ttl=2s
-```
-
----
-
-### 4. 使用注意事项(重要避坑指南)
-
-1. 谨防"无单位数字"导致的单位误解(ms vs s)
-   * 不带后缀的数字默认按毫秒解析. 如果本意是设置 30 秒而写成了 `--default_kv_lease_ttl=30`, 实际生效的是 30 毫秒, 这会导致几乎所有跨节点读取必报 `-707 LEASE_EXPIRED`. 强烈建议始终显式加上 `ms` 或 `s` 后缀(如 `30s`).
-
-2. 必须把握"下限与上限"的黄金平衡公式
-   * 下限要求(防止读失败): 必须大于最大单次拉取耗时 + 排队等待耗时 + 传输超时配置. 一旦线上日志出现 `LEASE_EXPIRED` 或错误码 `-707`, 第一时间调大该值(或检查网络带宽瓶颈).
-   * 上限要求(防止内存写死/无法淘汰): 经验上应满足:
-     $$\text{default\_kv\_lease\_ttl} < \frac{\text{缓存层可用容量}}{\text{持续写入速率}}$$
-     如果设得过大(例如 `15m`), 在持续高并发写入下, 缓存池可能在几十秒内被填满, 而池内所有对象都处于租约保护期, Master 无法驱逐任何对象, 最终导致所有写入(`BatchPutStart`)报错失败.
-
-3. 不要把 `default_kv_lease_ttl` 当作长期缓存防淘汰开关
-   * 曾有开发者为了防止热门 System Prompt 的 KV Cache 被淘汰, 把 `default_kv_lease_ttl` 设为 `1h` 或 `999999` ms. 这是错误用法 -- 它会导致所有普通 KV 对象在写入或被读取后也被锁死 1 小时, 彻底瘫痪 LRU 淘汰机制.
-   * 需要长期驻留的热点 KV 应通过客户端接口设置 Soft Pin / Hard Pin, 配合 `--default_kv_soft_pin_ttl` 和 `--max_kv_soft_pin_ttl` 进行精细化管理.
-
-4. 警惕上层高频探测带来的"隐式续租"效应
-   * 每次调用 `ExistKey` 或 `GetReplicaList` 都会重置该对象的租约计时器(Grouped Objects 还会连带刷新同组对象租约). 如果业务层或网关 Router 频繁轮询 `ExistKey` 检查缓存状态, 会导致某些不再实际读取的对象被不断"续命", 从而推迟淘汰或 SSD Offload 时机.
-
-5. 参数生效范围与重启变更
-   * `-default_kv_lease_ttl` 是 `mooncake_master` 的全局服务端参数, 不能在运行时针对单个请求动态覆盖(不像 soft pin 有请求级 TTL), 修改后需要重启 `mooncake_master` 才能生效.
-
-6. 结合 Snapshot 快照恢复时的版本坑点
-   * 在部分旧版本 Mooncake(如 `v0.3.13` 左右)中, 如果开启了本地快照恢复(`--enable_snapshot=true --enable_snapshot_restore=true`), 由于快照中持久化的是绝对墙上时间戳(wall-clock epoch), 如果 `mooncake_master` 重启耗时超过了 `default_kv_lease_ttl`(默认 10s), 重启恢复检查时可能会认为这些对象的租约已全部过期并将其清理. 生产环境建议开启基于 etcd 的高可用模式(`--enable_ha=true` + OpLog / Hot Standby)或关注对应版本的 Shutdown Handoff 修复补丁.
-
-
-
-
-
-
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
-
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -default_kv_soft_pin_ttl (Default soft pin TTL for kv objects. Supports raw
-      milliseconds or duration strings with ms, s, m, or h suffixes)
-      type: string default: "1800000"
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-
-站在 LLM 推理引擎(vLLM / SGLang)与分布式 KV Cache 存储引擎(Mooncake Store)的视角, `-default_kv_soft_pin_ttl` 是 `mooncake_master`(主控节点)中用于控制 KV 对象软固定(Soft Pin)默认存活时间 的核心生命周期参数.
-
-下面从含义、使用场景、使用示例和注意事项四个维度进行详细解析.
-
----
-
-### 1. 选项的详细含义
-
-```bash
--default_kv_soft_pin_ttl (Default soft pin TTL for kv objects. Supports raw
-  milliseconds or duration strings with ms, s, m, or h suffixes)
-  type: string default: "1800000"
-```
-
-在理解这个参数前, 需要先区分 Mooncake Store 中保护 KV 对象不被淘汰的三级机制:
-1. 租约(Lease, 由 `--default_kv_lease_ttl` 控制, 默认 10s): 面向瞬时在途读写的保护. 当客户端调用 `ExistKey` / `GetReplicaList` / `PutStart` 时授予短暂租约, 防止数据正在传输时被淘汰或删除.
-2. 软固定(Soft Pin): 面向高价值、高频复用 KV 对象的淘汰优先级保护. 当存储池触及高水位(`--eviction_high_watermark_ratio`, 默认 0.90)或分配空间失败触发近似 LRU 淘汰时, 普通(未 Pin)的对象会被优先淘汰; 只有当普通对象全被清空且依然缺内存时, 才会视配置决定是否淘汰 Soft Pin 对象.
-3. 硬固定(Hard Pin, `with_hard_pin`): 永久不可淘汰(如强化学习中的模型权重), 除非显式删除或取消.
-
-`-default_kv_soft_pin_ttl` 的精确语义如下:
-* 兜底固定寿命: 当客户端在写入 KV 对象时启用了 Soft Pin(例如传入 `SoftPinAction::ENABLE` 或将 `ReplicateConfig.with_soft_pin` 设为 `True`), 但未在请求中显式指定 `soft_pin_ttl_ms` 时, `mooncake_master` 就会使用 `-default_kv_soft_pin_ttl` 作为该对象 Soft Pin 的默认生存时间(TTL).
-* 格式与默认值: 支持纯毫秒数字字符串(如 `"1800000"`), 也支持带单位后缀的字符串(`ms`、`s`、`m`、`h`). 默认值为 `"1800000"`(即 30 分钟).
-* 计时规则: Soft Pin 的生命周期从该对象的第一个副本变为可读状态(即 `PutEnd` 完成)时开始计算, 是一个绝对截止时间(Fixed Deadline).
-* 关联参数协同:
-  * `--max_kv_soft_pin_ttl`(默认 `604800000` ms, 即 7 天): 限制客户端请求级自定义 `soft_pin_ttl_ms` 或管理接口设置 TTL 的上限.
-  * `--allow_evict_soft_pinned_objects`(默认 `true`): 决定当没有普通对象可淘汰时, 是否允许在内存压力下抢占淘汰仍处于 Soft Pin 有效期内的对象.
-
----
-
-### 2. 选项的使用场景
-
-在 vLLM / SGLang 接入 Mooncake 作为分布式 L3 KV Cache 池(或通过 LMCache / Connector 接入)时, 该参数主要应用于以下场景:
-
-1. System Prompt 与高频公共前缀保护(Prefix Caching)
-   * 在生产环境中, 大量请求的 System Prompt、Agent 规则定义或企业知识库检索(RAG)的热点文档前缀是高度一致的. 普通单轮对话产生的 KV Block 吞吐极高, 很容易在 LRU 淘汰中把共享前缀"挤出"内存. 通过客户端对共享前缀开启 Soft Pin, 并配合 `-default_kv_soft_pin_ttl`(如设为 `1h` 或 `2h`), 可以确保热点前缀在服务峰值期间稳定驻留, 降低 Prefill 阶段的 TTFT(首字延迟), 同时在业务切换版本或模版下线后能自然过期.
-2. 长间隔多轮对话与 Agentic Workflow(工作流跨步复用)
-   * 在多轮对话或复杂 Agent 工具调用场景中, 用户思考时间或外部工具(API/沙箱)执行耗时往往在几十秒到十几分钟不等, 这远超 10 秒的 Read Lease(读租约)保护期. 如果在对话间隙将上下文 KV Cache 启用 Soft Pin, 并将 `-default_kv_soft_pin_ttl` 设为 `10m`~`30m`, 就能避免历史上下文被其他并发长文本请求冲刷掉, 同时在会话真正结束后自动失去保护, 释放池化内存.
-3. PD 分离与多阶段流水线暂存(如 vLLM-Omni Connector)
-   * 在 Prefill-Decode 分离或跨 Stage 传递 Hidden States / KV Cache 时, 上游节点将中间结果写入 Mooncake Store 并开启 `with_soft_pin = True`. 在下游消费出现排队抖动时, 合理设置 `-default_kv_soft_pin_ttl`(例如 `5m`)可以保护中间产物不被过早淘汰; 若下游节点异常宕机未消费, TTL 到期后也能顺利回收, 避免内存长期泄露.
-4. 集群侧统一治理与无侵入调优
-   * 许多上层推理框架的 Connector(如部分封装只暴露了布尔型的 `with_soft_pin=True` 开关, 未向每个请求透传细粒度 `soft_pin_ttl_ms`). 此时运维或架构师可以直接在 `mooncake_master` 启动参数中调整 `-default_kv_soft_pin_ttl`, 无需重启或修改成百上千个 vLLM Worker 即可全局调控保护周期.
-
----
-
-### 3. 具体使用示例
-
-> 提示: Mooncake Master 使用 gflags 解析命令行参数, 单横杠 `-default_kv_soft_pin_ttl` 与双横杠 `--default_kv_soft_pin_ttl` 等价.
-
-#### 示例一: 使用可读时间后缀启动 `mooncake_master`(推荐)
-假设你的推理集群主要服务多轮 Agent 对话, 希望共享前缀和活跃上下文默认保护 15 分钟, 最高允许客户端指定到 24 小时, 且内存极端紧张时仍允许淘汰以防分配失败:
-
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --metrics_port=9003 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_port=8080 \
-  --default_kv_lease_ttl=10s \
-  --default_kv_soft_pin_ttl=15m \
-  --max_kv_soft_pin_ttl=24h \
-  --allow_evict_soft_pinned_objects=true \
-  --eviction_high_watermark_ratio=0.90 \
-  --eviction_ratio=0.05
-```
-
-#### 示例二: 使用纯毫秒数值启动
-如果你的自动化部署脚本统一用毫秒计算(例如保护 1 小时 = `3600000` ms):
-
-```bash
-mooncake_master \
-  -rpc_port=50051 \
-  -default_kv_soft_pin_ttl=3600000 \
-  -allow_evict_soft_pinned_objects=true
-```
-
-#### 示例三: 客户端触发默认 TTL 与动态续期
-在客户端(如 Python SDK 或自定义 vLLM Connector)写入对象时, 只需在 `ReplicateConfig` 中开启 `with_soft_pin` 而不指定单独的 TTL, Master 就会自动套用上述配置的 `-default_kv_soft_pin_ttl`(例如 15 分钟):
-
-```python
-from mooncake.store import MooncakeDistributedStore, ReplicateConfig
-
-store = MooncakeDistributedStore()
-# ... 完成 store.setup(...) 初始化 ...
-
-config = ReplicateConfig()
-config.replica_num = 1
-config.with_soft_pin = True  # 启用 Soft Pin, 未指定 TTL 时自动应用 Master 的 default_kv_soft_pin_ttl
-
-# 写入高价值 KV Block, 写入完成后(PutEnd)即开始按默认 TTL 倒计时
-store.put("sys_prompt_block_01", kv_bytes, config)
-```
-
-如果业务侧(例如路由策略感知到某会话依然极其活跃)需要手动为已有对象刷新或提前取消 Soft Pin, 可以通过 Master 的 Admin HTTP 接口(位于 `--metrics_port`, 默认 9003)直接修改:
-
-```bash
-# 为已有对象手动设置/重置 60 秒的 Soft Pin(受 max_kv_soft_pin_ttl 限制)
-curl -X POST http://localhost:9003/api/v1/soft_pin \
-  -H 'Content-Type: application/json' \
-  -d '{"tenant_id":"default","keys":["sys_prompt_block_01"],"ttl_ms":60000}'
-
-# 提前取消 Soft Pin
-curl -X POST http://localhost:9003/api/v1/soft_unpin \
-  -H 'Content-Type: application/json' \
-  -d '{"tenant_id":"default","keys":["sys_prompt_block_01"]}'
-```
-
----
-
-### 4. 使用的注意事项
-
-1. 读操作不会延长 Soft Pin 的寿命(无 Sliding Expiration)
-   * 这是一个极易踩坑的点: 客户端每次调用 `Get` 或 `ExistKey` 读取数据时, 只会刷新短暂的 Read Lease(默认 10s), 并不会延长或重新激活 Soft Pin 的截止时间.
-   * 例如 `-default_kv_soft_pin_ttl=30m`, 即使某个 System Prompt 每秒都被读取, 30 分钟一到它也会失去 Soft Pin 保护(变为普通缓存参与 LRU). 如果业务需要持续保持保护, 必须通过重新写入启用, 或调用 Master RPC (`BatchUpdateSoftPin`) / HTTP `/api/v1/soft_pin` 接口主动续期.
-
-2. TTL 过期 ≠ 删除数据, 且 Soft Pin 对象仍可被主动删除
-   * Soft Pin 到期后, Master 不会立刻删除数据或释放内存, 对象只是"降级"为普通缓存对象, 在后续内存达到水位线时才有资格按 LRU 被回收.
-   * 反过来, 处于 Soft Pin 保护期内的对象依然可以被 `Remove` 或 `RemoveAll` 接口显式删除(除非它当前正持有活跃的 Read Lease).
-
-3. 警惕 `--allow_evict_soft_pinned_objects=false` 导致的分配失败与内存碎片
-   * 默认情况下 `--allow_evict_soft_pinned_objects=true`, 这相当于一种"尽力而为(Best-effort)"的优先级保护.
-   * 如果你将其改为 `false`, 同时又把 `-default_kv_soft_pin_ttl` 设得很大(如 `12h`), 一旦大量对象被 Soft Pin 占满内存池, Master 将无法淘汰任何数据, 进而导致新写入的 `PutStart` 直接报空间不足(`NO_AVAILABLE_HANDLE`)或因无法回收产生严重的内存碎片.
-   * *建议*: 对于绝对不能丢弃的数据(如 RL 训练同步中的模型权重), 请勿通过"超大 `soft_pin_ttl` + `allow_evict=false`"来模拟, 而应直接使用原生支持的 Hard Pin(`with_hard_pin=True`).
-
-4. Soft Pin 状态非持久化(HA 切换或恢复后会降级)
-   * Soft Pin 是纯内存中的运行时淘汰优先级状态, 不会持久化到 Snapshot 快照或高可用(HA)的 OpLog 中. 如果 `mooncake_master` 发生主备切换(Standby 晋升)或从快照恢复, 已有的 KV 对象虽然元数据存在, 但其 Soft Pin 状态会全部丢失并降级为普通缓存对象.
-
-5. 需要客户端显式开启才生效
-   * 在服务端配置 `-default_kv_soft_pin_ttl` 并不会让所有写入的 KV 对象自动获得 Soft Pin. 它仅对客户端在写入请求中明确启用了 Soft Pin(`with_soft_pin=True` / `SoftPinAction::ENABLE`)的对象生效. 部分上游推理引擎的默认缓存路径(例如部分版本 SGLang 的 HiCache 默认写入路径)可能并未开启 Soft Pin, 部署前需确认连接器配置.
-
-6. 参数校验与单位边界
-   * 上限约束: `-default_kv_soft_pin_ttl` 不应配置超过 `--max_kv_soft_pin_ttl`(默认 7 天); 同时在请求侧传入 `ttl_ms=0` 表示清除或按普通缓存提交, 不会套用默认值.
-   * 后缀支持: 帮助文档明确仅支持无后缀纯毫秒数或 `ms`、`s`、`m`、`h` 后缀, 不支持 `d`(天)后缀, 配置多天时长请换算为小时(如 `48h`)或毫秒.
-   * 监控指标延迟: 在 `metrics_port` 输出的日志或 Prometheus 指标中(如 `Keys: X (soft-pinned: Y)`), 淘汰线程会实时比对过期截止时间, 但统计指标里的 `soft-pinned` 计数依赖周期性后台清理任务更新, 因此在刚过期时指标数值可能存在短暂滞后.
-
-
-
-
-
-
-
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
 
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
@@ -3255,9 +5068,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
-
-
 
 在 Mooncake Store 的架构中, `mooncake_master` 承担全局元数据管理与调度控制面的职责. 你看到的 `-dynamic_replication_admission_qps_threshold` 是 Mooncake 动态热点复制与热度感知调度(Dynamic Hot Replication and Heat-Aware Scheduling) 机制中的核心准入控制参数.
 
@@ -3520,8 +5330,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
-
 从 LLM 推理系统(如 vLLM + Mooncake Store)的架构视角来看, `-dynamic_replication_max_memory_replicas` 是 Mooncake Master 在动态热点多副本(Dynamic Hot Replication)机制中的核心资源上限控制参数.
 
 以下是针对你四个问题的详细解答:
@@ -3667,7 +5475,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake Store(尤其是与 vLLM 的 `MooncakeStoreConnector` 配合作为分布式 KVCache 池时)中, `-dynamic_replication_mode` 是 `mooncake_master` 控制动态热点副本扇出(Dynamic Hot Replication)的核心开关.
 
@@ -3971,6 +5778,7 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
+
 在 Mooncake Store 的架构中, `mooncake_master` 是整个分布式 KV Cache 存储池的控制面核心(负责元数据管理、空间分配与淘汰策略调度, 不直接经手数据面传输). 下面结合 Mooncake 源码架构与 vLLM 集成实践, 对你看到的 `-enable_disk_eviction` 参数进行详细解析.
 
 ---
@@ -4156,7 +5964,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake Store 的架构中, `mooncake_master` 是整个分布式 KV Cache 存储池的控制面核心(负责节点/Segment 管理、对象元数据索引、空间分配、租约维护及淘汰策略执行). 默认情况下, 它是单实例运行的.
 
 下面从高级开发与生产运维的视角, 为你详细解析 `-enable_ha` 选项的方方面面:
@@ -4327,194 +6134,6 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct \
 
 
 
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -enable_http_metadata_server (Enable HTTP metadata server instead of etcd)
-      type: bool default: false
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-作为在 LLM 推理架构(vLLM / SGLang)与 Mooncake 分布式 KV Cache 系统中有深入实践的开发者, 下面围绕 `mooncake_master` 的 `-enable_http_metadata_server` 选项为你做系统性的拆解.
-
----
-
-### 1. 该选项的含义
-
-要理解 `-enable_http_metadata_server`, 需要先厘清 Mooncake 架构中两个不同层面的控制/元数据组件:
-
-1. Master Service(`mooncake_master` 的 RPC 服务, 默认端口 `50051`): 负责对象层面的协调, 包括集群节点成员管理、KV Cache 块(Object)的全局内存分配/放置策略、租约(Lease/TTL)以及基于水位的淘汰(Eviction)策略.
-2. Transfer Engine Metadata Service(传输引擎元数据服务): 负责底层数据传输层的节点发现与握手. Mooncake 基于 Transfer Engine 实现跨节点 RDMA/TCP 零拷贝传输, 每个节点启动后都需要将自己的 Segment 描述符(如节点 IP、数据通信端口、注册的 DRAM/VRAM 虚拟内存基址与大小、RDMA NIC 及内存键信息等)注册到元数据服务中. 其他节点在拉取或写入 KV Cache 前, 需从这里查询对端的传输元数据来建立连接.
-
-在默认情况下(`false`), Mooncake 假定你使用外部的 etcd(或独立的 HTTP/Redis 服务, 以及去中心化的 `P2PHANDSHAKE` 模式)来承担 Transfer Engine 的元数据存储与查询职责.
-
-而当你指定 `-enable_http_metadata_server=true`(gflags 风格参数, 也支持 `--enable_http_metadata_server=1`)时:
-* `mooncake_master` 会在启动主 RPC 服务的同时, 在进程内部拉起一个内嵌的 C++ HTTP Metadata Server(基于 `coro_http_server` 实现).
-* 该服务会监听 `--http_metadata_server_host`(默认 `0.0.0.0`)和 `--http_metadata_server_port`(默认 `8080`), 并对外暴露 `/metadata` REST 接口(支持 `GET`/`PUT`/`DELETE`).
-* 也就是说, 它把原本需要独立部署的 `etcd` 或 Python 版 `mooncake.http_metadata_server` 的职能, 直接"合并"进了 `mooncake_master` 单进程中.
-
----
-
-### 2. 该选项的使用场景
-
-在实际的 LLM 推理部署中, Metadata Server 主要有三种形态: 外部 `etcd`、内嵌 HTTP Server、`P2PHANDSHAKE`. 开启 `-enable_http_metadata_server=true` 适用于以下典型场景:
-
-1. 本地开发、功能联调与 PoC 验证:
-   当你在单机或几台 GPU 服务器上快速搭建 vLLM + Mooncake(如测试跨实例 Prefix Cache 共享、KV Offloading 或 PD 分离架构)时, 开启该选项可以免去安装、配置和维护 `etcd` 集群的繁琐流程, 一条命令启动 `mooncake_master` 即可提供完整的控制面与传输元数据服务.
-2. 非高可用(Single-Master)的轻量级容器化 / K8s 部署:
-   在 Kubernetes(如使用 Deployment 或 RoleBasedGroup)或 Docker 编排环境中, 如果业务可以接受单一 Master 节点、不需要 Master 主备切换(HA), 开启内嵌 HTTP Metadata Server 可以减少 Pod/容器数量, 并大幅简化组件间的启动顺序依赖(所有 vLLM Worker 只需等待 `mooncake_master` 就绪即可).
-3. 跨异构环境快速迁移 / 自包含测试环境:
-   在 CI/CD 自动化测试(如 vLLM/SGLang 集成测试、Benchmark 压测脚本)中, 将其内嵌在 `mooncake_master` 中可以做到极速启停、无外部状态依赖, 测试结束后直接清理进程即可.
-
-> 何时不应该用它?
-> * 生产级高可用(HA)大集群: 如果你启用了 `mooncake_master` 的高可用模式(`--enable_ha=true`, 依赖 `etcd` 进行选主与 OpLog 状态同步), 或集群节点频繁动态扩缩容、无法容忍 Master 重启丢失元数据时, 必须使用外部 `etcd` 集群, 而不是内嵌 HTTP Metadata Server.
-> * 极简点对点直连: 如果只是极少节点的临时直连且不想暴露 HTTP 端口, 也可以考虑直接在客户端配置 `"metadata_server": "P2PHANDSHAKE"`(此时 Master 无需开启 HTTP 服务).
-
----
-
-### 3. 具体使用示例
-
-下面结合 Mooncake + vLLM 的两种主流集成方式(原生 `MooncakeStoreConnector` 和 `LMCacheConnectorV1`)给出完整示例.
-
-#### 第一步: 启动 `mooncake_master`(开启内嵌 HTTP Metadata Server)
-
-假设 Master 部署在控制节点(IP 为 `10.0.0.10`):
-
-```bash
-mooncake_master \
-  --rpc_address=0.0.0.0 \
-  --rpc_port=50051 \
-  --rpc_thread_num=16 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080 \
-  --eviction_high_watermark_ratio=0.95 \
-  --enable_metric_reporting=true \
-  --metrics_port=9003
-```
-*(提示: 若在动态 IP 的容器中运行, 可用 `--rpc_interface=eth0` 替代 `--rpc_address`, Master 启动时会自动解析网卡 IPv4 地址作为对外通告地址. )*
-
-启动成功后, 日志中会看到类似如下输出, 表明 RPC 服务(`50051`)与内嵌 HTTP 元数据服务(`8080`)均已就绪:
-```bash
-Master service started on port 50051, ... enable_http_metadata_server=1, http_metadata_server_port=8080, http_metadata_server_host=0.0.0.0
-Starting C++ HTTP metadata server on 0.0.0.0:8080
-HTTP metadata server started on 0.0.0.0:8080
-C++ HTTP metadata server started successfully.
-```
-此时暴露给客户端的 Metadata Server 地址为: `http://10.0.0.10:8080/metadata`.
-
----
-
-#### 第二步: 在 vLLM 中接入该 Metadata Server
-
-##### 方式 A: 使用 vLLM 原生 `MooncakeStoreConnector`(KV Offload / 跨实例 Prefix 共享)
-
-1. 在 vLLM Worker 节点(假设当前节点 IP 为 `10.0.0.11`)创建配置文件 `/etc/mooncake/mooncake.json`:
-```json
-{
-  "local_hostname": "10.0.0.11",
-  "metadata_server": "http://10.0.0.10:8080/metadata",
-  "master_server_address": "10.0.0.10:50051",
-  "protocol": "rdma",
-  "device_name": "mlx5_0",
-  "global_segment_size": "32gb",
-  "local_buffer_size": "4gb"
-}
-```
-*(若无 RDMA 网卡, 测试环境可将 `"protocol"` 改为 `"tcp"`, `"device_name"` 留空 `""`. )*
-
-2. 启动 vLLM 服务:
-```bash
-MOONCAKE_CONFIG_PATH=/etc/mooncake/mooncake.json \
-vllm serve Qwen/Qwen2.5-7B-Instruct \
-  --port 8000 \
-  --kv-transfer-config '{
-    "kv_connector": "MooncakeStoreConnector",
-    "kv_role": "kv_both",
-    "kv_load_failure_policy": "recompute"
-  }'
-```
-*(注: `kv_both` 表示该实例既可写也可读共享 KV 池; 若是 PD 分离架构, Prefill 节点设为 `kv_producer`, Decode 节点设为 `kv_consumer`. )*
-
-##### 方式 B: 使用 vLLM V1 + `LMCacheConnectorV1`(PD 分离场景)
-
-1. 创建 LMCache 配置文件 `lmcache_mooncake.yaml`:
-```yaml
-chunk_size: 256
-local_cpu: false
-remote_url: "mooncakestore://10.0.0.10:50051/"
-remote_serde: "naive"
-extra_config:
-  local_hostname: "10.0.0.11"
-  metadata_server: "http://10.0.0.10:8080/metadata"
-  master_server_address: "10.0.0.10:50051"
-  protocol: "rdma"
-  device_name: "mlx5_0"
-  global_segment_size: 34359738368   # 32 GB
-  local_buffer_size: 4294967296      # 4 GB
-  transfer_timeout: 5
-```
-
-2. 分别启动 Prefill / Decode 实例(以 Prefill 为例):
-```bash
-LMCACHE_CONFIG_FILE=./lmcache_mooncake.yaml \
-vllm serve Qwen/Qwen2.5-7B-Instruct \
-  --port 8100 \
-  --kv-transfer-config '{
-    "kv_connector": "LMCacheConnectorV1",
-    "kv_role": "kv_producer"
-  }'
-```
-
----
-
-### 4. 使用的注意事项
-
-作为线上和工程实践中的高频"踩坑点", 开启 `-enable_http_metadata_server` 时必须注意以下 5 个关键问题:
-
-#### ① 元数据纯内存存储, 重启 `mooncake_master` 会导致状态丢失与新节点无法加入
-* 底层行为: 内嵌的 HTTP Metadata Server 将 Transfer Engine 的 Segment 描述符完全保存在内存中, 没有任何磁盘持久化或集群同步机制.
-* 常见故障: 如果运行过程中 `mooncake_master` 崩溃或被重启, 新启动的 HTTP Metadata Server 数据为空. 此时原先存活的 vLLM Worker 仍在运行, 但它们不会自动重新向 HTTP Metadata Server 上报 Segment 元数据; 随后如果有新的 vLLM 节点加入或发生跨节点拉取, 就会因为查不到旧节点的元数据而报错失败(`metadata not found`).
-* 应对策略: 一旦 `mooncake_master` 重启, 必须连带重启所有连接的 vLLM Worker 和 Store 节点. 如果业务不能接受这种全量重启, 请勿使用该选项, 改用外部 `etcd`.
-
-#### ② 单点故障(SPOF)与 HA 模式互斥
-* 开启该选项意味着 Transfer Engine 的元数据服务与单个 `mooncake_master` 进程强绑定. 它无法与 Master 高可用模式(`--enable_ha=true`, `ha_backend_type=etcd`)协同实现无缝故障转移. 生产环境追求高可用时, Master 选主和 TE 元数据都应当统一交给高可用 `etcd` 集群.
-
-#### ③ 端口冲突、Bind 地址与 URL 路径格式
-* 端口冲突: 内嵌 HTTP 服务默认占用 `8080` 端口, 在宿主机或 K8s `hostNetwork` 模式下极易与常见 Web 服务、管理面板冲突. 建议通过 `--http_metadata_server_port` 显式指定一个冷门端口(例如 `8088` 或 `8701`).
-* Bind 地址: 多机部署时, `--http_metadata_server_host` 必须设为 `0.0.0.0` 或当前节点的物理网卡/Pod IP, 切勿设为 `127.0.0.1`, 否则远端节点无法访问.
-* URL 路径不能漏 `/metadata`: 客户端配置中的 `metadata_server` 必须严格写成 `http://<IP>:<PORT>/metadata`. 漏掉末尾的 `/metadata` 会导致客户端初始化阶段请求路径 404 而直接崩溃; 同时不要把 HTTP 端口(`8080`)和 Master RPC 端口(`50051`)填反.
-
-#### ④ 严峻的安全与网络隔离风险(未鉴权暴露)
-* `/metadata` HTTP 接口直接掌管集群内所有节点的内存基址、端口和 RDMA 拓扑信息, 支持 `GET`/`PUT`/`DELETE` 操作. 未加鉴权直接暴露在非可信网络中, 可能引发未经授权的 KV Cache 窃取或路由劫持(如 CVE-2026-103765 所披露的风险).
-* 版本与实现差异: Mooncake 0.3.14+ 针对独立运行的 Python 版服务(`mooncake.http_metadata_server`)增加了强制 Bearer Token 鉴权(`MC_METADATA_HTTP_TOKEN`)及非 loopback 地址绑定限制; 但 `mooncake_master` 内嵌的是 C++ HTTP 服务, 在不同版本中可能默认无鉴权.
-* 安全建议:
-  * 单机测试时将 `--http_metadata_server_host` 设为 `127.0.0.1`;
-  * 多机部署时务必将该端口限制在受信任的私有内网 VLAN / 安全组白名单内, 绝不要暴露在公网或不可信租户网络中.
-
-#### ⑤ 严格的启动顺序与客户端配置一致性
-* 先 Master, 后 Worker: vLLM 在初始化 Mooncake Connector 时会同步连接 Master RPC 和 Metadata Server. 因此必须确保 `mooncake_master` 完全启动且 `8080`/`50051` 端口开始监听后, 再启动 vLLM 实例. 在编排脚本中建议对 `http://<MASTER_IP>:8080/health` 或 TCP 端口做健康检查等待.
-* 集群配置对齐与 `local_hostname` 唯一性:
-  * 同一集群内的所有 vLLM(Prefill/Decode)和 Store 节点, 其 `metadata_server` 必须全部指向同一个 HTTP 地址, 切勿一部分配 `http://...`, 另一部分配 `P2PHANDSHAKE` 或 `etcd://...`, 否则节点间无法互相发现.
-  * 在多机共享配置文件或 K8s Deployment 部署多个 Worker 副本时, 务必保证每个节点的 `local_hostname` 唯一且可被集群其他节点路由访问(生产中建议在各 Pod/节点通过环境变量 `MOONCAKE_LOCAL_HOSTNAME=$(POD_IP)` 动态注入, 覆盖配置文件中的默认值).
-
-
-
-
-
-
-
-
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
 
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
@@ -4679,189 +6298,6 @@ vllm serve Qwen/Qwen2.5-7B-Instruct \
 
 
 
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -enable_metadata_cleanup_on_timeout (Enable cleanup of HTTP metadata
-      (mooncake/ram/*, mooncake/rpc_meta/*) when client heartbeat times out.
-      Works in two modes: (1) co-located (enable_http_metadata_server=true) via
-      in-process removal, or (2) separately-deployed metadata server via async
-      HTTP DELETE.) type: bool default: false
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-
-在 Mooncake 与 vLLM(如 PD 分离架构中的 `MooncakeConnector` 或分布式 L3 KV Cache 池)协同工作时, `mooncake_master` 负责控制面的对象索引、空间分配与节点心跳管理, 而 Transfer Engine (TE) 负责数据面的 RDMA/TCP 点对点高速传输.
-
-下面从原理、场景、实战配置和避坑要点四个方面, 详细解析 `-enable_metadata_cleanup_on_timeout` 选项.
-
----
-
-### 1. 该选项的详细含义
-
-`-enable_metadata_cleanup_on_timeout`(命令行通常写为 `--enable_metadata_cleanup_on_timeout`, 类型 `bool`, 默认 `false`)用于控制: 当某个客户端(如 vLLM Worker、Mooncake Store 节点)在 Master 侧的心跳超时(即 `--client_ttl` 过期)时, `mooncake_master` 是否顺带自动清理该客户端在 HTTP Metadata Server 中残留的传输层元数据.
-
-要理解它的核心作用, 需要看清两者的职责边界:
-1. HTTP Metadata Server 是无状态且无心跳的:
-   客户端在启动 Transfer Engine 时, 会把自身的节点通信元数据写入 Metadata Server 中, 主要包含两类 Key:
-   * `mooncake/[<cluster>/]ram/<segment>`: 记录该节点注册的内存段描述符(如内存基地址、长度、RDMA `rkey`、TCP 数据端口等路由信息).
-   * `mooncake/[<cluster>/]rpc_meta/<segment>`: 记录该节点的握手 RPC 元数据(用于对端发起连接建立时的 RPC 寻址).
-   *(注: 若配置了 `MC_METADATA_CLUSTER_ID`, 中间会带上 `<cluster>/` 前缀. )*
-   HTTP Metadata Server 本身只是一个简单的内存 KV 服务(支持 GET/PUT/DELETE), 不维护客户端租约(Lease)或心跳.
-2. Master 与清理机制的联动:
-   `mooncake_master` 本身内置了客户端心跳监控线程(`--client_ttl`, 默认 10 秒).
-   * 当该选项为 `false`(默认) 时: 客户端超时后, `mooncake_master` 只会在自己内部卸载(unmount)该 Segment 并失效对应的 KV 副本索引, 不会通知 HTTP Metadata Server, 导致 `ram/*` 和 `rpc_meta/*` 成为永久残留的"僵尸条目".
-   * 当该选项为 `true` 时: `mooncake_master` 在检测到客户端 `--client_ttl` 超时并卸载 Segment 的同时, 会触发元数据清理. 它支持两种拓扑模式:
-     * 同进程内嵌模式(Co-located): 当 Master 启动了 `--enable_http_metadata_server=true` 时, 直接通过进程内方法调用(in-process removal)删除对应 Key, 无额外网络开销.
-     * 独立部署模式(Separately-deployed): 当 HTTP Metadata Server 单独运行在外部进程/节点时, Master 通过异步 HTTP `DELETE` 请求去删除对应 Key(不会阻塞心跳监控线程或 Master 主循环).
-
----
-
-### 2. 该选项的使用场景
-
-在生产级 LLM 推理集群(如基于 K8s 的 vLLM PD 分离集群、多机 L3 KV Cache 池)中, 只要使用了 HTTP Metadata Server 作为 Transfer Engine 的元数据后端, 以下场景强烈建议开启该选项:
-
-1. 节点异常崩溃或被强杀后的重启自愈(OOM、`kill -9`、GPU 掉卡、抢占式实例回收)
-   * 痛点: 正常退出时客户端会主动反注册; 但当 vLLM Worker 因显存/内存 OOM 被系统 Kill、被 `kill -9` 强杀或宿主机宕机时, 客户端来不及执行清理逻辑.
-   * 后果: 如果该 Pod/进程随后重启(复用相同的 `local_hostname` 或 Segment 标识), 新进程往往分配了新的虚拟内存地址、新的 TCP 数据端口或不同的 RDMA 参数(`rkey`/设备索引). 如果不清理旧的 `ram/*` 和 `rpc_meta/*`, 其他存活节点在拉取 KV Cache 时可能会读到旧的错误参数导致传输失败(`TRANSFER_FAIL`), 或者新节点在注册 `rpc_meta` 时因残留 Key 存在而触发冲突. 开启此选项可在 TTL 到期后自动抹除旧记录, 保障重启即用.
-2. 动态扩缩容(Auto-scaling)与长生命周期集群
-   * 在生产环境中, Prefill / Decode 实例或独立的 `mooncake_store_service` 节点会因流量波峰波谷频繁缩容或滚动更新. 长期不清理会导致 HTTP Metadata Server 中堆积大量失效节点条目, 既污染集群视图, 也会消耗 HTTP Metadata Server 的内存配额(其默认限制为 `MC_METADATA_MAX_KEYS=65536`、`MC_METADATA_MAX_TOTAL_BYTES=1GiB`).
-3. vLLM PD 分离与共享 KV Cache 池
-   * 当多个 vLLM 实例共享同一个 Mooncake Store 集群进行 KV Cache 跨节点复用或 Prefill-to-Decode 传输时, 开启此选项可以确保 Master 维护的"逻辑存活拓扑"与 HTTP Metadata Server 维护的"物理传输寻址表"保持最终一致.
-
-*(注: 如果你的集群采用的是 `etcd://` 作为元数据后端(etcd 自带 Lease 过期), 或者采用去中心化的 `P2PHANDSHAKE` 模式, 则不需要也不适用该选项. )*
-
----
-
-### 3. 具体使用方式与示例
-
-下面展示在两种典型部署架构下的完整启动方式与客户端(vLLM / Store)对接示例:
-
-#### 示例 A: Co-located 模式(Master 内嵌 HTTP Metadata Server)
-适合单机多卡、中小规模集群或简化部署(例如 K8s 中将 Master 与 Metadata Server 合并为一个 Pod):
-
-1. 启动 `mooncake_master`(开启内嵌 HTTP Server 与超时清理):
-```bash
-# 如在非回环网络(0.0.0.0)暴露且使用较新版本(0.3.14+), 需配置 Token 或允许内网无鉴权
-export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
-
-mooncake_master \
-  --rpc_address=0.0.0.0 \
-  --rpc_port=50051 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080 \
-  --enable_metadata_cleanup_on_timeout=true \
-  --client_ttl=60
-```
-
-2. 启动 vLLM Worker(作为客户端连接):
-```bash
-export MOONCAKE_MASTER="10.0.1.10:50051"
-export MOONCAKE_TE_META_DATA_SERVER="http://10.0.1.10:8080/metadata"
-export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
-export MOONCAKE_PROTOCOL="rdma"
-export MOONCAKE_LOCAL_HOSTNAME="10.0.1.11"
-
-vllm serve /models/Qwen2.5-72B-Instruct \
-  --tensor-parallel-size 8 \
-  --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_both"}'
-```
-
----
-
-#### 示例 B: Separately-deployed 模式(独立部署 HTTP Metadata Server)
-适合将 Metadata Server 单独抽离为独立进程或独立服务的场景:
-
-1. 先启动独立的 HTTP Metadata Server(在 `10.0.1.20` 上):
-```bash
-export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
-python -m mooncake.http_metadata_server --host 0.0.0.0 --port 8080
-```
-
-2. 启动 `mooncake_master`(必须让 Master 感知到外部 HTTP Metadata Server 的地址):
-Master 会按以下优先级顺序自动推导外部 HTTP Metadata Server 地址:
-1. 优先读取环境变量 `MOONCAKE_TE_META_DATA_SERVER`;
-2. 其次读取 `MOONCAKE_CONFIG_PATH` 所指 JSON 文件中的 `metadata_server` 字段.
-
-* 方式一: 通过环境变量指定(推荐, 最直观)
-  ```bash
-  export MOONCAKE_TE_META_DATA_SERVER="http://10.0.1.20:8080/metadata"
-  export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
-
-  mooncake_master \
-    --rpc_address=0.0.0.0 \
-    --rpc_port=50051 \
-    --enable_http_metadata_server=false \
-    --enable_metadata_cleanup_on_timeout=true \
-    --client_ttl=60
-  ```
-
-* 方式二: 通过 `MOONCAKE_CONFIG_PATH` 配置文件指定
-  创建 `/etc/mooncake/master_config.json`:
-  ```json
-  {
-    "metadata_server": "http://10.0.1.20:8080/metadata"
-  }
-  ```
-  启动 Master:
-  ```bash
-  export MOONCAKE_CONFIG_PATH="/etc/mooncake/master_config.json"
-  export MC_METADATA_HTTP_TOKEN="prod-mooncake-secret-token"
-
-  mooncake_master \
-    --rpc_address=0.0.0.0 \
-    --rpc_port=50051 \
-    --enable_http_metadata_server=false \
-    --enable_metadata_cleanup_on_timeout=true \
-    --client_ttl=60
-  ```
-
-* 如果集群配置了自定义前缀 `MC_METADATA_CLUSTER_ID`:
-  假设 vLLM 客户端设置了 `export MC_METADATA_CLUSTER_ID="cluster_a"`, 那么 `mooncake_master` 启动前也必须导出相同的 `export MC_METADATA_CLUSTER_ID="cluster_a"`, 否则删除路径会缺少 `<cluster>/` 前缀导致清理落空.
-
----
-
-### 4. 使用注意事项(实战避坑指南)
-
-1. 必须配合正确的 `--client_ttl`, 谨防 vLLM 启动/编译期"误杀与误删"(最重要)
-   * 该清理逻辑完全依赖 `--client_ttl`(默认仅 `10` 秒)来判定客户端失活.
-   * 在 vLLM 实际运行中, 加载几十 GB 模型权重、执行 `torch.compile` / CUDA Graph Capture 或出现短时 CPU/GIL 抢占时, 客户端心跳上报很容易出现超过 10 秒的卡顿.
-   * 如果保持默认的 `--client_ttl=10` 且开启本选项, 会导致仍在正常启动或高负载运行中的 vLLM Worker 被误判超时: Master 不仅会卸载其 Segment 引起 `SEGMENT_NOT_FOUND`, 还会顺手把该 Worker 刚注册的 HTTP 元数据删掉, 导致其他节点彻底无法与之建连.
-   * 最佳实践: 在 vLLM 场景下, 建议将 `--client_ttl` 调大至 `60` ~ `120` 秒(覆盖最慢节点初始化和预热窗口).
-
-2. 仅支持 `http://` / `https://` 后端, 且缺少配置会静默降级为关闭
-   * 该功能属于"Opt-in & Best-effort"机制: 如果检测到后端是 `etcd`、`redis` 或 `P2PHANDSHAKE`, 或者在未开启 `--enable_http_metadata_server=true` 的情况下既没有设置 `MOONCAKE_TE_META_DATA_SERVER` 也没有设置有效的 `MOONCAKE_CONFIG_PATH`, `mooncake_master` 会在日志中打印警告, 并自动将该功能降级为禁用(实际生效值为 `false`).
-   * 上线时务必检查 `mooncake_master` 的启动日志, 确认没有出现因未配置 HTTP Metadata Server 而自动禁用的提示.
-
-3. 多机环境下 HTTP 鉴权(`MC_METADATA_HTTP_TOKEN`)的一致性
-   * 自 Mooncake `0.3.14` 起(修复 CVE-2026-103765 后), 当 HTTP Metadata Server 绑定非回环地址(如 `0.0.0.0`)时, 出于安全考虑会强制要求通过 `MC_METADATA_HTTP_TOKEN` 启用 Bearer Token 认证(除非在受信任内网显式设置 `MC_METADATA_HTTP_ALLOW_INSECURE=1`).
-   * 在独立部署模式下, 若服务端开启了 Token 校验, 需注意确保 `mooncake_master` 侧与元数据服务端鉴权策略一致(并检查 Master 日志中是否存在异步 `HTTP DELETE` 失败的日志), 避免清理请求被 401 拒绝.
-
-4. 多节点/多 Rank 部署时确保 Segment 标识唯一
-   * 清理是以客户端注册的 `<segment>`(通常由 `MOONCAKE_LOCAL_HOSTNAME` 决定)为粒度进行删除的.
-   * 在一台机器上运行多个独立的 Mooncake 客户端或 vLLM 实例时, 切勿让它们共用相同的 `local_hostname`/Segment 名, 否则某一个进程崩溃超时触发删除时, 可能会误删同机其他正常进程的元数据.
-
-5. 远端删除失败的非阻塞特性与幂等性
-   * 在独立部署模式下, Master 发出的异步 `HTTP DELETE` 若因网络抖动或 Metadata Server 临时不可用而失败, Master 只会记录错误日志, 不会重试阻塞心跳线程, 也不会影响 Master 主流程运行. 这意味着如果 Metadata Server 当时处于宕机状态, 恢复后可能仍残留极少数脏条目; 但在正常可用状态下, 该机制能可靠地维持元数据清洁.
-
-6. 区分单 Master 与 HA(主备)模式
-   * 如果部署了基于 `etcd` 的 Master HA 集群(`--enable_ha=true`), 只有当前当选的 Leader Master 会执行客户端心跳监控和 Segment 超时卸载. 确保在 K8s StatefulSet 中所有 Master 候选节点都具备一致的环境变量(如 `MOONCAKE_TE_META_DATA_SERVER` 和 `MC_METADATA_CLUSTER_ID`), 以便主备切换后新 Leader 依然具备清理能力.
-
-
-
-
-
-
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
 
 
 
@@ -4874,7 +6310,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake(特别是配合 vLLM / SGLang / LMCache 构建分布式 KV Cache 池或 PD 分离架构)中, `mooncake_master` 作为整个分布式缓存集群的元数据与调度中心(Control Plane), 其可观测性主要依赖于日志快照与内置 HTTP 服务.
 
@@ -5625,7 +7060,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake Store 的分布式 KV Cache 架构(常用于配合 vLLM / SGLang 实现超大规模 Prefix Caching 与 PD 分离场景)中, `mooncake_master` 负责管理全局对象的元数据索引、Segment 生命周期及内存/SSD 淘汰调度.
 
 `-enable_oplog_snapshot` 是 Mooncake 高可用(HA)架构中新一代基于 Batch OpLog 的快照机制的核心开关. 下面从 4 个方面为你详细解析:
@@ -5785,7 +7219,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake(特别是负责分布式 KV Cache 池协调的 Mooncake Store 组件)的架构中, `mooncake_master` 是整个集群的控制面大脑. 下面结合 LLM 推理集群(如 vLLM 配合 `MooncakeStoreConnector` / `LMCache`)的生产实践, 对 `-etcd_endpoints` 选项进行详细解析.
 
 ---
@@ -5940,7 +7373,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake(特别是作为 vLLM 的分布式 KV Cache 存储池 / PD 分离底层传输与缓存后端)的架构中, `mooncake_master` 是整个分布式存储系统的控制面大脑. 你看到的 `-eviction_high_watermark_ratio` 是控制内存池容量管理与淘汰行为最核心的参数之一.
 
@@ -6228,7 +7660,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake(Mooncake Store)的架构体系中, `-global_file_segment_size` 是 `mooncake_master`(控制面协调节点)的一个与传统共享文件系统持久化(Legacy Shared-filesystem `DISK` replicas)相关的配置参数.
 
@@ -6743,7 +8174,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在基于 vLLM + Mooncake 构建分布式 KV Cache 共享池或 PD(Prefill-Decode)分离推理集群时, `mooncake_master` 作为整个存储池的元数据与控制面大脑(负责节点成员管理、Segment 空间分配、KV 块索引与驱逐调度), 其高可用(HA)稳定性直接决定了推理集群在故障场景下的可用性与尾延迟(TTFT/TPOT)表现.
 
 下面从原理、场景、实操示例与工程注意事项四个维度, 对 `-ha_leader_lease_ttl_sec` 进行详细拆解.
@@ -6914,503 +8344,6 @@ mooncake_master --config_path=/etc/mooncake/master_ha.json
 
 
 
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -handler_worker_thread_num (Number of worker threads that run RPC handlers
-      apart from the io threads, so a slow handler cannot delay a Ping (0 = as
-      many as rpc_thread_num)) type: int32 default: 0
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-在 Mooncake Store 架构中, `mooncake_master` 是整个分布式 KV Cache 池的控制面中心(负责集群成员管理、元数据索引、Segment 空间分配以及淘汰/卸载策略调度, 而不参与实际的数据面传输).
-
-结合 Mooncake 的 RPC 线程模型以及在大规模 LLM 推理(如 vLLM / SGLang P/D 分离、Prefix Cache 共享)中的工程实践, 针对 `-handler_worker_thread_num` 选项的详细解析如下:
-
----
-
-### 1. 该选项的含义
-
-`mooncake_master` 的帮助信息如下:
-```bash
--handler_worker_thread_num (Number of worker threads that run RPC handlers
-  apart from the io threads, so a slow handler cannot delay a Ping (0 = as
-  many as rpc_thread_num)) type: int32 default: 0
-```
-
-其核心设计意图是 "RPC 网络 I/O 与业务 Handler 执行的线程隔离":
-
-1. 两类线程池的分工:
-   * RPC I/O 线程(由 `--rpc_thread_num` 控制): 负责底层网络连接的读写(read/write)和事件循环驱动(如果设为默认值 `0`, 实际生效值为 `min(4, CPU 核心数)`).
-   * Handler Worker 线程(由 `--handler_worker_thread_num` 控制): 独立于 I/O 线程的工作线程池, 专门用于执行耗时的控制面业务逻辑(如对象分配 `Put`、元数据查询 `Get`、淘汰、挂载/卸载 Segment 等).
-2. `Ping` 与 `ServiceReady` 的快速通道(Fast Path):
-   * 在 Mooncake Master 中, 除了 `Ping`(客户端心跳保活)和 `ServiceReady`(服务就绪探针)之外的所有 RPC Handler, 都会被调度到 `handler_worker_thread_num` 对应的工作线程池中执行, 而不会阻塞 RPC I/O 线程.
-   * `Ping` 和 `ServiceReady` 直接在 I/O 线程上快速处理并响应. 这样即使某个业务请求非常耗时(例如触发了大规模淘汰、元数据锁竞争或 HA 日志同步), 也不会卡住共用同一个 I/O 线程的其他客户端的心跳请求.
-3. 默认值 `0` 的含义:
-   * 类型为 `int32`, 默认值为 `0`. 当取值为 `0` 时, Master 会自动启动与生效后的 `--rpc_thread_num` 数量相等的 Worker 线程.
-
----
-
-### 2. 该选项的使用场景
-
-在 vLLM 接入 Mooncake 作为外置 KV Cache 池(或用于 P/D 分离场景下的 KV 传输协调)时, 以下场景尤其需要关注并调优该参数:
-
-1. 高并发、大规模集群防止"误踢节点"(核心作用):
-   * Mooncake 客户端(每个 vLLM Worker / TP Rank)依靠定期发送 `Ping` 向 Master 续约(受 `--client_ttl` 控制, 默认 10 秒). 一旦超过 TTL 未收到 `Ping`, Master 会判定客户端失联(`client_expired`)并强制卸载(Unmount)该节点贡献的 DRAM/SSD Segment, 进而引发 `SEGMENT_NOT_FOUND` 或 `NEED_REMOUNT`, 甚至导致 vLLM 推理请求回退到重算(recompute).
-   * 通过将该参数(配合线程隔离机制)设置为合理值, 可以确保高负载下的慢请求不会拖垮心跳通道, 保证集群稳定性.
-2. 控制面高并发 / 高对象吞吐场景(非对称配置: 小 I/O 线程 + 大 Worker 线程):
-   * 在数十到上百张 GPU/NPU 的大型推理集群中, 大量 vLLM 实例同时进行高频前缀缓存查询、`BatchPut` 和驱逐(Eviction).
-   * 此时 I/O 复用本身开销并不大(几个 I/O 线程即可应付数千条 TCP 长连接), 真正的瓶颈在于 Handler 的并发处理与等待. 此时可以保持 `--rpc_thread_num` 较小(例如 `4`~`8`), 而将 `--handler_worker_thread_num` 调大(例如 `16`~`32`), 以提升控制面并发吞吐.
-3. 开启高可用 HA(etcd OpLog)或 SSD Offload 场景:
-   * 当开启 `--enable_ha=true --ha_backend_type=etcd --enable_oplog=true` 时, 元数据变更需要写入 etcd 持久层, 单个 Handler 的耗时(RT)会显著高于纯内存模式.
-   * 当开启 `--enable_offload=true` 时, Master 需要处理大量异步 SSD 持久化队列与淘汰元数据.
-   * 这类场景下 Handler 容易出现长尾延迟, 适当调大 `--handler_worker_thread_num` 可以避免请求队列积压, 同时保住心跳不被阻塞.
-4. Master 与其他服务混部 / CPU 资源受限场景(精细化控线程):
-   * 如果在单机或资源受限的容器(Pod)中部署 `mooncake_master`(甚至与部分推理进程混部), 如果不希望 Master 创建过多线程导致 CPU 上下文切换剧增, 可以显式指定较小的 `--rpc_thread_num` 和 `--handler_worker_thread_num`, 严格控制总线程数.
-
----
-
-### 3. 具体使用示例
-
-> 语法说明: `mooncake_master` 使用 gflags 解析命令行参数, 因此 `-handler_worker_thread_num=16`、`--handler_worker_thread_num=16` 以及 `--handler_worker_thread_num 16` 几种写法在效果上完全等价(官方部署文档通常推荐使用双横线 `--` 风格).
-
-#### 示例 A: 默认配置(适合单机测试或中小规模集群)
-不显式指定该参数(或设为 `0`), 当指定 `--rpc_thread_num=8` 时, Master 实际上会开启 8 个 RPC I/O 线程 + 8 个 Handler Worker 线程:
-```bash
-mooncake_master \
-  --rpc_address=0.0.0.0 \
-  --rpc_port=50051 \
-  --rpc_thread_num=8 \
-  --handler_worker_thread_num=0 \
-  --metrics_port=9003
-```
-*(若 `--rpc_thread_num` 也不传, 在 >=4 核机器上, 默认等价于 4 个 I/O 线程 + 4 个 Worker 线程. )*
-
-#### 示例 B: 大规模 vLLM 集群 / 开启 HA(etcd OpLog)或 SSD Offload 场景(推荐非对称调优)
-假设部署一台 32 核的独立节点运行 `mooncake_master`, 服务百卡规模的 vLLM P/D 分离集群, 并启用了 SSD Offload 与高可用:
-```bash
-mooncake_master \
-  --rpc_address=0.0.0.0 \
-  --rpc_port=50051 \
-  --rpc_thread_num=8 \
-  --handler_worker_thread_num=24 \
-  --client_ttl=30 \
-  --enable_offload=true \
-  --eviction_high_watermark_ratio=0.9 \
-  --eviction_ratio=0.05 \
-  --enable_ha=true \
-  --ha_backend_type=etcd \
-  --ha_backend_connstring="10.0.0.1:2379;10.0.0.2:2379;10.0.0.3:2379" \
-  --enable_oplog=true \
-  --cluster_id=vllm_prod_cluster \
-  --metrics_port=9003
-```
-* 解析: `8` 个 I/O 线程足以高效处理网络收发和全部节点的 `Ping` 心跳; `24` 个 Worker 线程专门用来消化并发的 KV 元数据操作和 etcd OpLog 阻塞等待, 两者相加(32 线程)恰好匹配物理机核数.
-
-#### 示例 C: Kubernetes 容器部署(Deployment `args` 写法)
-在 K8s 中为 `mooncake-master` 分配了 8C 内存资源时, 显式限制两类线程数以避免容器内线程过载:
-```yaml
-containers:
-  - name: mooncake-master
-    image: kvcacheai/mooncake:latest
-    command: ["mooncake_master"]
-    args:
-      - "--rpc_address=$(POD_IP)"
-      - "--rpc_port=50051"
-      - "--rpc_thread_num=4"
-      - "--handler_worker_thread_num=8"
-      - "--enable_http_metadata_server=true"
-      - "--http_metadata_server_port=8080"
-      - "--metrics_port=9003"
-```
-
----
-
-### 4. 使用注意事项
-
-1. 警惕"线程数翻倍"效应(与 `--rpc_thread_num` 的联动):
-   * 很多早期部署脚本习惯直接把 `--rpc_thread_num` 设得很大(如 `--rpc_thread_num=32` 或 `64`). 如果你保持 `--handler_worker_thread_num=0`(默认跟随 `--rpc_thread_num`), Master 实际启动的 RPC 相关线程总数将是 $32 + 32 = 64$ 个(甚至 $64 + 64 = 128$ 个).
-   * 建议: 如果历史配置中 `--rpc_thread_num` 设置得较大, 升级后建议将其调回较合理的值(如 `4`~`16`), 或者显式指定 `--handler_worker_thread_num`, 确保 `rpc_thread_num + handler_worker_thread_num` 不超过可用物理 CPU 核数(或容器 CPU Limit).
-
-2. 并非越大越好, 谨防内部元数据锁竞争:
-   * 增大 `--handler_worker_thread_num` 可以缓解 I/O 等待型慢请求(如 HA 写 etcd)引起的排队; 但对于纯内存元数据操作, Master 内部依然存在全局/分片状态锁(例如全局淘汰扫描、Segment 内存分配等).
-   * 若将 Worker 线程数盲目开到远超 CPU 核数(例如 128、256), 不仅会增加线程上下文切换开销, 还会加剧内部锁竞争, 反而导致平均 RPC 延迟上升. 一般建议从等于核数或 `8`~`32` 起步, 结合压测观察调整.
-
-3. 不要用它代替客户端侧 Heartbeat 问题的排查:
-   * `--handler_worker_thread_num` 解决的是 Master 端慢 Handler 阻塞 `Ping` 的问题.
-   * 在 vLLM / vLLM-Ascend 实践中, 有时也会因为 Client 端原因导致心跳延迟(例如 vLLM 开启了严格的 CPU 绑核策略 `enable_cpu_binding=true`, 导致 Mooncake 客户端的 Ping 线程被抢占或未绑定到空闲核, 从而错过了默认的 10s `--client_ttl`).
-   * 遇到 `SEGMENT_NOT_FOUND` 或频繁重挂载时, 除了检查 Master 线程配置, 还需排查客户端线程调度, 并可视情况适当调大 `--client_ttl`(如 `60` 或 `120` 秒).
-
-4. 注意废弃参数的兼容性:
-   * 旧参数 `--max_threads` 已被废弃, 现由 `--rpc_thread_num` 替代. 当 `--handler_worker_thread_num=0` 时, 它跟随的是最终生效的 `rpc_thread_num`(即显式配置的 `--rpc_thread_num`, 若为 0 则回退到 `--max_threads`, 再否则为 `min(4, CPU cores)`). 新部署请统一使用 `--rpc_thread_num` 和 `--handler_worker_thread_num`.
-
-5. 结合可观测性指标验证调优效果:
-   * 调整该参数后, 建议开启 `--metrics_port=9003` 并接入 Prometheus/Grafana(或直接访问 Master HTTP 端口的 `/metrics` 与 `/metrics/summary`), 重点关注 `master_active_clients` 是否稳定(无意外掉线抖动)、各类 RPC 请求的延迟分布以及 `Put/BatchPut` 失败率, 以数据驱动最终的线程池配比.
-
-
-
-
-
-
-
-
-
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
-
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -http_metadata_server_host (Host for HTTP metadata server to bind to)
-      type: string default: "0.0.0.0"
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-
-在 Mooncake(特别是配合 vLLM / LMCache 做分布式 KV Cache 池化或 Prefill-Decode 分离推理)的架构中, `mooncake_master` 是整个存储与传输体系的控制面核心.
-
-下面结合 Mooncake 的底层实现与生产部署经验, 对 `-http_metadata_server_host` 选项进行详细拆解:
-
----
-
-### 1. 该选项的含义
-
-```bash
--http_metadata_server_host (Host for HTTP metadata server to bind to)
-  type: string default: "0.0.0.0"
-```
-
-#### 背景: 两个"元数据"的区别
-在理解这个参数之前, 需要先区分 Mooncake 中的两层元数据:
-1. Master RPC 元数据(通过 `--rpc_address` 和 `--rpc_port` 暴露, 默认端口 `50051`): 管理 KV Cache 对象逻辑索引、Block 分布、租约(Lease)及淘汰(Eviction)策略.
-2. Transfer Engine(传输引擎)元数据: 底层的 RDMA / TCP / NVLink 传输引擎在各计算/存储节点间直接建立点对点连接(零拷贝数据面)前, 需要一个公共服务来交换各节点的内存 Segment 描述符(如内存地址、网卡信息、传输端口、`rpc_meta` 等). 这个角色通常可以由外部 `etcd`、去中心化的 `P2PHANDSHAKE`, 或者 `mooncake_master` 内置的嵌入式 C++ HTTP 元数据服务器来承担.
-
-#### 参数具体含义
-`-http_metadata_server_host` 用于指定 `mooncake_master` 内置的 HTTP 元数据服务器在启动时要绑定的本地网络主机地址(Bind IP):
-* 默认值 `"0.0.0.0"`: 表示监听当前宿主机上的所有可用 IPv4 网络接口(包括物理网卡、容器虚拟网卡以及本地回环 `127.0.0.1`), 允许跨机节点访问.
-* 指定 `"127.0.0.1"`: 仅绑定到本地回环地址, 只允许本机内部进程访问.
-* 指定具体网卡 IP(如 `"10.10.1.5"`)或 IPv6 地址(如 `"::"`): 仅在特定网卡/协议栈上监听连接请求.
-
-> 联动关系: 该参数本身只是一个监听地址配置, 只有当同时开启 `--enable_http_metadata_server=true`(默认 `false`)时, 内置 HTTP 元数据服务器才会启动, 并与 `--http_metadata_server_port`(默认 `8080`)共同决定最终监听的 `host:port`.
-
----
-
-### 2. 使用场景
-
-1. 单机开发、测试与单节点多卡共享 KV Cache
-   * 需求: 不想额外部署 `etcd` / `Redis`, 也不想单独拉起 Python 版的 `mooncake_http_metadata_server` 进程, 希望一个 `mooncake_master` 进程搞定控制面与传输引擎元数据交换.
-   * 配置: 配合 `--enable_http_metadata_server=true`, 将 `--http_metadata_server_host` 设为 `"127.0.0.1"`, 安全且无额外依赖.
-2. 中小规模跨机集群 / vLLM Prefill-Decode (PD) 分离部署
-   * 需求: Prefill 节点和 Decode 节点分布在不同的物理机/容器上(例如 Machine A 部署 Master + Decoder, Machine B 部署 Prefiller), 双方需要跨机获取彼此的 Transfer Engine 描述符以通过 RDMA/TCP 传输 KV Cache.
-   * 配置: 必须绑定为 `"0.0.0.0"` 或 Master 所在机器对其他节点可达的内网 IP.
-3. 多网卡隔离环境与 Kubernetes 容器化部署
-   * 需求: GPU 服务器通常同时挂载了公网/管理网卡、VPC 业务网卡和高速 RDMA 网卡. 为了防止未授权访问或监听到错误网段, 需要将 HTTP 服务精确绑定到安全的内网 IP.
-   * 配置: 显式指定管理网/内网网卡 IP; 在 Kubernetes 中通常结合 Downward API 注入环境变量 `$(POD_IP)`.
-
----
-
-### 3. 具体示例说明使用方式
-
-#### 示例 1: 单机本地验证(绑定 `127.0.0.1`)
-在单机上同时运行 `mooncake_master` 和 vLLM:
-
-1) 启动 `mooncake_master`:
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --metrics_port=9003 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=127.0.0.1 \
-  --http_metadata_server_port=8080
-```
-启动后可通过 `curl -i http://127.0.0.1:8080/health` 或 `curl -s http://127.0.0.1:9003/metrics/summary` 验证服务是否正常.
-
-2) vLLM / Connector 客户端配置:
-在对应的配置文件(如 LMCache YAML 或 vLLM `MooncakeStoreConnector` 配置)中指向该地址(注意末尾带 `/metadata`):
-```yaml
-# mooncake-config.yaml
-extra_config:
-  local_hostname: "127.0.0.1"
-  metadata_server: "http://127.0.0.1:8080/metadata"
-  master_server_address: "127.0.0.1:50051"
-  protocol: "tcp"
-```
-
----
-
-#### 示例 2: 多机 vLLM PD 分离部署(绑定内网网卡 IP)
-假设集群有两台机器:
-* Machine A(IP: `10.10.1.10`): 运行 `mooncake_master` 和 vLLM Decoder
-* Machine B(IP: `10.10.1.11`): 运行 vLLM Prefiller
-
-1) 在 Machine A 启动 `mooncake_master`(仅绑定到内网 IP `10.10.1.10`, 避免公网暴露):
-```bash
-mooncake_master \
-  --rpc_address=10.10.1.10 \
-  --rpc_port=50051 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=10.10.1.10 \
-  --http_metadata_server_port=8080 \
-  --metrics_port=9003
-```
-*(若希望所有网卡均可访问, 则改为 `--http_metadata_server_host=0.0.0.0`)*
-
-2) 在 Machine B 配置 vLLM(通过 LMCache + Mooncake Store)连接 Machine A:
-```yaml
-# mooncake-prefiller-config.yaml
-chunk_size: 256
-remote_url: "mooncakestore://10.10.1.10:50051/"
-remote_serde: "naive"
-local_cpu: False
-extra_config:
-  local_hostname: "10.10.1.11"
-  metadata_server: "http://10.10.1.10:8080/metadata"
-  master_server_address: "10.10.1.10:50051"
-  protocol: "rdma"
-  device_name: "mlx5_0"
-```
-然后启动 Machine B 的 vLLM Prefiller 实例加载该配置即可跨机完成 KV Cache 的推送与读取.
-
----
-
-#### 示例 3: Kubernetes 部署(绑定 `$(POD_IP)`)
-在 K8s Deployment/RBG 中动态绑定 Pod 的 IP:
-```yaml
-env:
-  - name: POD_IP
-    valueFrom:
-      fieldRef:
-        fieldPath: status.podIP
-command: ["mooncake_master"]
-args:
-  - "--enable_http_metadata_server=true"
-  - "--rpc_address=$(POD_IP)"
-  - "--rpc_port=50051"
-  - "--http_metadata_server_host=$(POD_IP)"
-  - "--http_metadata_server_port=8080"
-  - "--metrics_port=9003"
-```
-
----
-
-### 4. 使用的注意事项
-
-1. 必须显式开启 `--enable_http_metadata_server=true` 且确保编译支持 HTTP
-   * `--enable_http_metadata_server` 默认值为 `false`. 如果只设置了 `--http_metadata_server_host`, 内置 HTTP 服务器根本不会启动.
-   * 如果你是从源码编译 Mooncake, 必须开启 CMake 选项 `-DUSE_HTTP=ON`, 否则启用时会失败或客户端一直报 `metadata not found`.
-
-2. 参数格式切勿携带协议头或端口号
-   * 常见错误写法: `--http_metadata_server_host=http://10.10.1.10` 或 `--http_metadata_server_host=0.0.0.0:8080`.
-   * 正确写法: 它只接受纯主机/IP 字符串用于底层 socket `bind()`, 不能加 `http://` 或 `https://`, 端口号必须由 `--http_metadata_server_port` 单独指定.
-
-3. 区分"服务端 bind 地址"与"客户端连接 URL"
-   * 服务端可以使用 `--http_metadata_server_host=0.0.0.0`, 但跨机客户端配置 `metadata_server`(或环境变量 `MOONCAKE_TE_META_DATA_SERVER`)时绝不能填 `0.0.0.0`, 必须填写服务端实际的物理/内网 IP, 且 URL 路径必须包含 `/metadata`(例如 `http://10.10.1.10:8080/metadata`).
-
-4. 高危安全注意事项(无鉴权风险与 0.3.14+ 版本限制)
-   * Mooncake HTTP 元数据服务器的 `/metadata` 接口支持 `GET`/`PUT`/`DELETE` 操作. 在历史版本(`<= 0.3.13.post1`, 对应 CVE-2026-103765)中该接口默认无鉴权, 一旦绑定 `0.0.0.0` 并暴露在非受信网络, 攻击者可读取、篡改 Segment 描述符甚至劫持重定向 KV Cache 数据流.
-   * 安全建议:
-     * 单机使用务必绑定 `127.0.0.1`.
-     * 跨机生产环境务必将 `--http_metadata_server_host` 绑定到隔离的 VPC/内网管理 IP 并配合防火墙/安全组策略; 对于较新版本(`0.3.14+`)中需要认证的 HTTP metadata server 组件, 绑定非回环地址时需按要求配置 Token(`MC_METADATA_HTTP_TOKEN`)或在严格受控内网显式放行(`MC_METADATA_HTTP_ALLOW_INSECURE=1`).
-
-5. 无持久化、非高可用(Non-HA)的架构局限
-   * `mooncake_master` 内置的 HTTP 元数据服务器数据纯内存存储且不支持 HA. 一旦 `mooncake_master` 发生崩溃或重启, 内置 HTTP 元数据服务器中所有已注册的节点元数据会立即清空, 导致新节点加入失败或存量连接异常(通常需重启客户端重新注册).
-   * 生产推荐: 大规模或要求高可用的线上 LLM 推理集群, 不要依赖 `--enable_http_metadata_server=true`, 而应部署外部 etcd 作为 Transfer Engine 元数据后端, 并配合 `--enable_ha=true --ha_backend_type=etcd` 开启 Master 主备高可用.
-
-6. 避免端口与多网卡冲突
-   * 默认端口 `8080` 极易与集群中其他服务(如 Argo、Ingress、监控面板或某些推理网关)冲突, 生产部署建议显式指定不冲突端口(如 `--http_metadata_server_port=28080`).
-   * 在双栈或特殊 IPv6 环境下, 需要注意部分 link-local 地址(如 `fe80::...`)绑定兼容性问题, 一般建议使用明确的单播地址或 `::`.
-
-7. 命令行参数风格说明
-   * Mooncake 底层基于 `gflags` 解析命令行参数, 因此帮助文档中显示为单横杠 `-http_metadata_server_host`. 在实际使用时, `-http_metadata_server_host=0.0.0.0` 和 `--http_metadata_server_host=0.0.0.0`(或用空格分隔)均可正常识别, 工程脚本中建议统一使用双横杠 `--flag=value` 写法.
-
-
-
-
-
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -http_metadata_server_port (Port for HTTP metadata server to listen on)
-      type: int32 default: 8080
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-在 Mooncake 的分布式 KV Cache 存储与传输架构(Mooncake Store & Transfer Engine)中, `mooncake_master` 是核心的控制面进程. 下面从架构原理与实战角度, 针对 `-http_metadata_server_port` 选项进行详细解析.
-
----
-
-### 1. 该选项的含义
-
-```bash
--http_metadata_server_port (Port for HTTP metadata server to listen on)
-  type: int32 default: 8080
-```
-
-* 字面含义: 指定 `mooncake_master` 进程内嵌的 HTTP 元数据服务器(HTTP Metadata Server) 所监听的 TCP 端口号, 类型为 `int32`, 默认值为 `8080`.
-* 架构原理: 在 Mooncake 中, 控制面实际上包含两类职责不同的服务:
-  1. Master RPC 服务(默认端口 `50051`): 负责全局存储池管理、KV 对象元数据(Key 映射、内存/SSD 分配)、租约(Lease)和淘汰(Eviction)策略.
-  2. Transfer Engine Metadata 服务(元数据握手服务): 负责集群内各个客户端节点(如 vLLM 的 Prefill/Decode 实例、Mooncake Store 存储节点)之间的对等节点发现(Peer Discovery)以及传输拓扑元数据(如节点的 IP/Hostname、RDMA NIC 信息、已注册的内存段 Segment 地址和密钥等)的登记与查询.
-* 传统部署中, Transfer Engine 的元数据服务通常需要外部依赖 `etcd`、`Redis` 或单独启动一个元数据进程. 为了简化部署, `mooncake_master` 支持直接在进程内嵌一个 C++ 实现的轻量级 HTTP Metadata Server(对应参数 `-enable_http_metadata_server`). 开启后, 它就会在 `-http_metadata_server_port` 指定的端口上监听 HTTP 请求, 并对外暴露 `/metadata`(供 Transfer Engine 读写连接元数据)等接口.
-
----
-
-### 2. 该选项的使用场景
-
-1. 轻量级部署 / 开发测试(免去 etcd/Redis 依赖)
-   在单机调试、PoC 验证或中小规模多机推理集群中, 运维一套高可用 `etcd` 或 `Redis` 集群成本较高. 此时直接启用 `mooncake_master` 的内嵌 HTTP 元数据服务, 只需启动一个进程即可同时承载 Master RPC 和元数据服务.
-2. vLLM / SGLang 的 PD 分离(Prefill-Decode Disaggregation)与全局 KV Cache 复用
-   在使用 vLLM + LMCache(`LMCacheConnectorV1`) 或 vLLM 原生 Mooncake Connector 进行跨节点 KV Cache 传输/共享时, 多个 vLLM 实例通过访问该 HTTP 端口交换 RDMA/TCP 传输元数据, 从而建立零拷贝的数据直连通道.
-3. 避免端口冲突与多集群隔离
-   `8080` 是极为常见的默认端口(如 Web 服务、代理服务, 甚至 Mooncake 自身的 `python -m mooncake.mooncake_store_service` 存储节点 REST 服务也默认监听 `8080`). 当同一台宿主机存在端口占用, 或需要在一台机器上拉起多个隔离的 Mooncake 集群(例如同时跑多套不同模型的推理服务)时, 必须通过该参数修改为其他端口(如 `8082`、`9080`、`35880`).
-4. 容器化(Kubernetes)与健康检查集成
-   在 K8s Pod 或 Slurm 集群中编排 `mooncake_master` 时, 往往需要显式规划并暴露自定义端口, 同时配合 `/health` 端点做服务就绪检查(Readiness Check).
-
----
-
-### 3. 具体使用示例
-
-> 注意: `mooncake_master` 基于 gflags 解析命令行参数, 单横杠(`-http_metadata_server_port`)和双横杠(`--http_metadata_server_port`)均可使用.
-
-#### 示例一: 启动 `mooncake_master` 并指定自定义端口(如 `8082`)
-
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --metrics_port=9003 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8082
-```
-启动成功后, 日志中会打印类似信息:
-```bash
-Starting C++ HTTP metadata server on 0.0.0.0:8082
-HTTP metadata server started on 0.0.0.0:8082
-C++ HTTP metadata server started successfully.
-```
-
-#### 示例二: 在 vLLM + LMCache(PD 分离 / KV 缓存共享)中使用
-
-假设 `mooncake_master` 运行在机器 `10.0.0.1` 上(RPC 端口 `50051`, HTTP 元数据端口 `8082`).
-
-1. 编写 LMCache 配置文件 `lmcache-mooncake.yaml`(参考):
-```yaml
-chunk_size: 256
-local_cpu: False
-max_local_cpu_size: 5
-remote_url: "mooncakestore://10.0.0.1:50051/"
-remote_serde: "naive"
-
-extra_config:
-  local_hostname: "10.0.0.2"                  # 当前 vLLM 所在节点的 IP 或唯一主机名
-  metadata_server: "http://10.0.0.1:8082/metadata" # 对应 master 的 http_metadata_server_port
-  master_server_address: "10.0.0.1:50051"     # 对应 master 的 rpc_port
-  protocol: "rdma"                            # 生产推荐 rdma, 无 RDMA 可改用 tcp
-  device_name: "mlx5_0"                       # RDMA 网卡名(tcp 模式可留空)
-  global_segment_size: 17179869184            # 贡献给全局内存池的段大小 (16GB)
-  local_buffer_size: 2147483648               # 本地传输缓冲区大小 (2GB)
-  transfer_timeout: 10
-```
-
-2. 启动 vLLM 实例(以 Prefill/Producer 或通用节点为例):
-```bash
-LMCACHE_CONFIG_FILE=./lmcache-mooncake.yaml \
-vllm serve /models/Qwen3-32B \
-  --port 8000 \
-  --kv-transfer-config '{"kv_connector":"LMCacheConnectorV1","kv_role":"kv_both"}'
-```
-
-#### 示例三: 通过环境变量 / Python SDK 直接连接
-
-如果部署独立的 `mooncake_store_service` 节点或使用 Python API(`MooncakeDistributedStore`), 需将环境变量或入参指向该 HTTP 端口:
-
-```bash
-# 方式 A: 通过环境变量启动独立 Store 存储节点或 SGLang
-export MOONCAKE_MASTER="10.0.0.1:50051"
-export MOONCAKE_TE_META_DATA_SERVER="http://10.0.0.1:8082/metadata"
-export MOONCAKE_PROTOCOL="rdma"
-export MOONCAKE_GLOBAL_SEGMENT_SIZE="32gb"
-python3 -m mooncake.mooncake_store_service --port=8081
-```
-
-```python
-# 方式 B: Python SDK 直接初始化
-from mooncake.store import MooncakeDistributedStore
-
-store = MooncakeDistributedStore()
-store.setup(
-    "10.0.0.2",                        # local_hostname
-    "http://10.0.0.1:8082/metadata",   # metadata_server(注意端口和 /metadata 后缀)
-    512 * 1024 * 1024,                 # global_segment_size
-    128 * 1024 * 1024,                 # local_buffer_size
-    "tcp",                             # protocol
-    "",                                # rdma_devices
-    "10.0.0.1:50051"                   # master_server_address
-)
-```
-
----
-
-### 4. 使用注意事项
-
-1. 必须显式开启 `--enable_http_metadata_server=true`
-   `-enable_http_metadata_server` 的默认值是 `false`. 如果命令行只传入了 `-http_metadata_server_port=8080` 而遗漏了 `--enable_http_metadata_server=true`, 内嵌 HTTP 服务根本不会启动, 客户端请求时会直接报 `Connection refused`.
-
-2. 严格区分 `mooncake_master` 的三个端口, 避免混淆与冲突
-   * `--rpc_port`(默认 `50051`): 控制面 RPC 端口, 填在客户端的 `master_server_address` / `MOONCAKE_MASTER` 中.
-   * `--http_metadata_server_port`(默认 `8080`): Transfer Engine 元数据端口, 填在客户端的 `metadata_server` / `MOONCAKE_TE_META_DATA_SERVER` 中.
-   * `--metrics_port`(默认 `9003`): Master 自身的运维与 Prometheus 监控端口(提供 `/metrics`、`/ha_status` 等管理接口).
-   * 特别注意端口冲突: 如果在同一台机器上同时启动 `mooncake_master`(默认 HTTP 元数据端口 `8080`)和 `python -m mooncake.mooncake_store_service`(默认 REST 服务端口也是 `8080`), 后者会因端口冲突启动失败, 必须通过 `--port=8081` 或修改 `-http_metadata_server_port` 错开.
-
-3. 客户端 URL 格式必须包含协议头和 `/metadata` 路径
-   客户端配置 `metadata_server` 时, 必须填写完整的 HTTP URL: `http://<IP>:<port>/metadata`. 如果漏掉 `http://` 或末尾的 `/metadata`, Transfer Engine 的 HTTP 插件将无法正确解析或写入元数据.
-
-4. 多机部署时的监听地址(`-http_metadata_server_host`)与防火墙
-   * `-http_metadata_server_host` 默认为 `0.0.0.0`. 在纯单机测试时, 为安全起见建议显式指定为 `127.0.0.1`; 在多机集群中需保持 `0.0.0.0` 或绑定为节点的内网可路由 IP(如 K8s 中的 `$(POD_IP)`).
-   * 确保各计算节点(vLLM Worker)到 Master 节点的该 TCP 端口在防火墙/安全组中已放行.
-
-5. 不支持高可用(HA)与持久化, 生产大规模集群慎用
-   * 内嵌的 HTTP Metadata Server 将节点拓扑元数据保存在内存中, 不持久化也不支持主备同步. 一旦 `mooncake_master` 发生崩溃或重启, 所有已注册的 Transfer Engine 元数据会丢失, 可能导致正在运行的节点间传输或新节点加入失败.
-   * 因此官方明确建议: 内嵌 HTTP 服务仅用于开发测试或单点可接受的简化场景; 对于要求高可用的大规模生产环境, 建议使用外部 `etcd` 集群(同时作为 `metadata_server` 和 `ha_backend_type=etcd`). 如果只是想避免中心化单点且部署极简, 也可以评估使用无中心化的 `P2PHANDSHAKE` 模式.
-
-6. 权限隔离与超时元数据清理
-   * 内嵌 HTTP 元数据服务器主要面向受信任的内部高速网络(VPC/RDMA 管理网), 不应将其监听端口暴露在公网或不可信租户网络中.
-   * 当集群节点存在弹性扩缩容或偶发异常退出时, 建议同时开启 `--enable_metadata_cleanup_on_timeout=true` 并合理设置 `--client_ttl`(如 `10` 秒), 以便 Master 及时清理失效客户端的残留元数据.
-
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
 
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
@@ -7559,7 +8492,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake 的分布式 KV Cache 架构中, `mooncake_master` 不仅负责管理客户端节点贡献的 DRAM/SSD 缓存元数据与淘汰策略, 还可以作为一个 KV Cache 生命周期事件发布器(KV Cache Event Publisher).
 
@@ -7716,7 +8648,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 站在资深 LLM 推理与分布式存储(vLLM + Mooncake)开发者的视角, 下面为你详细拆解 `mooncake_master` 中 `-kv_events_bind_endpoint`(命令行传参通常写作 `--kv_events_bind_endpoint`)的设计含义、应用场景、实战示例与避坑指南.
 
@@ -7969,7 +8900,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake Store 中, `mooncake_master` 在开启 KV 事件发布功能(KV Cache Event Publisher)后, 可以通过 ZeroMQ(ZMQ `PUB` socket)向外部的全局缓存索引器或智能路由器(如 Mooncake Conductor、vLLM / Dynamo KV Indexer 等)实时推送 KV Cache 的生命周期事件(`stored`、`removed`、`cleared`).
 
@@ -8235,7 +9165,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake 分布式 KV Cache 存储体系中, `mooncake_master` 不仅负责集群元数据协调与存储分配, 还内置了基于 ZeroMQ(`ZMQ PUB`)的 KV Cache 事件发布器(KV Cache Event Publisher), 用于向外部全局索引器(如 Mooncake Conductor)或支持直连的 KV-aware 路由器广播共享池中 KV 对象的生命周期变更.
 
@@ -8562,7 +9491,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake 的分布式 KV Cache 架构中, `mooncake_master` 是核心的元数据协调器, 负责集群成员管理、缓存对象分配以及淘汰策略执行. 随着 Mooncake 与 vLLM、Mooncake Conductor(全局缓存感知调度器)等组件的深度集成, `mooncake_master` 引入了 KV Cache Event Publisher(基于 ZeroMQ 的 KV 生命周期事件发布器).
 
 下面从高级开发视角, 针对 `-kv_events_model_name` 选项进行详细解析.
@@ -8691,7 +9619,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake 与 vLLM / SGLang 协同构建的分布式 KV Cache 架构中, `mooncake_master` 不仅负责全局元数据的管理与淘汰调度, 在开启 KV 事件发布功能后, 还充当着向全局路由/索引器(如 Mooncake Conductor、llm-d KV-Cache Indexer 等)同步缓存生命周期变化的 Event Publisher.
 
 下面针对 `-kv_events_queue_capacity` 参数进行详细解析:
@@ -8808,7 +9735,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake(Moonshot AI 开源的分布式 KV Cache 存储与传输引擎)架构中, `mooncake_master` 负责管理集群元数据、内存/SSD 空间分配以及对象生命周期. 当你通过 `-DENABLE_KV_EVENTS=ON` 编译并启用了 KV Cache 事件发布器(KV Cache Event Publisher)后, Master 会通过 ZeroMQ(PUB/SUB)向外广播缓存变更事件, 供上层的缓存感知路由器/全局索引器(如 Mooncake Conductor 或 vLLM Router)消费, 从而实现 Prefix Cache-Aware Routing.
 
@@ -8980,161 +9906,6 @@ curl -s http://127.0.0.1:9003/kv_events/status
 
 
 
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -max_kv_soft_pin_ttl (Maximum request-level soft pin TTL for kv objects.
-      Supports raw milliseconds or duration strings with ms, s, m, or h
-      suffixes) type: string default: "604800000"
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-
-在 Mooncake(特别是其分布式 KV Cache 存储引擎 Mooncake Store)的架构中, `mooncake_master` 作为中心元数据与控制面节点, 负责全局内存/SSD 池的分配、租约(Lease)管理以及缓存淘汰(Eviction)策略.
-
-以下从含义、使用场景、具体示例及注意事项四个维度, 详细解析 `-max_kv_soft_pin_ttl` 参数.
-
----
-
-### 1. 该选项的含义
-
-```bash
--max_kv_soft_pin_ttl (Maximum request-level soft pin TTL for kv objects.
-  Supports raw milliseconds or duration strings with ms, s, m, or h
-  suffixes) type: string default: "604800000"
-```
-
-* 核心定义: `-max_kv_soft_pin_ttl` 用于指定 `mooncake_master` 所允许接受的、单次请求级(request-level)KV 对象软固定(Soft Pin)TTL 的最大上限.
-* 格式与默认值: 类型为字符串(`string`), 支持纯毫秒数值(如 `"604800000"`)或带有 `ms`、`s`、`m`、`h` 后缀的时间字符串(如 `"30m"`、`"24h"`). 默认值 `"604800000"` 对应 604,800,000 毫秒, 即 7 天.
-
-#### 关联机制解析: 什么是 Soft Pin?
-Mooncake Store 针对 KV Cache 设计了三层生命周期保护机制:
-1. 普通缓存: 在达到高水位(`eviction_high_watermark_ratio`)或写入空间不足时, 按近似 LRU 策略淘汰.
-2. Soft Pin(软固定): 用于标记重要且高频复用的 KV 对象(如 System Prompt). 在触发内存淘汰时, 未开启 Soft Pin 的普通对象会优先被淘汰; Soft Pin 对象在 TTL 过期前享有最低淘汰优先级, 仅在内存严重不足且没有其他普通对象可淘汰时才会被回收(取决于 `-allow_evict_soft_pinned_objects`, 默认 `true`).
-3. Hard Pin(硬固定): 通过 `with_hard_pin=true` 在创建时设置, 永远不会被自动淘汰(通常用于模型权重或关键元数据, 而非普通 KV Cache).
-
-在 `mooncake_master` 中, 共有三个启动参数协同控制 Soft Pin 行为:
-* `-default_kv_soft_pin_ttl`(默认 `1800000` ms, 即 30 分钟): 当请求启用 Soft Pin 但未显式指定 TTL 时, Master 自动赋予的默认时长.
-* `-max_kv_soft_pin_ttl`(默认 `604800000` ms, 即 7 天): 硬性安全阈值(Guardrail). 客户端在写入 KV 或调用控制接口时自定义传入的 TTL 如果超过此值, Master 会直接拒绝该请求.
-* `-allow_evict_soft_pinned_objects`(默认 `true`): 当常规缓存已清空仍空间不足时, 是否允许强制淘汰尚未过期的 Soft Pin 对象.
-
----
-
-### 2. 该选项的使用场景
-
-1. 防止客户端或上层推理框架滥用超长 TTL, 避免缓存池"僵化"
-   * 在多业务线或多租户共用一个 Mooncake 集群(接入多个 vLLM / SGLang 实例)时, 不同业务可能会自定义写入的 `soft_pin_ttl_ms`. 如果没有上限限制, 某个客户端因配置错误传入极大的 TTL(例如几个月), 会导致大量低价值 KV 长期占用高优先级配额. 通过收紧 `-max_kv_soft_pin_ttl`(如设为 `2h` 或 `12h`), 可以保护集群缓存周转率.
-2. 高价值、跨周期复用 KV Prefix 的长效保留
-   * 系统默认的 `-default_kv_soft_pin_ttl` 仅有 30 分钟. 对于全天候高频命中的超长 System Prompt、Agent 工具定义(Tool Schemas)、RAG 公共知识库文档前缀等, 30 分钟可能不够用. 业务侧显式申请几小时甚至数天的 Soft Pin TTL 时, 需要确保 Master 的 `-max_kv_soft_pin_ttl` 足够大以放行此类请求.
-3. 配合外部 KV-Aware Router 实现动态会话(Session)生命周期管理
-   * 在 PD 分离(Prefill-Decode Disaggregation)或智能路由(如 NVIDIA Dynamo / 自定义网关)架构中, 路由器可以根据会话状态通过 Master HTTP Admin 接口动态刷新某些 KV Block 链的 Soft Pin TTL(例如多轮对话活跃时续期 `15m`, 长休眠 VIP 会话设为 `6h`). `-max_kv_soft_pin_ttl` 为调度器提供了统一的服务端上限约束.
-4. 配合 `-allow_evict_soft_pinned_objects=false` 实现"有界强保护"
-   * 如果某类高 SLA 推理集群为了保证热点前缀绝不被低优先级批量请求挤出内存, 将 `-allow_evict_soft_pinned_objects` 设为 `false`, 此时必须调小 `-max_kv_soft_pin_ttl`(例如 `1h`), 防止不可淘汰对象无限堆积导致内存池彻底写满.
-
----
-
-### 3. 具体示例说明使用方式
-
-#### 示例 1: `mooncake_master` 命令行启动配置
-
-场景 A: 严格限制最大 Soft Pin 时长为 4 小时, 默认 15 分钟
-```bash
-./mooncake_master \
-  --port=50051 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080 \
-  --default_kv_soft_pin_ttl=15m \
-  --max_kv_soft_pin_ttl=4h \
-  --allow_evict_soft_pinned_objects=true
-```
-*(说明: 支持直接传毫秒 `"14400000"`, 或使用 `"4h"`、`"240m"` 等带后缀的字符串. )*
-
-#### 示例 2: Python 客户端(`mooncake.store`)写入 KV 对象时的校验行为
-
-在使用 Mooncake Python SDK(vLLM / 自定义 Connector 底层同样基于此逻辑)写入数据时, 通过 `ReplicateConfig` 配置 Soft Pin:
-
-```python
-from mooncake.store import MooncakeDistributedStore, ReplicateConfig, SoftPinAction
-
-store = MooncakeDistributedStore()
-# 假设已完成 store.setup(...) 连接上述 max_kv_soft_pin_ttl=4h (14,400,000 ms) 的 Master
-
-# 1. 合法请求: 显式指定 2 小时(7,200,000 ms <= 4 小时上限)-> 成功
-config_ok = ReplicateConfig()
-config_ok.replica_num = 1
-config_ok.soft_pin_action = SoftPinAction.ENABLE
-config_ok.soft_pin_ttl_ms = 2 * 3600 * 1000  # 7,200,000 ms
-store.put("system_prompt_kv_block_0", kv_bytes, config_ok)
-
-# 2. 缺省请求: 启用 Soft Pin 但不指定 TTL -> 自动采用 Master 的 default_kv_soft_pin_ttl (15 分钟)
-config_default = ReplicateConfig()
-config_default.soft_pin_action = SoftPinAction.ENABLE
-# config_default.soft_pin_ttl_ms 为 None
-store.put("session_prefix_kv_block_1", kv_bytes, config_default)
-
-# 3. 越界请求: 指定 24 小时(86,400,000 ms > 4 小时上限)-> Master 直接拒绝该操作!
-config_exceed = ReplicateConfig()
-config_exceed.soft_pin_action = SoftPinAction.ENABLE
-config_exceed.soft_pin_ttl_ms = 24 * 3600 * 1000
-# 调用 put 时将因 TTL 超过 max_kv_soft_pin_ttl 而返回失败/抛出异常
-store.put("oversized_ttl_kv_block", kv_bytes, config_exceed)
-```
-
-#### 示例 3: 通过 Master Admin HTTP 接口动态调整已有 KV 的 Soft Pin
-
-无需重写 KV Payload, 运维工具或外部 Router 可直接向 Master Admin HTTP 端口(默认 Prometheus/Admin 端口, 如 `9003`)发送 `POST /api/v1/soft_pin` 请求, 同样受 `-max_kv_soft_pin_ttl` 约束:
-
-```bash
-# 为已存在的 KV 对象动态续期/设置 60 秒 Soft Pin(若超过 max_kv_soft_pin_ttl 会被拒绝)
-curl -X POST http://localhost:9003/api/v1/soft_pin \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "tenant_id": "default",
-    "keys": ["vllm_block_hash_a1b2", "vllm_block_hash_c3d4"],
-    "ttl_ms": 60000
-  }'
-
-# 提前取消 Soft Pin
-curl -X POST http://localhost:9003/api/v1/soft_unpin \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "tenant_id": "default",
-    "keys": ["vllm_block_hash_a1b2", "vllm_block_hash_c3d4"]
-  }'
-```
-
----
-
-### 4. 使用的注意事项
-
-1. 严格的大小关系与拒绝语义(无自动截断)
-   * Master 对超限的 `soft_pin_ttl_ms` 不会静默截断(Clamp)为最大值, 而是直接拒绝(Reject). 因此在配置上务必保证 `default_kv_soft_pin_ttl <= max_kv_soft_pin_ttl`, 且客户端(如 vLLM Connector)传入的值不能大于服务端配置, 否则会导致 `Put` 写入直接报错.
-2. 仅支持特定的时间单位后缀
-   * 参数说明明确指出仅支持纯毫秒数值或 `ms`、`s`、`m`、`h` 后缀. 不要使用 `d`(天)等未支持的后缀(例如要设 7 天, 应写为 `"604800000"` 或 `"168h"`, 而不能写 `"7d"`).
-3. Soft Pin 生命周期是固定的, 读操作不会续期
-   * Soft Pin 的截止时间(Deadline)在对象第一个副本变为可读(或调用 `/api/v1/soft_pin`)时就已固定. 后续的 `Get` 读取操作只会刷新对象的短期读租约(Lease, 默认 10 秒)来防止读取过程中数据被淘汰, 不会延长 Soft Pin 的 TTL. 如需延长, 必须通过 Upsert 写入或 `/api/v1/soft_pin` 显式刷新.
-4. TTL 到期不会删除数据, 也不阻断显式删除
-   * Soft Pin TTL 过期后, 对象只是退化为普通缓存对象, 变为正常 LRU 淘汰候选, 对象数据本身不会被立刻删除, 在被真正淘汰前依然可以命中读取.
-   * 另外, 只要对象当前没有活跃的读 Lease, 客户端调用 `Remove` 或 `RemoveAll` 仍然可以直接删除处于 Soft Pin 保护期内的对象.
-5. 状态易失性(Volatile): 不持久化到 Snapshot 或 HA OpLog
-   * Soft Pin 仅作为 Master 运行时内存中的淘汰优先级标记, 不会被写入元数据快照(Snapshot)或高可用操作日志(HA OpLog). 一旦 `mooncake_master` 重启恢复或发生 HA 主备切换(Standby Promotion), 所有恢复出来的 KV 对象都会降级为普通缓存. 如果业务对某些数据有"重启后也绝不能被淘汰"的强需求, 应改用 Hard Pin(`with_hard_pin=True`), 或在主备切换后由调度层重新调用 `/api/v1/soft_pin`.
-6. 避免与 `allow_evict_soft_pinned_objects=false` 组合导致池满死锁
-   * 如果将 `-allow_evict_soft_pinned_objects` 设为 `false`, 同时 `-max_kv_soft_pin_ttl` 保持默认的 7 天甚至更长, 极易导致缓存池被大量未过期 Soft Pin 对象塞满. 一旦达到容量上限且找不到可淘汰对象, 所有新推理请求的 KV 写入(`PutStart`)都会因 OOM 而失败.
-7. `SoftPinAction` 组合限制与 `0` 值的特殊含义
-   * 只有在 `SoftPinAction.ENABLE` 时才允许设置 `soft_pin_ttl_ms`, 在 `PRESERVE` 或 `DISABLE` 模式下传入 TTL 覆盖会被 Master 拒绝.
-   * 若在 `ENABLE` 或 `/api/v1/soft_pin` 中显式传入 `0`, 意味着清除 Soft Pin 保护, 将其直接作为普通缓存提交.
-8. vLLM 多层级 KV Page 映射注意事项
-   * 在 vLLM 等推理引擎集成中, 一个逻辑上的 KV Page/Block 可能会按 Layer Group 切分为多个底层物理 Object Key 存入 Mooncake. 如果使用 HTTP Admin 接口手动管理这些 KV 的 Soft Pin, 必须传入该逻辑 Page 对应的全部物理 Object Key, 否则会出现同一个 Block 的部分层被保护、部分层被淘汰的不一致现象.
-
-
--------------------------------------------------------------------------------------------
-
-
-
-
 
 Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
 ```bash
@@ -9145,7 +9916,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake(尤其是与 vLLM 配合构建分布式 KV Cache 池及 PD 分离架构时)的架构中, `mooncake_master` 作为控制面核心, 内部通过 `TaskManager` 管理各类后台及控制面异步任务.
 
@@ -9290,135 +10060,6 @@ while True:
 
 
 -------------------------------------------------------------------------------------------
-
-
-
-
-
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -max_threads (Maximum number of threads to use (deprecated, use
-      rpc_thread_num)) type: int32 default: 16
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-作为长期使用 Mooncake + vLLM 构建大规模推理(如 PD 分离、全局 KV Cache 池化)的开发者, 针对你看到的 `mooncake_master` 启动参数:
-
-```bash
-    -max_threads (Maximum number of threads to use (deprecated, use
-      rpc_thread_num)) type: int32 default: 16
-```
-
-下面从底层机制到生产实践, 逐一为你详细解答:
-
----
-
-### 1. 该选项的含义
-
-* 核心作用: `-max_threads` 用于指定 `mooncake_master` 进程中 RPC 服务线程池的线程数量.
-* 技术背景:
-  在 Mooncake 的架构中, 控制面与数据面是分离的:
-  * 数据面(Data Plane): 实际的 KV Cache 张量传输由各个客户端(vLLM Prefill/Decode 实例或存储节点)之间通过 Transfer Engine(RDMA / TCP / AscendDirect 等)点对点直接搬运, 不经过 `mooncake_master`.
-  * 控制面(Control Plane): `mooncake_master` 作为中心元数据协调节点, 负责集群成员管理、内存段挂载(`MountSegment`)、对象分配与查询(`PutStart`/`PutEnd`/`Get`/`Exist`/`Del`)、缓存淘汰策略以及客户端心跳/租约维护(`Ping`/Lease).
-  * 这些控制面请求均通过内置的高性能 C++ RPC 框架(`coro_rpc_server`)接收与处理, 而 `-max_threads` 决定的就是底层 RPC 服务端用于处理连接 I/O 与请求调度的并发线程数.
-* 类型与默认值: 类型为 `int32`, 在你当前查看的 Mooncake 版本(例如 v0.3.14 左右)中默认值为 `16`(注: 早期部分版本默认是 `4`, 而在较新的主干版本中 `--rpc_thread_num` 默认设为 `0` 并在未指定时回退到 `max_threads` 或 `min(4, CPU核数)`).
-* 废弃(Deprecated)状态: 括号中明确标注 `(deprecated, use rpc_thread_num)`. 这意味着 `-max_threads` 是历史遗留参数, 官方已将其标记为即将废弃, 新版本统一推荐使用命名更语义化的 `--rpc_thread_num` 来替代它(类似 `--port` 被废弃、推荐使用 `--rpc_port`).
-
----
-
-### 2. 该选项的使用场景
-
-虽然该参数已不建议在新脚本中继续使用(应改用 `--rpc_thread_num`), 但它在以下实际场景中非常关键(无论是配置 `-max_threads` 还是 `--rpc_thread_num`):
-
-1. 多机多卡、大规模 vLLM 集群(高并发控制面压力)
-   在 vLLM V1 多进程架构(`TP` / `DP` / `EP`)下, 每一个 GPU/NPU Worker 进程通常都会作为一个独立的 Mooncake Client 与 `mooncake_master` 通信.
-   * 例如 8 机 64 卡部署 DeepSeek-R1/V3 做 PD 分离, 瞬时会有大量 Worker 并发执行 `mount_segment` 初始化, 并在推理期间高频调用 `PutStart`、`PutEnd`、`Get`(尤其是开启 Layerwise 分层传输或 KV 块粒度较小时, RPC QPS 会暴涨).
-   * 如果线程数过小, Master 处理不过来, 会导致客户端 RPC 排队、超时(`Connection timed out`)甚至心跳响应延迟触发客户端过期(`client_expired`). 此时需要调大线程数(如 `32`、`64` 甚至 `128`).
-2. 老版本脚本/镜像的向后兼容
-   如果你维护的是早期版本编译的 `mooncake_master` 二进制, 或者沿用了社区旧的启动脚本、Docker Entrypoint、K8s Helm Chart, 里面可能还在使用 `-max_threads`. 保留该参数是为了保证旧配置平滑升级而不直接报错退出.
-3. CPU 资源受限或混部环境下的资源限制(调小线程数)
-   如果 `mooncake_master` 部署在核数很少的测试机/容器(如仅分配了 4 核 CPU), 或者与 vLLM 推理进程混部在同一台物理机上, 默认的 `16` 个线程可能会引起不必要的上下文切换或抢占 vLLM Python/Torch/TransferEngine 的 CPU 资源, 此时需要显式将其调小(如 `4` 或 `8`).
-
----
-
-### 3. 具体使用示例
-
-`mooncake_master` 使用 Google `gflags` 解析命令行参数, 因此 `-param value`、`--param value` 和 `--param=value` 三种写法均合法.
-
-#### 示例 A: 使用 `-max_threads` 的传统写法(仅用于兼容旧版本或旧脚本)
-假设在一个 8 机多卡的 vLLM PD 分离集群中启动 Master(高并发元数据请求场景), 把线程数调高到 `64`:
-
-```bash
-mooncake_master \
-  -port 50051 \
-  -max_threads 64 \
-  -metrics_port 9003 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080
-```
-
-#### 示例 B: 现代生产环境推荐写法(用 `--rpc_thread_num` 替代 `-max_threads`)
-结合 vLLM + Mooncake KV Cache 池化 / PD 分离的最佳实践, 应替换为 `--rpc_thread_num` 和 `--rpc_port`:
-
-```bash
-mooncake_master \
-  --rpc_address=0.0.0.0 \
-  --rpc_port=50051 \
-  --rpc_thread_num=32 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080 \
-  --eviction_high_watermark_ratio=0.90 \
-  --eviction_ratio=0.05 \
-  --enable_metric_reporting=true \
-  --metrics_port=9003
-```
-
-#### 示例 C: 在资源受限容器或单机联调场景下调小线程数
-例如在一个只有 4 核 CPU quota 的容器里, 或者单机跑少量 vLLM 实例做验证:
-
-```bash
-mooncake_master \
-  --rpc_port=50051 \
-  --rpc_thread_num=4 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_port=8080
-```
-
-验证参数是否生效:
-启动后观察 `mooncake_master` 的第一行 `INFO` 日志(来自 `master.cpp`), 可以看到实际生效的数值. 例如当你使用 `--rpc_thread_num 32` 时, 日志中会同步打印:
-```bash
-I... master.cpp:296] Master service started on port 50051, ..., max_threads=32, ..., rpc_thread_num=32, ...
-```
-
----
-
-### 4. 使用该选项的注意事项
-
-1. 尽早迁移至 `--rpc_thread_num`, 避免后续版本升级踩坑
-   由于 `-max_threads` 已被标记为 `deprecated`, 未来版本随时可能将其彻底移除, 届时启动脚本如果还带着 `-max_threads` 会直接因未知 flag 启动失败. 新建部署脚本请一律使用 `--rpc_thread_num`.
-2. 切勿同时混用 `-max_threads` 和 `--rpc_thread_num`
-   不要在同一个命令中同时传这两个参数且赋予不同的值. 在代码实现中, `--rpc_thread_num` 优先级更高(只要设置了有效的 `rpc_thread_num`, 就会覆盖 `max_threads`), 混用极易造成运维排查时的认知混乱.
-3. 不要误以为调大它能提升 KV Cache 的网络传输带宽
-   这是使用 Mooncake 时最常见的误区. `mooncake_master` 不经手实际的 KV Cache 字节流. 如果出现 Prefill 到 Decode 的 KV 传输慢, 应该排查的是 RDMA 网卡状态、Transfer Engine 协议配置(TCP vs RDMA/AscendDirect)、是否开启 `batch_put`/`batch_get` 合并小对象 RPC, 而不是盲目把 Master 的 `-max_threads` 调到很大. 调大该参数解决的是元数据高并发查询/分配/挂载的排队和超时问题.
-4. 注意 CPU 核数上限与锁竞争, 切忌盲目设得过大
-   * 线程数不是越大越好. 如果物理机或容器只分配了 16 核 CPU, 却设置了 `-max_threads 128`, 不仅会导致剧烈的线程上下文切换开销, 还会加剧 Master 内部元数据全局结构(如 Segment 分配器、对象索引表、淘汰队列)上的互斥锁竞争, 反而降低吞吐、拉高尾延迟.
-   * 经验法则: 一般设置为物理可用 CPU 核数的 `1x` 左右(中小集群 `8~16`, 大型多机集群 `32~64`; 只有在确认 Master 机器 CPU 核数充足且并发客户端极多时才考虑 `64~128`).
-   * 在容器(K8s/Docker)中, gflags 默认值 `16` 是静态写死的, 不会自动缩容到容器的 `cgroup CPU limit`(较新的版本才引入了 `min(4, CPU cores)` 的兜底). 若容器 CPU 配额较小, 务必手动调低.
-5. 留意心跳超时与阻塞问题(大集群启动场景)
-   在部分版本中, 客户端心跳(`Ping`)与常规元数据请求共享这组 RPC 线程. 如果大量 vLLM Worker 同时启动执行耗时操作或突发大量淘汰/卸载任务, 可能会短暂打满线程池, 导致心跳处理延迟并引发 `client_expired`.
-   * 解决方案: 除了适当调大 `--rpc_thread_num` 外, 如果在较新版本的 Mooncake 中, 还可以关注并使用 `--handler_worker_thread_num` 参数(该参数将普通业务逻辑从 RPC I/O 线程中剥离出来, 确保 `Ping` 和 `ServiceReady` 心跳永远不会被慢请求阻塞); 同时在超大规模集群启动阶段, 可配合调大 `--rpc_conn_timeout_seconds` 来避免建连超时.
-6. 避免与 vLLM 计算/通信密集型节点争抢 CPU
-   在生产环境中, 建议将 `mooncake_master` 独立部署在专门的控制节点或 CPU 富余的节点上; 若必须与 vLLM 推理服务混部在同一台 GPU 服务器上, 强烈建议限制 `mooncake_master` 的线程数, 并用 `taskset` 或 cgroup 进行绑核隔离, 防止影响 vLLM 的 Token 调度与 CUDA Kernel 下发延迟.
-
-
-
--------------------------------------------------------------------------------------------
-
 
 
 
@@ -9730,8 +10371,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
-
 
 从 `mooncake_master`(Mooncake Store 的核心元数据与控制面协调服务)以及其在大模型(LLM)推理(如 vLLM + LMCache / MooncakeStoreConnector、PD 分离架构)中的实践视角来看, `-max_total_processing_tasks` 是 Master 端 Task Manager(任务管理器) 的核心流控与资源保护参数.
 
@@ -10053,7 +10692,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在以 vLLM / SGLang + Mooncake 构建分布式推理架构(如 Prefill-Decode 分离与全局 KVCache 池化)时, `mooncake_master` 是整个存储平面的控制与元数据大脑. 你看到的 `-metrics_host` 选项正是控制其内置 HTTP 监控与管理服务网络监听行为的核心参数.
 
@@ -10693,8 +11331,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
-
 在 LLM 推理架构(如 vLLM 结合 Mooncake 实现 PD 分离与全局分布式 KVCache 池化)中, Mooncake Store 支持将热/温 KVCache 从显存(VRAM)、主机内存(DRAM)进一步下沉/扩展到基于 NVMe-over-Fabrics(简称 NoF, NVMe-oF SSD Pool) 的远端共享 SSD 存储池中(通过 `-DUSE_NOF=ON` 编译开启).
 
 你看到的 `-nof_heartbeat_failures_threshold` 是 `mooncake_master` 针对 NoF 存储池健康检查的核心控制面参数之一. 以下从四个维度为你详细拆解:
@@ -10831,8 +11467,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
-
 
 在 Mooncake(特别是结合 vLLM 做 KVCache 池化与 PD 分离推理)的架构中, `-nof_heartbeat_interval_sec`(也可写作 `--nof_heartbeat_interval_sec`)是 `mooncake_master` 控制平面针对 NVMe-oF SSD 存储池(NoF Tier) 的核心健康检查参数.
 
@@ -10986,7 +11620,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake + vLLM 的分布式 KV Cache 架构中, `mooncake_master` 负责全局元数据调度、存储段(Segment)生命周期管理以及淘汰策略控制. 你看到的 `-nof_heartbeat_probe_timeout_ms` 是 Mooncake NVMe-oF SSD 池(NoF, NVMe over Fabrics SSD Pool) 实验性特性中的控制面探活参数之一.
 
 以下从四个方面为你详细剖析该选项:
@@ -11128,8 +11761,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
-
 
 在 Mooncake Store(特别是与 vLLM 集成作为分布式 L3/L4 KV Cache 池)的架构中, `-offload_cap_ratio`(通常写作 `--offload_cap_ratio`)是 `mooncake_master` 控制面在启用 SSD Offload(持久化卸载)时用于平衡"内存回收速度"与"SSD 队列压力"的核心流控参数.
 
@@ -11413,7 +12044,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake Store 的分级存储架构(L3 分布式 DRAM 池 + L4 本地 NVMe SSD 池)中, `-offload_on_evict`(命令行中通常写作 `--offload_on_evict`)是 `mooncake_master` 控制平面中最核心的下沉时机调度开关之一.
 
@@ -11775,7 +12405,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 LLM 推理架构(如基于 vLLM / SGLang 的 PD 分离或 L3 KV Cache 共享存储集群)中, Mooncake Store 的 `mooncake_master` 负责全局 KV Cache 对象的元数据索引、存储池(DRAM/SSD)空间分配、节点(Segment)生命周期管理以及数据淘汰(Eviction).
 
@@ -12256,7 +12885,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake(尤其是分布式 KVCache 存储组件 Mooncake Store)与 vLLM/SGLang 集成的云原生部署场景中, `mooncake_master` 是负责集群成员管理、对象元数据索引以及副本分配/淘汰策略的中心协调节点. 你看到的 `-pod_name` 选项是 Mooncake Kubernetes 原生高可用(K8s-Native HA) 架构中用于服务发现和流量路由的关键参数.
 
 下面结合 Mooncake 的架构与实际工程实践, 逐一详细说明:
@@ -12687,155 +13315,6 @@ spec:
 
 -------------------------------------------------------------------------------------------
 
-
-
-
-
-Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 我查看 mooncake_master 命令的帮助文档, 有如下选项:
-```bash
-    -port (Port for master service to listen on (deprecated, use rpc_port))
-      type: int32 default: 50051
-```
-1、请详细说明该选项的含义.
-2、请详细说明该选项的使用场景.
-3、请使用具体的示例说明该选项的使用方式.
-4、请详细说明该选项使用的注意事项.
-
-
-在 Mooncake(`kvcache-ai/Mooncake`)与 vLLM 集成的分布式 KV Cache 架构中, `mooncake_master` 是整个存储池的中心协调与元数据控制节点. 针对你看到的 `-port` 选项, 下面从含义、使用场景、具体示例及注意事项四个方面为你详细拆解:
-
----
-
-### 1. 该选项的含义
-
-```bash
-    -port (Port for master service to listen on (deprecated, use rpc_port))
-      type: int32 default: 50051
-```
-
-* 核心作用: 指定 `mooncake_master` 对外提供 控制面 RPC 服务 所监听的 TCP 端口号(`int32` 类型, 默认值为 `50051`).
-* 控制面与数据面分离: Mooncake 采用控制面与数据面分离的设计. `mooncake_master` 并不直接参与大块 KV Cache 张量的网络传输(实际字节由客户端的 Transfer Engine 通过 RDMA / TCP / NVLink / Ascend Direct 点对点直接搬运); 所有的存储客户端(包括独立的 `mooncake_client` 进程, 以及内置在 vLLM 中的 `MooncakeStoreConnector`、`LMCacheConnectorV1` 等)都会通过该端口向 Master 发起轻量级 RPC 请求, 完成以下控制操作:
-  * 注册/挂载本地内存或存储段(`MountSegment`)
-  * 写入 KV Block 元数据协调(`PutStart` / `PutEnd`)
-  * 查询对象副本位置与申请读租约(`GetReplicaList`)
-  * 对象删除、心跳保活与全局内存水位淘汰(Eviction)调度
-* 为什么被标记为 `deprecated`:
-  随着功能演进, `mooncake_master` 新增了内嵌 HTTP 元数据服务端口(`--http_metadata_server_port`)和监控指标端口(`--metrics_port`). 为了避免语义歧义, 官方将原 `-port` 参数重命名为更明确的 `--rpc_port`.
-  在源码逻辑中, `--rpc_port` 的字面默认值为 `0`; 当未指定 `--rpc_port`(即为 `0`)时, 程序会自动回退读取旧参数 `--port`(默认 `50051`) 并打印警告日志: `port is deprecated, use rpc_port instead`.
-
----
-
-### 2. 该选项的使用场景
-
-在实际的大模型推理(LLM Serving)与 Mooncake 部署中, 修改或显式指定该端口(推荐使用 `--rpc_port`)主要适用于以下场景:
-
-1. 默认端口 `50051` 冲突
-   `50051` 是 gRPC 生态的常见默认端口. 如果同一台宿主机上已经部署了其他 gRPC 服务(如 Triton、Milvus、其他微服务或另一个测试集群), 必须通过该参数修改监听端口.
-2. 多机/多实例 vLLM 共享全局 KV Cache 池(Prefix Caching)
-   多个 vLLM 实例通过 `MooncakeStoreConnector` 或 `LMCacheConnectorV1` 接入同一个 `mooncake_master`, 实现跨实例的前缀缓存(Prefix Cache)复用和显存向 DRAM/SSD 的卸载(Offloading). 所有 vLLM Worker 都需要连接至 Master 指定的该 RPC 端口.
-3. Prefill-Decode(PD)分离部署
-   在 PD 分离架构中, Prefill 节点(`kv_producer`)、Decode 节点(`kv_consumer`)以及独立的 `mooncake_client` 存储池节点需要统一向 Master 注册并协调缓存位置, 通常会配合自定义端口进行规范化的服务编排.
-4. 单机多套独立集群隔离 / 自动化压测
-   在同一台开发机或 CI 环境中并行启动多组相互隔离的 vLLM + Mooncake 集群(例如分别服务不同模型或不同租户), 需要为每个 `mooncake_master` 分配不同的端口(如 `50061`、`50063`、`35551` 等).
-5. 兼容历史脚本
-   早期版本的自动化部署脚本或 CI 流水线中可能仍保留着 `-port` / `--port` 参数, 该选项的保留确保了向后兼容.
-
----
-
-### 3. 具体示例说明
-
-#### 示例 A: 命令行参数写法对比(旧写法 vs 推荐写法)
-
-`mooncake_master` 使用 Google `gflags` 解析参数, 单横杠 `-` 和双横杠 `--`、空格或等号 `=` 均可识别:
-
-```bash
-# 1. 旧写法(向后兼容, 启动时会输出 deprecated 警告)
-mooncake_master -port 50063
-# 或
-mooncake_master --port=50063
-
-# 2. 官方推荐写法(使用 --rpc_port 替代 --port)
-mooncake_master \
-  --rpc_address=0.0.0.0 \
-  --rpc_port=50063 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=0.0.0.0 \
-  --http_metadata_server_port=8080 \
-  --metrics_port=9003
-```
-
-#### 示例 B: vLLM + `MooncakeStoreConnector` 完整联调示例
-
-假设在节点 `192.168.1.10` 上部署 `mooncake_master`(将 RPC 端口改为 `50063`), 并让 vLLM 挂载分布式 KV Cache 池:
-
-步骤 1: 启动 `mooncake_master`
-```bash
-mooncake_master \
-  --rpc_address=192.168.1.10 \
-  --rpc_port=50063 \
-  --enable_http_metadata_server=true \
-  --http_metadata_server_host=192.168.1.10 \
-  --http_metadata_server_port=8080 \
-  --metrics_port=9003
-```
-启动成功后, 在日志中可以看到确认信息:
-```bash
-I... master.cpp:...] Master service started on port 50063, ..., rpc_port=50063, rpc_address=192.168.1.10, ...
-```
-
-步骤 2: 配置 vLLM 使用的 `mooncake_config.json`
-将 `master_server_address` 的端口与上面的 `--rpc_port`(`50063`)严格对齐:
-```json
-{
-  "mode": "embedded",
-  "metadata_server": "http://192.168.1.10:8080/metadata",
-  "master_server_address": "192.168.1.10:50063",
-  "global_segment_size": "32GB",
-  "local_buffer_size": "2GB",
-  "protocol": "rdma",
-  "device_name": ""
-}
-```
-*(注: 若在轻量测试或非 HTTP 元数据场景下使用 P2P 握手, 可将 `"metadata_server"` 设为 `"P2PHANDSHAKE"`, 此时步骤 1 无需开启 `--enable_http_metadata_server`. )*
-
-步骤 3: 启动 vLLM 服务
-```bash
-PYTHONHASHSEED=0 MOONCAKE_CONFIG_PATH=./mooncake_config.json \
-vllm serve meta-llama/Llama-3.1-8B-Instruct \
-  --port 8000 \
-  --kv-transfer-config '{"kv_connector":"MooncakeStoreConnector","kv_role":"kv_both"}'
-```
-
-步骤 4: (如果同时使用 LMCache 或独立存储节点)对齐其他组件配置
-* 若通过 LMCache (`LMCacheConnectorV1`) 接入 vLLM: 需在 LMCache 的 YAML 配置中同时修改 `remote_url: "mooncakestore://192.168.1.10:50063/"` 和 `extra_config.master_server_address: "192.168.1.10:50063"`.
-* 若启动独立存储节点 `mooncake_client`: 需指定 `--master_server_address="192.168.1.10:50063"`.
-
----
-
-### 4. 使用的注意事项
-
-1. 新配置请统一使用 `--rpc_port`, 切勿与 `--port` 混用
-   * `--port` 未来可能会被移除, 现在使用会在 stderr/日志中产生 `W... port is deprecated, use rpc_port instead` 告警.
-   * 若在命令或配置模板中同时传入了非零的 `--rpc_port` 和 `--port`, 以 `--rpc_port` 为准. 排障时务必检查 Master 启动日志中的 `Master service started on port <X>` 和 `rpc_port=<X>` 字段, 以实际监听的端口为准.
-2. 注意区分系统内的多个端口, 避免张冠李戴
-   在一套完整的 vLLM + Mooncake 环境中涉及多个端口, 各自职责不同、不可冲突:
-   * `mooncake_master --rpc_port`(默认 `50051`): Master 控制面 RPC 端口.
-   * `mooncake_master --http_metadata_server_port`(默认 `8080`): 内嵌 HTTP 元数据发现端口.
-   * `mooncake_master --metrics_port`(默认 `9003`): Prometheus 指标采集端口.
-   * `mooncake_client --port`(默认 `50052`): 独立存储节点进程自身的监听端口(注意: 这是 Client 自己的端口, 不要与 Master 混淆).
-   * `vllm serve --port`(默认 `8000`): vLLM 对外提供 OpenAI API 的 HTTP 端口.
-   * `VLLM_MOONCAKE_BOOTSTRAP_PORT`(默认 `8998`): vLLM 原生点对点 `MooncakeConnector` 用于 Prefill/Decode 握手的端口.
-3. 高可用(HA)模式下的特殊连接方式
-   当使用 etcd 开启 Master 高可用(`--enable_ha=true --ha_backend_type=etcd`)部署一主多备集群时, 每个 `mooncake_master` 实例仍需指定各自跨节点可达的 `--rpc_address` 和 `--rpc_port`(如 `50051`). 但此时 vLLM 客户端的 `master_server_address` 不能只写单个 `IP:rpc_port`, 而必须填写 `etcd://<etcd_endpoints>` 形式, 以便客户端通过 etcd 动态发现当前 Leader 节点的真实 `rpc_address:rpc_port`.
-4. 跨机部署的网络可达性与防火墙
-   * 默认的 `--rpc_address` 为 `0.0.0.0`(绑定所有网卡), 但在多网卡、容器或 HA 环境下, 建议显式将其设为集群内可互通的业务/管理网卡 IP(或 K8s 中的 `$(POD_IP)`).
-   * 确保服务器防火墙或云安全组对所有 vLLM / Store 节点放行了 `--rpc_port` 的 TCP 流量(以及启用 HTTP 元数据服务时的 `--http_metadata_server_port`).
-5. 端口取值与 vLLM 哈希一致性补充
-   * 端口号需在合法范围 `1–65535` 内, 生产环境建议使用 `1024` 以上的非特权端口, 避免权限问题.
-   * 当多个 vLLM 实例连接同一个 `mooncake_master` 共享 KV Cache 时, 务必在所有 vLLM 进程中统一设置 `PYTHONHASHSEED=0`(或相同的固定种子), 否则不同进程计算的 block hash 不一致, 会导致连接成功但缓存始终无法命中.
-
-
--------------------------------------------------------------------------------------------
 
 
 
@@ -13302,7 +13781,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake(面向 LLM 推理的分布式 KVCache 存储与传输引擎)中, `mooncake_master` 是整个集群的控制面核心, 负责全局元数据索引、内存/磁盘副本管理以及分层调度策略.
 
 以下从原理、场景、实战示例和生产注意事项四个维度, 为你详细拆解 `-promotion_on_hit` 选项.
@@ -13467,7 +13945,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake Store(常用于配合 vLLM / SGLang 构建分布式分层 KV Cache 池)中, `mooncake_master` 负责全局元数据管理、存储分片调度以及内存(L1)与本地盘/NVMe(L2)之间的分层数据流转控制.
 
 下面从原理、场景、示例与调优注意事项四个方面, 为你详细解析 `-promotion_queue_limit` 选项.
@@ -13607,7 +14084,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 站在 LLM 推理系统、vLLM 与 Mooncake Store 架构开发的视角, 下面针对 `mooncake_master` 的 `-put_start_discard_timeout_sec` 选项为你做全面、深入的解析.
 
 ---
@@ -13738,8 +14214,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
-
 
 在 Mooncake Store 的架构中, `mooncake_master` 作为中心协调节点(Control Plane), 负责管理分布式缓存池的元数据、空间分配和淘汰策略, 而实际 KV Cache 数据的传输则由 Client 之间通过 Transfer Engine(RDMA / TCP / NVLink 等)直接完成, Master 不在数据路径上.
 
@@ -14169,7 +14643,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 vLLM + Mooncake 构建的分布式 KV Cache 池化(以及 Prefill-Decode 分离)架构中, `mooncake_master` 是整个控制面的核心调度器, 负责维护全局对象的元数据索引(Key 到节点内存/SSD 地址的映射、Segment 注册信息、租赁 TTL 等), 而实际的 KV Tensor 传输则由客户端通过 Transfer Engine 走 P2P RDMA/TCP 旁路完成.
 
 在开启高可用(HA)的生产环境中, `-snapshot_chunk_object_count` 是决定 Standby(备节点)如何将全量元数据切片落盘为快照 的核心调优参数. 下面从四个方面为你详细剖析:
@@ -14307,7 +14780,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake Store 与 vLLM(或其他推理引擎如 SGLang)结合的大规模分布式 KVCache 架构中, `mooncake_master` 承担着全局元数据中枢的角色(管理 Object 元数据、Segment 拓扑、租约、淘汰策略等).
 
@@ -14470,7 +14942,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake Store(配合 vLLM / SGLang 等推理引擎做分布式 KV Cache 池化与 PD 分离)的架构中, `mooncake_master` 负责管理全集群 KV Cache 对象的元数据(Key 到节点 DRAM/SSD Segment 的映射、副本、租约与驱逐策略等).
 
@@ -14671,7 +15142,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 站在 LLM 推理(vLLM)与分布式 KVCache 引擎(Mooncake Store)的系统架构视角来看, `-tenant_eviction_high_watermark_ratio` 是 Mooncake Master 在严格多租户隔离(Strict Multi-Tenancy)模式下保障租户可用性与缓存周转率的核心控制参数.
 
 下面按照你的四个问题逐一深度拆解.
@@ -14850,7 +15320,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake Store 架构中, `mooncake_master` 承担了分布式 KV Cache 池的元数据管理、空间分配与准入控制职责. `-tenant_quota_connector_type`(在 gflags 风格下写作 `--tenant_quota_connector_type` 或 `-tenant_quota_connector_type`)是 Mooncake 严格多租户隔离与配额治理体系中的核心配置项之一.
 
 以下从含义、使用场景、具体示例和注意事项四个方面为你详细拆解:
@@ -15016,7 +15485,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake Store(分布式 KV Cache 存储引擎)中, `mooncake_master` 作为整个存储集群的控制面协调节点, 负责集群成员管理、元数据维护、内存分配与驱逐策略执行.
 
 下面从高级开发与生产运维的视角, 结合 Mooncake 及 vLLM 集成的底层机制, 对 `-tenant_quota_connector_uri` 进行详细说明:
@@ -15177,7 +15645,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake(特别是作为分布式存储控制面的 `mooncake_master`)中, 你看到的这个选项是随着 Mooncake 统一管理 KVCache 与模型权重(Unified KVCache and Model Weight Management)能力引入的生命周期保护参数.
 
@@ -15465,7 +15932,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 `mooncake_master --help` 中看到的这部分输出, 并不是 Mooncake 业务代码自己单独实现的, 而是来自它底层使用的 Google 开源 C++ 命令行参数解析库 gflags(版本 2.1.2) 的内置特殊参数.
 
 下面从高级开发与生产运维的视角, 为你逐一详细拆解该选项:
@@ -15621,7 +16087,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在基于 vLLM + Mooncake 构建大规模 LLM 推理架构(如跨节点 KV Cache 池化、Prefix Cache 共享、PD 分离等)时, 作为核心控制面组件的 `mooncake_master` 是用 C++ 编写的, 底层采用了 Google 的命令行参数解析库 gflags.
 
@@ -15786,7 +16251,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 `mooncake_master --help` 中看到的 `-tryfromenv` 并不是 Mooncake 业务代码自己定义的参数, 而是其底层使用的 C++ 命令行解析库 Google gflags 提供的内置特殊参数.
 
@@ -16097,7 +16561,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 站在 LLM 推理架构及 vLLM + Mooncake 开发与运维的视角, 首先需要明确一点:
 
 在部署 vLLM + Mooncake(例如用于 PD 分离或 KVCache Offload 场景)时, `mooncake_master` 是 Mooncake Store 的 C++ 中心元数据与协调服务节点. 从你看到的帮助文档路径 `/builddir/build/BUILD/gflags-2.1.2/src/gflags_completions.cc` 可以判断, `-tab_completion_columns` 并非 Mooncake 自身的业务逻辑参数(它不影响 RPC 通信、RDMA 传输、KVCache 租约或驱逐策略), 而是 `mooncake_master` 底层使用的命令行解析库 Google `gflags`(2.1.2 版本)内置的 Shell Tab 自动补全控制参数.
@@ -16234,7 +16697,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在部署和调试 Mooncake(如配合 vLLM 做 PD 分离或分布式 KV Cache 池化)时, 看到 `mooncake_master --help` 里出现 `-tab_completion_word` 是非常正常的.
 
@@ -16667,7 +17129,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake 架构中, `mooncake_master` 是基于 C++ 实现的分布式 KV Cache 元数据与调度协调中心(Master Service). 它底层使用了 Google 的 `gflags` + `glog`(google-glog) 来处理命令行参数与日志系统. 你看到的 `-alsologtostderr` 正是 `glog` 的标准内置参数之一.
 
 下面从高级开发与生产运维的视角, 为你详细解答这四个问题.
@@ -16949,7 +17410,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 `mooncake_master` 是 Mooncake 分布式 KV Cache 存储系统的核心控制面组件(负责集群成员管理、元数据维护、KV 租约与驱逐策略等). 它底层使用 Google 的 `glog`(配合 `gflags`)作为日志与命令行参数解析库. 你看到的 `-drop_log_memory` 正是 `glog` 在 Linux 平台下的一个原生控制选项.
 
@@ -17352,7 +17812,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 `mooncake_master` 中, 你看到的 `-log_link` 并不是 Mooncake 自己单独造的参数, 而是因为 `mooncake_master`(C++ 服务端)底层集成了 Google 的 glog(日志库)与 gflags(命令行解析库), 这是 glog 暴露出来的标准参数.
 
 下面结合 LLM + vLLM + Mooncake 分布式 KV Cache 集群的实际工程实践, 为你逐一详细解答:
@@ -17501,7 +17960,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake 架构中, `mooncake_master` 负责分布式 KVCache 对象的元数据管理、内存/存储段(Segment)调度、租约与驱逐(Eviction)控制等核心职责.
 
 你看到的 `-log_prefix` 选项并非 Mooncake 自定义的业务参数, 而是其底层集成的 Google Logging (`glog`) 日志库通过 `gflags` 暴露出来的标准全局命令行参数.
@@ -17626,7 +18084,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake(用于 Kimi 及 vLLM/SGLang 等大模型推理框架的分布式 KVCache 存储与传输引擎) 中, `mooncake_master` 是核心的元数据与协调控制面服务(C++ 实现), 其底层日志系统直接集成了 Google 的 glog / gflags 库. 你看到的 `-logbuflevel` 正是 `glog` 提供的原生命令行参数(`FLAGS_logbuflevel`).
 
@@ -17766,7 +18223,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake(分布式 KV Cache 存储系统)中, `mooncake_master` 作为核心的 C++ 元数据与调度服务节点, 其底层日志系统采用的是 Google 开源的 glog 库(配合 gflags 进行命令行参数解析).
 
@@ -18080,7 +18536,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 Mooncake(用于 vLLM/SGLang 分布式 KVCache 存储与传输的高性能引擎)中, `mooncake_master` 底层使用 gflags 解析命令行参数, 并使用 glog(Google Logging) 进行日志管理. 你看到的 `-logfile_mode` 并非 Mooncake 独有的业务参数, 而是 `mooncake_master` 从 glog 继承的标准日志控制选项.
 
 以下从四个方面为你详细解析:
@@ -18222,7 +18677,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 `mooncake_master --help` 中看到的 `-logmailer` 选项, 并不是 Mooncake 业务层特有的控制面参数, 而是源于 Google 日志库 `glog`(`google-glog`)的内置命令行标志.
 
@@ -18374,7 +18828,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 从你给出的帮助信息格式(`-flag (description) type: ... default: ...`)可以看出, `mooncake_master` 底层使用了 C++ 的 gflags 解析命令行参数, 并使用 Google glog 作为核心日志库. `-logtostderr` 正是 `glog` 提供的标准日志输出控制开关.
 
@@ -18639,7 +19092,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 Mooncake 的架构中, `mooncake_master` 是分布式 KV Cache 存储层(Mooncake Store)的核心协调服务, 负责集群成员管理、对象元数据分配、驱逐(Eviction)策略控制等(不直接参与数据面的 RDMA/TCP 传输).
 
@@ -18912,7 +19364,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
 
-
 在 `mooncake_master` 中, 你看到的 `-stop_logging_if_full_disk` 实际上是其底层引用的 Google glog 日志库(配合 gflags 命令行解析库)所提供的原生参数.
 
 站在 LLM 推理(vLLM + Mooncake 分布式 KV Cache 架构)的工程实践视角, 为你从原理、场景、用法和避坑四个方面详细拆解这个参数:
@@ -19046,7 +19497,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 在 `mooncake_master --help` 输出中看到的这段信息, 实际上并不是 Mooncake 自身的业务参数, 而是 `mooncake_master`(C++ 服务端进程)底层链接的 Google glog 日志库(配合 `gflags` 命令行解析库)自动暴露出来的标准运行时标志.
 
@@ -19317,7 +19767,6 @@ Q: 假设你是一位精通 LLM 以及 vllm 和 Mooncake 的高级开发人员, 
 2、请详细说明该选项的使用场景.
 3、请使用具体的示例说明该选项的使用方式.
 4、请详细说明该选项使用的注意事项.
-
 
 从 `mooncake_master` 的帮助信息可以看出, 当前版本底层采用的是 Google 的 glog + gflags 日志与命令行参数库(日志初始化时会调用 `InitGoogleLogging()`). `-vmodule` 是 glog 提供的非常核心的按源码文件(模块)粒度控制详细调试日志(`VLOG`)的开关.
 

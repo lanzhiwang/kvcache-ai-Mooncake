@@ -2,8 +2,9 @@
 
 -------------------------------------------------------------------------------------------
 
+## 构建文档
+
 ```bash
-# 构建文档
 docker pull python:3.12.16
 
 docker run -ti --rm --name mooncake-docs \
@@ -13,8 +14,16 @@ python:3.12.16 bash
 
 $ cd docs/
 $ pip install -r requirements-docs.txt
+$ make clean
+$ make html
 
-# mooncake-transfer-engine wheel 包
+```
+
+-------------------------------------------------------------------------------------------
+
+## mooncake-transfer-engine wheel 包
+
+```bash
 $ pip show -f mooncake-transfer-engine
 Name: mooncake-transfer-engine
 Version: 0.3.14
@@ -364,7 +373,13 @@ Files:
   mooncake_transfer_engine.libs/libzstd-abac8a45.so.1.5.5
 $
 
-# mooncake bin
+```
+
+-------------------------------------------------------------------------------------------
+
+## mooncake bin
+
+```bash
 docker run -ti --rm \
 --entrypoint /usr/bin/env \
 --security-opt seccomp=unconfined \
@@ -536,10 +551,15 @@ Q: 我查看了 mooncake 文档, mooncake 代码仓库由以下部分组成,
 同时 mooncake python 安装包由如下可执行程序:
 
 1. mooncake_http_metadata_server
+
 2. mooncake_master
+
 3. mc_store_rest_server
+
 4. mooncake_client
+
 5. transfer_engine_bench
+
 6. transfer_engine_topology_dump
 
 我有如下问题:
@@ -732,7 +752,7 @@ Q: 我查看了 mooncake 文档, mooncake 代码仓库由以下部分组成,
 
 -------------------------------------------------------------------------------------------
 
-Q: 假设现在我有三个节点, 分别是 Node1 + Node2 + Node3, 其中 Node2 和 Node3 两个节点上有 GPU, 请使用 vLLM 和 Mooncake 部署一个生产可以的推理服务, 请详细说明部署过程, 并且请使用两个相同的推理请求说明整个请求的流转过程.
+Q: 假设现在我有三个节点, 分别是 Node1 + Node2 + Node3, 其中 Node2 和 Node3 两个节点上有 GPU, 请使用 vLLM 和 Mooncake 部署一个生产可用的推理服务, 请详细说明部署过程, 并且请使用两个相同的推理请求说明整个请求的流转过程.
 
 在生产环境中, 将 vLLM 与 Mooncake 结合实现 PD 分离(Prefill-Decode Disaggregation)并启用 KVCache 池化复用, 是目前应对长文本高并发、降低首字时延(TTFT)并兼顾解码吞吐(ITL)的业界先进架构.
 
@@ -880,6 +900,7 @@ Request 1 发起 ─────────────────────
 #### 场景 1: 第一个请求(Request 1 - 冷启动/冷 Prefill)
 
 ```
+
 [Client] ── (1) HTTP Post──> [Node1: Proxy]
                                   │
                   ┌───────────────┴───────────────┐
@@ -890,6 +911,7 @@ Request 1 发起 ─────────────────────
                   │                               ▲
                   └─────(3) Register Prefix───────┘
                               [Mooncake Store]
+
 ```
 
 1. 客户端接入:
@@ -933,6 +955,7 @@ Request 1 发起 ─────────────────────
 当紧接着第二个相同的请求到达时, 系统表现出完全不同的高效路径:
 
 ```
+
 [Client] ──(1) HTTP Post──> [Node1: Proxy]
                                   │
                       (2) Cache Hit! Bypass Node2!
@@ -942,6 +965,7 @@ Request 1 发起 ─────────────────────
                                   ▲
                            (Fetch from Local
                            or Mooncake Store)
+
 ```
 
 1. 客户端接入:
@@ -3582,7 +3606,382 @@ docker exec -it mooncake-node2 python3 /workspace/scripts/test_tiered_store.py c
 
 -------------------------------------------------------------------------------------------
 
+Q: 假设你是一位精通 LLM 以及 vLLM, Mooncake 等的高级研究人员, 上述示例中在 `/etc/mooncake/mooncake.json` 文件中定义了很多配置项, 例如:
+```
+{
+    "mode": "embedded",
+    "metadata_server": "127.0.0.1:8005",
+    "master_server_address": "127.0.0.1:50051",
+    "protocol": "tcp",
+    "device_name": "",
+    "global_segment_size": "8GB",
+    "local_buffer_size": "2GB"
+}
+```
+请问我在哪里可以找到所有可用的配置项, 特别是我在源码中的哪些文件可以找到所有可用的配置项.
+
+作为从事大模型基础设施与存储系统的研究人员, 要彻底搞清楚 Mooncake 的所有配置项, 必须理解其"双层配置体系":
+
+Mooncake 是典型的 C++ 高性能核心(TransferEngine / Store Master / Allocator) + Python 胶水/控制面与服务绑定架构. 因此, 配置项的完整定义散落在 Python 层的配置解析类和 C++ 底层的数据结构结构体(Struct / Protobuf / JSON Schema) 中.
+
+以下是源码中查找所有可用配置项的权威文件定位与核心字段结构全景:
+
+---
+
+### 一、源码核心定位: 在哪些文件查找?
+
+在 Mooncake 源码仓库(`kvcache-ai/Mooncake`)中, 以下 4 个文件构成了所有配置项的"真理源头":
+
+| 层次             | 核心源码文件路径                                                                              | 负责解析的配置内容                                                                 | 查阅重点                                                                 |
+| :--------------- | :-------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| Python 层 (首选) | `python/mooncake/mooncake_config.py`                                                          | 顶层统一入口(`MooncakeConfig` 类), 定义了所有 Python 工具和 REST 服务能读取的字段. | 查看类属性、`dataclass` 定义以及 `from_file()` / `from_dict()` 校验方法. |
+| C++ 传输层       | `mooncake-transfer-engine/include/transport/transport_config.h` <br> (或 `transfer_engine.h`) | 底层 `TransferEngine` 的网络传输配置(RDMA、TCP、网卡名、重试、超时、Buffer 阈值).  | 搜索 `struct TransportConfig` 或 `struct EngineConfig`.                  |
+| C++ 存储层       | `mooncake-store/include/store/store_config.h` <br> (或 `store_service.h`)                     | 内存段(Segment)、块大小(Chunk)、全局池(Global Pool)、本地缓存(Local Buffer)等.     | 搜索 `struct StoreConfig`、`SegmentAllocOptions`.                        |
+| 通用公共库       | `mooncake-common/include/common/config.h`                                                     | 全局元数据服务地址(`metadata_uri`)、集群标识(`cluster_id`)、全局超时和重试.        | 基础公共网络参数解析.                                                    |
+
+此外, 官方预留了完整的示例配置供参考:
+
+* `example/` 或 `config/` 目录: `config/mooncake_config.json.example`、`example/config.json`.
+
+---
+
+### 二、Python 层解析全景: `python/mooncake/mooncake_config.py`
+
+这个文件是使用 Python SDK、REST Server 或 vLLM Connector 时最直观的配置字典. 通过阅读该源码, 可以发现配置项主要被划分为以下几个核心部分:
+
+#### 1. 顶层集群与运行模式(Top-Level / Cluster)
+
+* `mode` (`str`): 运行模式.
+
+  * `"embedded"`: 嵌入式模式(常用于 PD 分离或与推理框架进程绑定);
+
+  * `"store"`: 独立存储集群模式(启用完整的 MooncakeStore 分布式分层缓存).
+
+* `local_hostname` / `node_id` (`str`, 必填): 节点在集群内的唯一标识(通常填节点的唯一 IP 或主机名).
+
+* `cluster_id` (`str`, 可选): 多集群隔离时的集群命名空间标识.
+
+* `master_server_address` (`str`): `mooncake_master` 的 RPC 通信端点, 格式为 `IP:Port`.
+
+* `metadata_server` / `metadata_uri` (`str`): 传输建链元数据端点(如 `http://IP:8005/metadata`).
+
+#### 2. 底层网络传输引擎(TransferEngine Configuration)
+
+* `protocol` (`str`): 通信网络协议.
+
+  * `"rdma"`: 启用 InfiniBand 或 RoCEv2(生产推荐);
+
+  * `"tcp"`: 标准 Linux TCP 套接字回退(开发测试/单机容器模拟).
+
+* `device_name` (`str`): 当 `protocol: "rdma"` 时指定的 RDMA 网卡设备名(如 `mlx5_0`、`mlx5_bond_0`), 为空时由系统自动探测最优 PCIe 拓扑.
+
+* `port` / `listen_port` (`int`): 底层传输数据通道的监听基础端口.
+
+* `transfer_timeout_ms` (`int`): 单次传输超时的毫秒数.
+
+* `max_retry_times` (`int`): 网络重试次数.
+
+#### 3. 分布式内存与段分配(Segment & Memory Pool)
+
+* `global_segment_size` (`str` 或 `int`): 全局分布式虚拟共享池的总体逻辑预留大小(如 `"16GB"`、`"64GB"`).
+
+* `local_buffer_size` (`str` 或 `int`): 节点为本地通信缓冲区划拨的内存量(如 `"2GB"`、`"4GB"`).
+
+* `shm_path` (`str`): Linux 共享内存段挂载文件路径, 默认通常为 `/dev/shm/mooncake_pool`.
+
+* `use_hugepage` (`bool`): 是否开启 2MB/1GB 大页内存分配以降低 TLB Miss.
+
+#### 4. 分层存储介质(`storage_tiers` 对象)
+
+在 `mode: "store"` 模式下, 支持开启多级存储金字塔:
+
+* `tier0_gpu`:
+
+  * `enabled` (`bool`): 是否激活 GPU 显存作为 L0 缓存;
+
+  * `device_ids` (`list[int]`): 允许 Mooncake 纳入管理的本地 GPU 设备号(如 `[0]` 或 `[0, 1]`);
+
+  * `vram_limit_per_gpu` (`str`): 每块 GPU 划拨给缓存的最大显存(如 `"10GB"`).
+
+* `tier1_dram`:
+
+  * `enabled` (`bool`): 是否启用 Host CPU 内存池;
+
+  * `segment_size` (`str`): 主机共享内存池大小(如 `"64GB"`).
+
+* `tier2_disk` / `tier2_ssd`:
+
+  * `enabled` (`bool`): 是否启用本地固态/磁盘;
+
+  * `mount_path` (`str`): 本地盘挂载目录(如 `/data/mooncake_disk`);
+
+  * `capacity_limit` (`str`): 磁盘最大可用配额(如 `"500GB"`);
+
+  * `engine` (`str`): 磁盘 I/O 引擎, 支持 `"io_uring"`、`"spdk"` 或标准 `"posix"`.
+
+* `tier3_remote_s3`:
+
+  * `enabled` (`bool`): 是否对接 S3/MinIO 远端归档;
+
+  * `endpoint_url` (`str`): S3 端点(如 `http://172.16.21.3:9000`);
+
+  * `access_key` / `secret_key` (`str`): 认证密钥;
+
+  * `bucket_name` (`str`): 目标存储桶;
+
+  * `secure` (`bool`): 是否启用 HTTPS(`false` 代表纯 HTTP).
+
+---
+
+### 三、C++ 底层传输细节: `mooncake-transfer-engine`
+
+如果你想调优网络传输的极致性能(微秒级优化), 阅读 `mooncake-transfer-engine/include/` 下的头文件至关重要, 这里定义了大量没有直接向 Python 暴露出默认值的底层调优参数:
+
+1. `transport_config.h` 中的关键参数:
+
+   * `cq_size` (Completion Queue Size): RDMA 完成队列深度(默认如 1024 或 4096);
+
+   * `qp_count_per_connection`: 每个对端连接建立的 QP(Queue Pair)数量, 通过多 QP 并发压榨 400G 网卡带宽;
+
+   * `enable_cuda_direct` / `use_gdr` (`bool`): 是否开启 GPUDirect RDMA 硬件穿透;
+
+   * `num_threads`: 处理传输轮询的 Polling 线程数量;
+
+   * `traffic_class` / `sl`: RoCEv2 的 PFC/ECN 优先级队列标识, 生产网络防丢包配置.
+
+2. 环境变量层级覆盖(Env Overrides):
+
+   除 JSON 文件外, 很多底层参数支持环境变量动态注入(源码位于 `mooncake-common/src/env.cpp`):
+
+   * `MOONCAKE_CONFIG_PATH`: 指定配置文件路径;
+
+   * `MC_METADATA_SERVER`: 强制覆盖 JSON 中的元数据服务器 URI;
+
+   * `MC_METADATA_HTTP_ALLOW_INSECURE`: 允许无 Token 访问 HTTP 元数据服务;
+
+   * `GLOG_v`: 设置底层 C++ glog 的详细输出级别(1~3);
+
+   * `MOONCAKE_LOG_LEVEL`: 控制 Python 侧日志级别(`DEBUG`、`INFO` 等).
+
+---
+
+### 四、如何在当前环境中直接导出/查看完整定义?
+
+如果你已经拉取了镜像或安装了 wheel 包, 无需登录 GitHub, 直接在容器内即可反查完整的可用参数:
+
+```bash
+# 1. 直接查看 Python 端的完整配置类定义和所有属性
+python3 -c "
+import inspect
+from mooncake.mooncake_config import MooncakeConfig
+for name, param in inspect.signature(MooncakeConfig.__init__).parameters.items():
+    print(f'{name}: default={param.default}')
+"
+
+# 2. 直接打印 mooncake_config.py 的完整 dataclass/字段源码
+python3 -c "
+import inspect
+from mooncake import mooncake_config
+print(inspect.getsource(mooncake_config))
+" | less
+```
+
+通过阅读 `mooncake_config.py` 中的 `dataclass` 定义与验证逻辑, 你能获取到与当前所安装 Mooncake 版本 100% 精确匹配的所有字段名、类型约束以及默认值.
+
 -------------------------------------------------------------------------------------------
+
+Q: 我想使用 mooncake 模拟这样一个场景, 先启动独立的 HTTP Metadata Server, 再启动 mooncake_master, 最后启动两个独立 Store 存储节点. 然后操作两个独立 Store 存储节点让类似 KVCache 张量在两个独立 Store 存储节点之间进行传输. 模拟真实 PD 分离场景中, P 节点向缓存池写入数据, D 节点从缓冲池拉取数据.
+1、使用镜像 `kvcacheai/mooncake:0.3.14-cuda13` 和 docker compose 进行编排.
+2、启动独立 Store 存储节点类似 `python3 -m mooncake.mooncake_store_service --port=8081`.
+3、所有的服务都尽量使用环境变量进行配置.
+4、所有的服务都输出最详细的日志.
+请输出完整代码和详细的操作过程.
+
+下面为你提供一套完全基于环境变量配置、无需手动编写 JSON 配置文件、全链路开启最高级别 DEBUG/VLOG(3) 日志的完整演示项目.
+
+直接使用官方镜像 `kvcacheai/mooncake:0.3.14-cuda13` 即可开箱运行, 通过 Docker Compose 的 `healthcheck` 与 `depends_on` 严格保证启动顺序: `http-metadata-server` $\to$ `mooncake-master` $\to$ 两个独立 Store 存储节点(P 节点 `8081` 与 D 节点 `8082`).
+
+---
+
+### 一、架构与数据流向
+
+```bash
+
+                       [ Docker 网桥: 172.25.0.0/16 ]
+                                      │
+  ┌───────────────────────────────────┼───────────────────────────────────┐
+  ▼ (1. 最先启动)                      ▼ (2. 其次启动)                       │
+[http-metadata-server]        [mooncake-master]                           │
+ IP: 172.25.0.10:8005          IP: 172.25.0.11:50051 (Metrics: 9003)      │
+ (负责 TransferEngine 建链)     (负责全局 Segment 分配与 Key 副本目录)         │
+  ▲                                   ▲                                   │
+  │   (3. 最后同时启动两个独立 Store 存储节点, 各向集群贡献 512MB DRAM)         │
+  ├─────────────────┬─────────────────┴─────────────────┬─────────────────┤
+  ▼                 │                                   │                 ▼
+[store-node-p]      │                                   │       [store-node-d]
+ IP: 172.25.0.21    │                                   │        IP: 172.25.0.22
+ REST Port: 8081    │ <═══ 4. D 节点通过 TransferEngine ═══╪════>   REST Port: 8082
+ (P 侧写入 KV 张量)  │       (TCP) 跨节点从 P 节点拉取数据   │        (D 侧拉取 KV 张量)
+
+```
+
+---
+
+### 二、项目目录结构
+
+```bash
+mooncake-standalone-pd-demo/
+├── .env                              # 全局环境变量集中配置
+├── docker-compose.yml                # 4 个独立服务的 Compose 编排
+└── scripts/
+    ├── start.sh                      # 启动并等待全部服务健康就绪
+    ├── stop.sh                       # 停止与清理
+    ├── test_rest_kv_transfer.py      # 实验一: 直接操作 8081/8082 REST 接口模拟 P 写 D 读
+    └── test_zerocopy_kv_transfer.py  # 实验二: 使用原生零拷贝接口 put_from/get_into 传输二进制 KV 张量
+```
+
+---
+
+### 三、完整代码实现
+
+#### 1. `.env`(全局环境变量配置)
+
+所有服务的 IP、端口、内存池大小、通信协议以及调试日志级别全部通过环境变量注入:
+
+```ini
+```
+
+---
+
+#### 2. `docker-compose.yml`
+
+严格按照 `Metadata Server -> Master -> Store P & Store D` 的顺序依赖启动(使用镜像内自带的 Python `socket` 做健康检查, 避免缺少 `curl` 导致卡死):
+
+```yaml
+```
+
+---
+
+#### 3. `scripts/start.sh` & `scripts/stop.sh`
+
+`scripts/start.sh`:
+
+```bash
+```
+
+`scripts/stop.sh`:
+```bash
+```
+
+---
+
+#### 4. `scripts/test_rest_kv_transfer.py`(实验一: 直接通过两个 Store 节点 REST 服务实现跨节点传输)
+
+仅使用 Python 标准库(宿主机零第三方依赖即可运行):
+
+* P 节点操作: 构造 8 个模拟 Transformer Layer 的 KV Cache 张量块(每层约 512KB, Base64 序列化封装形状和类型信息), 依次通过 `PUT http://127.0.0.1:8081/api/put` 写入 Store Node P;
+
+* D 节点操作: 等待写入完成后, 通过 `GET http://127.0.0.1:8082/api/exist/{key}` 确认命中, 再调用 `GET http://127.0.0.1:8082/api/get/{key}` 从 Store Node D 拉取, 触发底层 `TransferEngine (TCP)` 跨容器从 Store Node P 内存段中搬运数据并校验 SHA256 完全一致.
+
+```python
+```
+
+---
+
+#### 5. `scripts/test_zerocopy_kv_transfer.py`(实验二: 原生零拷贝 `MooncakeDistributedStore` 传输二进制 KV 张量)
+
+在真实的 vLLM/SGLang 场景中, 张量直接以二进制显存/内存指针零拷贝传输(不走 Base64/JSON). 此脚本利用 Python 内置 `ctypes` 构造 16MB 连续二进制张量内存块, 直接调用 `register_buffer()` + `put_from()` / `get_into()`, 利用已启动的两个独立 Store 节点的 1GB 集群内存池完成跨节点零拷贝传输:
+
+```python
+```
+
+---
+
+### 四、详细操作步骤与日志观测
+
+#### 步骤 1: 创建目录并赋权启动
+
+```bash
+cd mooncake-standalone-pd-demo
+
+chmod +x scripts/*.sh
+
+./scripts/start.sh
+
+```
+
+#### 步骤 2: 打开 4 个终端, 实时观察全链路最详细(DEBUG / VLOG=3)日志
+
+在运行测试之前, 分别监控 4 个核心容器的日志流:
+
+```bash
+# 终端 1: 观察独立 HTTP Metadata Server(所有端点注册与查询握手)
+docker logs -f mooncake-metadata-server
+
+# 终端 2: 观察 Mooncake Master(Segment 挂载、分配、Put/Get 元数据与副本路由 RPC)
+docker logs -f mooncake-master
+
+# 终端 3: 观察 Store Node P (8081)(接收 P 请求、写入本地缓冲、服务跨节点拉取)
+docker logs -f mooncake-store-p
+
+# 终端 4: 观察 Store Node D (8082)(接收 D 请求、向 Master 寻址、发起 TCP 跨节点拉取)
+docker logs -f mooncake-store-d
+```
+
+#### 步骤 3: 运行实验一(通过两个 Store 节点 REST 服务实现跨节点传输)
+
+在宿主机直接执行:
+
+```bash
+docker run --rm \
+  --network mooncake-standalone-pd-demo_mooncake-net \
+  -v $(pwd)/scripts:/workspace/scripts:ro \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  python3 /workspace/scripts/test_rest_kv_transfer.py
+```
+
+你会看到的现象与底层日志联动:
+
+1. `mooncake-store-p` 日志: 记录收到 `/api/put`, 调用底层 C++ Store `PutStart`/`PutEnd` 写入本地 512MB DRAM 段.
+
+2. `mooncake-master` 日志 (`GLOG_v=3`): 高频打印分片分配决策, 记录 `kv_key` 对应的 Segment ID、偏移量及所在的存储节点 `172.25.0.21`.
+
+3. `mooncake-metadata-server` 日志 (`DEBUG`): 当 `store-node-d` 需要拉取数据时, 向其发出 `GET /metadata?key=mooncake/ram/172.25.0.21` 等握手查询请求.
+
+4. `mooncake-store-d` 日志: 打印收到 `/api/get`, 通过 `GetReplicaList` 查到副本位于 `172.25.0.21`, 然后底层 `TcpTransport` 与 `172.25.0.21` 建立数据通道, 完成跨容器拉取并输出校验一致.
+
+#### 步骤 4: 运行实验二(原生零拷贝 `put_from` / `get_into` 二进制张量传输)
+
+使用两个独立临时容器分别模拟真实 PD 推理进程, 连接同一个 `mooncake-net` 网络验证 16MB 二进制张量零拷贝跨节点收发:
+
+```bash
+docker run --rm \
+  --network mooncake-standalone-pd-demo_mooncake-net \
+  --ip 172.25.0.31 \
+  -e GLOG_v=3 -e GLOG_logtostderr=1 -e MC_METADATA_HTTP_ALLOW_INSECURE=1 -e MC_STORE_MEMCPY=0 \
+  -v $(pwd)/scripts:/workspace/scripts:ro \
+  kvcacheai/mooncake:0.3.14-cuda13 \
+  python3 /workspace/scripts/test_zerocopy_kv_transfer.py prefill
+```
+
+#### 步骤 5: 查看状态统计与清理
+
+随时可通过各个暴露的监控端口查看实时统计指标:
+
+```bash
+# 查看 Master 集群汇总指标(含总容量、已用容量、对象数、吞吐统计)
+curl -s http://127.0.0.1:9003/metrics/summary
+
+# 查看 Store Node P / D 的客户端指标
+curl -s http://127.0.0.1:9301/metrics/summary
+curl -s http://127.0.0.1:9302/metrics/summary
+```
+
+测试完毕后清理所有容器与网络:
+
+```bash
+./scripts/stop.sh
+```
 
 -------------------------------------------------------------------------------------------
 

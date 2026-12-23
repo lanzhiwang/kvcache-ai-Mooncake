@@ -1,0 +1,167 @@
+networks:
+  mooncake-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
+services:
+  # =========================================================================
+  # 1. 独立的 HTTP Metadata Server (直接使用 mooncake_http_metadata_server 命令启动)
+  # =========================================================================
+  http-metadata-server:
+    image: ${MOONCAKE_IMAGE}
+    container_name: mooncake-metadata-server
+    networks:
+      mooncake-net:
+        ipv4_address: ${METADATA_IP}
+    ports:
+      - "${METADATA_PORT}:${METADATA_PORT}"
+    environment:
+      - MC_METADATA_HTTP_ALLOW_INSECURE=${MC_METADATA_HTTP_ALLOW_INSECURE}
+      - PYTHONUNBUFFERED=${PYTHONUNBUFFERED}
+    entrypoint: ["mooncake_http_metadata_server"]
+    command:
+      - "--host=0.0.0.0"
+      - "--port=${METADATA_PORT}"
+      - "--log-level=${METADATA_LOG_LEVEL}"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s=socket.create_connection(('127.0.0.1', ${METADATA_PORT}), 1); s.close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  # =========================================================================
+  # 2. 独立的 Mooncake Master (关闭内置 metadata server, 专注全局元数据调度)
+  # =========================================================================
+  mooncake-master:
+    image: ${MOONCAKE_IMAGE}
+    container_name: mooncake-master
+    networks:
+      mooncake-net:
+        ipv4_address: ${MASTER_IP}
+    ports:
+      - "${MASTER_RPC_PORT}:${MASTER_RPC_PORT}"
+      - "${MASTER_METRICS_PORT}:${MASTER_METRICS_PORT}"
+    environment:
+      - GLOG_v=${GLOG_v}
+      - GLOG_logtostderr=${GLOG_logtostderr}
+      - GLOG_minloglevel=${GLOG_minloglevel}
+      - GLOG_alsologtostderr=${GLOG_alsologtostderr}
+    entrypoint: ["mooncake_master"]
+    command:
+      - "--rpc_address=${MASTER_IP}"
+      - "--rpc_port=${MASTER_RPC_PORT}"
+      - "--metrics_port=${MASTER_METRICS_PORT}"
+      - "--enable_http_metadata_server=false"
+      - "--rpc_thread_num=${MASTER_RPC_THREADS}"
+      - "--default_kv_lease_ttl=${MASTER_KV_LEASE_TTL}"
+      - "--eviction_high_watermark_ratio=${MASTER_EVICTION_RATIO}"
+      - "-v=${GLOG_v}"
+      - "--logtostderr=1"
+    depends_on:
+      http-metadata-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s=socket.create_connection(('${MASTER_IP}', ${MASTER_RPC_PORT}), 1); s.close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  # =========================================================================
+  # 3. 独立 Store 存储节点 P (模拟 Prefill 侧存储服务, 监听 8081)
+  # =========================================================================
+  store-node-p:
+    image: ${MOONCAKE_IMAGE}
+    container_name: mooncake-store-p
+    networks:
+      mooncake-net:
+        ipv4_address: ${STORE_P_IP}
+    ports:
+      - "${STORE_P_PORT}:${STORE_P_PORT}"
+      - "${STORE_P_HTTP_PORT}:${STORE_P_HTTP_PORT}"
+    shm_size: "2gb"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      - MOONCAKE_LOCAL_HOSTNAME=${STORE_P_IP}
+      - MOONCAKE_TE_META_DATA_SERVER=${MOONCAKE_TE_META_DATA_SERVER}
+      - MOONCAKE_MASTER=${MOONCAKE_MASTER}
+      - MOONCAKE_PROTOCOL=${MOONCAKE_PROTOCOL}
+      - MOONCAKE_DEVICE=${MOONCAKE_DEVICE}
+      - MOONCAKE_GLOBAL_SEGMENT_SIZE=${MOONCAKE_GLOBAL_SEGMENT_SIZE}
+      - MOONCAKE_LOCAL_BUFFER_SIZE=${MOONCAKE_LOCAL_BUFFER_SIZE}
+      - MOONCAKE_TENANT_ID=${MOONCAKE_TENANT_ID}
+      - MOONCAKE_ENABLE_CLIENT_HTTP_SERVER=true
+      - MOONCAKE_CLIENT_HTTP_PORT=${STORE_P_HTTP_PORT}
+      - MC_METADATA_HTTP_ALLOW_INSECURE=${MC_METADATA_HTTP_ALLOW_INSECURE}
+      - MC_STORE_MEMCPY=${MC_STORE_MEMCPY}
+      - GLOG_v=${GLOG_v}
+      - GLOG_logtostderr=${GLOG_logtostderr}
+      - GLOG_minloglevel=${GLOG_minloglevel}
+      - MOONCAKE_LOG_LEVEL=${MOONCAKE_LOG_LEVEL}
+      - PYTHONUNBUFFERED=${PYTHONUNBUFFERED}
+    volumes:
+      - ./scripts:/workspace/scripts:ro
+    entrypoint: ["python3", "-m", "mooncake.mooncake_store_service"]
+    command:
+      - "--port=${STORE_P_PORT}"
+    depends_on:
+      http-metadata-server:
+        condition: service_healthy
+      mooncake-master:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s=socket.create_connection(('127.0.0.1', ${STORE_P_PORT}), 1); s.close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+  # =========================================================================
+  # 4. 独立 Store 存储节点 D (模拟 Decode 侧存储服务, 监听 8082)
+  # =========================================================================
+  store-node-d:
+    image: ${MOONCAKE_IMAGE}
+    container_name: mooncake-store-d
+    networks:
+      mooncake-net:
+        ipv4_address: ${STORE_D_IP}
+    ports:
+      - "${STORE_D_PORT}:${STORE_D_PORT}"
+      - "${STORE_D_HTTP_PORT}:${STORE_D_HTTP_PORT}"
+    shm_size: "2gb"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      - MOONCAKE_LOCAL_HOSTNAME=${STORE_D_IP}
+      - MOONCAKE_TE_META_DATA_SERVER=${MOONCAKE_TE_META_DATA_SERVER}
+      - MOONCAKE_MASTER=${MOONCAKE_MASTER}
+      - MOONCAKE_PROTOCOL=${MOONCAKE_PROTOCOL}
+      - MOONCAKE_DEVICE=${MOONCAKE_DEVICE}
+      - MOONCAKE_GLOBAL_SEGMENT_SIZE=${MOONCAKE_GLOBAL_SEGMENT_SIZE}
+      - MOONCAKE_LOCAL_BUFFER_SIZE=${MOONCAKE_LOCAL_BUFFER_SIZE}
+      - MOONCAKE_TENANT_ID=${MOONCAKE_TENANT_ID}
+      - MOONCAKE_ENABLE_CLIENT_HTTP_SERVER=true
+      - MOONCAKE_CLIENT_HTTP_PORT=${STORE_D_HTTP_PORT}
+      - MC_METADATA_HTTP_ALLOW_INSECURE=${MC_METADATA_HTTP_ALLOW_INSECURE}
+      - MC_STORE_MEMCPY=${MC_STORE_MEMCPY}
+      - GLOG_v=${GLOG_v}
+      - GLOG_logtostderr=${GLOG_logtostderr}
+      - GLOG_minloglevel=${GLOG_minloglevel}
+      - MOONCAKE_LOG_LEVEL=${MOONCAKE_LOG_LEVEL}
+      - PYTHONUNBUFFERED=${PYTHONUNBUFFERED}
+    volumes:
+      - ./scripts:/workspace/scripts:ro
+    entrypoint: ["python3", "-m", "mooncake.mooncake_store_service"]
+    command:
+      - "--port=${STORE_D_PORT}"
+    depends_on:
+      http-metadata-server:
+        condition: service_healthy
+      mooncake-master:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s=socket.create_connection(('127.0.0.1', ${STORE_D_PORT}), 1); s.close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 15

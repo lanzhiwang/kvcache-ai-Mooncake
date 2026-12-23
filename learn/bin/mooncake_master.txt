@@ -1,0 +1,161 @@
+mooncake_master \
+  --rpc_address=127.0.0.1 \
+  --rpc_port=50051 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=127.0.0.1 \
+  --http_metadata_server_port=8080 \
+  --metrics_host=127.0.0.1 \
+  --metrics_port=9003
+
+mooncake_master \
+  --rpc_address=10.20.0.5 \
+  --rpc_port=50051 \
+  --rpc_thread_num=16 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=10.20.0.5 \
+  --http_metadata_server_port=8080
+
+mooncake_master \
+  --enable_ha=true \
+  --ha_backend_type=etcd \
+  --ha_backend_connstring="10.0.2.1:2379;10.0.2.2:2379;10.0.2.3:2379" \
+  --cluster_id=vllm_prod_cluster \
+  --rpc_address=10.0.1.11 \
+  --rpc_port=50051 \
+  --enable_oplog=true \
+  --rpc_thread_num=32
+
+
+mooncake_master \
+  --enable_ha=true \
+  --ha_backend_type=etcd \
+  --ha_backend_connstring="10.0.2.1:2379;10.0.2.2:2379;10.0.2.3:2379" \
+  --cluster_id=vllm_prod_cluster \
+  --rpc_address=10.0.1.12 \
+  --rpc_port=50051 \
+  --enable_oplog=true \
+  --rpc_thread_num=32
+
+
+
+-enable_metric_reporting
+
+
+   * `VLLM_MOONCAKE_BOOTSTRAP_PORT`(默认 `8998`): vLLM 原生点对点 `MooncakeConnector` 用于 Prefill/Decode 握手的端口.
+
+   * 当多个 vLLM 实例连接同一个 `mooncake_master` 共享 KV Cache 时, 务必在所有 vLLM 进程中统一设置 `PYTHONHASHSEED=0`(或相同的固定种子), 否则不同进程计算的 block hash 不一致, 会导致连接成功但缓存始终无法命中.
+
+--enable_offload
+
+
+
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --rpc_thread_num=32 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host=0.0.0.0 \
+  --http_metadata_server_port=8080 \
+  --eviction_high_watermark_ratio=0.90 \
+  --eviction_ratio=0.05 \
+  --enable_metric_reporting=true \
+  --metrics_port=9003
+
+
+
+   - 客户端需要定期向 Master 发送心跳以维持存活状态(受 `--client_ttl` 控制, 默认 10 秒) 和 KV 租约(`--default_kv_lease_ttl`, 默认 5000 毫秒).
+
+
+RDMA 设备配置(`device_name`)
+
+
+```bash
+mooncake_master \
+  --rpc_address=0.0.0.0 \
+  --rpc_port=50051 \
+  --rpc_thread_num=8 \
+  --handler_worker_thread_num=24 \
+  --client_ttl=30 \
+  --enable_offload=true \
+  --eviction_high_watermark_ratio=0.9 \
+  --eviction_ratio=0.05 \
+  --enable_ha=true \
+  --ha_backend_type=etcd \
+  --ha_backend_connstring="10.0.0.1:2379;10.0.0.2:2379;10.0.0.3:2379" \
+  --enable_oplog=true \
+  --cluster_id=vllm_prod_cluster \
+  --metrics_port=9003
+```
+
+  * 它不是客户端发起请求时的超时 -- 客户端侧的连接与调用超时由环境变量 `MC_RPC_CONNECT_TIMEOUT_MS` 和 `MC_RPC_TIMEOUT_MS` 控制.
+
+   * RDMA 控制面(`MC_RPC_PROTOCOL=rdma`): 虽然 Mooncake 数据传输常走 RDMA, 但控制面默认走 TCP. 如果你显式开启了控制面走 RDMA RPC, RDMA QP 建连和销毁资源开销远高于普通 TCP Socket, 频繁超时断连重连容易引发稳定性问题, 强烈建议保持 `0`.
+
+
+mooncake_master \
+  --rpc_port=50051 \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_port=8080 \
+  --enable_metadata_cleanup_on_timeout=true \
+  --client_active_ttl_sec=10
+
+
+
+  * `--max_kv_soft_pin_ttl`(默认 `604800000` ms, 即 7 天): 限制客户端请求级自定义 `soft_pin_ttl_ms` 或管理接口设置 TTL 的上限.
+
+  * `--allow_evict_soft_pinned_objects`(默认 `true`): 决定当没有普通对象可淘汰时, 是否允许在内存压力下抢占淘汰仍处于 Soft Pin 有效期内的对象.
+
+
+```
+# 在使用 Mooncake Python SDK(vLLM / 自定义 Connector 底层同样基于此逻辑
+from mooncake.store import MooncakeDistributedStore, ReplicateConfig
+
+store = MooncakeDistributedStore()
+# ... 完成 store.setup(...) 初始化 ...
+
+config = ReplicateConfig()
+config.replica_num = 1
+config.with_soft_pin = True  # 启用 Soft Pin, 未指定 TTL 时自动应用 Master 的 default_kv_soft_pin_ttl
+
+# 写入高价值 KV Block, 写入完成后(PutEnd)即开始按默认 TTL 倒计时
+store.put("sys_prompt_block_01", kv_bytes, config)
+```
+
+
+
+
+
+
+
+```bash
+# 方式 A: 通过环境变量启动独立 Store 存储节点或 SGLang
+export MOONCAKE_MASTER="10.0.0.1:50051"
+export MOONCAKE_TE_META_DATA_SERVER="http://10.0.0.1:8082/metadata"
+export MOONCAKE_PROTOCOL="rdma"
+export MOONCAKE_GLOBAL_SEGMENT_SIZE="32gb"
+python3 -m mooncake.mooncake_store_service --port=8081
+```
+
+```python
+# 方式 B: Python SDK 直接初始化
+from mooncake.store import MooncakeDistributedStore
+
+store = MooncakeDistributedStore()
+store.setup(
+    "10.0.0.2",                        # local_hostname
+    "http://10.0.0.1:8082/metadata",   # metadata_server(注意端口和 /metadata 后缀)
+    512 * 1024 * 1024,                 # global_segment_size
+    128 * 1024 * 1024,                 # local_buffer_size
+    "tcp",                             # protocol
+    "",                                # rdma_devices
+    "10.0.0.1:50051"                   # master_server_address
+)
+```
+
+
+
+
+
+
+
+
